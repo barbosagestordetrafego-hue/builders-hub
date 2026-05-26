@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check-in Pincel Atômico — Maio 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #0a1929;
+      --navy-mid:   #0f2744;
+      --navy-card:  #132d50;
+      --navy-light: #1e3a5f;
+      --amber:      #f59e0b;
+      --amber-dim:  #b45309;
+      --amber-glow: rgba(245,158,11,0.12);
+      --green:      #10b981;
+      --green-dim:  rgba(16,185,129,0.15);
+      --pending:    #64748b;
+      --pending-dim:rgba(100,116,139,0.15);
+      --text:       #e8f0fe;
+      --text-muted: #8b9fc0;
+      --text-faint: #4a6080;
+      --border:     rgba(255,255,255,0.07);
+      --border-amber:rgba(245,158,11,0.3);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--text);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 32px 24px 64px;
+    }
+
+    /* subtle grid overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    h1, h2, h3, .label { font-family: 'Syne', sans-serif; }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-amber);
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--amber), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .card:hover::before { opacity: 1; }
+
+    /* ── HEADER ── */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-left { display: flex; align-items: center; gap: 20px; }
+
+    .logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--amber) 0%, var(--amber-dim) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      box-shadow: 0 0 24px var(--amber-glow);
+    }
+
+    .header-info h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .header-info p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-right { text-align: right; }
+    .header-right .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--amber-glow);
+      border: 1px solid var(--border-amber);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--amber);
+      font-family: 'Syne', sans-serif;
+      letter-spacing: 0.04em;
+    }
+    .header-right .date {
+      display: block;
+      font-size: 12px;
+      color: var(--text-faint);
+      margin-top: 6px;
+    }
+
+    /* ── METRICS GRID ── */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .channel-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .channel-header {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .channel-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+    .channel-badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .badge-active { background: var(--green-dim); color: var(--green); border: 1px solid rgba(16,185,129,0.3); }
+    .badge-pending { background: var(--pending-dim); color: var(--pending); border: 1px solid rgba(100,116,139,0.3); }
+    .badge-paused { background: rgba(239,68,68,0.12); color: #f87171; border: 1px solid rgba(239,68,68,0.25); }
+
+    .channel-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+    }
+    .metric-cell {
+      background: var(--navy-card);
+      padding: 14px 18px;
+    }
+    .metric-cell.full { grid-column: 1 / -1; }
+    .metric-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: 4px;
+    }
+    .metric-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .metric-value.big {
+      font-size: 28px;
+    }
+    .metric-value.amber { color: var(--amber); }
+    .metric-value.muted { color: var(--text-muted); font-size: 15px; font-weight: 500; }
+
+    /* total card highlight */
+    .channel-card.total {
+      border-color: var(--border-amber);
+      background: linear-gradient(135deg, var(--navy-card) 0%, rgba(245,158,11,0.04) 100%);
+    }
+    .channel-card.total .channel-header { background: var(--amber-glow); }
+
+    /* ── SECOND ROW ── */
+    .second-row {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    /* donut chart */
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 8px 0;
+    }
+    .donut-svg { flex-shrink: 0; }
+    .donut-legend { display: flex; flex-direction: column; gap: 12px; }
+    .legend-item { display: flex; align-items: center; gap: 10px; }
+    .legend-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .legend-label { font-size: 12px; color: var(--text-muted); }
+    .legend-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+      line-height: 1;
+    }
+    .legend-pct { font-size: 11px; color: var(--text-faint); }
+
+    /* OKR */
+    .okr-list { display: flex; flex-direction: column; gap: 20px; }
+    .okr-item {}
+    .okr-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .okr-label { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+    .okr-pct {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .okr-target { font-size: 11px; color: var(--text-faint); margin-top: 2px; }
+    .progress-track {
+      height: 6px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .progress-fill.amber { background: linear-gradient(90deg, var(--amber-dim), var(--amber)); }
+    .progress-fill.green { background: linear-gradient(90deg, #059669, var(--green)); }
+    .progress-fill.blue { background: linear-gradient(90deg, #2563eb, #60a5fa); }
+
+    /* ── THIRD ROW ── */
+    .third-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    /* deliverables */
+    .deliverable-list { display: flex; flex-direction: column; gap: 10px; }
+    .deliverable-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .deliverable-item:hover { border-color: var(--border); }
+    .deliverable-item.done { }
+    .deliverable-item.pending { opacity: 0.7; }
+
+    .status-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 11px;
+    }
+    .status-icon.done { background: var(--green-dim); color: var(--green); border: 1px solid rgba(16,185,129,0.4); }
+    .status-icon.pending { background: var(--pending-dim); color: var(--pending); border: 1px solid rgba(100,116,139,0.3); }
+
+    .deliverable-text { font-size: 13px; color: var(--text); line-height: 1.45; }
+    .deliverable-date { font-size: 11px; color: var(--text-faint); margin-top: 2px; display: block; }
+
+    /* next steps */
+    .steps-list { display: flex; flex-direction: column; gap: 12px; }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+    }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--amber-glow);
+      border: 1px solid var(--border-amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--amber);
+      flex-shrink: 0;
+    }
+    .step-content {}
+    .step-title { font-size: 13px; font-weight: 600; color: var(--text); }
+    .step-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .step-date { font-size: 11px; color: var(--amber); margin-top: 3px; font-weight: 500; }
+
+    /* ── APOSTAS VIVAS ── */
+    .apostas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .aposta-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      position: relative;
+    }
+    .aposta-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 20px; right: 20px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--amber-dim), transparent);
+      opacity: 0.5;
+    }
+    .aposta-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+    .aposta-status .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--amber);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .aposta-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .aposta-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+    .aposta-kill {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-faint);
+    }
+    .aposta-kill strong { color: var(--text-muted); }
+
+    /* ── FOOTER ── */
+    .footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-left { font-size: 11px; color: var(--text-faint); }
+    .footer-left strong { color: var(--text-muted); }
+    .v4-badge {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-faint);
+    }
+    .v4-badge span { color: var(--amber); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .header       { animation: fadeInUp 0.5s ease both; }
+    .metrics-grid { animation: fadeInUp 0.5s 0.1s ease both; }
+    .second-row   { animation: fadeInUp 0.5s 0.2s ease both; }
+    .third-row    { animation: fadeInUp 0.5s 0.3s ease both; }
+    .apostas-grid { animation: fadeInUp 0.5s 0.4s ease both; }
+    .footer       { animation: fadeInUp 0.5s 0.5s ease both; }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     DADOS DA CAMPANHA — EDITE AQUI
+     Use null para campos sem dados (aparece "—" na tela)
+     ============================================================ -->
+<script>
+const DADOS = {
+  periodo: "Abril 2026",
+  dataCheckin: "05 de Maio de 2026",
+
+  google: {
+    investimento: "R$ 4.170,68",  // fonte: Windsor / Google Ads
+    impressoes:   "98.733",
+    cliques:      "4.434",
+    ctr:          "4,49%",
+    leads:        null,            // leads reais: consultar planilha MQL (342 = conversões técnicas multi-metas, não só formulários)
+    cpl:          null,
+  },
+
+  linkedin: {
+    investimento: null,
+    impressoes:   null,
+    cliques:      null,
+    ctr:          null,
+    leads:        null,
+    cpl:          null,
+    aguardandoAcesso: true, // mude pra false quando tiver acesso
+  },
+
+  meta: {
+    // 4 campanhas V4 rodaram em abril (Cadastro + Remarketing + Feira + Tráfego)
+    investimento: "R$ 2.714,89",
+    impressoes:   "235.996",
+    cliques:      "2.821",
+    ctr:          "1,20%",
+    leads:        2,           // 2 leads via pixel (campanha Feira)
+    cpl:          "R$ 1.357,45",
+  },
+
+  leads: {
+    total:         null,  // preencher com planilha MQL
+    qualificados:  null,  // decision-makers (vermelho na planilha)
+    alunos:        null,  // alunos desqualificados (branco na planilha)
+  },
+
+  okr: {
+    // KR1: % atual de alunos (queremos <10%). Ex: 70 = 70% são alunos atualmente
+    kr1_pct_alunos_atual: null,
+    // KR2: teste A/B está ativo? true/false
+    kr2_ab_ativo: false,
+    // KR3: quantos revendedores parceiros ativos? (meta = 5)
+    kr3_parceiros: 0,
+  }
+};
+</script>
+<!-- ============================================================ -->
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">PA</div>
+      <div class="header-info">
+        <h1>Pincel Atômico</h1>
+        <p>Check-in de Performance — <span id="hdr-periodo"></span></p>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="badge">
+        <span style="width:6px;height:6px;border-radius:50%;background:var(--amber);display:inline-block;"></span>
+        Q2 2026 · Mês 1 de 3
+      </span>
+      <span class="date" id="hdr-data"></span>
+    </div>
+  </header>
+
+  <!-- SEÇÃO: MÉTRICAS DE CAMPANHA -->
+  <p class="section-title">Performance de Campanha — <span id="sec-periodo"></span></p>
+
+  <div class="metrics-grid">
+
+    <!-- Google Ads -->
+    <div class="channel-card">
+      <div class="channel-header">
+        <span class="channel-name" style="color:#4ade80;">Google Ads</span>
+        <span class="channel-badge badge-active">Ativo</span>
+      </div>
+      <div class="channel-metrics">
+        <div class="metric-cell full">
+          <div class="metric-label">Investimento</div>
+          <div class="metric-value big amber" id="g-invest"></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Impressões</div>
+          <div class="metric-value" id="g-imp"></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Cliques</div>
+          <div class="metric-value" id="g-cli"></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">CTR</div>
+          <div class="metric-value" id="g-ctr"></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Conversões <span style="font-size:10px;color:var(--text-faint)">(todas as metas)</span></div>
+          <div class="metric-value" id="g-leads"></div>
+        </div>
+        <div class="metric-cell full">
+          <div class="metric-label">Custo por Conversão</div>
+          <div class="metric-value amber" id="g-cpl"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LinkedIn -->
+    <div class="channel-card" id="li-card">
+      <div class="channel-header">
+        <span class="channel-name" style="color:#60a5fa;">LinkedIn Ads</span>
+        <span class="channel-badge badge-pending" id="li-badge">Aguardando acesso</span>
+      </div>
+      <div class="channel-metrics">
+        <div class="metric-cell full">
+          <div class="metric-label">Investimento</div>
+          <div class="metric-value big" id="li-invest"></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Impressões</div>
+          <div class="metric-value" id="li-imp"></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Cliques</div>
+          <div class="metric-value" id="li-cli"></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">CTR</div>
+          <div class="metric-value" id="li-ctr"></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Leads</div>
+          <div class="metric-value" id="li-leads"></div>
+        </div>
+        <div class="metric-cell full">
+          <div class="metric-label">Custo por Lead</div>
+          <div class="metric-value" id="li-cpl"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Total -->
+    <div class="channel-card total">
+      <div class="channel-header">
+        <span class="channel-name" style="color:var(--amber);">Total Consolidado</span>
+        <span class="channel-badge badge-active" style="color:var(--amber);background:var(--amber-glow);border-color:var(--border-amber);">Abril/26</span>
+      </div>
+      <div class="channel-metrics">
+        <div class="metric-cell full">
+          <div class="metric-label">Investimento Total</div>
+          <div class="metric-value big amber" id="t-invest"></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Total Leads</div>
+          <div class="metric-value amber" id="t-leads"></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">CPL Médio</div>
+          <div class="metric-value amber" id="t-cpl"></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Qualificados</div>
+          <div class="metric-value" style="color:var(--green)" id="t-qual"></div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label">Alunos</div>
+          <div class="metric-value" style="color:#f87171" id="t-alunos"></div>
+        </div>
+        <div class="metric-cell full" style="background:rgba(255,255,255,0.02);border:1px solid var(--border);border-radius:8px;padding:10px 12px;">
+          <div class="metric-label" style="margin-bottom:6px;font-size:11px;letter-spacing:0.08em;">Meta Ads — Abril/26</div>
+          <div style="display:flex;gap:20px;flex-wrap:wrap;">
+            <div><div class="metric-label" style="font-size:10px;">Investimento</div><div class="metric-value" style="font-size:14px;font-weight:700;" id="m-invest"></div></div>
+            <div><div class="metric-label" style="font-size:10px;">Impressões</div><div class="metric-value" style="font-size:14px;" id="m-imp"></div></div>
+            <div><div class="metric-label" style="font-size:10px;">Cliques</div><div class="metric-value" style="font-size:14px;" id="m-cli"></div></div>
+            <div><div class="metric-label" style="font-size:10px;">Leads (pixel)</div><div class="metric-value" style="font-size:14px;color:#f87171;" id="m-leads"></div></div>
+            <div><div class="metric-label" style="font-size:10px;">CPL</div><div class="metric-value" style="font-size:14px;color:#f87171;" id="m-cpl"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SEGUNDA LINHA: Lead Quality + OKR -->
+  <div class="second-row">
+
+    <!-- Lead Quality -->
+    <div class="card">
+      <p class="section-title">Qualidade de Leads</p>
+      <div class="donut-wrap" id="donut-container">
+        <svg class="donut-svg" width="140" height="140" viewBox="0 0 140 140" id="donut-svg">
+          <circle cx="70" cy="70" r="52" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="18"/>
+          <circle cx="70" cy="70" r="52" fill="none" stroke="#f87171" stroke-width="18"
+                  stroke-dasharray="326.73" stroke-dashoffset="0"
+                  stroke-linecap="round"
+                  transform="rotate(-90 70 70)"
+                  id="donut-alunos"/>
+          <circle cx="70" cy="70" r="52" fill="none" stroke="var(--green)" stroke-width="18"
+                  stroke-dasharray="326.73" stroke-dashoffset="326.73"
+                  stroke-linecap="round"
+                  transform="rotate(-90 70 70)"
+                  id="donut-qual"/>
+          <text x="70" y="65" text-anchor="middle" font-family="Syne,sans-serif" font-weight="800"
+                font-size="22" fill="var(--text)" id="donut-center-val">—</text>
+          <text x="70" y="82" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10"
+                fill="var(--text-muted)" id="donut-center-label">aguardando dados</text>
+        </svg>
+        <div class="donut-legend">
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--green)"></div>
+            <div>
+              <div class="legend-label">Qualificados</div>
+              <span class="legend-value" id="leg-qual">—</span>
+              <div class="legend-pct" id="leg-qual-pct"></div>
+            </div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#f87171"></div>
+            <div>
+              <div class="legend-label">Alunos</div>
+              <span class="legend-value" style="color:#f87171" id="leg-alunos">—</span>
+              <div class="legend-pct" id="leg-alunos-pct"></div>
+            </div>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:var(--amber)"></div>
+            <div>
+              <div class="legend-label">Total</div>
+              <span class="legend-value" style="color:var(--amber)" id="leg-total">—</span>
+              <div class="legend-pct">leads em abril</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding:12px 14px;background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.2);border-radius:8px;">
+        <p style="font-size:12px;color:#f87171;font-weight:500;">
+          ⚠️ Problema central: decisores não chegam — alunos preenchem o formulário pensando ser portal de acesso ao sistema.
+        </p>
+      </div>
+      <div style="margin-top:8px;padding:12px 14px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:8px;">
+        <p style="font-size:12px;color:var(--amber);font-weight:600;">
+          Pedro (01/05): "Até hoje não fechamos com ninguém que veio da planilha. Não estamos batendo as metas mensais." → Sugestão: pivotar campanhas para o site principal com time comercial responsivo.
+        </p>
+      </div>
+    </div>
+
+    <!-- OKR Progress -->
+    <div class="card">
+      <p class="section-title">OKR Q2 2026 — Progresso</p>
+      <div style="margin-bottom:8px;padding:10px 12px;background:var(--amber-glow);border-radius:8px;border:1px solid var(--border-amber);">
+        <p style="font-size:12px;color:var(--amber);font-weight:600;font-family:Syne,sans-serif;">
+          Objetivo: Gerar leads qualificados de decision-makers reduzindo entrada de alunos
+        </p>
+      </div>
+      <div class="okr-list" style="margin-top:20px;">
+
+        <div class="okr-item">
+          <div class="okr-header">
+            <div>
+              <div class="okr-label">KR1 — Reduzir alunos nos leads para menos de 10%</div>
+              <div class="okr-target" id="kr1-desc">Meta: &lt;10% · Atual: aguardando dados</div>
+            </div>
+            <div class="okr-pct" id="kr1-pct">—</div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill amber" id="kr1-bar"></div>
+          </div>
+        </div>
+
+        <div class="okr-item">
+          <div class="okr-header">
+            <div>
+              <div class="okr-label">KR2 — Teste A/B ativo com conversão &gt;30%</div>
+              <div class="okr-target" id="kr2-desc">Meta: A/B rodando · Bloqueio: pixel não instalado</div>
+            </div>
+            <div class="okr-pct" id="kr2-pct">0%</div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill green" id="kr2-bar" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="okr-item">
+          <div class="okr-header">
+            <div>
+              <div class="okr-label">KR3 — 5 revendedores de software parceiros ativos</div>
+              <div class="okr-target" id="kr3-desc">Meta: 5 parceiros · Apresentação estratégia: 17/05</div>
+            </div>
+            <div class="okr-pct" id="kr3-pct">0 / 5</div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill blue" id="kr3-bar" style="width:0%"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- TERCEIRA LINHA: Entregas + Próximos Passos -->
+  <div class="third-row">
+
+    <!-- Entregas -->
+    <div class="card">
+      <p class="section-title">Entregas do Período</p>
+      <div class="deliverable-list">
+        <div class="deliverable-item done">
+          <div class="status-icon done">✓</div>
+          <div>
+            <div class="deliverable-text">Otimização das campanhas Google + novas palavras-chave B2B</div>
+            <span class="deliverable-date">Concluído em 30/04/2026</span>
+          </div>
+        </div>
+        <div class="deliverable-item done">
+          <div class="status-icon done">✓</div>
+          <div>
+            <div class="deliverable-text">Rastreamento de conversões corrigido e validado</div>
+            <span class="deliverable-date">Concluído em 30/04/2026</span>
+          </div>
+        </div>
+        <div class="deliverable-item done">
+          <div class="status-icon done">✓</div>
+          <div>
+            <div class="deliverable-text">Pixel instalado em mkt.pincelatomico.com.br</div>
+            <span class="deliverable-date">Instalado e validado — 05/2026</span>
+          </div>
+        </div>
+        <div class="deliverable-item done">
+          <div class="status-icon done">✓</div>
+          <div>
+            <div class="deliverable-text">Vídeo no ar — YouTube Ads ativo</div>
+            <span class="deliverable-date">Rodando com roteiro V4/Bianca — fala direto com gestora educacional</span>
+          </div>
+        </div>
+        <div class="deliverable-item done">
+          <div class="status-icon done">✓</div>
+          <div>
+            <div class="deliverable-text">Campanha Bett Educar (SP) ativa — modo alcance</div>
+            <span class="deliverable-date">Objetivo: alcançar gestores na feira · Raio aumentando a cada 3 dias</span>
+          </div>
+        </div>
+        <div class="deliverable-item pending">
+          <div class="status-icon pending">⏳</div>
+          <div>
+            <div class="deliverable-text">Exclusões de alunos de Única e CEDEC nas campanhas</div>
+            <span class="deliverable-date" style="color:#f59e0b;">Prazo: 12/05/2026</span>
+          </div>
+        </div>
+        <div class="deliverable-item pending">
+          <div class="status-icon pending">⏳</div>
+          <div>
+            <div class="deliverable-text">Rastreamento em pincelatomico.com.br (site principal)</div>
+            <span class="deliverable-date" style="color:#f59e0b;">Pré-requisito para pivot de campanhas para o site · Definir com Patrick</span>
+          </div>
+        </div>
+        <div class="deliverable-item pending">
+          <div class="status-icon pending">⏳</div>
+          <div>
+            <div class="deliverable-text">Acesso LinkedIn Ads liberado (aguardando Patrick aceitar)</div>
+            <span class="deliverable-date" style="color:#f59e0b;">Solicitação enviada em 04/05 · Desbloqueia campanha de vídeo no LinkedIn</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Próximos Passos -->
+    <div class="card">
+      <p class="section-title">Próximos Passos</p>
+      <div class="steps-list">
+        <div class="step-item" style="border-color:var(--border-amber);background:var(--amber-glow);">
+          <div class="step-num" style="background:var(--amber);color:var(--navy);">1</div>
+          <div class="step-content">
+            <div class="step-title" style="color:var(--amber);">Instalar rastreamento em pincelatomico.com.br</div>
+            <div class="step-desc">Pedro sugeriu pivotar campanhas para o site principal. Sem rastreamento lá, não temos visibilidade de leads. Precisa de alinhamento com Patrick para instalar o pixel no site.</div>
+            <div class="step-date">→ Urgente · Pré-requisito para o pivot de estratégia</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Liberar acesso LinkedIn (Patrick aceitar solicitação)</div>
+            <div class="step-desc">Solicitação enviada em 04/05. Após acesso, campanha de vídeo LinkedIn Ads vai ao ar — público B2B mais qualificado para gestores de escola.</div>
+            <div class="step-date">→ Patrick: aceitar no sininho de notificações</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Implementar exclusões de Única e CEDEC nas campanhas</div>
+            <div class="step-desc">Alunos dessas escolas pesquisam "Pincel Atômico" para acessar o portal deles. Excluí-los elimina tráfego inútil sem afetar prospects reais.</div>
+            <div class="step-date">→ Prazo: 12/05 · Reduz desperdício imediato</div>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">Apresentação da estratégia de revendedores</div>
+            <div class="step-desc">Modelo de indicação: revendedor gera o lead, Pincel faz a demonstração. Canal de alto LTV potencial, CAC zero para Pincel.</div>
+            <div class="step-date">→ Apresentação: 17/05 com Samuel + Renan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APOSTAS VIVAS -->
+  <p class="section-title">Apostas Vivas</p>
+  <div class="apostas-grid">
+
+    <div class="aposta-card">
+      <div class="aposta-status"><span class="dot"></span> Em andamento</div>
+      <div class="aposta-title">Formulário com filtro de cargo afasta alunos e qualifica leads</div>
+      <div class="aposta-desc">Adicionar "aluno" como opção de cargo + redirect para "não é pra você" deve reduzir desqualificados sem prejudicar volume de decision-makers.</div>
+      <div class="aposta-kill"><strong>Mata quando:</strong> alunos caem para &lt;10% em 30 dias após A/B ativo. <strong>Plano B:</strong> mudar messaging da LP antes do formulário.</div>
+    </div>
+
+    <div class="aposta-card">
+      <div class="aposta-status"><span class="dot"></span> Pronto pra testar</div>
+      <div class="aposta-title">Vídeo novo (roteiro V4) melhora qualidade de conversão vs criativos atuais</div>
+      <div class="aposta-desc">Criativos estáticos atuais passam imagem de escola/curso (professor, "Excelência"). O vídeo fala com "gestora educacional" diretamente — direcionamento correto.</div>
+      <div class="aposta-kill"><strong>Mata quando:</strong> CTR &gt;3% e qualificados/total &gt;50% nos 14 dias. <strong>Plano B:</strong> screenshot do dashboard + termos técnicos do setor.</div>
+    </div>
+
+    <div class="aposta-card">
+      <div class="aposta-status"><span class="dot"></span> Em andamento</div>
+      <div class="aposta-title">Google + LinkedIn geram leads 3x mais qualificados que Meta</div>
+      <div class="aposta-desc">Meta foi pausado por trazer alunos. Google e LinkedIn têm melhor direcionamento B2B para diretores e administradores de escolas. Tese sendo testada neste ciclo.</div>
+      <div class="aposta-kill"><strong>Mata quando:</strong> &gt;50% qualificados por 2 semanas. <strong>Plano B:</strong> reativar Meta com audiências custom (job titles + exclusões).</div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-left">
+      Gestor de Tráfego: <strong>Vitor Barbosa</strong> &nbsp;·&nbsp;
+      Account: <strong>Samuel Torres</strong> &nbsp;·&nbsp;
+      Copy: <strong>Bianca Iachak</strong>
+    </div>
+    <div class="v4-badge">V4 <span>Company</span></div>
+  </footer>
+
+</div>
+
+<script>
+  // ── helper ──
+  const $ = id => document.getElementById(id);
+  const fmt = val => val === null || val === undefined ? '—' : val;
+  const fmtNum = val => val === null || val === undefined ? '—' : String(val);
+
+  // ── header ──
+  $('hdr-periodo').textContent = DADOS.periodo;
+  $('hdr-data').textContent    = DADOS.dataCheckin;
+  $('sec-periodo').textContent = DADOS.periodo;
+
+  // ── Google Ads ──
+  const G = DADOS.google;
+  $('g-invest').textContent = fmt(G.investimento);
+  $('g-imp').textContent    = fmt(G.impressoes);
+  $('g-cli').textContent    = fmt(G.cliques);
+  $('g-ctr').textContent    = fmt(G.ctr);
+  $('g-leads').textContent  = fmtNum(G.leads);
+  $('g-cpl').textContent    = fmt(G.cpl);
+
+  // ── LinkedIn ──
+  const L = DADOS.linkedin;
+  if (L.aguardandoAcesso) {
+    $('li-invest').textContent = '—';
+    $('li-invest').classList.add('muted');
+    $('li-imp').textContent    = '—';
+    $('li-cli').textContent    = '—';
+    $('li-ctr').textContent    = '—';
+    $('li-leads').textContent  = '—';
+    $('li-cpl').textContent    = 'Aguardando acesso';
+    $('li-cpl').classList.add('muted');
+  } else {
+    $('li-badge').textContent    = 'Ativo';
+    $('li-badge').className      = 'channel-badge badge-active';
+    $('li-invest').textContent   = fmt(L.investimento);
+    $('li-invest').style.color   = 'var(--amber)';
+    $('li-imp').textContent      = fmt(L.impressoes);
+    $('li-cli').textContent      = fmt(L.cliques);
+    $('li-ctr').textContent      = fmt(L.ctr);
+    $('li-leads').textContent    = fmtNum(L.leads);
+    $('li-cpl').textContent      = fmt(L.cpl);
+    $('li-cpl').style.color      = 'var(--amber)';
+  }
+
+  // ── Meta Ads ──
+  const M = DADOS.meta;
+  $('m-invest').textContent = fmt(M.investimento);
+  $('m-imp').textContent    = fmt(M.impressoes);
+  $('m-cli').textContent    = fmt(M.cliques);
+  $('m-leads').textContent  = fmtNum(M.leads);
+  $('m-cpl').textContent    = fmt(M.cpl);
+
+  // ── Total consolidado ──
+  const leadsG = G.leads || 0;
+  const leadsL = (!L.aguardandoAcesso && L.leads) ? L.leads : 0;
+  const leadsM = M.leads || 0;
+  const totalLeads = leadsG + leadsL + leadsM;
+
+  // investimento total: somar os valores numéricos
+  const parseReal = s => s ? parseFloat(s.replace('R$ ','').replace('.','').replace(',','.')) : 0;
+  const totalInvest = parseReal(G.investimento) + parseReal(M.investimento);
+  const fmtReal = v => v > 0 ? 'R$ ' + v.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}) : '—';
+
+  $('t-leads').textContent  = totalLeads > 0 ? totalLeads : '—';
+  $('t-invest').textContent = fmtReal(totalInvest);
+  $('t-qual').textContent   = DADOS.leads.qualificados !== null ? DADOS.leads.qualificados : '—';
+  $('t-alunos').textContent = DADOS.leads.alunos !== null ? DADOS.leads.alunos : '—';
+  // CPL geral: se temos leads e investimento
+  if (totalLeads > 0 && totalInvest > 0) {
+    $('t-cpl').textContent = fmtReal(totalInvest / totalLeads);
+  } else {
+    $('t-cpl').textContent = '—';
+  }
+
+  // ── Donut chart ──
+  (function() {
+    const LQ = DADOS.leads;
+    if (LQ.total === null || LQ.qualificados === null || LQ.alunos === null) {
+      $('donut-center-val').textContent   = '—';
+      $('donut-center-label').textContent = 'aguardando dados';
+      $('leg-qual').textContent           = '—';
+      $('leg-alunos').textContent         = '—';
+      $('leg-total').textContent          = '—';
+      return;
+    }
+    const total = LQ.total;
+    const qual  = LQ.qualificados;
+    const alunos = LQ.alunos;
+    const pctQual   = total > 0 ? Math.round((qual / total) * 100)   : 0;
+    const pctAlunos = total > 0 ? Math.round((alunos / total) * 100) : 0;
+    const circumference = 2 * Math.PI * 52; // 326.73
+
+    // donut segments
+    const qualLen   = (pctQual / 100) * circumference;
+    const alunosLen = (pctAlunos / 100) * circumference;
+
+    // alunos = red, starts at 0
+    $('donut-alunos').style.strokeDasharray  = `${alunosLen} ${circumference - alunosLen}`;
+    $('donut-alunos').style.strokeDashoffset = 0;
+
+    // qual = green, starts after alunos
+    $('donut-qual').style.strokeDasharray  = `${qualLen} ${circumference - qualLen}`;
+    $('donut-qual').style.strokeDashoffset = circumference - alunosLen;
+
+    $('donut-center-val').textContent   = total;
+    $('donut-center-label').textContent = 'total leads';
+
+    $('leg-qual').textContent       = qual;
+    $('leg-qual-pct').textContent   = `${pctQual}% do total`;
+    $('leg-alunos').textContent     = alunos;
+    $('leg-alunos-pct').textContent = `${pctAlunos}% do total`;
+    $('leg-total').textContent      = total;
+  })();
+
+  // ── OKR bars ──
+  (function() {
+    const okr = DADOS.okr;
+
+    // KR1: progress = distância do atual para a meta (<10%)
+    // Se atual = 70% de alunos, a meta é <10%, ou seja "faltam 60pp pra zerar"
+    // Mostramos o progresso como: 0% = nada feito, 100% = meta atingida
+    if (okr.kr1_pct_alunos_atual !== null) {
+      const atual  = okr.kr1_pct_alunos_atual; // % de alunos atual
+      // progresso = quanto já reduziu em relação a "tinha 100%, precisa chegar a 10%"
+      // Simplified: progress toward goal = (100 - atual) / (100 - 10) * 100
+      const pct = Math.min(100, Math.max(0, ((100 - atual) / 90) * 100));
+      setTimeout(() => { $('kr1-bar').style.width = pct + '%'; }, 300);
+      $('kr1-pct').textContent = `${Math.round(pct)}%`;
+      $('kr1-desc').innerHTML  = `Meta: &lt;10% alunos &nbsp;·&nbsp; Atual: ${atual}% são alunos`;
+    } else {
+      $('kr1-bar').style.width = '0%';
+      $('kr1-pct').textContent = '—';
+    }
+
+    // KR2
+    if (okr.kr2_ab_ativo) {
+      setTimeout(() => { $('kr2-bar').style.width = '50%'; }, 400);
+      $('kr2-pct').textContent = '50%';
+      $('kr2-desc').textContent = 'A/B ativo · Aguardando dados de conversão';
+    } else {
+      $('kr2-bar').style.width = '0%';
+      $('kr2-pct').textContent = '0%';
+    }
+
+    // KR3
+    const p = Math.min(5, okr.kr3_parceiros || 0);
+    const pct3 = (p / 5) * 100;
+    setTimeout(() => { $('kr3-bar').style.width = pct3 + '%'; }, 500);
+    $('kr3-pct').textContent = `${p} / 5`;
+    if (p === 0) $('kr3-desc').textContent = 'Meta: 5 parceiros · Estratégia: apresentação 17/05';
+  })();
+</script>
+</body>
+</html>

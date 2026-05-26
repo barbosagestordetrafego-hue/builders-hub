@@ -1,0 +1,162 @@
+{
+  "checkin_preparacao": true,
+  "titulo": "ConectEnvios — Comparativo Meta Ads para Check-in",
+  "ultimo_checkin": "15 de abril de 2026",
+  "checkin_agora": "13 de maio de 2026",
+  "periodos": {
+    "anterior": "13-27 de abril (15 dias)",
+    "atual": "28 de abril - 13 de maio (15 dias)"
+  },
+  "resumo_executivo": {
+    "spend_anterior": 592.81,
+    "spend_atual": 635.05,
+    "delta_spend": "+42.24 (7.1% ↑)",
+    "clicks_anterior": 1687,
+    "clicks_atual": 2048,
+    "delta_clicks": "+361 (21.4% ↑)",
+    "impressions_anterior": 31970,
+    "impressions_atual": 35922,
+    "delta_impressions": "+3952 (12.4% ↑)",
+    "status": "🟢 Crescimento positivo em volume, gasto contido"
+  },
+  "por_frente": {
+    "PONTOS": {
+      "nome_campanha": "[V4] [LEADS] [PONTOS]",
+      "anterior": {
+        "spend": 397.58,
+        "impressions": 19078,
+        "clicks": 1430,
+        "ctr": 0.075,
+        "cpc": 0.278,
+        "landing_pages": 519,
+        "custom_conversion": 208
+      },
+      "atual": {
+        "spend": 443.69,
+        "impressions": 23474,
+        "clicks": 1948,
+        "ctr": 0.083,
+        "cpc": 0.2278,
+        "landing_pages": 673,
+        "custom_conversion": 261
+      },
+      "variacao": {
+        "spend": "+46.11 (+11.6%)",
+        "impressions": "+4396 (+23.0%)",
+        "clicks": "+518 (+36.2%)",
+        "ctr": "+0.008 (+10.7%)",
+        "cpc": "-0.0502 (-18.0%) ✅",
+        "landing_pages": "+154 (+29.7%)",
+        "custom_conversion": "+53 (+25.5%)"
+      },
+      "analise": "🟢 EXCELENTE — Frente mais forte. Crescimento em volume (+36% clicks), CTR melhorando, CPC caindo (eficiência aumenta). Landing pages +30%."
+    },
+    "SISTEMA": {
+      "nome_campanha": "[V4] [LEADS] [SISTEMA] 31/03",
+      "anterior": {
+        "spend": 107.25,
+        "impressions": 3556,
+        "clicks": 105,
+        "ctr": 0.0295,
+        "cpc": 1.0214,
+        "leads": 8,
+        "pixel_leads": 8
+      },
+      "atual": {
+        "spend": 98.92,
+        "impressions": 2663,
+        "clicks": 72,
+        "ctr": 0.027,
+        "cpc": 1.3739,
+        "leads": 0,
+        "pixel_leads": 0
+      },
+      "variacao": {
+        "spend": "-8.33 (-7.8%)",
+        "impressions": "-893 (-25.1%)",
+        "clicks": "-33 (-31.4%)",
+        "ctr": "-0.0025 (-8.5%)",
+        "cpc": "+0.3525 (+34.5%) 🔴",
+        "leads": "-8 (ZERADOS!)",
+        "pixel_leads": "-8 (ZERADOS!)"
+      },
+      "analise": "🔴 CRÍTICA — Coleta total de leads zerada no período atual (0 leads vs 8 na semana anterior). CPC explodiu (+35%). Volume caindo (-25% impressões, -31% clicks). Traqueamento pode estar quebrado ou campanha pausada/mal configurada."
+    },
+    "TOPO": {
+      "nome_campanha": "[V4] [TOPO] BASE",
+      "anterior": {
+        "spend": 87.98,
+        "impressions": 9236,
+        "clicks": 181,
+        "ctr": 0.0196,
+        "cpc": 0.4861,
+        "engagement": 301,
+        "messaging_block": 17
+      },
+      "atual": {
+        "spend": 93.44,
+        "impressions": 10785,
+        "clicks": 128,
+        "ctr": 0.0119,
+        "cpc": 0.73,
+        "engagement": 294,
+        "messaging_block": 15
+      },
+      "variacao": {
+        "spend": "+5.46 (+6.2%)",
+        "impressions": "+1549 (+16.8%)",
+        "clicks": "-53 (-29.3%) 🔴",
+        "ctr": "-0.0077 (-39.3%) 🔴",
+        "cpc": "+0.2439 (+50.2%) 🔴",
+        "engagement": "-7 (-2.3%)",
+        "messaging_block": "-2 (-11.8%)"
+      },
+      "analise": "🟡 PROBLEMA — Volume de impressões cresceu mas clicks despencaram (-29%). CTR caiu drasticamente (-39%). CPC subiu 50%. Campanha de topo está menos eficiente — pode estar alcançando público errado ou criativo saturado."
+    }
+  },
+  "diagnostico_geral": {
+    "o_que_esta_indo_bem": [
+      "✅ Pontos: crescimento forte em todos os KPIs (clicks +36%, leads implícitos via landing page +30%)",
+      "✅ Gasto total contido (+7.1%) apesar de crescimento em volume (+21.4% clicks)",
+      "✅ Pontos: CPC caindo (eficiência melhorando) enquanto volume sobe"
+    ],
+    "problemas_criticos": [
+      "🔴 Sistema: ZERO leads capturados no período atual (vs 8 antes). Investigar traqueamento.",
+      "🔴 Topo: CTR colapsou (-39%), clicks caíram (-29%), CPC explodiu (+50%)",
+      "⚠️ Sistema: CPC subiu 35% — talvez campanha mal configurada ou traqueamento com ruído"
+    ],
+    "questoes_pra_discussao": [
+      "1. Traqueamento do Sistema: Por que zerou de 8 para 0 leads? Pixel desconfigurado?",
+      "2. Topo Base: O que mudou na última semana? Novo público, criativo saturado, ou budget redistribuído?",
+      "3. Pontos é ouro — pode aumentar verba aqui?"
+    ]
+  },
+  "metricas_resumidas_para_pauta": {
+    "PONTOS": {
+      "spend_15dias": 443.69,
+      "roi_indicator": "261 conversões / R$ 443.69 = R$ 1.70 por conversão",
+      "trend": "🟢 ↗️ Crescendo (36% mais clicks)",
+      "saude": "Ótima"
+    },
+    "SISTEMA": {
+      "spend_15dias": 98.92,
+      "roi_indicator": "0 leads / R$ 98.92 = INDEFINIDO",
+      "trend": "🔴 ↘️ Colapsando (0 leads)",
+      "saude": "Crítica — PAUSAR OU INVESTIGAR"
+    },
+    "TOPO": {
+      "spend_15dias": 93.44,
+      "roi_indicator": "294 engajamentos / R$ 93.44 = R$ 0.31 por eng.",
+      "trend": "🟡 ↘️ Piorando (CTR -39%)",
+      "saude": "Requer otimização"
+    }
+  },
+  "proximos_passos": [
+    "→ Verificar traqueamento do Sistema (Pixel + webhook + automação V4 Pages)",
+    "→ Avaliar pausa temporária de Sistema enquanto investiga",
+    "→ Aumentar verba em Pontos (ROI comprovado)",
+    "→ Revisar público/criativo de Topo (saturation check)",
+    "→ Preparar apresentação com CLAUDE.md de ConectEnvios para context"
+  ],
+  "comando_proxima_acao": "Roda /account-checkin-roleplay com esses dados para preparar a call"
+}

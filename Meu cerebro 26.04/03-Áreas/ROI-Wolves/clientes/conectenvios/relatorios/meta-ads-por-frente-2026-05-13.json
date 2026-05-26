@@ -1,0 +1,107 @@
+{
+  "data_extraida": "2026-05-13",
+  "periodo": "últimos 30 dias",
+  "fonte": "Windsor.ai / Meta Ads",
+  "conta_meta": "679195080975261 (Conectenviosoficial)",
+  "resumo_geral": {
+    "total_campanhas": 3,
+    "total_spend": 1190.52,
+    "total_impressions": 66618,
+    "total_clicks": 3766,
+    "ctr_medio": 0.0565,
+    "cpc_medio": 0.316
+  },
+  "frentes": {
+    "PONTOS": {
+      "nome_campanha": "[V4] [LEADS] [PONTOS]",
+      "campaign_id": "120242425196730070",
+      "metricas_principais": {
+        "spend": 825.2,
+        "impressions": 41582,
+        "clicks": 3303,
+        "ctr": 0.0794,
+        "cpc": 0.2498,
+        "eficiencia": "Melhor CTR (7.94%) e CPC mais baixo (R$ 0.25)"
+      },
+      "conversoes_principais": {
+        "link_clicks": 1463,
+        "landing_page_views": 1162,
+        "page_engagement": 4584,
+        "video_views": 2949,
+        "custom_conversion": 458,
+        "messaging_connections": 5
+      },
+      "percentual_do_total": {
+        "spend": "69.4%",
+        "clicks": "87.7%",
+        "impressions": "62.4%"
+      },
+      "analise": "Frente mais eficiente. Liderador em volume (maioria do tráfego) e maior CTR. Deve estar bem estruturada."
+    },
+    "SISTEMA": {
+      "nome_campanha": "[V4] [LEADS] [SISTEMA] 31/03",
+      "campaign_id": "120243218834800070",
+      "metricas_principais": {
+        "spend": 190.23,
+        "impressions": 5703,
+        "clicks": 163,
+        "ctr": 0.0286,
+        "cpc": 1.1671,
+        "eficiencia": "CTR mais baixo (2.86%), CPC mais alto (R$ 1.17)"
+      },
+      "conversoes_principais": {
+        "leads": 6,
+        "lead_conversions": 6,
+        "landing_page_views": 65,
+        "page_engagement": 212,
+        "view_content": 93,
+        "video_views": 120,
+        "link_clicks": 79,
+        "messaging_connections": 1
+      },
+      "percentual_do_total": {
+        "spend": "16.0%",
+        "clicks": "4.3%",
+        "impressions": "8.6%"
+      },
+      "analise": "Frente com dados de leads propriamente ditos (6 leads capturados). Menos eficiente que Pontos. Data da campanha: 31/03 — pode estar desatualizada ou com nome antigo."
+    },
+    "TOPO": {
+      "nome_campanha": "[V4] [TOPO] BASE",
+      "campaign_id": "120243223924220070",
+      "metricas_principais": {
+        "spend": 175.09,
+        "impressions": 19333,
+        "clicks": 300,
+        "ctr": 0.0155,
+        "cpc": 0.5836,
+        "eficiencia": "CTR muito baixo (1.55%), CPC médio. Frente de topo-de-funil."
+      },
+      "conversoes_principais": {
+        "page_engagement": 581,
+        "link_clicks": 331,
+        "video_views": 190,
+        "landing_page_views": 1,
+        "post_interaction": 67,
+        "post_saves": 10,
+        "messaging_block": 30,
+        "messaging_connections": 1
+      },
+      "percentual_do_total": {
+        "spend": "14.7%",
+        "clicks": "8.0%",
+        "impressions": "29.0%"
+      },
+      "analise": "Frente de consciência (topo de funil). Alto volume de impressões vs poucos conversões reais. Visto em engajamento (likes, saves) mas não em leads. Revisão necessária de objetivo/audiência."
+    }
+  },
+  "recomendacoes": [
+    "✅ Pontos está saudável — maior CTR, menor CPC, maior conversão. Manter estrutura.",
+    "⚠️ Sistema tem apenas 6 leads em 30 dias. Investigar: traqueamento quebrado? Audiência errada? Considera pausar e reconfigurar.",
+    "🔄 Topo Base gasta 14.7% do budget com pouquíssimas conversões. Considerar reduzir frequência ou ajustar targeting.",
+    "📊 Nomenclatura: SISTEMA ainda tem data de '31/03' — verificar se está ativa ou se precisa renomear/arquivar.",
+    "💡 Para checkin: focus em 'Pontos' (sucesso) e 'Sistema' (problema)"
+  ],
+  "quando_foi_salvo": "2026-05-13 14:30 UTC",
+  "proximo_passo": "Executar /account-checkin-roleplay com dados estruturados"
+}

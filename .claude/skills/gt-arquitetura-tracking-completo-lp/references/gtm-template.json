@@ -1,0 +1,553 @@
+{
+  "exportFormatVersion": "1",
+  "exportTime": "2026-05-25T00:00:00Z",
+  "containerVersion": {
+    "path": "accounts/ACCOUNT_ID/containers/CONTAINER_ID/versions/VERSION_ID",
+    "accountId": "ACCOUNT_ID",
+    "containerId": "CONTAINER_ID",
+    "containerVersionId": "VERSION_ID",
+    "name": "gt-arquitetura-tracking-completo-lp - v1.0.0",
+    "description": "Arquitetura profissional de tracking com 25+ eventos, validação e CRM sync",
+    "createdTime": "2026-05-25T00:00:00Z",
+    "variables": [
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "variableId": "1",
+        "name": "dataLayer - sessionId",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "template",
+            "value": "{{sessionId}}"
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "variableId": "2",
+        "name": "dataLayer - leadId",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "template",
+            "value": "{{leadId}}"
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "variableId": "3",
+        "name": "dataLayer - eventCategory",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "template",
+            "value": "{{eventCategory}}"
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "variableId": "4",
+        "name": "dataLayer - eventAction",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "template",
+            "value": "{{eventAction}}"
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "variableId": "5",
+        "name": "dataLayer - leadEmail",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "template",
+            "value": "{{leadEmail}}"
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "variableId": "6",
+        "name": "dataLayer - leadPhone",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "template",
+            "value": "{{leadPhone}}"
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "variableId": "7",
+        "name": "dataLayer - conversionType",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "template",
+            "value": "{{conversionType}}"
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "variableId": "8",
+        "name": "dataLayer - utmSource",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "template",
+            "value": "{{utmSource}}"
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "variableId": "9",
+        "name": "dataLayer - utmCampaign",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "template",
+            "value": "{{utmCampaign}}"
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "variableId": "10",
+        "name": "dataLayer - scrollDepth",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "template",
+            "value": "{{scrollDepth}}"
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "variableId": "11",
+        "name": "dataLayer - engagementScore",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "template",
+            "value": "{{engagementScore}}"
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "variableId": "12",
+        "name": "dataLayer - heatScore",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "template",
+            "value": "{{heatScore}}"
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "variableId": "13",
+        "name": "Constant - GA4 Measurement ID",
+        "type": "c",
+        "parameter": [
+          {
+            "type": "template",
+            "value": "G-XXXXXXXXXX"
+          }
+        ]
+      }
+    ],
+    "triggers": [
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "triggerId": "1",
+        "name": "Event - page_view",
+        "type": "pageview",
+        "customEventFilter": []
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "triggerId": "2",
+        "name": "Event - form_submit",
+        "type": "customEvent",
+        "customEventFilter": [
+          {
+            "type": "equals",
+            "parameter": [
+              {
+                "type": "template",
+                "value": "{{event}}"
+              },
+              {
+                "type": "template",
+                "value": "form_submit"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "triggerId": "3",
+        "name": "Event - scroll_depth",
+        "type": "customEvent",
+        "customEventFilter": [
+          {
+            "type": "equals",
+            "parameter": [
+              {
+                "type": "template",
+                "value": "{{event}}"
+              },
+              {
+                "type": "template",
+                "value": "scroll_depth"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "triggerId": "4",
+        "name": "Event - cta_click",
+        "type": "customEvent",
+        "customEventFilter": [
+          {
+            "type": "equals",
+            "parameter": [
+              {
+                "type": "template",
+                "value": "{{event}}"
+              },
+              {
+                "type": "template",
+                "value": "cta_click"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "triggerId": "5",
+        "name": "Event - lead_created",
+        "type": "customEvent",
+        "customEventFilter": [
+          {
+            "type": "equals",
+            "parameter": [
+              {
+                "type": "template",
+                "value": "{{event}}"
+              },
+              {
+                "type": "template",
+                "value": "lead_created"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "triggerId": "6",
+        "name": "Event - form_abandon",
+        "type": "customEvent",
+        "customEventFilter": [
+          {
+            "type": "equals",
+            "parameter": [
+              {
+                "type": "template",
+                "value": "{{event}}"
+              },
+              {
+                "type": "template",
+                "value": "form_abandon"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "triggerId": "7",
+        "name": "Event - thank_you_page",
+        "type": "customEvent",
+        "customEventFilter": [
+          {
+            "type": "equals",
+            "parameter": [
+              {
+                "type": "template",
+                "value": "{{event}}"
+              },
+              {
+                "type": "template",
+                "value": "thank_you_page"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "tags": [
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "tagId": "1",
+        "name": "GA4 - page_view",
+        "type": "gaawe",
+        "firingTriggerId": ["1"],
+        "parameter": [
+          {
+            "type": "template",
+            "key": "measurementId",
+            "value": "{{Constant - GA4 Measurement ID}}"
+          },
+          {
+            "type": "template",
+            "key": "eventName",
+            "value": "page_view"
+          },
+          {
+            "type": "map",
+            "key": "eventParameters",
+            "map": [
+              {
+                "type": "template",
+                "key": "page_location",
+                "value": "{{Page URL}}"
+              },
+              {
+                "type": "template",
+                "key": "page_title",
+                "value": "{{Page Title}}"
+              },
+              {
+                "type": "template",
+                "key": "page_referrer",
+                "value": "{{Referrer}}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "tagId": "2",
+        "name": "GA4 - form_submit",
+        "type": "gaawe",
+        "firingTriggerId": ["2"],
+        "parameter": [
+          {
+            "type": "template",
+            "key": "measurementId",
+            "value": "{{Constant - GA4 Measurement ID}}"
+          },
+          {
+            "type": "template",
+            "key": "eventName",
+            "value": "form_submit"
+          },
+          {
+            "type": "map",
+            "key": "eventParameters",
+            "map": [
+              {
+                "type": "template",
+                "key": "leadId",
+                "value": "{{dataLayer - leadId}}"
+              },
+              {
+                "type": "template",
+                "key": "leadEmail",
+                "value": "{{dataLayer - leadEmail}}"
+              },
+              {
+                "type": "template",
+                "key": "leadPhone",
+                "value": "{{dataLayer - leadPhone}}"
+              },
+              {
+                "type": "template",
+                "key": "sessionId",
+                "value": "{{dataLayer - sessionId}}"
+              },
+              {
+                "type": "template",
+                "key": "engagementScore",
+                "value": "{{dataLayer - engagementScore}}"
+              },
+              {
+                "type": "template",
+                "key": "heatScore",
+                "value": "{{dataLayer - heatScore}}"
+              },
+              {
+                "type": "template",
+                "key": "utmSource",
+                "value": "{{dataLayer - utmSource}}"
+              },
+              {
+                "type": "template",
+                "key": "utmCampaign",
+                "value": "{{dataLayer - utmCampaign}}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "tagId": "3",
+        "name": "GA4 - scroll_depth",
+        "type": "gaawe",
+        "firingTriggerId": ["3"],
+        "parameter": [
+          {
+            "type": "template",
+            "key": "measurementId",
+            "value": "{{Constant - GA4 Measurement ID}}"
+          },
+          {
+            "type": "template",
+            "key": "eventName",
+            "value": "scroll_depth"
+          },
+          {
+            "type": "map",
+            "key": "eventParameters",
+            "map": [
+              {
+                "type": "template",
+                "key": "scrollDepth",
+                "value": "{{dataLayer - scrollDepth}}"
+              },
+              {
+                "type": "template",
+                "key": "sessionId",
+                "value": "{{dataLayer - sessionId}}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "tagId": "4",
+        "name": "GA4 - cta_click",
+        "type": "gaawe",
+        "firingTriggerId": ["4"],
+        "parameter": [
+          {
+            "type": "template",
+            "key": "measurementId",
+            "value": "{{Constant - GA4 Measurement ID}}"
+          },
+          {
+            "type": "template",
+            "key": "eventName",
+            "value": "cta_click"
+          },
+          {
+            "type": "map",
+            "key": "eventParameters",
+            "map": [
+              {
+                "type": "template",
+                "key": "ctaType",
+                "value": "{{dataLayer - ctaType}}"
+              },
+              {
+                "type": "template",
+                "key": "sessionId",
+                "value": "{{dataLayer - sessionId}}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "tagId": "5",
+        "name": "Webhook - n8n Lead Validation",
+        "type": "html",
+        "firingTriggerId": ["2"],
+        "parameter": [
+          {
+            "type": "template",
+            "key": "html",
+            "value": "<script>\nfetch('https://n8n.yourinstance.com/webhook/lead-validation', {\n  method: 'POST',\n  headers: {'Content-Type': 'application/json'},\n  body: JSON.stringify({\n    leadId: '{{dataLayer - leadId}}',\n    leadEmail: '{{dataLayer - leadEmail}}',\n    leadPhone: '{{dataLayer - leadPhone}}',\n    sessionId: '{{dataLayer - sessionId}}',\n    timestamp: new Date().toISOString(),\n    sourceUrl: window.location.href\n  })\n});\n</script>"
+          }
+        ]
+      },
+      {
+        "accountId": "ACCOUNT_ID",
+        "containerId": "CONTAINER_ID",
+        "tagId": "6",
+        "name": "GA4 - form_abandon",
+        "type": "gaawe",
+        "firingTriggerId": ["6"],
+        "parameter": [
+          {
+            "type": "template",
+            "key": "measurementId",
+            "value": "{{Constant - GA4 Measurement ID}}"
+          },
+          {
+            "type": "template",
+            "key": "eventName",
+            "value": "form_abandon"
+          },
+          {
+            "type": "map",
+            "key": "eventParameters",
+            "map": [
+              {
+                "type": "template",
+                "key": "sessionId",
+                "value": "{{dataLayer - sessionId}}"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

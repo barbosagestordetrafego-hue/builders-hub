@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "instanceId": "00000000000000000000000000000000"
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "path": "motors2mg-mql",
+        "httpMethod": "POST"
+      },
+      "id": "webhook-node",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [100, 200]
+    },
+    {
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\n\nconst body = $input.first().json.body;\n\nconst statusId = body['leads[status][0][status_id]'];\nconst pipelineId = body['leads[status][0][pipeline_id]'];\nconst leadId = body['leads[status][0][id]'];\n\n// Substitua pelos IDs descobertos\nif (pipelineId !== '13688871' || statusId !== '105643363') {\n  return [];\n}\n\nreturn [{\n  json: {\n    externalId: crypto.createHash('sha256').update(String(leadId)).digest('hex'),\n    eventTime: Math.floor(Date.now() / 1000),\n    leadId: leadId\n  }\n}];"
+      },
+      "id": "code-filter",
+      "name": "Code in JavaScript",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [300, 200]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://motors2mg.kommo.com/api/v4/leads/{{ $json.leadId }}?with=contacts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth"
+      },
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "kommo_auth",
+          "name": "Kommo Auth"
+        }
+      },
+      "id": "http-get-lead",
+      "name": "HTTP Request (lead)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [500, 200]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://motors2mg.kommo.com/api/v4/contacts/{{ JSON.parse($json.data)._embedded.contacts[0].id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth"
+      },
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "kommo_auth",
+          "name": "Kommo Auth"
+        }
+      },
+      "id": "http-get-contact",
+      "name": "HTTP Request (contato)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [700, 200]
+    },
+    {
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\n\nconst contactData = JSON.parse($input.first().json.data);\nconst prevData = $('Code in JavaScript').first().json;\n\nconst phoneField = contactData.custom_fields_values?.find(\n  f => f.field_code === 'PHONE'\n);\nconst phone = phoneField?.values?.[0]?.value || '';\nconst phoneClean = phone.replace(/\\D/g, '');\nconst phoneHash = phoneClean\n  ? crypto.createHash('sha256').update(phoneClean).digest('hex')\n  : null;\n\nreturn [{\n  json: {\n    phoneHash,\n    externalId: prevData.externalId,\n    eventTime: prevData.eventTime,\n    leadId: prevData.leadId\n  }\n}];"
+      },
+      "id": "code-phone-hash",
+      "name": "Code in JavaScript1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [900, 200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v19.0/1258952279159413/events",
+        "contentType": "application/json",
+        "body": "{\n  \"data\": [{\n    \"event_name\": \"LeadQualificado\",\n    \"event_time\": {{ $json.eventTime }},\n    \"action_source\": \"crm\",\n    \"user_data\": {\n      \"ph\": [\"{{ $json.phoneHash }}\"],\n      \"external_id\": [\"{{ $json.externalId }}\"]\n    }\n  }],\n  \"access_token\": \"EAAGo0uphrc0BRTC3xjRxKy5ZCbZBZCuPYbjcFvSXTnmhZBZBlvBMtCENitZCMftvZAV72e4SOF2RApp3plKYnyexR40ZAOINamSpWMZA8WqmLb8kYwbvOmGwoWRNqPr9shReyprC5PZBL8xitzjxkoSLJzKNzIVs8yd5mBuOJlPjZBEeZCQqgrtYd3nRpNLVXsO0pSdu5wZDZD\"\n}"
+      },
+      "id": "http-meta-capi",
+      "name": "HTTP Request (Meta)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [1100, 200]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request (lead)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request (lead)": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request (contato)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request (contato)": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request (Meta)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

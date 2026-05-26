@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>OKRs % — Rota para 40 Clientes · Multidados TI</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#0c0e16;--s1:#131620;--s2:#1b1e2e;--s3:#222639;
+    --border:#2a2e45;--accent:#7c3aed;--blue:#3b82f6;
+    --cyan:#06b6d4;--green:#10b981;--yellow:#f59e0b;--red:#ef4444;
+    --text:#e2e8f0;--muted:#64748b;--muted2:#94a3b8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;padding:2rem;line-height:1.5}
+  /* header */
+  .header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2rem;flex-wrap:wrap;gap:1rem}
+  .header h1{font-size:1.5rem;font-weight:800}
+  .header p{color:var(--muted2);font-size:.85rem;margin-top:.25rem}
+  .badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.3);color:#a78bfa;font-size:.75rem;font-weight:600;padding:.3rem .8rem;border-radius:99px}
+  /* section */
+  .sec-title{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:1rem;font-weight:600}
+  section{margin-bottom:2.5rem}
+  /* meta cards */
+  .meta-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
+  .mcard{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:1.2rem}
+  .mcard .label{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.4rem}
+  .mcard .val{font-size:1.8rem;font-weight:800}
+  .mcard .sub{font-size:.75rem;color:var(--muted2);margin-top:.3rem}
+  /* okr cards */
+  .okr-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+  .okr-card{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:1.5rem;position:relative;overflow:hidden}
+  .okr-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:3px 3px 0 0}
+  .okr-card.blue::before{background:linear-gradient(90deg,#3b82f6,#06b6d4)}
+  .okr-card.purple::before{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+  .okr-card.green::before{background:linear-gradient(90deg,#10b981,#34d399)}
+  .okr-card.yellow::before{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+  .okr-card .okr-title{font-size:.95rem;font-weight:700;margin-bottom:1.25rem}
+  .okr-card .okr-sub{font-size:.75rem;color:var(--muted2);margin-bottom:1.25rem;margin-top:-.75rem}
+  /* progress bar */
+  .prog-wrap{margin-bottom:.9rem}
+  .prog-label{display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:.3rem}
+  .prog-label .name{color:var(--muted2)}
+  .prog-label .nums{font-weight:700}
+  .prog-track{background:var(--s3);border-radius:99px;height:10px;position:relative;overflow:visible}
+  .prog-fill{height:100%;border-radius:99px;position:relative;transition:width .6s ease}
+  .prog-target{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;border-radius:1px;opacity:.6}
+  .prog-target::after{content:attr(data-label);position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:.6rem;color:#fff;white-space:nowrap;opacity:.8}
+  /* gap pill */
+  .gap-pill{display:inline-flex;align-items:center;gap:.3rem;font-size:.7rem;font-weight:700;padding:.2rem .6rem;border-radius:99px;margin-top:.75rem}
+  .gap-pill.up{background:rgba(16,185,129,.15);color:#34d399}
+  .gap-pill.warn{background:rgba(245,158,11,.15);color:#fbbf24}
+  .gap-pill.hard{background:rgba(239,68,68,.15);color:#f87171}
+  /* quarterly table */
+  .qtable{width:100%;border-collapse:collapse;font-size:.82rem}
+  .qtable th{background:var(--s2);color:var(--muted);text-align:left;padding:.6rem .9rem;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border)}
+  .qtable td{padding:.65rem .9rem;border-bottom:1px solid var(--border)}
+  .qtable tr:last-child td{border-bottom:none}
+  .qtable tr:hover td{background:var(--s2)}
+  .chip{display:inline-block;font-size:.68rem;font-weight:700;padding:.15rem .5rem;border-radius:99px}
+  .chip.g{background:rgba(16,185,129,.15);color:#34d399}
+  .chip.y{background:rgba(245,158,11,.15);color:#fbbf24}
+  .chip.r{background:rgba(239,68,68,.15);color:#f87171}
+  .chip.b{background:rgba(59,130,246,.15);color:#60a5fa}
+  /* reverse funnel */
+  .rfunnel{display:flex;flex-direction:column;gap:.5rem}
+  .rf-row{display:flex;align-items:center;gap:1rem}
+  .rf-name{width:140px;font-size:.78rem;color:var(--muted2);text-align:right;flex-shrink:0}
+  .rf-bar-wrap{flex:1;background:var(--s3);border-radius:6px;height:36px;position:relative;overflow:hidden}
+  .rf-bar{height:100%;border-radius:6px;display:flex;align-items:center;padding:0 .75rem;font-size:.78rem;font-weight:700;white-space:nowrap;gap:.4rem}
+  .rf-num{width:90px;font-size:.82rem;font-weight:700;text-align:right;flex-shrink:0}
+  /* scenario toggle */
+  .tabs{display:flex;gap:.5rem;margin-bottom:1.25rem;flex-wrap:wrap}
+  .tab{padding:.35rem .9rem;border-radius:8px;cursor:pointer;font-size:.78rem;font-weight:600;border:1px solid var(--border);color:var(--muted);background:var(--s1);transition:.2s}
+  .tab:hover{border-color:var(--accent);color:var(--text)}
+  .tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  /* chart wrap */
+  .chart-box{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:1.5rem}
+  .chart-box canvas{max-height:280px}
+  /* contribution */
+  .contrib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .contrib-card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:1.2rem;text-align:center}
+  .contrib-card .cval{font-size:2.2rem;font-weight:800;margin-bottom:.25rem}
+  .contrib-card .clabel{font-size:.75rem;color:var(--muted2)}
+  .contrib-card .csub{font-size:.7rem;color:var(--muted);margin-top:.4rem}
+  @media(max-width:800px){
+    .meta-row{grid-template-columns:repeat(2,1fr)}
+    .okr-grid{grid-template-columns:1fr}
+    .contrib-grid{grid-template-columns:1fr}
+  }
+  .arrow{font-size:.7rem;color:var(--muted);padding:0 .2rem}
+  .up{color:var(--green)}
+  .warn{color:var(--yellow)}
+  .danger{color:var(--red)}
+  hr.divider{border:none;border-top:1px solid var(--border);margin:2rem 0}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>OKRs % → Rota para 40 Clientes</h1>
+    <p>Multidados TI · Check-in 04/05/2026 · Investimento R$ 7k/mês · Janela de compra 60 dias</p>
+  </div>
+  <span class="badge">🎯 Meta: 40 clientes / R$ 30k MRR novo/mês</span>
+</div>
+
+<!-- Meta cards -->
+<div class="meta-row">
+  <div class="mcard">
+    <div class="label">Meta Anual</div>
+    <div class="val" style="color:#a78bfa">40</div>
+    <div class="sub">novos clientes em 2026</div>
+  </div>
+  <div class="mcard">
+    <div class="label">Cadência necessária</div>
+    <div class="val" style="color:var(--cyan)">3,3<span style="font-size:1rem">/mês</span></div>
+    <div class="sub">vendas fechadas por mês</div>
+  </div>
+  <div class="mcard">
+    <div class="label">Projeção atual (R$ 7k)</div>
+    <div class="val" style="color:var(--yellow)">0,6<span style="font-size:1rem">/mês</span></div>
+    <div class="sub">com taxas de hoje</div>
+  </div>
+  <div class="mcard">
+    <div class="label">Gap</div>
+    <div class="val" style="color:var(--red)">−2,7<span style="font-size:1rem">/mês</span></div>
+    <div class="sub">falta 82% para a cadência alvo</div>
+  </div>
+</div>
+
+<!-- ===== MAIO EM DETALHE ===== -->
+<section>
+  <div class="sec-title">Maio/2026 — Projeção do Mês em Detalhe</div>
+
+  <!-- status geral do mês -->
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-bottom:1.5rem">
+    <div class="mcard" style="border-color:rgba(124,58,237,.35)">
+      <div class="label">Investimento</div>
+      <div class="val" style="color:#a78bfa">R$ 7k</div>
+      <div class="sub">Primeiro mês full budget</div>
+    </div>
+    <div class="mcard">
+      <div class="label">Leads esperados</div>
+      <div class="val" style="color:var(--cyan)">96</div>
+      <div class="sub">CPL R$ 72,69 · benchm. abr</div>
+    </div>
+    <div class="mcard">
+      <div class="label">MQL esperados</div>
+      <div class="val" style="color:var(--yellow)">23</div>
+      <div class="sub">24% de Lead→MQL</div>
+    </div>
+    <div class="mcard">
+      <div class="label">SQL esperados</div>
+      <div class="val" style="color:var(--accent)">5,5</div>
+      <div class="sub">24% de MQL→SQL</div>
+    </div>
+    <div class="mcard" style="border-color:rgba(239,68,68,.35)">
+      <div class="label">Vendas (pipeline mai)</div>
+      <div class="val" style="color:var(--red)">0</div>
+      <div class="sub">Delay 60d · fecha em jul</div>
+    </div>
+  </div>
+
+  <!-- pipeline quente de abril que pode fechar em maio -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.5rem">
+
+    <div style="background:var(--s1);border:1px solid rgba(16,185,129,.3);border-radius:14px;padding:1.5rem">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem">
+        <div>
+          <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.3rem">Pipeline Quente — Maio pode fechar</div>
+          <div style="font-size:1rem;font-weight:700">Contas em Negociação Ativa</div>
+        </div>
+        <span class="chip g">2 contas</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:.75rem">
+        <div style="background:var(--s2);border-radius:10px;padding:1rem">
+          <div style="display:flex;justify-content:space-between;margin-bottom:.4rem">
+            <span style="font-weight:700;font-size:.88rem">Santa Márcia</span>
+            <span class="chip g">⚡ Quente</span>
+          </div>
+          <div style="font-size:.75rem;color:var(--muted2);line-height:1.6">
+            SQL via Google Search (entrada por formulário novo)<br>
+            Neto: <em>"tá indo super bem"</em> — 04/05/2026<br>
+            Potencial: R$ 9.500/mês · prazo provável: mai–jun/26
+          </div>
+          <div style="margin-top:.6rem;display:flex;gap:.5rem">
+            <span class="chip b">Ciclo 45–90d</span>
+            <span class="chip g">Reunião realizada</span>
+          </div>
+        </div>
+
+        <div style="background:var(--s2);border-radius:10px;padding:1rem">
+          <div style="display:flex;justify-content:space-between;margin-bottom:.4rem">
+            <span style="font-weight:700;font-size:.88rem">Conta Marte (formulário)</span>
+            <span class="chip y">🔥 Morno</span>
+          </div>
+          <div style="font-size:.75rem;color:var(--muted2);line-height:1.6">
+            Entrou pelo formulário novo · já conhecia antes (tentou antes)<br>
+            Neto: <em>"conta como marketing"</em> — 04/05/2026<br>
+            Potencial: R$ 9.500/mês · prazo provável: jun–jul/26
+          </div>
+          <div style="margin-top:.6rem;display:flex;gap:.5rem">
+            <span class="chip b">Ciclo 45–90d</span>
+            <span class="chip y">Em negociação</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:1rem;padding:.75rem;background:rgba(16,185,129,.06);border-radius:8px;font-size:.75rem;line-height:1.6">
+        💰 <strong style="color:var(--green)">Se as 2 fecharem em maio/junho:</strong> +R$ 19k/mês de MRR novo<br>
+        Representa <strong style="color:var(--green)">63% da meta de R$ 30k</strong> só com essas 2 contas
+      </div>
+    </div>
+
+    <!-- funil de maio -->
+    <div style="background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:1.5rem">
+      <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.75rem">Funil de Geração — Maio/26</div>
+
+      <div style="display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.25rem">
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:.25rem">
+            <span style="color:var(--muted2)">Leads gerados</span>
+            <span style="font-weight:700;color:#818cf8">96</span>
+          </div>
+          <div style="background:var(--s3);border-radius:4px;height:8px"><div style="width:100%;height:8px;border-radius:4px;background:linear-gradient(90deg,#7c3aed,#a78bfa)"></div></div>
+        </div>
+        <div style="font-size:.65rem;color:var(--muted);text-align:center">↓ 24% Lead→MQL (perguntas qualificadoras SENDO adicionadas)</div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:.25rem">
+            <span style="color:var(--muted2)">MQL qualificados</span>
+            <span style="font-weight:700;color:var(--cyan)">23</span>
+          </div>
+          <div style="background:var(--s3);border-radius:4px;height:8px"><div style="width:24%;height:8px;border-radius:4px;background:linear-gradient(90deg,#06b6d4,#67e8f9)"></div></div>
+        </div>
+        <div style="font-size:.65rem;color:var(--muted);text-align:center">↓ 24% MQL→SQL (TJ auditando SDR Juda)</div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:.25rem">
+            <span style="color:var(--muted2)">SQL (reuniões)</span>
+            <span style="font-weight:700;color:var(--yellow)">5,5</span>
+          </div>
+          <div style="background:var(--s3);border-radius:4px;height:8px"><div style="width:5.76%;height:8px;border-radius:4px;background:linear-gradient(90deg,#f59e0b,#fbbf24);min-width:20px"></div></div>
+        </div>
+        <div style="font-size:.65rem;color:var(--muted);text-align:center">↓ Win rate 11% + delay 60 dias</div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:.75rem;margin-bottom:.25rem">
+            <span style="color:var(--muted2)">Vendas de maio (fecham em jul)</span>
+            <span style="font-weight:700;color:var(--red)">~0,6</span>
+          </div>
+          <div style="background:var(--s3);border-radius:4px;height:8px"><div style="width:.63%;height:8px;border-radius:4px;background:linear-gradient(90deg,#ef4444,#f87171);min-width:12px"></div></div>
+        </div>
+      </div>
+
+      <div style="font-size:.7rem;color:var(--muted);background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.15);border-radius:8px;padding:.75rem;line-height:1.7">
+        ⚠️ <strong style="color:var(--yellow)">Ramp up:</strong> Leads de maio entram no funil agora.<br>
+        Primeiro resultado pago aparece em <strong style="color:var(--yellow)">julho/26</strong>.<br>
+        Maio é mês de <strong>construção de pipeline</strong>, não de fechamento.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- combinados de maio -->
+  <div style="background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:1.25rem">
+    <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:1rem">Combinados Ativos — Maio/26 (impacto direto nos OKRs)</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem">
+
+      <div>
+        <div style="font-size:.75rem;font-weight:700;color:var(--cyan);margin-bottom:.6rem">🎯 Qualidade do Lead</div>
+        <ul style="list-style:none;font-size:.72rem;color:var(--muted2);line-height:1.9">
+          <li>☐ Adicionar perguntas qualificadoras no formulário Meta/Google</li>
+          <li>☐ Pausar grupos Agroneg (R$139) + Clínicas (R$171)</li>
+          <li>☐ Escalar VOLUME-MÉDIO-CRM (CPL R$140)</li>
+          <li style="color:var(--muted)">📌 OKR alvo: Lead→MQL 24% → 35%</li>
+        </ul>
+      </div>
+
+      <div>
+        <div style="font-size:.75rem;font-weight:700;color:#a78bfa;margin-bottom:.6rem">📞 Conexão SQL</div>
+        <ul style="list-style:none;font-size:.72rem;color:var(--muted2);line-height:1.9">
+          <li>☐ TJ reunião com SDR Juda (workflow SalesLoft)</li>
+          <li>☐ Auditar mensagens dos 8 contatos em 10 dias</li>
+          <li>☐ Propor nova sequência de abordagem</li>
+          <li style="color:var(--muted)">📌 OKR alvo: MQL→SQL 24% → 35%</li>
+        </ul>
+      </div>
+
+      <div>
+        <div style="font-size:.75rem;font-weight:700;color:var(--green);margin-bottom:.6rem">📺 Criativos & Pipeline</div>
+        <ul style="list-style:none;font-size:.72rem;color:var(--muted2);line-height:1.9">
+          <li>☐ Subir criativos pós-venda com vídeos editados</li>
+          <li>☐ Roteiro transacional enviado para Adair gravar</li>
+          <li>☐ Auditar pixel campanha Institucional (CTR 18%, só 2 conv.)</li>
+          <li>☐ Reunião apresentação novo produto Neto (~07–08/05)</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- gauge de maio -->
+  <div style="margin-top:1.25rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem">
+    <div style="background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:1rem;text-align:center">
+      <div style="font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.4rem">Meta MRR Novo</div>
+      <div style="font-size:1.4rem;font-weight:800;color:var(--accent)">R$ 30k</div>
+      <div style="font-size:.7rem;color:var(--muted2);margin-top:.25rem">3 clientes × R$ 9,5k</div>
+    </div>
+    <div style="background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:1rem;text-align:center">
+      <div style="font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.4rem">Pipeline Concreto</div>
+      <div style="font-size:1.4rem;font-weight:800;color:var(--yellow)">R$ 19k</div>
+      <div style="font-size:.7rem;color:var(--muted2);margin-top:.25rem">Santa Márcia + Marte</div>
+    </div>
+    <div style="background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:1rem;text-align:center">
+      <div style="font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.4rem">Cobertura da Meta</div>
+      <div style="font-size:1.4rem;font-weight:800;color:var(--yellow)">63%</div>
+      <div style="font-size:.7rem;color:var(--muted2);margin-top:.25rem">se as 2 contas fecharem</div>
+    </div>
+    <div style="background:var(--s1);border:1px solid rgba(239,68,68,.3);border-radius:12px;padding:1rem;text-align:center">
+      <div style="font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.4rem">Gap Restante</div>
+      <div style="font-size:1.4rem;font-weight:800;color:var(--red)">R$ 11k</div>
+      <div style="font-size:.7rem;color:var(--muted2);margin-top:.25rem">1 cliente ou eventos/parceria</div>
+    </div>
+  </div>
+
+</section>
+<hr class="divider"/>
+
+<!-- OKR Cards -->
+<section>
+  <div class="sec-title">OKRs de Conversão — Atual vs. Target</div>
+  <div class="okr-grid">
+
+    <!-- OKR 1: Lead → MQL -->
+    <div class="okr-card blue">
+      <div class="okr-title">OKR 1 — Qualidade do Lead (Lead → MQL)</div>
+      <div class="okr-sub">Filtrar leads não-ICP na entrada · Perguntas qualificadoras no formulário</div>
+
+      <div class="prog-wrap">
+        <div class="prog-label"><span class="name">Atual (mai/26)</span><span class="nums" style="color:var(--yellow)">24%</span></div>
+        <div class="prog-track">
+          <div class="prog-fill" style="width:24%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div>
+          <div class="prog-target" style="left:40%" data-label="T Q2→40%"></div>
+        </div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-label"><span class="name">Target Q2 (jun/26)</span><span class="nums" style="color:var(--blue)">35%</span></div>
+        <div class="prog-track">
+          <div class="prog-fill" style="width:35%;background:linear-gradient(90deg,#3b82f6,#60a5fa)"></div>
+        </div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-label"><span class="name">Target Q3 (set/26)</span><span class="nums" style="color:var(--green)">45%</span></div>
+        <div class="prog-track">
+          <div class="prog-fill" style="width:45%;background:linear-gradient(90deg,#10b981,#34d399)"></div>
+        </div>
+      </div>
+      <span class="gap-pill warn">▲ +21pp para atingir target Q3</span>
+      <div style="font-size:.72rem;color:var(--muted);margin-top:.75rem">
+        <strong style="color:var(--muted2)">Como:</strong> adicionar 3–4 perguntas qualificadoras no formulário Meta/Google
+        (ex: "quantas unidades/mês?", "tamanho da equipe comercial?"). Cada pergunta extra reduz volume mas aumenta taxa.
+      </div>
+    </div>
+
+    <!-- OKR 2: MQL → SQL -->
+    <div class="okr-card purple">
+      <div class="okr-title">OKR 2 — Conexão (MQL → SQL)</div>
+      <div class="okr-sub">Taxa de MQL que vira reunião agendada · Hoje: não respondem ao Sales</div>
+
+      <div class="prog-wrap">
+        <div class="prog-label"><span class="name">Atual (mai/26)</span><span class="nums" style="color:var(--red)">24%</span></div>
+        <div class="prog-track">
+          <div class="prog-fill" style="width:24%;background:linear-gradient(90deg,#ef4444,#f87171)"></div>
+        </div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-label"><span class="name">Target Q2 (jun/26)</span><span class="nums" style="color:var(--yellow)">35%</span></div>
+        <div class="prog-track">
+          <div class="prog-fill" style="width:35%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div>
+        </div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-label"><span class="name">Target Q3 (set/26)</span><span class="nums" style="color:var(--green)">50%</span></div>
+        <div class="prog-track">
+          <div class="prog-fill" style="width:50%;background:linear-gradient(90deg,#7c3aed,#a78bfa)"></div>
+        </div>
+      </div>
+      <span class="gap-pill hard">▲ +26pp para target Q3 — maior alavanca</span>
+      <div style="font-size:.72rem;color:var(--muted);margin-top:.75rem">
+        <strong style="color:var(--muted2)">Como:</strong> TJ auditando mensagens do SDR (já alinhado 04/05).
+        Hoje: 8 contatos em 10 dias mas nenhum responde. Hipótese: timing + copy da abordagem. Meta: 1 resposta a cada 2 MQLs.
+      </div>
+    </div>
+
+    <!-- OKR 3: Win Rate -->
+    <div class="okr-card green">
+      <div class="okr-title">OKR 3 — Win Rate (SQL → Venda)</div>
+      <div class="okr-sub">Taxa de demos que viram contrato assinado · Ciclo médio 60 dias</div>
+
+      <div class="prog-wrap">
+        <div class="prog-label"><span class="name">Atual (mai/26)</span><span class="nums" style="color:var(--yellow)">11%</span></div>
+        <div class="prog-track">
+          <div class="prog-fill" style="width:22%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div>
+        </div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-label"><span class="name">Target Q2 (jun/26)</span><span class="nums" style="color:var(--blue)">15%</span></div>
+        <div class="prog-track">
+          <div class="prog-fill" style="width:30%;background:linear-gradient(90deg,#3b82f6,#60a5fa)"></div>
+        </div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-label"><span class="name">Target Q3 (set/26)</span><span class="nums" style="color:var(--green)">20%</span></div>
+        <div class="prog-track">
+          <div class="prog-fill" style="width:40%;background:linear-gradient(90deg,#10b981,#34d399)"></div>
+        </div>
+      </div>
+      <span class="gap-pill warn">▲ +9pp para target Q3</span>
+      <div style="font-size:.72rem;color:var(--muted);margin-top:.75rem">
+        <strong style="color:var(--muted2)">Como:</strong> novo produto (aquisição recente) amplia portfólio.
+        Reunião para apresentar a V4 (programada semana de 12/05). Cases B2B fortes: Even, Triçul, MBGUS — usar em proposta.
+      </div>
+    </div>
+
+    <!-- OKR 4: CPL -->
+    <div class="okr-card yellow">
+      <div class="okr-title">OKR 4 — Eficiência (Custo por Lead)</div>
+      <div class="okr-sub">Reduzir desperdício pausando grupos não-performantes · Google como foco</div>
+
+      <div class="prog-wrap">
+        <div class="prog-label"><span class="name">Atual (mai/26)</span><span class="nums" style="color:var(--red)">R$ 72,69</span></div>
+        <div class="prog-track">
+          <div class="prog-fill" style="width:100%;background:linear-gradient(90deg,#ef4444,#f87171)"></div>
+        </div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-label"><span class="name">Target Q2 — R$ 55</span><span class="nums" style="color:var(--yellow)">−24%</span></div>
+        <div class="prog-track">
+          <div class="prog-fill" style="width:76%;background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div>
+        </div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-label"><span class="name">Target Q3 — R$ 40</span><span class="nums" style="color:var(--green)">−45%</span></div>
+        <div class="prog-track">
+          <div class="prog-fill" style="width:55%;background:linear-gradient(90deg,#10b981,#34d399)"></div>
+        </div>
+      </div>
+      <span class="gap-pill warn">−R$ 32 para target Q3</span>
+      <div style="font-size:.72rem;color:var(--muted);margin-top:.75rem">
+        <strong style="color:var(--muted2)">Como:</strong> pausar conjuntos sem conversão (Agroneg. R$ 139 + Clínicas R$ 170 = R$ 309 parados).
+        Escalar "Volume Médio CRM" que entrega R$ 140/lead. Google Search CTR 10,3% já prova eficiência.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- Funil reverso -->
+<section>
+  <div class="sec-title">Funil Reverso — O Que Cada OKR Gera</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+
+    <div>
+      <div style="font-size:.82rem;font-weight:700;color:var(--muted2);margin-bottom:1rem">🔴 Cenário ATUAL (taxas de hoje)</div>
+      <div class="rfunnel">
+        <div class="rf-row">
+          <div class="rf-name">Leads/mês</div>
+          <div class="rf-bar-wrap"><div class="rf-bar" style="width:100%;background:linear-gradient(90deg,rgba(99,102,241,.7),rgba(99,102,241,.4))"><span>96 leads</span></div></div>
+          <div class="rf-num" style="color:#818cf8">96</div>
+        </div>
+        <div class="rf-row">
+          <div class="rf-name">MQL (24%)</div>
+          <div class="rf-bar-wrap"><div class="rf-bar" style="width:24%;background:linear-gradient(90deg,rgba(245,158,11,.8),rgba(245,158,11,.4));min-width:50px"><span>23</span></div></div>
+          <div class="rf-num" style="color:var(--yellow)">23</div>
+        </div>
+        <div class="rf-row">
+          <div class="rf-name">SQL (24% MQL)</div>
+          <div class="rf-bar-wrap"><div class="rf-bar" style="width:5.8%;background:linear-gradient(90deg,rgba(239,68,68,.8),rgba(239,68,68,.4));min-width:44px"><span>5,5</span></div></div>
+          <div class="rf-num" style="color:var(--red)">5,5</div>
+        </div>
+        <div class="rf-row">
+          <div class="rf-name">Vendas (11%)</div>
+          <div class="rf-bar-wrap"><div class="rf-bar" style="width:0.6%;background:linear-gradient(90deg,rgba(239,68,68,.9),rgba(239,68,68,.6));min-width:60px"><span>~0,6/mês</span></div></div>
+          <div class="rf-num" style="color:var(--red)">0,6</div>
+        </div>
+      </div>
+      <div style="margin-top:.75rem;padding:.75rem;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:8px;font-size:.75rem">
+        📅 <strong style="color:var(--red)">~5 vendas/ano</strong> via tráfego · Gap de 35 clientes para a meta
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:.82rem;font-weight:700;color:var(--muted2);margin-bottom:1rem">🟢 Cenário OKRs ATINGIDOS (Q3/set 26)</div>
+      <div class="rfunnel">
+        <div class="rf-row">
+          <div class="rf-name">Leads/mês</div>
+          <div class="rf-bar-wrap"><div class="rf-bar" style="width:100%;background:linear-gradient(90deg,rgba(99,102,241,.7),rgba(99,102,241,.4))"><span>175 leads</span><span style="font-size:.65rem;opacity:.7">(CPL R$40)</span></div></div>
+          <div class="rf-num" style="color:#818cf8">175</div>
+        </div>
+        <div class="rf-row">
+          <div class="rf-name">MQL (45%)</div>
+          <div class="rf-bar-wrap"><div class="rf-bar" style="width:45%;background:linear-gradient(90deg,rgba(6,182,212,.8),rgba(6,182,212,.4))"><span>79</span></div></div>
+          <div class="rf-num" style="color:var(--cyan)">79</div>
+        </div>
+        <div class="rf-row">
+          <div class="rf-name">SQL (50% MQL)</div>
+          <div class="rf-bar-wrap"><div class="rf-bar" style="width:22.6%;background:linear-gradient(90deg,rgba(124,58,237,.8),rgba(124,58,237,.4))"><span>40</span></div></div>
+          <div class="rf-num" style="color:#a78bfa">40</div>
+        </div>
+        <div class="rf-row">
+          <div class="rf-name">Vendas (20%)</div>
+          <div class="rf-bar-wrap"><div class="rf-bar" style="width:4.6%;background:linear-gradient(90deg,rgba(16,185,129,.9),rgba(16,185,129,.5));min-width:70px"><span>~8/mês</span></div></div>
+          <div class="rf-num" style="color:var(--green)">8</div>
+        </div>
+      </div>
+      <div style="margin-top:.75rem;padding:.75rem;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:8px;font-size:.75rem">
+        📅 <strong style="color:var(--green)">~40–50 vendas/ano</strong> via tráfego · Meta batida com folga em Q3
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- Roadmap trimestral -->
+<section>
+  <div class="sec-title">Roadmap de OKRs — Trimestre a Trimestre</div>
+  <div style="background:var(--s1);border:1px solid var(--border);border-radius:14px;overflow:hidden">
+    <table class="qtable">
+      <thead>
+        <tr>
+          <th>OKR</th>
+          <th>Mai/26 (atual)</th>
+          <th>Q2 — Junho/26</th>
+          <th>Q3 — Set/26</th>
+          <th>Q4 — Dez/26</th>
+          <th>Alavanca principal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Lead → MQL</strong></td>
+          <td><span class="chip y">24%</span></td>
+          <td><span class="chip b">35%</span> <span style="font-size:.7rem;color:var(--green)">▲+11pp</span></td>
+          <td><span class="chip g">45%</span> <span style="font-size:.7rem;color:var(--green)">▲+10pp</span></td>
+          <td><span class="chip g">50%</span></td>
+          <td style="font-size:.75rem;color:var(--muted2)">Perguntas qualificadoras formulário</td>
+        </tr>
+        <tr>
+          <td><strong>MQL → SQL</strong></td>
+          <td><span class="chip r">24%</span></td>
+          <td><span class="chip y">35%</span> <span style="font-size:.7rem;color:var(--green)">▲+11pp</span></td>
+          <td><span class="chip g">50%</span> <span style="font-size:.7rem;color:var(--green)">▲+15pp</span></td>
+          <td><span class="chip g">55%</span></td>
+          <td style="font-size:.75rem;color:var(--muted2)">TJ audita SDR + sequência SalesLoft</td>
+        </tr>
+        <tr>
+          <td><strong>Win Rate (SQL→Venda)</strong></td>
+          <td><span class="chip y">11%</span></td>
+          <td><span class="chip b">15%</span> <span style="font-size:.7rem;color:var(--green)">▲+4pp</span></td>
+          <td><span class="chip g">20%</span> <span style="font-size:.7rem;color:var(--green)">▲+5pp</span></td>
+          <td><span class="chip g">22%</span></td>
+          <td style="font-size:.75rem;color:var(--muted2)">Novo produto + cases B2B em proposta</td>
+        </tr>
+        <tr>
+          <td><strong>CPL</strong></td>
+          <td><span class="chip r">R$ 72</span></td>
+          <td><span class="chip y">R$ 55</span> <span style="font-size:.7rem;color:var(--green)">▼−24%</span></td>
+          <td><span class="chip g">R$ 40</span> <span style="font-size:.7rem;color:var(--green)">▼−45%</span></td>
+          <td><span class="chip g">R$ 35</span></td>
+          <td style="font-size:.75rem;color:var(--muted2)">Pausar grupos ruins · Escalar CRM volume</td>
+        </tr>
+        <tr style="background:rgba(16,185,129,.04)">
+          <td><strong>Vendas/mês (tráfego)</strong></td>
+          <td><span class="chip r">~0,6</span></td>
+          <td><span class="chip y">~1,5</span></td>
+          <td><span class="chip g">~5,0</span></td>
+          <td><span class="chip g">~6,5</span></td>
+          <td style="font-size:.75rem;color:var(--muted2)">Resultado de todos os OKRs acima</td>
+        </tr>
+        <tr style="background:rgba(124,58,237,.04)">
+          <td><strong>Vendas/mês (total c/ parcerias)</strong></td>
+          <td><span class="chip y">~0,6</span></td>
+          <td><span class="chip y">~2,5</span></td>
+          <td><span class="chip g">~6,0</span> 🎯</td>
+          <td><span class="chip g">~8,0</span></td>
+          <td style="font-size:.75rem;color:var(--muted2)">Tráfego + eventos + parcerias (Laí, etc.)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- Gráfico de evolução -->
+<section>
+  <div class="sec-title">Projeção de Vendas com OKRs Atingidos Progressivamente</div>
+  <div class="chart-box">
+    <canvas id="okrChart"></canvas>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- Contribuição por canal -->
+<section>
+  <div class="sec-title">Como Chegar em 40 — Contribuição por Canal</div>
+  <div class="contrib-grid">
+    <div class="contrib-card">
+      <div class="cval" style="color:#818cf8">~18</div>
+      <div class="clabel">Tráfego Pago (R$ 7k)</div>
+      <div class="csub">OKRs atingidos em Q3 + delay de 60 dias → ~1,5/mês de jun→dez</div>
+    </div>
+    <div class="contrib-card">
+      <div class="cval" style="color:var(--cyan)">~12</div>
+      <div class="clabel">Parcerias & Eventos</div>
+      <div class="csub">Laí: 1 validado em abr. Meta: 2/mês de eventos B2B e co-venda</div>
+    </div>
+    <div class="contrib-card">
+      <div class="cval" style="color:var(--green)">~10</div>
+      <div class="clabel">Lives + Indicações + Base</div>
+      <div class="csub">Novo produto (aquisição mai) + upsell base existente + 1 live/mês</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:1rem;margin-top:1rem;padding:1rem 1.25rem;background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);border-radius:10px;font-size:.82rem">
+    <div style="font-size:1.5rem">🎯</div>
+    <div>
+      <strong style="color:#a78bfa">18 + 12 + 10 = 40 clientes</strong> — a meta é atingível com mix de canais.<br>
+      <span style="color:var(--muted2)">Tráfego pago entrega 45% da meta; parcerias e base completam os outros 55%.</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- Ponto critico -->
+<section>
+  <div class="sec-title">OKR Crítico — Maior Impacto no Funil</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem">
+    <div style="background:var(--s1);border:2px solid rgba(239,68,68,.4);border-radius:12px;padding:1.2rem;text-align:center">
+      <div style="font-size:2rem;font-weight:800;color:var(--red);margin-bottom:.4rem">MQL→SQL</div>
+      <div style="font-size:.8rem;color:var(--muted2);margin-bottom:.75rem">24% → 50%</div>
+      <div style="font-size:.72rem;color:var(--muted);line-height:1.6">
+        Se só este OKR dobrar:<br>
+        <strong style="color:var(--yellow)">0,6 → 1,2 vendas/mês</strong><br>
+        +100% no resultado
+      </div>
+    </div>
+    <div style="background:var(--s1);border:2px solid rgba(245,158,11,.4);border-radius:12px;padding:1.2rem;text-align:center">
+      <div style="font-size:2rem;font-weight:800;color:var(--yellow);margin-bottom:.4rem">CPL</div>
+      <div style="font-size:.8rem;color:var(--muted2);margin-bottom:.75rem">R$ 72 → R$ 40</div>
+      <div style="font-size:.72rem;color:var(--muted);line-height:1.6">
+        Se só o CPL cair 45%:<br>
+        <strong style="color:var(--yellow)">96 → 175 leads/mês</strong><br>
+        +83% no volume de topo
+      </div>
+    </div>
+    <div style="background:var(--s1);border:2px solid rgba(16,185,129,.4);border-radius:12px;padding:1.2rem;text-align:center">
+      <div style="font-size:2rem;font-weight:800;color:var(--green);margin-bottom:.4rem">COMBO</div>
+      <div style="font-size:.8rem;color:var(--muted2);margin-bottom:.75rem">CPL + MQL→SQL + Win Rate</div>
+      <div style="font-size:.72rem;color:var(--muted);line-height:1.6">
+        Os três juntos:<br>
+        <strong style="color:var(--green)">0,6 → 8 vendas/mês</strong><br>
+        +1.233% · meta batida
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+const meses = ['Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+
+// Cenário atual (sem melhoria): ~0.6/mês com delay
+const atual    = [0, 0, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6];
+
+// Com OKRs progressivos - Q2 melhora MQL->SQL pra 35%, Q3 para 50%, CPL caindo
+// Vendas com delay de 2 meses
+const comOkr   = [0, 0, 0.8, 1.2, 2.0, 4.0, 6.0, 8.0];
+
+// Com parcerias incluídas
+const total    = [0.5, 1.0, 1.5, 2.5, 3.5, 5.5, 7.0, 9.0];
+
+// Meta mensal
+const meta     = [3.3, 3.3, 3.3, 3.3, 3.3, 3.3, 3.3, 3.3];
+
+// acumulados
+let a1=0,a2=0,a3=0;
+const acAtual   = atual.map(v  => { a1+=v; return +a1.toFixed(1) });
+const acOkr     = comOkr.map(v => { a2+=v; return +a2.toFixed(1) });
+const acTotal   = total.map(v  => { a3+=v; return +a3.toFixed(1) });
+
+const ctx = document.getElementById('okrChart').getContext('2d');
+new Chart(ctx, {
+  data: {
+    labels: meses,
+    datasets: [
+      {
+        type:'bar', label:'Atual (sem melhoria)',
+        data: atual,
+        backgroundColor:'rgba(239,68,68,.5)', borderColor:'#ef4444', borderWidth:1,
+        yAxisID:'y',
+      },
+      {
+        type:'bar', label:'Com OKRs de tráfego',
+        data: comOkr,
+        backgroundColor:'rgba(124,58,237,.6)', borderColor:'#7c3aed', borderWidth:1,
+        yAxisID:'y',
+      },
+      {
+        type:'bar', label:'Total (tráfego + parcerias)',
+        data: total,
+        backgroundColor:'rgba(16,185,129,.55)', borderColor:'#10b981', borderWidth:1,
+        yAxisID:'y',
+      },
+      {
+        type:'line', label:'Meta mensal (3,3/mês)',
+        data: meta,
+        borderColor:'#f59e0b', borderDash:[6,3], borderWidth:2,
+        pointRadius:0, fill:false, yAxisID:'y',
+      },
+      {
+        type:'line', label:'Acumulado total',
+        data: acTotal,
+        borderColor:'#22d3ee', borderWidth:2,
+        pointRadius:4, fill:false, yAxisID:'y1', tension:.3,
+      }
+    ]
+  },
+  options:{
+    responsive:true,
+    plugins:{
+      legend:{labels:{color:'#94a3b8',font:{size:11}}},
+      tooltip:{
+        callbacks:{
+          label(c){
+            if(c.datasetIndex===4) return ` Acumulado: ${c.raw} clientes`;
+            if(c.datasetIndex===3) return ` Meta: ${c.raw}/mês`;
+            return ` ${c.dataset.label}: ${c.raw} vendas/mês`;
+          }
+        }
+      }
+    },
+    scales:{
+      x:{ticks:{color:'#64748b'},grid:{color:'#1e2235'}},
+      y:{
+        type:'linear',position:'left',
+        ticks:{color:'#64748b'},grid:{color:'#1e2235'},
+        title:{display:true,text:'Vendas / mês',color:'#64748b'},
+        min:0
+      },
+      y1:{
+        type:'linear',position:'right',
+        ticks:{color:'#22d3ee'},grid:{drawOnChartArea:false},
+        title:{display:true,text:'Acumulado clientes',color:'#22d3ee'},
+        min:0
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2MG | Check-in de Abril 2026</title>
+  <style>
+    :root {
+      --v4-red: #ed1c24;
+      --black: #050505;
+      --graphite: #111111;
+      --dark: #1c1c1c;
+      --white: #ffffff;
+      --muted: #b8b8b8;
+      --line: rgba(255,255,255,.12);
+      --soft: rgba(237,28,36,.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.45;
+    }
+
+    .deck {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px;
+    }
+
+    .slide {
+      min-height: 680px;
+      margin-bottom: 32px;
+      padding: 56px;
+      background: linear-gradient(135deg, #050505 0%, #111 72%, #1e0002 100%);
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 42%;
+      height: 100%;
+      background: linear-gradient(135deg, transparent 30%, rgba(237,28,36,.18));
+      clip-path: polygon(28% 0, 100% 0, 100% 100%, 0 100%);
+      pointer-events: none;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid var(--v4-red);
+      color: var(--v4-red);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 24px;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      font-size: 68px;
+      line-height: .95;
+      letter-spacing: -3px;
+      max-width: 760px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: 44px;
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      max-width: 820px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .red { color: var(--v4-red); }
+    .muted { color: var(--muted); }
+
+    .lead {
+      font-size: 24px;
+      color: #e8e8e8;
+      max-width: 760px;
+      margin-bottom: 36px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .grid.two { grid-template-columns: repeat(2, 1fr); }
+    .grid.four { grid-template-columns: repeat(4, 1fr); }
+
+    .card {
+      background: rgba(255,255,255,.045);
+      border: 1px solid var(--line);
+      padding: 24px;
+      min-height: 160px;
+      position: relative;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 38px;
+      height: 38px;
+      background: var(--v4-red);
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    }
+
+    .metric {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .metric-box {
+      background: rgba(255,255,255,.045);
+      border: 1px solid var(--line);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .metric-box .value {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--v4-red);
+      margin-bottom: 8px;
+    }
+
+    .metric-box .label {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+
+    .number {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--v4-red);
+      margin-bottom: 10px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #e6e6e6;
+    }
+
+    li { margin-bottom: 8px; }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border: 1px solid var(--line);
+      position: relative;
+      z-index: 1;
+    }
+
+    .step {
+      padding: 28px;
+      border-right: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      min-height: 240px;
+    }
+
+    .step:last-child { border-right: none; }
+
+    .step .number { font-size: 34px; }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,.035);
+      font-size: 14px;
+    }
+
+    .table th,
+    .table td {
+      border: 1px solid var(--line);
+      padding: 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .table th {
+      color: var(--v4-red);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 1px;
+      background: rgba(237,28,36,.09);
+    }
+
+    .table td {
+      font-size: 14px;
+      color: #e6e6e6;
+    }
+
+    .highlight { color: var(--v4-red); font-weight: 700; }
+
+    .footer {
+      position: absolute;
+      left: 56px;
+      bottom: 36px;
+      color: #777;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .brandmark {
+      position: absolute;
+      right: 56px;
+      bottom: 32px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      z-index: 2;
+    }
+
+    .title-line {
+      width: 96px;
+      height: 6px;
+      background: var(--v4-red);
+      margin-bottom: 28px;
+    }
+
+    @media print {
+      body { background: #000; }
+      .deck { max-width: none; padding: 0; }
+      .slide { page-break-after: always; margin: 0; min-height: 100vh; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck">
+    <!-- SLIDE 1: Capa -->
+    <section class="slide">
+      <span class="tag">Check-in de Abril</span>
+      <h1>2MG<br><span class="red">Performance de Campanhas</span></h1>
+      <p class="lead">Análise consolidada de performance do mês de abril 2026. Visão integrada de Meta Ads e Google Ads com insights e recomendações estratégicas.</p>
+      <div class="grid">
+        <div class="card"><h3>Meta Ads</h3><p class="muted">Campanha de lead generation com foco em consignado e landing page nova.</p></div>
+        <div class="card"><h3>Google Ads</h3><p class="muted">Performance de campanha de geração de demanda em canais de pesquisa.</p></div>
+        <div class="card"><h3>Insights</h3><p class="muted">Análise de ROI, custo por resultado e oportunidades de otimização.</p></div>
+      </div>
+      <div class="footer">Período: 01 a 30 de abril de 2026</div>
+      <div class="brandmark">V4</div>
+    </section>
+
+    <!-- SLIDE 2: Resumo Executivo -->
+    <section class="slide">
+      <span class="tag">Visão Geral</span>
+      <h2>Resumo de <span class="red">Performance Total</span></h2>
+      <div class="title-line"></div>
+      <div class="metric">
+        <div class="metric-box">
+          <div class="value">99</div>
+          <div class="label">Leads Gerados</div>
+        </div>
+        <div class="metric-box">
+          <div class="value">R$ 783,21</div>
+          <div class="label">Investimento Total</div>
+        </div>
+        <div class="metric-box">
+          <div class="value">R$ 7,91</div>
+          <div class="label">Custo por Lead</div>
+        </div>
+        <div class="metric-box">
+          <div class="value">50.655</div>
+          <div class="label">Impressões</div>
+        </div>
+      </div>
+      <div class="footer">Performance consolidada</div>
+      <div class="brandmark">V4</div>
+    </section>
+
+    <!-- SLIDE 3: Meta Ads Detalhado -->
+    <section class="slide">
+      <span class="tag">Meta Ads</span>
+      <h2>Performance por Campanha</h2>
+      <div class="title-line"></div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Campanha</th>
+            <th>Status</th>
+            <th>Leads</th>
+            <th>Alcance</th>
+            <th>CPL</th>
+            <th>Investimento</th>
+            <th>CPM</th>
+            <th>CTR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>[LEADS] [VENDA] [Consignado] [24.03]</td>
+            <td><span class="highlight">ATIVA</span></td>
+            <td><span class="highlight">96</span></td>
+            <td>16.534</td>
+            <td>R$ 4,99</td>
+            <td>R$ 479,68</td>
+            <td>R$ 12,05</td>
+            <td>2,55%</td>
+          </tr>
+          <tr>
+            <td>[LEADS] [VENDA] [LP NOVA] [30.03] - [06.04]</td>
+            <td>Inativa</td>
+            <td>3</td>
+            <td>3.486</td>
+            <td>R$ 101,17</td>
+            <td>R$ 303,53</td>
+            <td>R$ 31,53</td>
+            <td>1,36%</td>
+          </tr>
+          <tr>
+            <td>[PHCOMPANY] [ALLAN] Teste de criativo</td>
+            <td><span class="highlight">ATIVA</span></td>
+            <td>—</td>
+            <td>237</td>
+            <td>—</td>
+            <td>R$ 4,30</td>
+            <td>R$ 17,76</td>
+            <td>1,23%</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="footer">Meta Ads • Foco em Lead Generation</div>
+      <div class="brandmark">V4</div>
+    </section>
+
+    <!-- SLIDE 4: Google Ads -->
+    <section class="slide">
+      <span class="tag">Google Ads</span>
+      <h2>Performance de Pesquisa</h2>
+      <div class="title-line"></div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Campanha</th>
+            <th>Status</th>
+            <th>Tipo</th>
+            <th>Cliques</th>
+            <th>Impressões</th>
+            <th>CTR</th>
+            <th>CPC</th>
+            <th>Investimento</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>[V4] [GERAÇÃO DE DEMANDA] CONSIGNADO</td>
+            <td>Pausada</td>
+            <td>Pesquisa</td>
+            <td>9</td>
+            <td>105</td>
+            <td>8,57%</td>
+            <td>R$ 14,40</td>
+            <td>R$ 129,60</td>
+          </tr>
+          <tr>
+            <td>Campaign #1</td>
+            <td>Pausada</td>
+            <td>Performance Max</td>
+            <td>0</td>
+            <td>0</td>
+            <td>—</td>
+            <td>—</td>
+            <td>R$ 0,00</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="footer">Google Ads • Pesquisa + Performance Max</div>
+      <div class="brandmark">V4</div>
+    </section>
+
+    <!-- SLIDE 5: Análise -->
+    <section class="slide">
+      <span class="tag">Insights Estratégicos</span>
+      <h2>O que funcionou e o que pode melhorar</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>O que funcionou</h3>
+          <ul>
+            <li>Campanha de consignado em Meta com CPL de R$ 4,99 (excelente ROI).</li>
+            <li>Geração de 96 leads com investimento controlado na campanha principal.</li>
+            <li>CTR de 2,55% em Meta — acima da média do setor.</li>
+            <li>Google Ads com CTR alto (8,57%) apesar de volume reduzido.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Oportunidades</h3>
+          <ul>
+            <li>LP Nova teve CPL muito alto (R$ 101,17) — analisar copy/landing.</li>
+            <li>Google Ads pausada — retomar com budget otimizado.</li>
+            <li>Baixo volume em Performance Max — estruturar feedbacks de conversão.</li>
+            <li>Teste criativo em Allan — validar se continua ou descontinua.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer">Análise de performance</div>
+      <div class="brandmark">V4</div>
+    </section>
+
+    <!-- SLIDE 6: Recomendações -->
+    <section class="slide">
+      <span class="tag">Próximas Ações</span>
+      <h2>Direcionamento para maio</h2>
+      <div class="timeline">
+        <div class="step">
+          <div class="number">01</div>
+          <h3>Escalar Consignado</h3>
+          <p class="muted">Aumentar investimento na campanha que está convertendo melhor (CPL R$ 4,99).</p>
+        </div>
+        <div class="step">
+          <div class="number">02</div>
+          <h3>Revisar LP Nova</h3>
+          <p class="muted">Analisar por que o CPL ficou alto — testar variações de copy, form ou direcionamento.</p>
+        </div>
+        <div class="step">
+          <div class="number">03</div>
+          <h3>Reativar Google Ads</h3>
+          <p class="muted">Retomar campanha de pesquisa com orçamento aumentado e melhor segmentação.</p>
+        </div>
+      </div>
+      <div class="footer">Execução planejada</div>
+      <div class="brandmark">V4</div>
+    </section>
+
+    <!-- SLIDE 7: Checklist de Alinhamento -->
+    <section class="slide">
+      <span class="tag">Alinhamento</span>
+      <h2>Pontos para discutir nesta reunião</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>Performance</h3>
+          <ul>
+            <li>Meta: Manter foco em consignado (R$ 4,99 CPL).</li>
+            <li>Google: Volume baixo — ativar ou descontinuar?</li>
+            <li>Teste Allan: Continuar investindo neste criativo?</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Estratégia</h3>
+          <ul>
+            <li>Aumentar orçamento para campanha que converte?</li>
+            <li>Quando lançar nova LP ou testar cópias?</li>
+            <li>Qual será o budget de maio?</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer">Discussão de próximos passos</div>
+      <div class="brandmark">V4</div>
+    </section>
+
+    <!-- SLIDE 8: Encerramento -->
+    <section class="slide">
+      <span class="tag">Síntese</span>
+      <h2>Próximo ciclo: <span class="red">Crescimento e Otimização</span></h2>
+      <div class="grid">
+        <div class="card"><h3>Foco</h3><p class="muted">Escalar o que funciona — campanha de consignado com excelente CPL.</p></div>
+        <div class="card"><h3>Teste</h3><p class="muted">Validar hipóteses na LP nova e Google Ads com novo orçamento.</p></div>
+        <div class="card"><h3>Continuidade</h3><p class="muted">Manter dados consolidados e análise mensal para tomar decisões melhores.</p></div>
+      </div>
+      <div class="footer">2MG • Maio 2026</div>
+      <div class="brandmark">V4</div>
+    </section>
+  </main>
+</body>
+</html>

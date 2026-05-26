@@ -340,7 +340,43 @@ Cada bloco tem ate 4 campos:
 }
 ```
 
-## Passo 9 — Resumo final pro usuario
+## Passo 9 — Gerar `docs/handoff/relatorio-cliente.html`
+
+Gere um documento HTML profissional, pronto para impressao em PDF, para entregar ao cliente. E diferente do `kickoff-deck.html` (que e interativo e tem Modo Account/Cliente): este e um **relatorio estatico, limpo, sem analise interna**, pensado para ser salvo como PDF e enviado por e-mail ou WhatsApp.
+
+### Como gerar
+
+Crie `docs/handoff/relatorio-cliente.html` como single-page HTML com:
+
+- **Sem CDN** — tudo inline (estilos, fontes via @import do Google Fonts e fallbacks)
+- **Print-first** — `@media print` com `@page { margin: 0; size: A4 }`, texto 9pt, sem elementos de UI
+- **Hint de impressao** — script que mostra "⌘P → Salvar como PDF" por 5 segundos no canto da tela (so em `@media screen`)
+
+### Estrutura do documento (6 secoes)
+
+1. **Capa** — nome do cliente, squad, account, periodo contratado, data de encerramento/geracao
+2. **Resumo executivo** — KPI cards principais (faturamento, investimento, ROAS, total de transacoes, taxa de conversao) + citacao relevante do cliente/supervisor se houver
+3. **Evolucao mes a mes** — tabela completa de metricas (investimento, faturamento, ROAS, leads, vendas, CAC) com linha de total e nota de fonte
+4. **Performance por canal** — comparativo Meta Ads × Google Ads + criativos top historicos
+5. **O que funcionou** — aprendizados validados (criativos, canais, operacao) + tabela de apostas confirmadas/nao testadas
+6. **Recomendacoes** — lista numerada de acoes para continuidade
+
+### Linguagem e tom
+
+- **100% cliente-facing** — sem jargao interno V4, sem "lacuna", sem "promessa perigosa"
+- Primeira pessoa do plural: "entregamos", "alcancamos", "recomendamos"
+- Tom de retrospectiva positiva + orientacao estrategica para o futuro
+- Mesmo quando ha pontos de atencao, linguagem e consultiva, nunca acusatoria
+
+### Design
+
+Use um sistema de design consistente com:
+- Tipografia: Inter (Google Fonts) com fallback system-ui
+- Paleta: fundo branco, texto `#0A0A0A`, acento `#CC2200` (vermelho V4), ok `#15803D`
+- Cards KPI com borda e fundo suave, tabelas com header escuro, blocos coloridos por categoria
+- `page-break-before: always` nas secoes principais para impressao limpa
+
+## Passo 10 — Resumo final pro usuario
 
 Mostre:
 
@@ -353,7 +389,8 @@ docs/handoff/
 ├── 02-form-kickoff.md            (N campos, X lacunas)
 ├── 03-perguntas-kickoff.md       (N perguntas: A confirmar, B aprofundar, C cobrir lacunas)
 ├── 04-promessas-e-riscos.md      (N promessas: X factivel, Y otimista, Z perigoso)
-└── kickoff-deck.html             ← ESTE e o que voce abre na reuniao
+├── kickoff-deck.html             ← deck interativo pra reuniao (Modo Account / Modo Cliente)
+└── relatorio-cliente.html        ← documento para entregar ao cliente (imprime em PDF via ⌘P)
 
 CLAUDE.md / AGENTS.md (raiz) — preliminares, serao atualizados pos-kickoff via /contexto
 mission-control/               — OKRs, apostas, combinados, personas e historicos preliminares
@@ -372,6 +409,10 @@ links.md (raiz)                — atualizado com [N] novos links
   ⚠️ Antes de compartilhar tela com o cliente, troque pra "Modo Cliente" no botao do topo.
   Em Modo Account voce ve a analise interna; em Modo Cliente ela some — fica so a linguagem
   diplomatica que o cliente pode ler.
+
+→ Pra gerar o PDF pra entregar ao cliente:
+  open "squads/{squad}/clientes/{cliente}/docs/handoff/relatorio-cliente.html"
+  Depois ⌘P → Salvar como PDF (A4, sem margens, escala ~90%).
 
 → Antes do kickoff, considera rodar /account-pesquisa-profunda-cliente
   pra chegar ainda mais preparado (pesquisa externa de mercado/concorrencia/consumidor).

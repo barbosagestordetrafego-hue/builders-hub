@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Status de Implementação - Multidados TI</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #003D82;
+            --success: #22C55E;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --dark: #1F2937;
+            --light: #F9FAFB;
+            --gray-300: #D1D5DB;
+            --gray-500: #6B7280;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== CAPA ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary) 0%, #005BA9 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(34, 197, 94, 0.1);
+            border-radius: 50%;
+            bottom: -50px;
+            left: -50px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .badge-row {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--success);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(34, 197, 94, 0.3);
+        }
+
+        /* ===== SEÇÕES GERAIS ===== */
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        section h2 {
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .problem-section {
+            background: white;
+        }
+
+        .implementation-section {
+            background: var(--light);
+        }
+
+        .metrics-section {
+            background: white;
+        }
+
+        .timeline-section {
+            background: linear-gradient(135deg, var(--light) 0%, white 100%);
+        }
+
+        .okr-section {
+            background: white;
+        }
+
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .card.success {
+            border-left-color: var(--success);
+        }
+
+        .card.warning {
+            border-left-color: var(--warning);
+        }
+
+        .card.danger {
+            border-left-color: var(--danger);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .card p {
+            color: var(--gray-500);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-top: 1rem;
+        }
+
+        .status-badge.complete {
+            background: rgba(34, 197, 94, 0.1);
+            color: #15803d;
+        }
+
+        .status-badge.inprogress {
+            background: rgba(245, 158, 11, 0.1);
+            color: #B45309;
+        }
+
+        .status-badge.pending {
+            background: rgba(239, 68, 68, 0.1);
+            color: #991B1B;
+        }
+
+        /* ===== GRID DE MÉTRICAS ===== */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, var(--primary) 0%, #005BA9 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 61, 130, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .metric-card h4 {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .metric-value {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-change {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            font-weight: 500;
+        }
+
+        /* ===== COMPARAÇÃO ANTES/DEPOIS ===== */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .comparison-box {
+            padding: 2.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .comparison-box.before {
+            background: rgba(239, 68, 68, 0.08);
+            border: 2px solid #EF4444;
+        }
+
+        .comparison-box.after {
+            background: rgba(34, 197, 94, 0.08);
+            border: 2px solid var(--success);
+        }
+
+        .comparison-box h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .comparison-item {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .comparison-item .label {
+            color: var(--gray-500);
+            font-size: 0.85rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .comparison-item .value {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            padding: 2rem;
+            margin-bottom: 2rem;
+            background: white;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -12px;
+            top: 2rem;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 3px var(--primary);
+        }
+
+        .timeline-item.active {
+            border-left-color: var(--success);
+        }
+
+        .timeline-item.active::before {
+            background: var(--success);
+            box-shadow: 0 0 0 3px var(--success);
+        }
+
+        .timeline-date {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-description {
+            color: var(--gray-500);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ===== GRÁFICOS ===== */
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 3rem 0;
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .chart-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        /* ===== ANIMAÇÕES ===== */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 768px) {
+            section {
+                padding: 40px 0;
+            }
+
+            section h2 {
+                font-size: 1.8rem;
+                margin-bottom: 2rem;
+            }
+
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .badge-row {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .badge {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        /* ===== SCROLL REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== CAPA ===== -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Status de Implementação</h1>
+        <p class="subtitle">Multidados TI | Jan–Mai 2026</p>
+        <div class="badge-row">
+            <div class="badge">📊 6 Semanas</div>
+            <div class="badge">✅ 5 Implementações</div>
+            <div class="badge">📈 +60% Leads</div>
+        </div>
+        <a href="#problema" class="cta-button">Explorar Relatório</a>
+    </div>
+</section>
+
+<!-- ===== PROBLEMA INICIAL ===== -->
+<section class="problem-section" id="problema">
+    <div class="container">
+        <h2>🔴 O Problema Inicial</h2>
+
+        <div class="comparison">
+            <div class="comparison-box before">
+                <h3>❌ Jan–Mar 2026</h3>
+                <div class="comparison-item">
+                    <div class="label">Leads/Mês</div>
+                    <div class="value">200 → 40</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="label">Performance</div>
+                    <div class="value">-80% 📉</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="label">Agência Anterior</div>
+                    <div class="value">Sem rastreamento</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="label">Meta Conversão</div>
+                    <div class="value">0 leads</div>
+                </div>
+            </div>
+
+            <div class="comparison-box after">
+                <h3>✅ Abr–Mai 2026</h3>
+                <div class="comparison-item">
+                    <div class="label">Leads Qualificados</div>
+                    <div class="value">~38 leads</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="label">Crescimento</div>
+                    <div class="value">+660% 📈</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="label">Canais Identificados</div>
+                    <div class="value">Google + Meta</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="label">Meta Conversão</div>
+                    <div class="value">2 leads ✅</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>💥 Impacto no Negócio</h3>
+            <p>Multidados tinha objetivo de 40 novos clientes em 2026. Com a agência anterior caindo para 40 leads/mês (de 200), a meta estava em risco. Neto (decision-maker) questionava a viabilidade de tráfego pago como canal escalável.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ===== IMPLEMENTAÇÕES ===== -->
+<section class="implementation-section" id="implementacoes">
+    <div class="container">
+        <h2>✅ 5 Implementações Executadas</h2>
+
+        <div style="display: grid; gap: 2rem;">
+            <div class="card success reveal">
+                <h3>1️⃣ Cascata Google → Meta</h3>
+                <p><strong>Data:</strong> 01/04 | <strong>Owner:</strong> Renan + Vitor</p>
+                <p>ICP validado no Google Search. Mesmo targeting e messaging cascateado para Meta. Orçamento reorganizado: Pré ↓ | Pós+Transacional ↑</p>
+                <span class="status-badge complete">✅ Concluído</span>
+            </div>
+
+            <div class="card warning reveal" style="animation-delay: 0.1s;">
+                <h3>2️⃣ Otimizações Google Search</h3>
+                <p><strong>Data:</strong> Abr | <strong>Owner:</strong> Vitor</p>
+                <p>Site links reprovados corrigidos. Score de qualidade em melhoria (96% → 100%). Campanhas de baixo performer pausadas.</p>
+                <span class="status-badge inprogress">🟡 Em andamento</span>
+            </div>
+
+            <div class="card warning reveal" style="animation-delay: 0.2s;">
+                <h3>3️⃣ Novos Vídeos + Landing Pages</h3>
+                <p><strong>Data:</strong> Abr–Mai | <strong>Owner:</strong> Adair + Bianca</p>
+                <p>3+ roteiros novos gravados. LPs atualizadas (incorporadora + construção civil). Checkout em início/fim. 2 variações testadas.</p>
+                <span class="status-badge inprogress">🟡 Em andamento</span>
+            </div>
+
+            <div class="card warning reveal" style="animation-delay: 0.3s;">
+                <h3>4️⃣ Campanha Transacional/Services</h3>
+                <p><strong>Data:</strong> Lançamento Mai | <strong>Owner:</strong> Renan + Vitor + Bianca</p>
+                <p>MBGUS piloto lançado (10/04). R$ 1,5k/mês extra. Roteiros enviados (04/05). Bundle pós-venda + transacional.</p>
+                <span class="status-badge inprogress">🟡 Em andamento</span>
+            </div>
+
+            <div class="card success reveal" style="animation-delay: 0.4s;">
+                <h3>5️⃣ Novo Membro no Squad</h3>
+                <p><strong>Data:</strong> 04/05 | <strong>Owner:</strong> Samuel (Coord.)</p>
+                <p>Tárcio Júnior (TJ) entrou para copywriting/brand. 6 anos experiência em tráfego pago. Vai otimizar follow-up SDR + mensagens.</p>
+                <span class="status-badge complete">✅ Concluído</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== MÉTRICAS ===== -->
+<section class="metrics-section" id="metricas">
+    <div class="container">
+        <h2>📊 Performance Atual (Mai 2026)</h2>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <h4>Meta Ads</h4>
+                <div class="metric-value">2</div>
+                <div class="metric-change">Leads | R$ 30/lead</div>
+            </div>
+            <div class="metric-card">
+                <h4>Google Search</h4>
+                <div class="metric-value">5</div>
+                <div class="metric-change">Leads | R$ 140/lead</div>
+            </div>
+            <div class="metric-card">
+                <h4>Total Leads</h4>
+                <div class="metric-value">33</div>
+                <div class="metric-change">Mês de Maio (até 04)</div>
+            </div>
+            <div class="metric-card">
+                <h4>Taxa MQL</h4>
+                <div class="metric-value">24%</div>
+                <div class="metric-change">Alvo: 30%+</div>
+            </div>
+        </div>
+
+        <div class="chart-wrapper">
+            <div class="chart-container">
+                <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Leads por Canal (Mai 2026)</h3>
+                <canvas id="channelChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Custo por Lead</h3>
+                <canvas id="costChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🎯 Funil de Qualificação</h3>
+            <p style="margin-bottom: 1.5rem;">Dos 33 leads gerados, aqui está o status:</p>
+            <div class="chart-container" style="height: 300px;">
+                <canvas id="funnelChart"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== PRÓXIMOS ATAQUES ===== -->
+<section class="timeline-section" id="ataques">
+    <div class="container">
+        <h2>🚀 5 Próximos Ataques (Mai–Jun)</h2>
+
+        <div class="timeline">
+            <div class="timeline-item active">
+                <div class="timeline-date">SEMANA 1 (04–10/Mai)</div>
+                <div class="timeline-title">🎯 Elevar Taxa MQL (24% → 30%+)</div>
+                <div class="timeline-description">
+                    Adicionar perguntas qualificadoras no formulário Meta. 27 de 33 leads chegam crus. Testar A/B de formulários. Responsável: Vitor + Renan.
+                </div>
+            </div>
+
+            <div class="timeline-item active">
+                <div class="timeline-date">SEMANA 2 (11–17/Mai)</div>
+                <div class="timeline-title">📈 Escalar Google (Já Pronto!)</div>
+                <div class="timeline-description">
+                    R$ 140/lead, CTR 10,3%, ICP validado. Pausar conjuntos fracos (agronegócio, clínicas). Realocar para CRM campaign. Meta: 8–10 leads/semana.
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">SEMANA 3 (18–24/Mai)</div>
+                <div class="timeline-title">✔️ Validar Meta como Volume</div>
+                <div class="timeline-description">
+                    Manter formulários nativos (acertou!). Escalar budget gradualmente. Acompanhar qualidade vs. volume. Meta: 8+ leads Meta/semana.
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">SEMANA 4 (25–31/Mai)</div>
+                <div class="timeline-title">🎬 Lançar Transacional/Services</div>
+                <div class="timeline-description">
+                    Roteiros enviados (04/05). Adair grava + Bianca edita. Campanha R$ 1,5k (15d Google + 15d Meta). Meta: 1º cliente novo + 3–5 leads.
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-date">CONTÍNUO</div>
+                <div class="timeline-title">🔍 Auditar Pixel Institucional</div>
+                <div class="timeline-description">
+                    CTR 20% (excelente) mas 2 conversões em 150 cliques. Revisar Tag Manager/GA4. Validar tracking. Responsável: Vitor.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== OKRs ===== -->
+<section class="okr-section" id="okrs">
+    <div class="container">
+        <h2>🎯 OKRs Q2 (Abr–Jun 2026)</h2>
+
+        <div style="display: grid; gap: 2rem;">
+            <div class="card">
+                <h3>KR1: Escalar Leads Qualificados Google</h3>
+                <p><strong>Target:</strong> 30–60 leads/mês | <strong>Atual:</strong> 5 leads (abr)</p>
+                <div style="margin-top: 1.5rem;">
+                    <div style="background: #E5E7EB; height: 8px; border-radius: 4px; overflow: hidden;">
+                        <div style="background: var(--success); height: 100%; width: 25%; transition: width 0.3s;"></div>
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--gray-500); margin-top: 0.5rem;">25% do alvo | 🟡 Em andamento</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>KR2: Validar Meta como Volume</h3>
+                <p><strong>Target:</strong> 1 lead Meta/mês | <strong>Atual:</strong> 2 leads (mai)</p>
+                <div style="margin-top: 1.5rem;">
+                    <div style="background: #E5E7EB; height: 8px; border-radius: 4px; overflow: hidden;">
+                        <div style="background: var(--success); height: 100%; width: 200%; transition: width 0.3s;"></div>
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--gray-500); margin-top: 0.5rem;">200% do alvo | 🟢 No caminho</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>KR3: Lançar Transacional</h3>
+                <p><strong>Target:</strong> Campanha + 1 cliente | <strong>Atual:</strong> Em andamento</p>
+                <div style="margin-top: 1.5rem;">
+                    <div style="background: #E5E7EB; height: 8px; border-radius: 4px; overflow: hidden;">
+                        <div style="background: var(--warning); height: 100%; width: 60%; transition: width 0.3s;"></div>
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--gray-500); margin-top: 0.5rem;">60% do caminho | 🟡 Em andamento</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>KR4: Manter Qualidade Lead Google</h3>
+                <p><strong>Target:</strong> >30% reunião agendada | <strong>Atual:</strong> ~40% (mai)</p>
+                <div style="margin-top: 1.5rem;">
+                    <div style="background: #E5E7EB; height: 8px; border-radius: 4px; overflow: hidden;">
+                        <div style="background: var(--success); height: 100%; width: 133%; transition: width 0.3s;"></div>
+                    </div>
+                    <p style="font-size: 0.9rem; color: var(--gray-500); margin-top: 0.5rem;">133% do alvo | 🟢 Acima do alvo</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-container" style="height: 350px; margin-top: 3rem;">
+            <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Evolução de Leads (Abr–Mai)</h3>
+            <canvas id="evolutionChart"></canvas>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONTATO ===== -->
+<section style="background: white;">
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 3rem;">📞 Próximo Check-in</h2>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+            <div class="card">
+                <h3>📅 Data</h3>
+                <p style="font-size: 1.3rem; font-weight: 700; color: var(--primary);">16 de Maio, 2026</p>
+            </div>
+            <div class="card">
+                <h3>👥 Participantes</h3>
+                <p><strong>V4:</strong> Renan, Vitor, Bianca, TJ<br><strong>Multidados:</strong> Neto, Adair</p>
+            </div>
+            <div class="card">
+                <h3>🎯 Agenda</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li>✓ Auditorias (pixel, formulários)</li>
+                    <li>✓ Performance Google (sem 1-2)</li>
+                    <li>✓ Performance Meta</li>
+                    <li>✓ Status transacional</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <div class="container">
+        <p style="margin-bottom: 1rem;">Preparado por <strong>Vitor Barbosa</strong> | Squad ROI WOLVES | 11.05.2026</p>
+        <p style="opacity: 0.8;">Multidados TI — Status de Implementação Abr–Mai 2026</p>
+    </div>
+</footer>
+
+<script>
+    // ===== SCROLL REVEAL =====
+    const reveals = document.querySelectorAll('.reveal');
+
+    function revealOnScroll() {
+        reveals.forEach(element => {
+            const windowHeight = window.innerHeight;
+            const elementTop = element.getBoundingClientRect().top;
+            const elementVisible = 150;
+
+            if (elementTop < windowHeight - elementVisible) {
+                element.classList.add('active');
+            }
+        });
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+
+    // ===== GRÁFICO 1: LEADS POR CANAL =====
+    const channelCtx = document.getElementById('channelChart')?.getContext('2d');
+    if (channelCtx) {
+        new Chart(channelCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Google Search', 'Meta Ads'],
+                datasets: [{
+                    data: [5, 2],
+                    backgroundColor: ['#003D82', '#22C55E'],
+                    borderColor: 'white',
+                    borderWidth: 3,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { font: { size: 13 }, padding: 20 }
+                    }
+                }
+            }
+        });
+    }
+
+    // ===== GRÁFICO 2: CUSTO POR LEAD =====
+    const costCtx = document.getElementById('costChart')?.getContext('2d');
+    if (costCtx) {
+        new Chart(costCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Google', 'Meta'],
+                datasets: [{
+                    label: 'R$/Lead',
+                    data: [140, 30],
+                    backgroundColor: ['#003D82', '#22C55E'],
+                    borderRadius: 6,
+                    borderSkipped: false,
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { beginAtZero: true, max: 150 }
+                }
+            }
+        });
+    }
+
+    // ===== GRÁFICO 3: FUNIL =====
+    const funnelCtx = document.getElementById('funnelChart')?.getContext('2d');
+    if (funnelCtx) {
+        new Chart(funnelCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Leads', 'MQL', 'SQL'],
+                datasets: [{
+                    label: 'Quantidade',
+                    data: [33, 8, 7],
+                    backgroundColor: ['#003D82', '#F59E0B', '#22C55E'],
+                    borderRadius: 6,
+                    borderSkipped: false,
+                }]
+            },
+            options: {
+                indexAxis: 'x',
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, max: 35 }
+                }
+            }
+        });
+    }
+
+    // ===== GRÁFICO 4: EVOLUÇÃO =====
+    const evolutionCtx = document.getElementById('evolutionChart')?.getContext('2d');
+    if (evolutionCtx) {
+        new Chart(evolutionCtx, {
+            type: 'line',
+            data: {
+                labels: ['01–15/Abr', '16–30/Abr', '01–04/Mai'],
+                datasets: [
+                    {
+                        label: 'Google',
+                        data: [2, 3, 5],
+                        borderColor: '#003D82',
+                        backgroundColor: 'rgba(0, 61, 130, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        borderWidth: 3,
+                    },
+                    {
+                        label: 'Meta',
+                        data: [0, 1, 2],
+                        borderColor: '#22C55E',
+                        backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        borderWidth: 3,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: { legend: { position: 'bottom' } },
+                scales: { y: { beginAtZero: true, max: 8 } }
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

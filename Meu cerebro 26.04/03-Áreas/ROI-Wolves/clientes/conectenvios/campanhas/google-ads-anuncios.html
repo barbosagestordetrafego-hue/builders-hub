@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Ads RSA — 15 Títulos + 4 Descrições</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .header { background: white; padding: 25px; border-radius: 8px; margin-bottom: 25px; }
+        h1 { font-size: 24px; margin-bottom: 8px; }
+        .meta { color: #666; font-size: 13px; margin-bottom: 15px; }
+        .info { background: #FFF8E1; border-left: 4px solid #F57F17; padding: 12px; border-radius: 4px; font-size: 12px; margin-bottom: 15px; line-height: 1.5; }
+        .controls { display: flex; gap: 10px; }
+        button { padding: 8px 14px; border: none; border-radius: 4px; cursor: pointer; font-weight: 500; font-size: 12px; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-primary:hover { background: #5568d3; }
+        .campaign { background: white; border-radius: 8px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .camp-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 20px; font-weight: 600; font-size: 13px; }
+        .camp-content { padding: 20px; }
+        .grupo { margin-bottom: 25px; }
+        .grupo-title { color: #667eea; font-weight: 600; margin-bottom: 15px; font-size: 13px; border-bottom: 2px solid #667eea; padding-bottom: 8px; }
+        .ad-option { background: #f9f9f9; padding: 15px; border-radius: 4px; border-left: 3px solid #667eea; margin-bottom: 15px; }
+        .ad-option-title { font-weight: 600; color: #667eea; margin-bottom: 12px; font-size: 12px; }
+        .section-header { font-weight: 600; color: #0a0a0a; margin-top: 12px; margin-bottom: 8px; font-size: 11px; background: #e8f0ff; padding: 6px 8px; border-radius: 3px; }
+        .section-header.desc { background: #fff0e8; }
+        .text-field { margin-bottom: 6px; }
+        .text-field input, .text-field textarea { width: 100%; padding: 6px; border: 1px solid #ddd; border-radius: 3px; font-size: 11px; font-family: monospace; }
+        .text-field textarea { resize: none; }
+        .char-count { font-size: 9px; color: #999; display: inline-block; margin-top: 2px; }
+        .char-count.warning { color: #F57F17; font-weight: 600; }
+        .char-count.error { color: #DC2626; font-weight: 600; }
+        .char-count.perfect { color: #10b981; font-weight: 600; }
+        .ad-btn { background: #667eea; color: white; padding: 6px 10px; border: none; border-radius: 3px; cursor: pointer; font-size: 11px; margin-top: 10px; }
+        .ad-btn:hover { background: #5568d3; }
+        .toast { position: fixed; bottom: 20px; right: 20px; background: #10b981; color: white; padding: 10px 16px; border-radius: 4px; font-size: 12px; z-index: 999; }
+        .titulo-row { display: grid; grid-template-columns: 1fr 60px; gap: 8px; align-items: end; margin-bottom: 6px; }
+        .desc-row { display: grid; grid-template-columns: 1fr 60px; gap: 8px; align-items: end; margin-bottom: 6px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Google Ads RSA — Responsive Search Ads</h1>
+            <div class="meta">ConectEnvios | 15 Títulos + 4 Descrições (Máximo 90 caracteres)</div>
+            <div class="info">
+                ✅ <strong>Google Responsive Search Ads:</strong> Máx 30 chars por título | Máx 90 chars por descrição<br>
+                📌 15 títulos = Google testa e escolhe as melhores combinações<br>
+                ✍️ 4 descrições = Rotação automática | Clique "Copiar" para levar ao Google Ads
+            </div>
+            <div class="controls">
+                <button class="btn-primary" onclick="copyAllAds()">📋 Copiar Todos</button>
+                <button class="btn-primary" onclick="downloadCSV()">📥 Download CSV</button>
+            </div>
+        </div>
+
+        <div id="campaigns"></div>
+    </div>
+
+    <script>
+        const campaigns = [
+            {
+                name: "1️⃣ COMPARAÇÃO DIRETA (HIGH INTENT)",
+                grupo: "Comparador de Fretes",
+                options: [
+                    {
+                        title: "Conjunto 1",
+                        titles: [
+                            "Comparador de Fretes",
+                            "Simule seu Frete Agora",
+                            "Frete em Segundos Online",
+                            "Compare Fretes Online",
+                            "Cotação Rápida de Frete",
+                            "Frete Barato Comparado",
+                            "Calcule seu Frete",
+                            "Melhor Preço de Frete",
+                            "Frete Transparente",
+                            "Simular Frete Grátis",
+                            "Compare Transportadoras",
+                            "Frete Sem Surpresas",
+                            "Cotação em 30 Segundos",
+                            "Escolha a Melhor Opção",
+                            "Economize no Frete"
+                        ],
+                        descriptions: [
+                            "Compare os melhores preços de frete do Brasil em um único lugar. Rápido, seguro e sem nenhuma complicação.",
+                            "Simule seu frete online em apenas 30 segundos. Rastreie em tempo real com transparência total garantida.",
+                            "Encontre a transportadora ideal para seu frete. Compare preços e escolha a melhor opção com confiança agora.",
+                            "Cotação sem cadastro, sem taxa oculta e sem surpresas. ConectEnvios é a solução mais confiável do Brasil."
+                        ]
+                    }
+                ]
+            },
+            {
+                name: "2️⃣ FRETE BARATO (MEDIUM-HIGH INTENT)",
+                grupo: "Frete Barato & Desconto",
+                options: [
+                    {
+                        title: "Conjunto 1",
+                        titles: [
+                            "Frete Barato Garantido",
+                            "Melhores Preços do Mercado",
+                            "Economize no seu Frete",
+                            "Frete com Desconto",
+                            "Promoção de Frete",
+                            "Frete Grátis Disponível",
+                            "Preço Mais Baixo",
+                            "Frete com Oferta",
+                            "Economia Garantida",
+                            "Transportador Mais Barato",
+                            "Sem Taxa Oculta",
+                            "Frete Acessível",
+                            "Desconto Especial",
+                            "Oferta Imperdível",
+                            "Preço Competitivo"
+                        ],
+                        descriptions: [
+                            "Encontre as transportadoras com os menores preços garantidos. Sem taxa oculta, sem pegadinhas, 100% transparente.",
+                            "Aproveite promoções especiais todos os meses com descontos reais. Compare e economize muito no seu frete agora.",
+                            "Ofertas exclusivas de frete barato para todas as regiões do Brasil. Desconto garantido em cada cotação feita aqui.",
+                            "Frete acessível com as melhores transportadoras do mercado brasileiro. Economia de até 50% garantida sempre."
+                        ]
+                    }
+                ]
+            },
+            {
+                name: "3️⃣ RASTREAMENTO (MEDIUM INTENT)",
+                grupo: "Rastreamento de Encomenda",
+                options: [
+                    {
+                        title: "Conjunto 1",
+                        titles: [
+                            "Rastreie sua Encomenda",
+                            "Acompanhe em Tempo Real",
+                            "Segurança e Transparência",
+                            "Rastrear Encomenda Online",
+                            "Acompanhe sua Entrega",
+                            "Saiba Onde está seu Pedido",
+                            "Rastreamento 24/7",
+                            "Monitore sua Encomenda",
+                            "Entrega Transparente",
+                            "Alertas de Atualização",
+                            "Rastreamento Confiável",
+                            "Siga seu Pacote",
+                            "Entrega em Tempo Real",
+                            "Tranquilidade Garantida",
+                            "Localização Precisa"
+                        ],
+                        descriptions: [
+                            "Saiba exatamente onde está seu pedido a cada momento. Notificações automáticas em cada etapa da entrega.",
+                            "Rastreamento integrado com todas as transportadoras do Brasil. Transparência total garantida a todo tempo sempre.",
+                            "Acompanhe sua encomenda 24 horas por dia, 7 dias na semana. Sistema confiável e atualizado continuamente para você.",
+                            "Monitore seu frete do início ao fim com tranquilidade. Alertas em tempo real garantem segurança na sua entrega."
+                        ]
+                    }
+                ]
+            },
+            {
+                name: "4️⃣ BRAND DEFENSE (DEFENSIVA)",
+                grupo: "ConectEnvios Brand",
+                options: [
+                    {
+                        title: "Conjunto 1",
+                        titles: [
+                            "ConectEnvios — Fretes",
+                            "Sua Solução de Frete",
+                            "Entrega Confiável",
+                            "ConectEnvios — Oficial",
+                            "Plataforma de Fretes",
+                            "Soluções em Frete",
+                            "Líder em Fretes",
+                            "Frete Confiável",
+                            "Experiência Comprovada",
+                            "Fretes Confiáveis",
+                            "ConectEnvios Brasil",
+                            "Sua Parceira de Frete",
+                            "Especialista em Frete",
+                            "Confiança em Fretes",
+                            "Frete Profissional"
+                        ],
+                        descriptions: [
+                            "Site oficial ConectEnvios. Compare, simule e contrate seu frete com segurança total e transparência garantida.",
+                            "Plataforma 100% confiável com cotação em 30 segundos. Transparência em cada etapa do seu frete com segurança.",
+                            "ConectEnvios é líder em comparação de fretes no Brasil desde o início. Confiança e transparência garantidas.",
+                            "Confie em quem entende de frete há anos. ConectEnvios oferece experiência, segurança e transparência sempre."
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        function renderCampaigns() {
+            const container = document.getElementById('campaigns');
+            container.innerHTML = '';
+
+            campaigns.forEach((camp, campIdx) => {
+                let html = `<div class="campaign"><div class="camp-header">${camp.name}</div><div class="camp-content"><div class="grupo-title">${camp.grupo}</div>`;
+
+                camp.options.forEach((opt, optIdx) => {
+                    const adId = `ad-${campIdx}-${optIdx}`;
+                    html += `<div class="ad-option" id="${adId}"><div class="ad-option-title">${opt.title}</div>`;
+
+                    // TÍTULOS
+                    html += `<div class="section-header">📌 TÍTULOS (15 títulos — máx 30 caracteres cada)</div>`;
+                    opt.titles.forEach((title, idx) => {
+                        const chars = title.length;
+                        const cls = chars > 30 ? 'error' : chars > 25 ? 'warning' : '';
+                        html += `
+                            <div class="titulo-row">
+                                <input type="text" value="${title}" readonly>
+                                <span class="char-count ${cls}">${chars}/30</span>
+                            </div>
+                        `;
+                    });
+
+                    // DESCRIÇÕES
+                    html += `<div class="section-header desc">✍️ DESCRIÇÕES (4 descrições — máx 90 caracteres cada)</div>`;
+                    opt.descriptions.forEach((desc, idx) => {
+                        const chars = desc.length;
+                        let cls = '';
+                        if (chars > 90) cls = 'error';
+                        else if (chars > 85) cls = 'perfect';
+                        else if (chars > 80) cls = 'warning';
+                        html += `
+                            <div class="desc-row">
+                                <textarea rows="2" readonly>${desc}</textarea>
+                                <span class="char-count ${cls}">${chars}/90</span>
+                            </div>
+                        `;
+                    });
+
+                    html += `<button class="ad-btn" onclick="copyAd('${adId}')">📋 Copiar ${opt.title}</button></div>`;
+                });
+
+                html += `</div></div>`;
+                container.innerHTML += html;
+            });
+        }
+
+        function copyAd(adId) {
+            const ad = document.getElementById(adId);
+            const fields = ad.querySelectorAll('input, textarea');
+            let text = '';
+            let titlesCount = 0;
+            fields.forEach((f, idx) => {
+                if (idx < 15) {
+                    text += `TÍTULO ${idx + 1}: ${f.value}\n`;
+                    titlesCount++;
+                } else {
+                    text += `DESCRIÇÃO ${idx - 14}: ${f.value}\n`;
+                }
+            });
+            navigator.clipboard.writeText(text).then(() => showToast(`✓ ${titlesCount} títulos + 4 descrições copiados!`));
+        }
+
+        function copyAllAds() {
+            let text = '';
+            campaigns.forEach(camp => {
+                text += `\n${'='.repeat(60)}\n`;
+                text += `${camp.name}\n`;
+                text += `${'='.repeat(60)}\n\n`;
+                camp.options.forEach(opt => {
+                    text += `📌 TÍTULOS (15)\n`;
+                    opt.titles.forEach((t, i) => text += `${i + 1}. ${t}\n`);
+                    text += `\n✍️ DESCRIÇÕES (4)\n`;
+                    opt.descriptions.forEach((d, i) => text += `${i + 1}. ${d}\n`);
+                    text += `\n`;
+                });
+            });
+            navigator.clipboard.writeText(text).then(() => showToast('✓ Todos copiados!'));
+        }
+
+        function downloadCSV() {
+            let csv = 'Campaign,Section,Título/Descrição,Tipo,Conteúdo,Caracteres\n';
+            campaigns.forEach(camp => {
+                camp.options.forEach(opt => {
+                    opt.titles.forEach((t, i) => {
+                        csv += `"${camp.name}","${opt.title}","Título ${i + 1}","Título","${t}",${t.length}\n`;
+                    });
+                    opt.descriptions.forEach((d, i) => {
+                        csv += `"${camp.name}","${opt.title}","Descrição ${i + 1}","Descrição","${d}",${d.length}\n`;
+                    });
+                });
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ConectEnvios_GoogleAds_RSA.csv';
+            a.click();
+            showToast('✓ CSV baixado!');
+        }
+
+        function showToast(msg) {
+            const t = document.createElement('div');
+            t.className = 'toast';
+            t.textContent = msg;
+            document.body.appendChild(t);
+            setTimeout(() => t.remove(), 2500);
+        }
+
+        renderCampaigns();
+    </script>
+</body>
+</html>

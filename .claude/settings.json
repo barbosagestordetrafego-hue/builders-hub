@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /Users/vitorbarbosa/Documents/builders-hub-main/.claude/hooks/log-skill-usage.py"
+          }
+        ]
+      }
+    ]
+  }
+}

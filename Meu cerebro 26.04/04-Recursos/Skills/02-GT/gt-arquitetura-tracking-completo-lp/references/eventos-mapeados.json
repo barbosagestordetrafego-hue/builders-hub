@@ -1,0 +1,566 @@
+{
+  "eventos": [
+    {
+      "id": 1,
+      "nome": "page_view",
+      "categoria": "page",
+      "descricao": "Carregamento completo da página",
+      "trigger": "Load automático ao inicializar dataLayer",
+      "variaveis": {
+        "eventCategory": "page",
+        "eventAction": "load",
+        "eventValue": 1,
+        "sessionId": "uuid",
+        "pageTitle": "string",
+        "pageUrl": "string",
+        "pageHostname": "string",
+        "pagePathname": "string",
+        "pageLanguage": "string",
+        "utmSource": "string",
+        "utmMedium": "string",
+        "utmCampaign": "string",
+        "utmContent": "string",
+        "utmTerm": "string",
+        "deviceType": "desktop|mobile|tablet",
+        "deviceOs": "windows|macos|linux|android|ios",
+        "browserName": "chrome|firefox|safari|edge",
+        "browserVersion": "string",
+        "screenResolution": "string"
+      },
+      "croImportancia": 9,
+      "trackingImportancia": 10,
+      "impactoConversao": "crítico"
+    },
+    {
+      "id": 2,
+      "nome": "session_start",
+      "categoria": "session",
+      "descricao": "Início de nova sessão de usuário",
+      "trigger": "Automático ao carregar página (primeira vez ou após expiração)",
+      "variaveis": {
+        "eventCategory": "session",
+        "eventAction": "start",
+        "sessionId": "uuid",
+        "isNewSession": "boolean",
+        "timestamp": "ISO8601",
+        "pageUrl": "string",
+        "pageTitle": "string",
+        "userAgent": "string"
+      },
+      "croImportancia": 8,
+      "trackingImportancia": 10,
+      "impactoConversao": "crítico"
+    },
+    {
+      "id": 3,
+      "nome": "scroll_depth",
+      "categoria": "engagement",
+      "descricao": "Usuário scrollou até 25%, 50%, 75% ou 90% da página",
+      "trigger": "Automático ao atingir cada threshold de scroll",
+      "variaveis": {
+        "eventCategory": "engagement",
+        "eventAction": "scroll",
+        "eventLabel": "25_percent|50_percent|75_percent|90_percent",
+        "eventValue": 25,
+        "sessionId": "uuid",
+        "scrollDepth": "integer",
+        "scrollTime": "milliseconds",
+        "timeOnPage": "milliseconds"
+      },
+      "croImportancia": 7,
+      "trackingImportancia": 8,
+      "impactoConversao": "alto"
+    },
+    {
+      "id": 4,
+      "nome": "form_focus",
+      "categoria": "form",
+      "descricao": "Usuário focou na forma (clicou no primeiro campo)",
+      "trigger": "Ao clicar em qualquer input/textarea/select dentro da form",
+      "variaveis": {
+        "eventCategory": "form",
+        "eventAction": "focus",
+        "eventLabel": "form_id",
+        "sessionId": "uuid",
+        "formId": "string",
+        "formFieldCount": "integer",
+        "timeOnPage": "milliseconds"
+      },
+      "croImportancia": 6,
+      "trackingImportancia": 7,
+      "impactoConversao": "médio"
+    },
+    {
+      "id": 5,
+      "nome": "form_field_change",
+      "categoria": "form",
+      "descricao": "Usuário preencheu um campo da forma",
+      "trigger": "Evento 'change' em input/select dentro da form",
+      "variaveis": {
+        "eventCategory": "form",
+        "eventAction": "field_change",
+        "eventLabel": "field_name",
+        "sessionId": "uuid",
+        "formId": "string",
+        "fieldName": "string",
+        "fieldType": "text|email|tel|select|checkbox|textarea",
+        "fieldValue": "filled|empty"
+      },
+      "croImportancia": 5,
+      "trackingImportancia": 6,
+      "impactoConversao": "médio"
+    },
+    {
+      "id": 6,
+      "nome": "form_abandon",
+      "categoria": "form",
+      "descricao": "Usuário saiu da forma sem submeter",
+      "trigger": "Evento 'blur' na form ou navegação para outra página",
+      "variaveis": {
+        "eventCategory": "form",
+        "eventAction": "abandon",
+        "eventLabel": "form_id",
+        "sessionId": "uuid",
+        "formId": "string",
+        "formFieldCount": "integer",
+        "lastFieldFilled": "string"
+      },
+      "croImportancia": 8,
+      "trackingImportancia": 9,
+      "impactoConversao": "crítico"
+    },
+    {
+      "id": 7,
+      "nome": "form_submit",
+      "categoria": "form",
+      "descricao": "Usuário submitou a forma com lead data",
+      "trigger": "Evento 'submit' na form",
+      "variaveis": {
+        "eventCategory": "form",
+        "eventAction": "submit",
+        "eventLabel": "form_id",
+        "eventValue": 1,
+        "sessionId": "uuid",
+        "leadId": "uuid",
+        "timestamp": "ISO8601",
+        "formId": "string",
+        "formFields": ["array"],
+        "formFieldCount": "integer",
+        "formSubmissionTime": "milliseconds",
+        "leadFirstName": "string",
+        "leadEmail": "string",
+        "leadPhone": "string",
+        "company": "string",
+        "conversionType": "form",
+        "timeOnPage": "milliseconds",
+        "scrollDepth": "integer"
+      },
+      "croImportancia": 10,
+      "trackingImportancia": 10,
+      "impactoConversao": "crítico"
+    },
+    {
+      "id": 8,
+      "nome": "cta_click",
+      "categoria": "cta",
+      "descricao": "Clique em botão CTA (WhatsApp, Calendly, etc)",
+      "trigger": "Clique em elemento com classe .cta ou data-event=cta",
+      "variaveis": {
+        "eventCategory": "cta",
+        "eventAction": "click",
+        "eventLabel": "cta_text",
+        "eventValue": 1,
+        "sessionId": "uuid",
+        "timestamp": "ISO8601",
+        "ctaType": "whatsapp|schedule|call|email|button|link",
+        "ctaText": "string",
+        "ctaHref": "string",
+        "ctaPosition": "above_fold|mid|below_fold",
+        "timeToClick": "milliseconds",
+        "scrollDepth": "integer"
+      },
+      "croImportancia": 9,
+      "trackingImportancia": 8,
+      "impactoConversao": "crítico"
+    },
+    {
+      "id": 9,
+      "nome": "thank_you_page",
+      "categoria": "conversion",
+      "descricao": "Usuário viu página de obrigado pós-submissão",
+      "trigger": "Page view com URL incluindo /thank-you|/sucesso|/obrigado",
+      "variaveis": {
+        "eventCategory": "conversion",
+        "eventAction": "thank_you_view",
+        "eventValue": 1,
+        "sessionId": "uuid",
+        "leadId": "uuid",
+        "timestamp": "ISO8601",
+        "conversionType": "form",
+        "pageUrl": "string",
+        "timeFromSubmit": "milliseconds"
+      },
+      "croImportancia": 10,
+      "trackingImportancia": 10,
+      "impactoConversao": "crítico"
+    },
+    {
+      "id": 10,
+      "nome": "lead_created",
+      "categoria": "crm",
+      "descricao": "Lead foi criado com sucesso no CRM",
+      "trigger": "Webhook de confirmação de recebimento no CRM",
+      "variaveis": {
+        "eventCategory": "crm",
+        "eventAction": "lead_created",
+        "eventValue": 1,
+        "sessionId": "uuid",
+        "leadId": "uuid",
+        "timestamp": "ISO8601",
+        "crmType": "kommo|pipedrive|hubspot",
+        "crmLeadId": "string",
+        "crmStatus": "received"
+      },
+      "croImportancia": 9,
+      "trackingImportancia": 10,
+      "impactoConversao": "crítico"
+    },
+    {
+      "id": 11,
+      "nome": "lead_no_crm",
+      "categoria": "crm",
+      "descricao": "Lead não foi entregue ao CRM (erro de integração)",
+      "trigger": "Validação falha na etapa 5 (CRM Validation)",
+      "variaveis": {
+        "eventCategory": "crm",
+        "eventAction": "lead_no_crm",
+        "eventLabel": "error_reason",
+        "sessionId": "uuid",
+        "leadId": "uuid",
+        "timestamp": "ISO8601",
+        "crmType": "string",
+        "errorCode": "string",
+        "errorMessage": "string",
+        "shouldRetry": "boolean"
+      },
+      "croImportancia": 9,
+      "trackingImportancia": 9,
+      "impactoConversao": "crítico"
+    },
+    {
+      "id": 12,
+      "nome": "lead_duplicate",
+      "categoria": "validation",
+      "descricao": "Lead foi identificado como duplicado",
+      "trigger": "Validação de deduplicação encontrou email ou telefone existente",
+      "variaveis": {
+        "eventCategory": "validation",
+        "eventAction": "lead_duplicate",
+        "eventLabel": "duplicate_type",
+        "sessionId": "uuid",
+        "leadId": "uuid",
+        "timestamp": "ISO8601",
+        "duplicateBy": "email|phone|combination",
+        "existingLeadId": "string",
+        "daysSinceFirst": "integer"
+      },
+      "croImportancia": 7,
+      "trackingImportancia": 8,
+      "impactoConversao": "alto"
+    },
+    {
+      "id": 13,
+      "nome": "lead_fake",
+      "categoria": "validation",
+      "descricao": "Lead foi identificado como suspeito (fake lead)",
+      "trigger": "Detecção de padrões suspeitos (generic email, rapid submission, etc)",
+      "variaveis": {
+        "eventCategory": "validation",
+        "eventAction": "lead_fake",
+        "eventLabel": "fraud_score",
+        "sessionId": "uuid",
+        "leadId": "uuid",
+        "timestamp": "ISO8601",
+        "fraudScore": "0-100",
+        "fraudReasons": ["generic_email", "fast_submission", "no_scroll"],
+        "actionTaken": "blocked|flagged|allowed"
+      },
+      "croImportancia": 8,
+      "trackingImportancia": 8,
+      "impactoConversao": "alto"
+    },
+    {
+      "id": 14,
+      "nome": "lead_bot",
+      "categoria": "validation",
+      "descricao": "Lead foi identificado como bot",
+      "trigger": "Detecção de indicadores de bot (user agent, data center IP, etc)",
+      "variaveis": {
+        "eventCategory": "validation",
+        "eventAction": "lead_bot",
+        "eventLabel": "bot_score",
+        "sessionId": "uuid",
+        "leadId": "uuid",
+        "timestamp": "ISO8601",
+        "botScore": "0-100",
+        "botIndicators": ["bot_user_agent", "datacenter_ip", "superhuman_speed"],
+        "actionTaken": "blocked|flagged"
+      },
+      "croImportancia": 9,
+      "trackingImportancia": 8,
+      "impactoConversao": "crítico"
+    },
+    {
+      "id": 15,
+      "nome": "crm_sync_error",
+      "categoria": "crm",
+      "descricao": "Erro ao sincronizar lead com CRM",
+      "trigger": "API CRM retorna erro ou timeout",
+      "variaveis": {
+        "eventCategory": "crm",
+        "eventAction": "sync_error",
+        "eventLabel": "error_type",
+        "sessionId": "uuid",
+        "leadId": "uuid",
+        "timestamp": "ISO8601",
+        "crmType": "string",
+        "errorCode": "integer",
+        "errorMessage": "string",
+        "retryCount": "integer",
+        "willRetry": "boolean"
+      },
+      "croImportancia": 8,
+      "trackingImportancia": 9,
+      "impactoConversao": "crítico"
+    },
+    {
+      "id": 16,
+      "nome": "engagement_score",
+      "categoria": "analytics",
+      "descricao": "Score calculado baseado em interações (0-100)",
+      "trigger": "Calculado automaticamente ao submeter ou no session_end",
+      "variaveis": {
+        "eventCategory": "analytics",
+        "eventAction": "engagement_score",
+        "eventValue": "0-100",
+        "sessionId": "uuid",
+        "engagementScore": "integer",
+        "factors": {
+          "scrollDepth": "25|50|75|90",
+          "timeOnPage": "milliseconds",
+          "formInteraction": "boolean",
+          "ctaClicks": "integer",
+          "pageReopen": "boolean"
+        }
+      },
+      "croImportancia": 7,
+      "trackingImportancia": 7,
+      "impactoConversao": "médio"
+    },
+    {
+      "id": 17,
+      "nome": "heat_score",
+      "categoria": "analytics",
+      "descricao": "Score de 'calor' do lead baseado em urgência (0-100)",
+      "trigger": "Calculado ao submeter baseado em formSubmissionTime + scrollDepth",
+      "variaveis": {
+        "eventCategory": "analytics",
+        "eventAction": "heat_score",
+        "eventValue": "0-100",
+        "sessionId": "uuid",
+        "heatScore": "integer",
+        "factors": {
+          "submissionSpeed": "milliseconds",
+          "scrollBefore": "percent",
+          "leadQuality": "high|medium|low"
+        }
+      },
+      "croImportancia": 6,
+      "trackingImportancia": 6,
+      "impactoConversao": "médio"
+    },
+    {
+      "id": 18,
+      "nome": "time_to_conversion",
+      "categoria": "analytics",
+      "descricao": "Tempo entre session_start e form_submit (em segundos)",
+      "trigger": "Calculado ao submeter form",
+      "variaveis": {
+        "eventCategory": "analytics",
+        "eventAction": "time_to_conversion",
+        "eventValue": "seconds",
+        "sessionId": "uuid",
+        "timeToConversion": "integer",
+        "isRapid": "boolean"
+      },
+      "croImportancia": 8,
+      "trackingImportancia": 8,
+      "impactoConversao": "alto"
+    },
+    {
+      "id": 19,
+      "nome": "error_tracking",
+      "categoria": "technical",
+      "descricao": "Erro de JavaScript ou integração capturado",
+      "trigger": "window.onerror ou try/catch em código crítico",
+      "variaveis": {
+        "eventCategory": "technical",
+        "eventAction": "error",
+        "eventLabel": "error_type",
+        "sessionId": "uuid",
+        "errorType": "syntax|reference|type|network|validation",
+        "errorMessage": "string",
+        "errorStack": "string",
+        "affectedFunction": "string",
+        "severity": "low|medium|high|critical"
+      },
+      "croImportancia": 7,
+      "trackingImportancia": 8,
+      "impactoConversao": "alto"
+    },
+    {
+      "id": 20,
+      "nome": "session_end",
+      "categoria": "session",
+      "descricao": "Fim de sessão (usuário saiu da página)",
+      "trigger": "Evento beforeunload",
+      "variaveis": {
+        "eventCategory": "session",
+        "eventAction": "end",
+        "sessionId": "uuid",
+        "timestamp": "ISO8601",
+        "timeOnPage": "milliseconds",
+        "scrollDepth": "integer",
+        "pageUrl": "string",
+        "pageTitle": "string"
+      },
+      "croImportancia": 8,
+      "trackingImportancia": 9,
+      "impactoConversao": "alto"
+    },
+    {
+      "id": 21,
+      "nome": "utm_capture",
+      "categoria": "attribution",
+      "descricao": "Captura e validação de parâmetros UTM",
+      "trigger": "Automático ao carregar página se URL contiver ?utm_*",
+      "variaveis": {
+        "eventCategory": "attribution",
+        "eventAction": "utm_capture",
+        "utmSource": "string",
+        "utmMedium": "string",
+        "utmCampaign": "string",
+        "utmContent": "string",
+        "utmTerm": "string",
+        "gclid": "string",
+        "fbclid": "string"
+      },
+      "croImportancia": 9,
+      "trackingImportancia": 9,
+      "impactoConversao": "crítico"
+    },
+    {
+      "id": 22,
+      "nome": "rage_click",
+      "categoria": "ux",
+      "descricao": "Usuário clicou múltiplas vezes no mesmo elemento rapidamente (frustração)",
+      "trigger": "3+ cliques no mesmo elemento em < 2 segundos",
+      "variaveis": {
+        "eventCategory": "ux",
+        "eventAction": "rage_click",
+        "eventLabel": "element_selector",
+        "sessionId": "uuid",
+        "clickCount": "integer",
+        "element": "string",
+        "elementText": "string"
+      },
+      "croImportancia": 7,
+      "trackingImportancia": 6,
+      "impactoConversao": "médio"
+    },
+    {
+      "id": 23,
+      "nome": "dead_click",
+      "categoria": "ux",
+      "descricao": "Usuário clicou em elemento que não é clicável",
+      "trigger": "Clique em elemento sem onClick handler ou link",
+      "variaveis": {
+        "eventCategory": "ux",
+        "eventAction": "dead_click",
+        "eventLabel": "element_selector",
+        "sessionId": "uuid",
+        "element": "string",
+        "elementText": "string"
+      },
+      "croImportancia": 6,
+      "trackingImportancia": 5,
+      "impactoConversao": "baixo"
+    },
+    {
+      "id": 24,
+      "nome": "hover_tracking",
+      "categoria": "ux",
+      "descricao": "Usuário passou o mouse por elemento (indicador de interesse)",
+      "trigger": "Mouseenter em CTA ou seção importante",
+      "variaveis": {
+        "eventCategory": "ux",
+        "eventAction": "hover",
+        "eventLabel": "element_selector",
+        "sessionId": "uuid",
+        "element": "string",
+        "hoverDuration": "milliseconds"
+      },
+      "croImportancia": 5,
+      "trackingImportancia": 4,
+      "impactoConversao": "baixo"
+    },
+    {
+      "id": 25,
+      "nome": "page_reopen",
+      "categoria": "session",
+      "descricao": "Usuário voltou para mesma LP em sessão diferente",
+      "trigger": "Session novo com mesmo sessionId em localStorage",
+      "variaveis": {
+        "eventCategory": "session",
+        "eventAction": "reopen",
+        "eventLabel": "revisit_count",
+        "sessionId": "uuid",
+        "previousSessionId": "uuid",
+        "daysSinceLast": "integer",
+        "cumulativeTimeOnPage": "milliseconds"
+      },
+      "croImportancia": 7,
+      "trackingImportancia": 6,
+      "impactoConversao": "médio"
+    }
+  ],
+  "resumoGeral": {
+    "totalEventos": 25,
+    "eventosObrigatorios": [
+      "page_view",
+      "session_start",
+      "form_submit",
+      "thank_you_page",
+      "lead_created",
+      "utm_capture"
+    ],
+    "eventosAltaImportancia": [
+      "cta_click",
+      "form_abandon",
+      "scroll_depth",
+      "engagement_score",
+      "heat_score"
+    ],
+    "eventosValidacao": [
+      "lead_duplicate",
+      "lead_fake",
+      "lead_bot",
+      "crm_sync_error"
+    ],
+    "eventosUX": [
+      "rage_click",
+      "dead_click",
+      "hover_tracking"
+    ]
+  }
+}

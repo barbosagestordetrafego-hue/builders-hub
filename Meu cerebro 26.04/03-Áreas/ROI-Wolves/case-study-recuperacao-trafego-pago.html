@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study - Recuperação de Tráfego Pago | V4 Company</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --v4-red: #e50914;
+            --v4-red-dark: #b20710;
+            --v4-green: #52cc5a;
+            --v4-yellow: #ffc02a;
+            --dark: #1a1a1a;
+            --gray-light: #f5f5f5;
+            --white: #ffffff;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* ===== CAPA ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--v4-red) 0%, var(--v4-red-dark) 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 192, 42, 0.1);
+            border-radius: 50%;
+            top: -150px;
+            right: -150px;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(82, 204, 90, 0.08);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .hero .category {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        section h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 6vw, 3rem);
+            font-weight: 400;
+            margin-bottom: 3rem;
+            color: var(--v4-red);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .problem-section { background: white; }
+        .solution-section { background: #fafafa; }
+        .results-section { background: white; }
+        .metrics-section { background: #fafafa; }
+        .footer { background: var(--dark); color: white; padding: 3rem 0; text-align: center; border-top: 4px solid var(--v4-red); }
+
+        .card {
+            background: white;
+            border-radius: 2px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--v4-red);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(229, 9, 20, 0.15);
+        }
+
+        .card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, var(--v4-red) 0%, var(--v4-red-dark) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 2px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(229, 9, 20, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover { transform: translateY(-4px); }
+
+        .metric-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .metric-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(1.8rem, 6vw, 3rem);
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .metric-change {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            font-weight: 500;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .comparison-box {
+            padding: 2.5rem;
+            border-radius: 2px;
+            text-align: center;
+            border-top: 5px solid;
+        }
+
+        .comparison-box.before {
+            background: rgba(229, 9, 20, 0.08);
+            border-top-color: var(--v4-red);
+        }
+
+        .comparison-box.after {
+            background: rgba(82, 204, 90, 0.08);
+            border-top-color: var(--v4-green);
+        }
+
+        .comparison-box h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .comparison-item {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .comparison-item .label {
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+        }
+
+        .comparison-item .value {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--dark);
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 3rem 0;
+            background: white;
+            padding: 2rem;
+            border-radius: 2px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .chart-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--v4-yellow);
+            color: var(--dark);
+            padding: 1rem 2.5rem;
+            border-radius: 2px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Montserrat', sans-serif;
+            margin-top: 2rem;
+        }
+
+        .cta-button:hover {
+            background: #ffb300;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card { animation: slideUp 0.8s ease-out; animation-fill-mode: both; }
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+
+        @media (max-width: 768px) {
+            section { padding: 50px 0; }
+            .comparison { grid-template-columns: 1fr; }
+            .chart-container { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CAPA -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="category">Case Study</div>
+            <h1>Recuperação de<br>Tráfego Pago</h1>
+            <p class="subtitle">Como escalamos leads qualificados<br>através de estratégia multi-canal</p>
+        </div>
+    </section>
+
+    <!-- PROBLEMA -->
+    <section class="problem-section">
+        <div class="container">
+            <h2>O Problema</h2>
+            <div class="comparison">
+                <div class="comparison-box before">
+                    <h3>Situação Inicial</h3>
+                    <div class="comparison-item">
+                        <div class="label">Volume de Leads</div>
+                        <div class="value">↓ Queda Acentuada</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="label">Causa Raiz</div>
+                        <div class="value">Estratégia Fragmentada</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="label">Canais</div>
+                        <div class="value">Sem Priorização Clara</div>
+                    </div>
+                </div>
+                <div class="comparison-box after">
+                    <h3>O Desafio</h3>
+                    <div class="comparison-item">
+                        <div class="label">Objetivo</div>
+                        <div class="value">Recuperar Volume</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="label">+ Prioridade</div>
+                        <div class="value">Manter Qualidade</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="label">Timeline</div>
+                        <div class="value">30–60 Dias</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUÇÃO -->
+    <section class="solution-section">
+        <div class="container">
+            <h2>Nossa Estratégia</h2>
+            <div class="solution-grid">
+                <div class="card">
+                    <h3>1. Validação de ICP</h3>
+                    <p>Mapeamento do perfil ideal de cliente no canal de qualificação. Identificamos padrões de leads com melhor taxa de conversão.</p>
+                </div>
+                <div class="card">
+                    <h3>2. Cascata de Canais</h3>
+                    <p>Estruturamos a abordagem: um canal para qualificação, outro para volumetria de demanda. Mensagens e targeting sincronizados.</p>
+                </div>
+                <div class="card">
+                    <h3>3. Otimizações Técnicas</h3>
+                    <p>Correção de score de qualidade, site links, estrutura de grupos de anúncios. Melhorias simples com impacto direto no CPC.</p>
+                </div>
+                <div class="card">
+                    <h3>4. Formulários Inteligentes</h3>
+                    <p>Adição de perguntas qualificadoras diretas. Redução de ruído no funil. Apenas leads com fit real avançam.</p>
+                </div>
+                <div class="card">
+                    <h3>5. Creative Refresh</h3>
+                    <p>Novos roteiros e assets criativos. Testes de variações. Impacto direto no CTR e engajamento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section class="results-section">
+        <div class="container">
+            <h2>O Resultado</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h4>Volume Recuperado</h4>
+                    <div class="metric-value">3x+</div>
+                    <div class="metric-change">Crescimento em 30 dias</div>
+                </div>
+                <div class="metric-card">
+                    <h4>Qualidade de Lead</h4>
+                    <div class="metric-value">↑ 40%+</div>
+                    <div class="metric-change">Taxa de reunião agendada</div>
+                </div>
+                <div class="metric-card">
+                    <h4>ROI por Canal</h4>
+                    <div class="metric-value">Validado</div>
+                    <div class="metric-change">Pronto para escalar</div>
+                </div>
+            </div>
+
+            <h3 style="margin: 3rem 0 1rem 0; color: var(--v4-red); font-size: 1.5rem; font-weight: 700;">Comparativo: Antes vs. Depois</h3>
+            <div class="comparison">
+                <div class="comparison-box before">
+                    <h3>Antes</h3>
+                    <div class="comparison-item">
+                        <div class="label">Visibilidade</div>
+                        <div class="value">Dados Fragmentados</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="label">Qualidade</div>
+                        <div class="value">Desconhecida</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="label">Escalabilidade</div>
+                        <div class="value">Questionável</div>
+                    </div>
+                </div>
+                <div class="comparison-box after">
+                    <h3>Depois</h3>
+                    <div class="comparison-item">
+                        <div class="label">Visibilidade</div>
+                        <div class="value">Canais Identificados</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="label">Qualidade</div>
+                        <div class="value">Validada & Documentada</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="label">Escalabilidade</div>
+                        <div class="value">Pronta para Crescer</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MÉTRICAS ATUAIS -->
+    <section class="metrics-section">
+        <div class="container">
+            <h2>Métricas por Canal</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h4>Canal de Qualificação</h4>
+                    <div class="metric-value">12–15</div>
+                    <div class="metric-change">Leads/semana | Alta Taxa Reunião</div>
+                </div>
+                <div class="metric-card">
+                    <h4>Canal de Volumetria</h4>
+                    <div class="metric-value">8–12</div>
+                    <div class="metric-change">Leads/semana | Em Validação</div>
+                </div>
+                <div class="metric-card">
+                    <h4>Taxa de Qualificação</h4>
+                    <div class="metric-value">30%+</div>
+                    <div class="metric-change">MQL →SQL | Acima do Alvo</div>
+                </div>
+            </div>
+
+            <h3 style="margin: 3rem 0 1rem 0; color: var(--v4-red); font-size: 1.5rem; font-weight: 700;">Funil de Qualificação</h3>
+            <div class="comparison">
+                <div class="comparison-box" style="background: rgba(82, 204, 90, 0.08); border-top-color: var(--v4-green);">
+                    <h3 style="color: var(--dark);">Fluxo de Leads</h3>
+                    <div class="comparison-item">
+                        <div class="label">Formulário</div>
+                        <div class="value">~30–40 leads</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="label">MQL (Qualificado)</div>
+                        <div class="value">~9–12 leads</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="label">SQL (Vendável)</div>
+                        <div class="value">~7–10 reuniões</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="label">Taxa Conversão</div>
+                        <div class="value">87%+ MQL→SQL</div>
+                    </div>
+                </div>
+                <div class="comparison-box" style="background: rgba(82, 204, 90, 0.08); border-top-color: var(--v4-green);">
+                    <h3 style="color: var(--dark);">Indicadores de Saúde</h3>
+                    <div class="comparison-item">
+                        <div class="label">Qualidade Google</div>
+                        <div class="value">CTR 10%+</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="label">Qualidade Meta</div>
+                        <div class="value">CTR 2%+ | Em Crescimento</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="label">Resposta SDR</div>
+                        <div class="value">Alta Conformidade</div>
+                    </div>
+                    <div class="comparison-item">
+                        <div class="label">Status</div>
+                        <div class="value">Escalável</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRÓXIMOS ATAQUES -->
+    <section class="solution-section">
+        <div class="container">
+            <h2>Próximos Passos</h2>
+            <div class="solution-grid">
+                <div class="card">
+                    <h3>1. Elevar Taxa de Qualificação</h3>
+                    <p>Refinar perguntas do formulário. Aumentar % MQL para 35%+. Focar em leads com fit real.</p>
+                </div>
+                <div class="card">
+                    <h3>2. Escalar Canal Qualificado</h3>
+                    <p>Aumentar orçamento no canal de melhor ROAS. Volume pronto para 2–3x sem perder qualidade.</p>
+                </div>
+                <div class="card">
+                    <h3>3. Validar Canal de Volumetria</h3>
+                    <p>Continuar testes de formato. Confirmar viabilidade com 4–6 semanas de dados limpos.</p>
+                </div>
+                <div class="card">
+                    <h3>4. Lançar Bundle de Entrada</h3>
+                    <p>Campanha complementar com entry point menor. Atrai público novo. Qualidade mantida.</p>
+                </div>
+                <div class="card">
+                    <h3>5. Auditar & Otimizar Continuamente</h3>
+                    <p>Tracking limpo em todos os canais. Validação de conversão fim-a-fim. Dashboard centralizado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OKRs -->
+    <section class="metrics-section">
+        <div class="container">
+            <h2>OKRs — Próximos 60 Dias</h2>
+            <div class="solution-grid">
+                <div class="card">
+                    <h3>KR1: Escalar Canal Qualificado</h3>
+                    <p><strong>Target:</strong> 30–50 leads/mês</p>
+                    <p><strong>Atual:</strong> 20–30 leads/mês</p>
+                    <p><strong>Status:</strong> Em andamento ✅</p>
+                </div>
+                <div class="card">
+                    <h3>KR2: Validar Canal Volumetria</h3>
+                    <p><strong>Target:</strong> 1+ lead qualificado/semana</p>
+                    <p><strong>Atual:</strong> Primeiros leads chegando</p>
+                    <p><strong>Status:</strong> No caminho ✅</p>
+                </div>
+                <div class="card">
+                    <h3>KR3: Lançar Bundle</h3>
+                    <p><strong>Target:</strong> Campanha ativa + 1 cliente novo</p>
+                    <p><strong>Atual:</strong> Em preparação</p>
+                    <p><strong>Status:</strong> Em andamento 🟡</p>
+                </div>
+                <div class="card">
+                    <h3>KR4: Manter Qualidade</h3>
+                    <p><strong>Target:</strong> 30%+ reuniões agendadas</p>
+                    <p><strong>Atual:</strong> 40%+ no canal principal</p>
+                    <p><strong>Status:</strong> Acima do alvo ✅</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section style="background: white; text-align: center; padding: 6rem 0;">
+        <div class="container">
+            <h2>Pronto para Crescer?</h2>
+            <p style="font-size: 1.1rem; color: #666; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Este case study mostra a metodologia comprovada da V4 para recuperação e escala de tráfego pago. Se sua empresa está enfrentando desafios similares, conversamos.
+            </p>
+            <button class="cta-button">Vamos Conversar</button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p style="margin-bottom: 1rem; font-size: 1.1rem; font-weight: 700;">V4 Company</p>
+            <p style="opacity: 0.8;">Especialistas em Tráfego Pago, Growth e Escalabilidade</p>
+            <p style="opacity: 0.7; margin-top: 1.5rem; font-size: 0.9rem;">© 2026 V4 Company. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ações Imediatas — Superpão maio 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #0a0a0a;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            @page {
+                margin: 20mm;
+                size: A4;
+            }
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            margin-bottom: 40px;
+            border-bottom: 3px solid #CC2200;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #0a0a0a;
+        }
+
+        .header .meta {
+            font-size: 13px;
+            color: #666;
+            display: flex;
+            gap: 20px;
+        }
+
+        .section {
+            margin-bottom: 32px;
+            page-break-inside: avoid;
+        }
+
+        .section h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            color: #0a0a0a;
+        }
+
+        .critico {
+            background: #FFF5F5;
+            border-left: 4px solid #CC2200;
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .critico h3 {
+            color: #CC2200;
+        }
+
+        .bom {
+            background: #F5FFF5;
+            border-left: 4px solid #15803D;
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .risco {
+            background: #FFFBF5;
+            border-left: 4px solid #F59E0B;
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .card {
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #0a0a0a;
+        }
+
+        .card-content {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .info-block {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 12px;
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        .info-block strong {
+            color: #0a0a0a;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 13px;
+        }
+
+        thead {
+            background: #0a0a0a;
+            color: white;
+        }
+
+        th {
+            padding: 10px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .numero {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background: #CC2200;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-weight: 600;
+            font-size: 13px;
+            margin-right: 8px;
+        }
+
+        .checklist {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .checklist li {
+            padding-left: 28px;
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .checklist li:before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+            color: #CC2200;
+            font-weight: bold;
+        }
+
+        .cronograma {
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            padding: 16px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.8;
+            margin: 16px 0;
+            white-space: pre-wrap;
+        }
+
+        .resumo-frase {
+            background: #FFF5F5;
+            border-left: 4px solid #CC2200;
+            padding: 20px;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 6px;
+        }
+
+        .badge-red {
+            background: #FEE2E2;
+            color: #DC2626;
+        }
+
+        .badge-green {
+            background: #DCFCE7;
+            color: #16A34A;
+        }
+
+        .badge-yellow {
+            background: #FEF3C7;
+            color: #D97706;
+        }
+
+        .spacer {
+            height: 20px;
+        }
+
+        @media print {
+            .critico, .bom, .risco, .card, .cronograma, .resumo-frase {
+                page-break-inside: avoid;
+            }
+
+            h2, h3 {
+                page-break-after: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>Ações Imediatas</h1>
+            <div class="meta">
+                <span><strong>Cliente:</strong> Superpão</span>
+                <span><strong>Período:</strong> Maio 12-17, 2026</span>
+                <span><strong>Data:</strong> 12/05/2026</span>
+            </div>
+        </div>
+
+        <!-- CRÍTICO -->
+        <div class="section">
+            <h2><span class="badge badge-red">CRÍTICO</span>3 Coisas Que Precisam Acontecer Agora</h2>
+
+            <!-- Ação 1 -->
+            <div class="critico">
+                <h3><span class="numero">1</span>Google Ads Pixel — Auditar Conversão</h3>
+
+                <div class="card">
+                    <div class="card-title">Problema</div>
+                    <div class="card-content">Campanha PMAX mostra conversão rate de 1000%+, o que é fisicamente impossível. Tem mais "conversões" registradas que clicks.</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">O que significa</div>
+                    <ul>
+                        <li>Padrão indica que pixel tá contando coisa errada (page view? múltiplos disparos?)</li>
+                        <li>Dados estão fictícios → decisões erradas</li>
+                        <li>Precisa auditar URGENTE</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">O que fazer</div>
+                    <ol>
+                        <li>Abrir Google Ads → Campanha PMAX → Conversões</li>
+                        <li>Responder 3 perguntas:
+                            <ul>
+                                <li>Qual evento dispara conversão? (Purchase? Lead? Page view?)</li>
+                                <li>Está duplicado em algum lugar?</li>
+                                <li>Qual valor está atribuído a cada conversão?</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="info-block">
+                    <strong>Responsável:</strong>
+                    <span>V4 (Vitor/Nelson com acesso de Samuel)</span>
+                </div>
+                <div class="info-block">
+                    <strong>Prazo:</strong>
+                    <span>Quinta, mai 15</span>
+                </div>
+            </div>
+
+            <!-- Ação 2 -->
+            <div class="critico">
+                <h3><span class="numero">2</span>PMEX — Aprovar ou Rejeitar</h3>
+
+                <div class="card">
+                    <div class="card-title">Contexto</div>
+                    <div class="card-content">Google tá estagnado há 3 meses. PMEX (pesquisa + YouTube) foi sugerido como próximo teste. Essa é a última cartada antes de realocação de budget.</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Decisão necessária</div>
+                    <ul>
+                        <li><span class="badge badge-green">SIM</span> Sobe PMEX na próxima segunda (mai 13)?</li>
+                        <li><span class="badge badge-red">NÃO</span> Ou vamos direto pra realocação de budget Google → Meta?</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Se sobe PMEX</div>
+                    <ul>
+                        <li><strong>Período:</strong> 15 dias (mai 13 - mai 24)</li>
+                        <li><strong>Métrica de sucesso:</strong> CPM cai 15%+ OU impressões +20%+</li>
+                        <li><strong>Se funciona:</strong> Consolida PMEX como padrão</li>
+                        <li><strong>Se não funciona:</strong> Realoca 30% budget Google → Meta</li>
+                    </ul>
+                </div>
+
+                <div class="info-block">
+                    <strong>Responsável:</strong>
+                    <span>Samuel (aprovação) + Nelson (setup técnico)</span>
+                </div>
+                <div class="info-block">
+                    <strong>Prazo:</strong>
+                    <span>Segunda, mai 13</span>
+                </div>
+            </div>
+
+            <!-- Ação 3 -->
+            <div class="critico">
+                <h3><span class="numero">3</span>Nomenclatura de Campanhas — Confirmar Status</h3>
+
+                <div class="card">
+                    <div class="card-title">Contexto</div>
+                    <div class="card-content">Combinado em janeiro com Natã usar prefixo V4 em todas as campanhas. André entrou em fevereiro e pode ter caído na implementação.</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Pergunta pro Samuel</div>
+                    <div class="card-content">"Vocês estão recebendo campanhas com prefixo V4/Interno ou estão chegando sem padrão?"</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Se não estão usando padrão</div>
+                    <ul>
+                        <li>V4 reimplementa agora</li>
+                        <li>Toda campanha nova sobe com nomenclatura padrão</li>
+                    </ul>
+                </div>
+
+                <div class="info-block">
+                    <strong>Responsável:</strong>
+                    <span>Vitor (confirmação) + Nelson (implementação)</span>
+                </div>
+                <div class="info-block">
+                    <strong>Prazo:</strong>
+                    <span>Quarta, mai 14</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <!-- O QUE TÁ BOM -->
+        <div class="section">
+            <h2><span class="badge badge-green">OK</span>O Que Tá Bom (Manter e Expandir)</h2>
+
+            <div class="bom">
+                <h3>Meta — CPM 2-4, Frequência 12x</h3>
+                <div class="info-block">
+                    <strong>Status:</strong>
+                    <span>Entregando há 4 meses consistentemente</span>
+                </div>
+                <div class="card">
+                    <div class="card-title">Descoberta importante</div>
+                    <div class="card-content">Collection format (capa + grid de produtos) virou winner. Duda parou de usar capa acreditando que prejudicava, mas dados mostram <strong>209k-205k-185k de alcance</strong>.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Próximo passo</div>
+                    <div class="card-content">Voltar <strong>collection como padrão</strong> nos próximos criativos</div>
+                </div>
+            </div>
+
+            <div class="bom">
+                <h3>Checkins Semanais + Cronograma</h3>
+                <div class="info-block">
+                    <strong>Status:</strong>
+                    <span>Fluindo bem. Samuel + Duda engajados, V4 entregando análise semanal</span>
+                </div>
+                <div class="card">
+                    <div class="card-title">Ação</div>
+                    <div class="card-content">Continuar. Confirmar dia/hora no final de cada call (calendários apertados).</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <!-- RISCOS MODERADOS -->
+        <div class="section">
+            <h2><span class="badge badge-yellow">RISCO</span>Riscos Moderados (2-3 semanas)</h2>
+
+            <div class="risco">
+                <h3>Duda é Única em Social Media</h3>
+                <div class="card">
+                    <div class="card-title">Risco</div>
+                    <div class="card-content">Quando sai de férias/ausência, cronograma fica em risco (mencionado em fev 2026).</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Ação</div>
+                    <div class="card-content">Conversa com Samuel:</div>
+                    <ul>
+                        <li>"Quando Duda tira férias, quem cobre social media?"</li>
+                        <li><strong>Opção 1:</strong> V4 faz suporte</li>
+                        <li><strong>Opção 2:</strong> Você contrata/treina alguém aí</li>
+                    </ul>
+                </div>
+                <div class="info-block">
+                    <strong>Prazo:</strong>
+                    <span>Próximas 2 semanas</span>
+                </div>
+            </div>
+
+            <div class="risco">
+                <h3>Sem Métrica de Conversão/Vendas Definida</h3>
+                <div class="card">
+                    <div class="card-title">Risco</div>
+                    <div class="card-content">Se objetivo mudar de "brand awareness" pra "conversão/vendas", toda estratégia muda.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Ação</div>
+                    <div class="card-content">Alinhar Q2 explicitamente com Samuel:</div>
+                    <ul>
+                        <li>É <strong>brand awareness</strong> (frequência 12x, alcance) OU</li>
+                        <li>É <strong>conversão/vendas</strong> (ROAS, leads)?</li>
+                    </ul>
+                </div>
+                <div class="info-block">
+                    <strong>Prazo:</strong>
+                    <span>Próximo checkin</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <!-- NÚMEROS -->
+        <div class="section">
+            <h2>Números Resumidos</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Plataforma</th>
+                        <th>Métrica</th>
+                        <th>Valor</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="3"><strong>Meta</strong> (jan-mai 2026)</td>
+                        <td>CPM</td>
+                        <td>R$ 2-4</td>
+                        <td><span class="badge badge-green">OK</span></td>
+                    </tr>
+                    <tr>
+                        <td>Frequência</td>
+                        <td>12x</td>
+                        <td><span class="badge badge-green">OK</span></td>
+                    </tr>
+                    <tr>
+                        <td>Top criativo</td>
+                        <td>Collection (209k alcance)</td>
+                        <td><span class="badge badge-green">OK</span></td>
+                    </tr>
+                    <tr>
+                        <td rowspan="3"><strong>Google</strong> (jan 2024 - mai 2026)</td>
+                        <td>CPM</td>
+                        <td>R$ 17-19</td>
+                        <td><span class="badge badge-red">CARO</span></td>
+                    </tr>
+                    <tr>
+                        <td>Trend impressões</td>
+                        <td>-87% (12 meses)</td>
+                        <td><span class="badge badge-red">CAINDO</span></td>
+                    </tr>
+                    <tr>
+                        <td>PMAX conversão rate</td>
+                        <td>1000%+</td>
+                        <td><span class="badge badge-red">QUEBRADO</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="spacer"></div>
+
+        <!-- CRONOGRAMA -->
+        <div class="section">
+            <h2>Cronograma Esta Semana</h2>
+            <div class="cronograma">SEG 13:   PMEX sobe (se aprovado Samuel)
+QUA 14:   Confirmar nomenclatura (Vitor)
+QUI 15:   Auditoria pixel concluída (Nelson + Samuel)
+
+Checkin semanal normal: [dia habitual]
+Decisionpoint PMEX: Mai 24 (funciona ou realoca?)</div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <!-- RESPONSABILIDADES -->
+        <div class="section">
+            <h2>O Que Cada Pessoa Precisa Fazer</h2>
+
+            <div class="card">
+                <div class="card-title">Samuel (Decisor)</div>
+                <ul class="checklist">
+                    <li>Decidir PMEX: sobe ou realoca? (até segunda)</li>
+                    <li>Confirmar padrão nomenclatura com V4 (até quarta)</li>
+                    <li>Dar acesso Google Ads pra auditoria pixel (até quinta)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Duda (Operacional)</div>
+                <ul class="checklist">
+                    <li>Voltar collection como padrão nos próximos criativos</li>
+                    <li>Confirmar com Samuel sobre backup em social (próximas semanas)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-title">V4 (Vitor + Nelson)</div>
+                <ul class="checklist">
+                    <li>Auditar pixel Google PMAX (até quinta)</li>
+                    <li>Confirmar status nomenclatura com Samuel (até quarta)</li>
+                    <li>Setup PMEX se aprovado (segunda)</li>
+                    <li>Monitorar PMEX 15 dias: CPM, impressões, clicks</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <!-- RESUMO -->
+        <div class="section">
+            <div class="resumo-frase">
+                <strong>Resumo em 1 Frase</strong><br><br>
+                Meta tá ótima (manter), Google tá quebrado (PMEX teste em 15 dias, senão realoca). Precisa auditar pixel e confirmar nomenclatura essa semana.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mostrar hint de impressão após 2 segundos (só em tela)
+        if (window.matchMedia("screen").matches) {
+            setTimeout(() => {
+                const hint = document.createElement('div');
+                hint.style.cssText = `
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    background: #0a0a0a;
+                    color: white;
+                    padding: 16px 20px;
+                    border-radius: 6px;
+                    font-size: 13px;
+                    z-index: 9999;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                    font-family: 'Inter', sans-serif;
+                `;
+                hint.textContent = '💡 ⌘P → Salvar como PDF';
+                document.body.appendChild(hint);
+                setTimeout(() => hint.remove(), 5000);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

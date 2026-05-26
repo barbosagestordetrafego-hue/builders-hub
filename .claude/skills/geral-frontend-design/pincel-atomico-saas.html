@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pincel Atômico — Projeção SaaS</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #10b981;
+            --secondary: #f59e0b;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--light) 0%, #f1f5f9 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .key-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+            text-align: center;
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .scenarios-selector {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .scenarios-selector h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .scenario-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .scenario-btn {
+            padding: 1rem;
+            border: 2px solid var(--border);
+            background: white;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text);
+        }
+
+        .scenario-btn:hover {
+            border-color: var(--primary);
+            background: #f0fdf4;
+        }
+
+        .scenario-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .chart-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .health-indicator {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            border-radius: 12px;
+            margin-top: 1.5rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .health-icon {
+            font-size: 2rem;
+        }
+
+        .health-text h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .health-text p {
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+            animation: fadeInUp 0.8s ease-out 0.5s both;
+            overflow-x: auto;
+        }
+
+        .table-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+
+        thead {
+            background: linear-gradient(135deg, var(--dark) 0%, #1e293b 100%);
+            color: white;
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .positive {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .negative {
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            color: var(--dark);
+        }
+
+        .insight-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+            border-left: 4px solid #3b82f6;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .insight-box h3 {
+            color: #1e40af;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .insight-box p {
+            color: var(--text);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.75rem; }
+            .charts-grid { grid-template-columns: 1fr; }
+            table { font-size: 0.75rem; }
+            th, td { padding: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero -->
+        <div class="hero">
+            <h1>Pincel Atômico — SaaS</h1>
+            <p>Projeção 24 meses | Churn 3% | LTV: R$ 100/aluno</p>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="key-metrics">
+            <div class="metric-card">
+                <div class="metric-label">LTV (Lifetime Value)</div>
+                <div class="metric-value">R$ 100</div>
+                <div style="font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem;">R$ 3/mês ÷ 3% churn</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">CAC por Aluno</div>
+                <div class="metric-value" id="cac-value">—</div>
+                <div style="font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem;">R$ 65 ÷ conversão</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Payback Period</div>
+                <div class="metric-value" id="payback-value">—</div>
+                <div style="font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem;">meses</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">LTV/CAC Ratio</div>
+                <div class="metric-value" id="ratio-value">—</div>
+                <div style="font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem;">mínimo 3:1</div>
+            </div>
+        </div>
+
+        <!-- Scenarios -->
+        <div class="scenarios-selector">
+            <h2>📊 Qual é a taxa de conversão Lead → Aluno?</h2>
+            <p style="color: var(--muted); margin-bottom: 1.5rem;">Você recebe ~153 leads/mês. Qual % vira aluno pagando R$ 3/mês?</p>
+            <div class="scenario-buttons">
+                <button class="scenario-btn" onclick="selectScenario(0.10)">10% (15 alunos)</button>
+                <button class="scenario-btn active" onclick="selectScenario(0.20)">20% (31 alunos)</button>
+                <button class="scenario-btn" onclick="selectScenario(0.30)">30% (46 alunos)</button>
+                <button class="scenario-btn" onclick="selectScenario(0.50)">50% (77 alunos)</button>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+            <div class="chart-container">
+                <div class="chart-title">📈 MRR (Monthly Recurring Revenue)</div>
+                <canvas id="mrrChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">💰 Resultado Acumulado</div>
+                <canvas id="cumulativeChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Health -->
+        <div id="health-container"></div>
+
+        <!-- Insight -->
+        <div class="insight-box">
+            <h3>🎯 O Gargalo</h3>
+            <p id="insight-text"></p>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+            <div class="table-title">📋 Projeção Mensal (24 meses)</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mês</th>
+                        <th>Alunos Adquiridos</th>
+                        <th>Alunos Ativos</th>
+                        <th>MRR</th>
+                        <th>Custos Fixos</th>
+                        <th>Resultado</th>
+                        <th>Acumulado</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let currentScenario = 0.20;
+
+        const MONTHLY_COST = 14000;
+        const MONTHLY_REVENUE_PER_ALUNO = 3;
+        const CHURN_RATE = 0.03; // 3%
+        const LEADS_PER_MES = 153;
+        const CAC = 65;
+        const LTV = MONTHLY_REVENUE_PER_ALUNO / CHURN_RATE;
+
+        let mrrChart, cumulativeChart;
+
+        function selectScenario(conversion) {
+            currentScenario = conversion;
+            const buttons = document.querySelectorAll('.scenario-btn');
+            buttons.forEach((btn, idx) => {
+                btn.classList.toggle('active',
+                    (conversion === 0.10 && idx === 0) ||
+                    (conversion === 0.20 && idx === 1) ||
+                    (conversion === 0.30 && idx === 2) ||
+                    (conversion === 0.50 && idx === 3)
+                );
+            });
+            updateCharts();
+        }
+
+        function updateCharts() {
+            const studentsAcquiredPerMonth = Math.round(LEADS_PER_MES * currentScenario);
+            const cacPerStudent = CAC / currentScenario;
+            const paybackMonths = Math.round(cacPerStudent / (MONTHLY_REVENUE_PER_ALUNO * (1 - CHURN_RATE)));
+            const ltv_cac_ratio = (LTV / cacPerStudent).toFixed(2);
+
+            // Update metrics
+            document.getElementById('cac-value').textContent = `R$ ${Math.round(cacPerStudent)}`;
+            document.getElementById('payback-value').textContent = paybackMonths;
+            document.getElementById('ratio-value').textContent = ltv_cac_ratio;
+
+            // Generate projection
+            const projection = [];
+            let totalStudents = 0;
+            let cumulativeResult = 0;
+
+            for (let month = 1; month <= 24; month++) {
+                // Acquisition
+                const newStudents = studentsAcquiredPerMonth;
+                totalStudents = totalStudents * (1 - CHURN_RATE) + newStudents;
+
+                // Revenue
+                const mrr = Math.round(totalStudents * MONTHLY_REVENUE_PER_ALUNO);
+                const result = mrr - MONTHLY_COST;
+                cumulativeResult += result;
+
+                projection.push({
+                    month,
+                    acquired: newStudents,
+                    active: Math.round(totalStudents),
+                    mrr,
+                    costs: MONTHLY_COST,
+                    result,
+                    cumulative: cumulativeResult
+                });
+            }
+
+            // Update table
+            const tableBody = document.getElementById('table-body');
+            tableBody.innerHTML = projection.map(p => `
+                <tr>
+                    <td><strong>M${p.month}</strong></td>
+                    <td>${p.acquired}</td>
+                    <td>${p.active}</td>
+                    <td class="${p.mrr > 0 ? 'positive' : 'negative'}">R$ ${p.mrr.toLocaleString('pt-BR')}</td>
+                    <td>R$ ${p.costs.toLocaleString('pt-BR')}</td>
+                    <td class="${p.result >= 0 ? 'positive' : 'negative'}">R$ ${p.result.toLocaleString('pt-BR')}</td>
+                    <td class="${p.cumulative >= 0 ? 'positive' : 'negative'}">R$ ${p.cumulative.toLocaleString('pt-BR')}</td>
+                </tr>
+            `).join('');
+
+            // MRR Chart
+            const mrrCtx = document.getElementById('mrrChart').getContext('2d');
+            if (mrrChart) mrrChart.destroy();
+            mrrChart = new Chart(mrrCtx, {
+                type: 'line',
+                data: {
+                    labels: projection.map(p => `M${p.month}`),
+                    datasets: [{
+                        label: 'MRR',
+                        data: projection.map(p => p.mrr),
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#10b981'
+                    }, {
+                        label: 'Custos Fixos',
+                        data: projection.map(() => MONTHLY_COST),
+                        borderColor: '#ef4444',
+                        borderDash: [5, 5],
+                        borderWidth: 2,
+                        pointRadius: 0,
+                        fill: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: true, position: 'bottom' } },
+                    scales: { y: { ticks: { callback: v => `R$ ${(v/1000).toFixed(0)}k` } } }
+                }
+            });
+
+            // Cumulative Chart
+            const cumulativeCtx = document.getElementById('cumulativeChart').getContext('2d');
+            if (cumulativeChart) cumulativeChart.destroy();
+            cumulativeChart = new Chart(cumulativeCtx, {
+                type: 'bar',
+                data: {
+                    labels: projection.map(p => `M${p.month}`),
+                    datasets: [{
+                        label: 'Resultado Acumulado',
+                        data: projection.map(p => p.cumulative),
+                        backgroundColor: projection.map(p => p.cumulative >= 0 ? '#10b981' : '#ef4444'),
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { ticks: { callback: v => `R$ ${(v/1000).toFixed(0)}k` } } }
+                }
+            });
+
+            // Health Indicator
+            const healthContainer = document.getElementById('health-container');
+            let healthHtml = '';
+
+            if (ltv_cac_ratio >= 3) {
+                healthHtml = `
+                    <div class="health-indicator" style="border-left-color: var(--primary); background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);">
+                        <div class="health-icon">✅</div>
+                        <div class="health-text">
+                            <h3>Modelo Saudável</h3>
+                            <p>LTV/CAC = ${ltv_cac_ratio}:1 (mínimo 3:1). Você pode gastar em aquisição com retorno positivo.</p>
+                        </div>
+                    </div>
+                `;
+            } else if (ltv_cac_ratio >= 2) {
+                healthHtml = `
+                    <div class="health-indicator" style="border-left-color: var(--secondary); background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);">
+                        <div class="health-icon">⚠️</div>
+                        <div class="health-text">
+                            <h3>Modelo Marginal</h3>
+                            <p>LTV/CAC = ${ltv_cac_ratio}:1. Aumentar conversão ou ticket mensal é crítico.</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                healthHtml = `
+                    <div class="health-indicator" style="border-left-color: var(--danger); background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);">
+                        <div class="health-icon">❌</div>
+                        <div class="health-text">
+                            <h3>Modelo Insustentável</h3>
+                            <p>LTV/CAC = ${ltv_cac_ratio}:1. Você está gastando mais pra adquirir do que o cliente gera.</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            healthContainer.innerHTML = healthHtml;
+
+            // Insight
+            const insightText = document.getElementById('insight-text');
+            const breakEvenMonth = projection.find(p => p.cumulative >= 0)?.month || null;
+
+            if (breakEvenMonth) {
+                insightText.innerHTML = `
+                    Com <strong>${currentScenario * 100}% de conversão</strong> (${studentsAcquiredPerMonth} alunos/mês),
+                    você chega ao <strong>break-even em mês ${breakEvenMonth}</strong>.
+                    CAC é R$ ${Math.round(cacPerStudent)}, LTV é R$ ${Math.round(LTV)}.
+                    <br><br>
+                    <strong>Ação urgente:</strong> Validar qual é a taxa REAL de Lead → Aluno na sua base.
+                `;
+            } else {
+                insightText.innerHTML = `
+                    Com <strong>${currentScenario * 100}% de conversão</strong>, você <strong>não chega ao break-even em 24 meses</strong>.
+                    <br><br>
+                    <strong>Ação urgente:</strong> Aumentar conversão, reduzir CAC, ou aumentar ticket mensal.
+                    Considere validar com escolas piloto qual é a taxa real de Lead → Aluno.
+                `;
+            }
+        }
+
+        // Initialize
+        updateCharts();
+    </script>
+</body>
+</html>

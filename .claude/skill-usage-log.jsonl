@@ -1,0 +1,15 @@
+{"timestamp": "2026-05-04T23:23:58.506461", "skill": "account-handoff", "args": ""}
+{"timestamp": "2026-05-04T23:51:25.360492", "skill": "geral-frontend-design", "args": "Cria um checkin dashboard HTML single-file (sem build, sem framework externo pesado — pode usar Tailwind CDN) para o gestor de tráfego Vitor apresentar ao cliente Pincel Atômico.\n\nCONTEXTO DO CLIENTE:\n- Pincel Atômico = SaaS B2B de gestão escolar (EdTech, ES)\n- Problema central: leads chegando são a"}
+{"timestamp": "2026-05-05T17:19:26.112137", "skill": "novo-cliente", "args": ""}
+{"timestamp": "2026-05-06T12:20:14.128281", "skill": "geral-melhora-skills", "args": ""}
+{"timestamp": "2026-05-06T21:49:06.909255", "skill": "designer-criar-lp", "args": ""}
+{"timestamp": "2026-05-07T15:24:31.682738", "skill": "designer-criar-lp", "args": ""}
+{"timestamp": "2026-05-07T23:26:08.083076", "skill": "novo-cliente", "args": ""}
+{"timestamp": "2026-05-11T08:48:53.336588", "skill": "criador-de-skills", "args": "Criar skill gt-analise-monetizacao-clientes com o seguinte contexto levantado na sabatina:\n\n**Objetivo da skill:** Analisar cada cliente do GT e identificar oportunidades de monetização (upsell, upgrade de contrato, renovação com expansão).\n\n**Fluxo:**\n1. Lê uma pasta de produtos V4 disponíveis (cat"}
+{"timestamp": "2026-05-11T11:36:54.175408", "skill": "geral-frontend-design", "args": "Criar uma apresentação visual interativa em HTML5 com design executivo sobre o status de implementação da Multidados TI. \n\nSeções:\n1. Capa - \"Status de Implementação Multidados TI | Jan-Mai 2026\"\n2. O Problema - Gráfico mostrando queda 200→40 leads\n3. Implementações - Cards com 5 implementações (sta"}
+{"timestamp": "2026-05-12T20:20:11.253462", "skill": "geral-frontend-design", "args": "Cria um portfólio profissional em HTML para Vitor Barbosa - Gestor de Tráfego Pago. Estrutura: (1) Capa com nome, função, métricas principais (R$ 3,5M, 170x ROAS, 69 vendas, 2 cases); (2) Case 1 - Honda/Motos/Interior PR (nov/25-abr/26) com desafio, soluções e tabela mensal de evolução; (3) Case 2 -"}
+{"timestamp": "2026-05-13T18:21:16.482876", "skill": "designer-criar-lp", "args": ""}
+{"timestamp": "2026-05-14T10:05:43.376928", "skill": "contexto", "args": ""}
+{"timestamp": "2026-05-19T14:56:49.920710", "skill": "gt-pedro-sobral", "args": ""}
+{"timestamp": "2026-05-25T23:38:27.228893", "skill": "geral-frontend-design", "args": "Cria uma dashboard de projeção financeira da Pincel Atômico que mostre:\n\n1. **Projeção Base (atual)**: Leads → MQL → SQL → Vendas com atual ROAS 1,20 e resultado -R$ 9.200/mês\n2. **Receita de Alunos (novo fluxo)**: Escolas com 500 alunos mín × R$ 3/aluno = receita recorrente\n3. **Cenários**:\n   - Ce"}
+{"timestamp": "2026-05-25T23:39:45.708682", "skill": "verify", "args": "Abre /Users/vitorbarbosa/Documents/builders-hub-main/.claude/skills/geral-frontend-design/pincel-atomico-projecao.html no navegador pra validar:\n1. Layout responsivo (desktop e mobile)\n2. Animações de entrada funcionando\n3. Gráfico de comparativo renderizando\n4. Cards interativos (hover)\n5. Tabela d"}

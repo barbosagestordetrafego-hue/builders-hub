@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estratégia de Palavras-Chave — ConectEnvios (Comparador de Fretes)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #0a0a0a;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .header {
+            margin-bottom: 40px;
+            border-bottom: 3px solid #FF6B35;
+            padding-bottom: 20px;
+        }
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .meta {
+            font-size: 13px;
+            color: #666;
+            display: flex;
+            gap: 20px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #0a0a0a;
+            border-bottom: 2px solid #FF6B35;
+            padding-bottom: 10px;
+        }
+        .section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 24px;
+            margin-bottom: 12px;
+            color: #FF6B35;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 13px;
+        }
+        thead {
+            background: #0a0a0a;
+            color: white;
+        }
+        th {
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        .keyword-type {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .broad { background: #E8F5E9; color: #2E7D32; }
+        .phrase { background: #E3F2FD; color: #1565C0; }
+        .exact { background: #FCE4EC; color: #C2185B; }
+        .note {
+            background: #FFF8E1;
+            border-left: 4px solid #F57F17;
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        .card {
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #0a0a0a;
+            font-size: 14px;
+        }
+        .card-content {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #555;
+        }
+        .limit-info {
+            font-size: 12px;
+            color: #999;
+            margin-top: 4px;
+        }
+        .titulo-exemplo {
+            background: #F5F5F5;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 3px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #0a0a0a;
+        }
+        .descricao-exemplo {
+            background: #F5F5F5;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 3px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #0a0a0a;
+            line-height: 1.5;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 6px;
+        }
+        .badge-intent { background: #E0F2F1; color: #00796B; }
+        .badge-volume { background: #FFF3E0; color: #E65100; }
+        .badge-cpa { background: #F3E5F5; color: #6A1B9A; }
+        ul { margin-left: 20px; margin-bottom: 12px; }
+        li { margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>Estratégia de Palavras-Chave</h1>
+            <h2 style="font-size: 18px; border: none; margin: 0; padding: 0; margin-top: 8px;">ConectEnvios — Comparador de Fretes</h2>
+            <div class="meta">
+                <span><strong>Objetivo:</strong> Volume de pesquisa com qualidade</span>
+                <span><strong>Foco:</strong> Comparador de fretes</span>
+                <span><strong>Data:</strong> Mai 2026</span>
+            </div>
+        </div>
+
+        <!-- INTENTS -->
+        <div class="section">
+            <h2>Intents Principais (O que o usuário busca)</h2>
+            <p style="margin-bottom: 20px;">As palavras-chave estão organizadas por 5 intents principais. Cada uma tem diferentes níveis de capacidade de conversão e volume.</p>
+            
+            <div class="card">
+                <div class="card-title">1. Comparação & Cotação Direta <span class="badge badge-intent">HIGH INTENT</span> <span class="badge badge-volume">VOLUME ALTO</span></div>
+                <div class="card-content">Usuário quer comparar preços de frete ou fazer cotação imediata. Maior probabilidade de conversão.</div>
+            </div>
+            <div class="card">
+                <div class="card-title">2. Frete Barato & Promoção <span class="badge badge-intent">HIGH INTENT</span> <span class="badge badge-volume">VOLUME MÉDIO</span></div>
+                <div class="card-content">Busca por preço competitivo, promoções e descontos. Usuário price-sensitive.</div>
+            </div>
+            <div class="card">
+                <div class="card-title">3. Serviços Específicos <span class="badge badge-intent">MEDIUM INTENT</span> <span class="badge badge-volume">VOLUME MÉDIO</span></div>
+                <div class="card-content">Usuário procura tipo específico: rastreamento, PAC, Sedex, fretes para lojas, etc.</div>
+            </div>
+            <div class="card">
+                <div class="card-title">4. Problemas & Assistência <span class="badge badge-intent">LOW INTENT</span> <span class="badge badge-volume">VOLUME BAIXO</span></div>
+                <div class="card-content">Usuário tem dúvida ou problema: como rastrear, quanto custa, calcular frete. Pode converter com bom conteúdo.</div>
+            </div>
+            <div class="card">
+                <div class="card-title">5. Marca & Competidores <span class="badge badge-intent">MEDIUM-HIGH INTENT</span> <span class="badge badge-volume">VOLUME VARIÁVEL</span></div>
+                <div class="card-content">Menção de marca ou comparação com competidores. Oportunidade de captura.</div>
+            </div>
+        </div>
+
+        <!-- PALAVRAS-CHAVE POR INTENT -->
+        <div class="section">
+            <h2>Palavras-Chave Por Intent</h2>
+
+            <!-- INTENT 1 -->
+            <h3>1. COMPARAÇÃO & COTAÇÃO DIRETA</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Palavra-Chave</th>
+                        <th>Tipo</th>
+                        <th>Volume*</th>
+                        <th>Intenção</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>comparador de fretes</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Alto</td>
+                        <td>Busca direta comparador</td>
+                    </tr>
+                    <tr>
+                        <td>"comparador de frete"</td>
+                        <td><span class="keyword-type exact">Exata</span></td>
+                        <td>Alto</td>
+                        <td>Busca exata (melhor)</td>
+                    </tr>
+                    <tr>
+                        <td>cotação de frete</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Alto</td>
+                        <td>Simular/cotar frete</td>
+                    </tr>
+                    <tr>
+                        <td>simular frete online</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Médio</td>
+                        <td>Quer calcular agora</td>
+                    </tr>
+                    <tr>
+                        <td>calcular frete</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Alto</td>
+                        <td>Ação imediata (MUITO BOM)</td>
+                    </tr>
+                    <tr>
+                        <td>comparar fretes</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Médio</td>
+                        <td>Usuário comparando</td>
+                    </tr>
+                    <tr>
+                        <td>frete mais barato</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Médio</td>
+                        <td>Price-conscious (converter)</td>
+                    </tr>
+                    <tr>
+                        <td>site para calcular frete</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Baixo</td>
+                        <td>Busca por ferramenta</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- INTENT 2 -->
+            <h3 style="margin-top: 40px;">2. FRETE BARATO & PROMOÇÃO</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Palavra-Chave</th>
+                        <th>Tipo</th>
+                        <th>Volume*</th>
+                        <th>Intenção</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>frete barato</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Alto</td>
+                        <td>Preço baixo é prioridade</td>
+                    </tr>
+                    <tr>
+                        <td>frete promocional</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Médio</td>
+                        <td>Busca promoção/desconto</td>
+                    </tr>
+                    <tr>
+                        <td>frete com desconto</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Médio</td>
+                        <td>Cupom/promoção</td>
+                    </tr>
+                    <tr>
+                        <td>frete grátis</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Alto</td>
+                        <td>Free shipping (muito buscado)</td>
+                    </tr>
+                    <tr>
+                        <td>melhor preço frete</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Médio</td>
+                        <td>Comparação de preço</td>
+                    </tr>
+                    <tr>
+                        <td>fretes com ofertas</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Baixo</td>
+                        <td>Promoções especiais</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- INTENT 3 -->
+            <h3 style="margin-top: 40px;">3. SERVIÇOS ESPECÍFICOS</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Palavra-Chave</th>
+                        <th>Tipo</th>
+                        <th>Volume*</th>
+                        <th>Intenção</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>frete PAC</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Médio</td>
+                        <td>Serviço específico Correios</td>
+                    </tr>
+                    <tr>
+                        <td>frete Sedex</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Médio</td>
+                        <td>Sedex Correios</td>
+                    </tr>
+                    <tr>
+                        <td>rastreamento de encomenda</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Alto</td>
+                        <td>Track & trace (HIGH INTENT)</td>
+                    </tr>
+                    <tr>
+                        <td>transportadora de fretes</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Médio</td>
+                        <td>Busca empresa</td>
+                    </tr>
+                    <tr>
+                        <td>frete para lojas</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Baixo</td>
+                        <td>B2B (varejo)</td>
+                    </tr>
+                    <tr>
+                        <td>fretes interestadual</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Baixo</td>
+                        <td>Frete longa distância</td>
+                    </tr>
+                    <tr>
+                        <td>frete para mudança</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Médio</td>
+                        <td>Mudança (verticalizável)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- INTENT 4 -->
+            <h3 style="margin-top: 40px;">4. PROBLEMAS & ASSISTÊNCIA</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Palavra-Chave</th>
+                        <th>Tipo</th>
+                        <th>Volume*</th>
+                        <th>Intenção</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>quanto custa frete</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Alto</td>
+                        <td>Pesquisa de preço (EDUCACIONAL)</td>
+                    </tr>
+                    <tr>
+                        <td>como calcular frete</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Médio</td>
+                        <td>Dúvida/educação</td>
+                    </tr>
+                    <tr>
+                        <td>como rastrear encomenda</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Alto</td>
+                        <td>Suporte (convertem com FAQ)</td>
+                    </tr>
+                    <tr>
+                        <td>onde rastrear frete</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Médio</td>
+                        <td>Busca ferramenta</td>
+                    </tr>
+                    <tr>
+                        <td>frete atrasado</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Baixo</td>
+                        <td>Problema (LOW INTENT)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- INTENT 5 -->
+            <h3 style="margin-top: 40px;">5. MARCA & COMPETIDORES</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Palavra-Chave</th>
+                        <th>Tipo</th>
+                        <th>Volume*</th>
+                        <th>Intenção</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ConectEnvios</td>
+                        <td><span class="keyword-type exact">Exata</span></td>
+                        <td>Médio</td>
+                        <td>Brand (MUITO IMPORTANTE)</td>
+                    </tr>
+                    <tr>
+                        <td>ConectEnvios fretes</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Baixo</td>
+                        <td>Brand + serviço</td>
+                    </tr>
+                    <tr>
+                        <td>FreteBarato</td>
+                        <td><span class="keyword-type exact">Exata</span></td>
+                        <td>Médio</td>
+                        <td>Brand alternativo</td>
+                    </tr>
+                    <tr>
+                        <td>melhor comparador de fretes</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Baixo</td>
+                        <td>Diferenciação</td>
+                    </tr>
+                    <tr>
+                        <td>alternativa a Loggi</td>
+                        <td><span class="keyword-type phrase">Frase</span></td>
+                        <td>Baixo</td>
+                        <td>Captura de competidor</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="note">
+                <strong>* Volume baseado em:</strong> Tendências de pesquisa Google Brasil, busca por termos correlatos em ferramentas de SEO (Ahrefs, SEMrush). Dados indicativos — ajuste conforme sua conta Google Ads.
+            </div>
+        </div>
+
+        <!-- ESTRUTURA DE ANÚNCIOS -->
+        <div class="section">
+            <h2>Estrutura de Anúncios (Títulos & Descrições)</h2>
+            <p style="margin-bottom: 20px;">Regras do Google Ads para estrutura responsiva:</p>
+            <ul style="margin-bottom: 20px;">
+                <li><strong>Títulos (max 30 caracteres c/ espaço):</strong> Até 3 (recomendado: 3)</li>
+                <li><strong>Descrições (max 90 caracteres c/ espaço):</strong> Até 2 (recomendado: 2)</li>
+                <li><strong>Destaque URL:</strong> conect-envios.com.br/comparador-fretes</li>
+                <li><strong>URL final:</strong> https://www.conectenvios.com.br/ ou https://fretebarato.conectenvios.com.br/</li>
+            </ul>
+
+            <h3>Exemplo 1: Grupo "Comparador Direto" (HIGH INTENT)</h3>
+            <div class="card">
+                <div class="card-title">Palavras-chave vinculadas</div>
+                <div class="card-content">comparador de fretes, "comparador de frete", simular frete online, calcular frete</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Títulos</div>
+                <div class="titulo-exemplo">1. Comparador de Fretes</div>
+                <div class="titulo-exemplo">2. Simule seu Frete Agora</div>
+                <div class="titulo-exemplo">3. Frete em Segundos Online</div>
+                <div class="limit-info">Caracteres: 27 / 28 / 24</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Descrições</div>
+                <div class="descricao-exemplo">1. Compare os melhores preços de frete do mercado. Rápido, seguro e sem complicação.</div>
+                <div class="descricao-exemplo">2. Cotação online em segundos. Rastreie seu pedido em tempo real com ConectEnvios.</div>
+                <div class="limit-info">Caracteres: 87 / 86</div>
+            </div>
+
+            <h3 style="margin-top: 40px;">Exemplo 2: Grupo "Frete Barato" (MEDIUM-HIGH INTENT)</h3>
+            <div class="card">
+                <div class="card-title">Palavras-chave vinculadas</div>
+                <div class="card-content">frete barato, frete com desconto, frete grátis, melhor preço frete</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Títulos</div>
+                <div class="titulo-exemplo">1. Frete Barato Garantido</div>
+                <div class="titulo-exemplo">2. Melhores Preços do Mercado</div>
+                <div class="titulo-exemplo">3. Economize no seu Frete</div>
+                <div class="limit-info">Caracteres: 25 / 28 / 25</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Descrições</div>
+                <div class="descricao-exemplo">1. Encontre as transportadoras com os menores preços. Sem taxa oculta, sem surpresas.</div>
+                <div class="descricao-exemplo">2. Promoções especiais todos os meses. Compare e pague menos no seu frete.</div>
+                <div class="limit-info">Caracteres: 86 / 80</div>
+            </div>
+
+            <h3 style="margin-top: 40px;">Exemplo 3: Grupo "Rastreamento" (MEDIUM-HIGH INTENT)</h3>
+            <div class="card">
+                <div class="card-title">Palavras-chave vinculadas</div>
+                <div class="card-content">rastreamento de encomenda, como rastrear encomenda, onde rastrear frete</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Títulos</div>
+                <div class="titulo-exemplo">1. Rastreie sua Encomenda</div>
+                <div class="titulo-exemplo">2. Acompanhe em Tempo Real</div>
+                <div class="titulo-exemplo">3. Segurança e Transparência</div>
+                <div class="limit-info">Caracteres: 23 / 25 / 28</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Descrições</div>
+                <div class="descricao-exemplo">1. Saiba exatamente onde está seu pedido. Notificações em cada etapa da entrega.</div>
+                <div class="descricao-exemplo">2. Rastreamento integrado com todas as transportadoras. Transparência total.</div>
+                <div class="limit-info">Caracteres: 87 / 78</div>
+            </div>
+
+            <h3 style="margin-top: 40px;">Exemplo 4: Grupo "Brand" (DEFENSIVE)</h3>
+            <div class="card">
+                <div class="card-title">Palavras-chave vinculadas</div>
+                <div class="card-content">ConectEnvios, FreteBarato</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Títulos</div>
+                <div class="titulo-exemplo">1. ConectEnvios — Fretes</div>
+                <div class="titulo-exemplo">2. Sua Solução de Frete</div>
+                <div class="titulo-exemplo">3. Entrega Confiável</div>
+                <div class="limit-info">Caracteres: 27 / 22 / 21</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Descrições</div>
+                <div class="descricao-exemplo">1. Site oficial ConectEnvios. Compare, simule e contrate seu frete com segurança.</div>
+                <div class="descricao-exemplo">2. Plataforma de comparação de fretes 100% confiável. Cotação em 30 segundos.</div>
+                <div class="limit-info">Caracteres: 86 / 84</div>
+            </div>
+        </div>
+
+        <!-- ESTRATÉGIA DE LANCES -->
+        <div class="section">
+            <h2>Estratégia de Lances & Orçamento</h2>
+            
+            <h3>Por Nível de Intent</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Intent</th>
+                        <th>Recomendação de Lance</th>
+                        <th>% do Orçamento</th>
+                        <th>Objetivo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>HIGH INTENT</strong><br>(Comparador, calcular frete)</td>
+                        <td>Lance mais alto (Automático+30%)</td>
+                        <td>40-50%</td>
+                        <td>Maximizar conversão</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MEDIUM-HIGH</strong><br>(Frete barato, rastreamento)</td>
+                        <td>Lance médio (Automático+15%)</td>
+                        <td>30-35%</td>
+                        <td>Volume + qualidade</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MEDIUM</strong><br>(Serviços específicos)</td>
+                        <td>Lance padrão (Automático)</td>
+                        <td>10-15%</td>
+                        <td>Exploração</td>
+                    </tr>
+                    <tr>
+                        <td><strong>LOW + BRAND</strong><br>(Educacional + defensiva)</td>
+                        <td>Lance conservador (Automático-10%)</td>
+                        <td>5-10%</td>
+                        <td>Brand defense + bottomfunnel</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="margin-top: 24px;">Recomendação de Bid Strategy</h3>
+            <div class="card">
+                <div class="card-title">Para nova conta (sem dados históricos)</div>
+                <div class="card-content">Use <strong>Maximize Conversions (Maximize Conversão)</strong> com tROAS target em 3:1 (despender R$ 1 para cada R$ 3 de receita). Deixe rodar 2-3 semanas até acumular 50+ conversões por grupo de anúncios.</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Com histórico de dados</div>
+                <div class="card-content">Use <strong>Target CPA</strong> com valor = (preço médio da cotação × taxa de conversão esperada). Exemplo: Se frete médio é R$ 50 e quer 5% conversão = Target CPA R$ 2,50.</div>
+            </div>
+        </div>
+
+        <!-- ESTRUTURA DE CAMPANHAS -->
+        <div class="section">
+            <h2>Estrutura Recomendada de Campanhas & Grupos</h2>
+            
+            <div class="card">
+                <div class="card-title">Campanha 1: Comparação Direta (PMAX ou Search)</div>
+                <div class="card-content">
+                    <ul>
+                        <li><strong>Grupo de Anúncios 1a:</strong> Comparador de fretes (exato + frase)</li>
+                        <li><strong>Grupo de Anúncios 1b:</strong> Calcular/simular frete</li>
+                        <li><strong>Grupo de Anúncios 1c:</strong> Cotação online</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Campanha 2: Frete Barato (Search)</div>
+                <div class="card-content">
+                    <ul>
+                        <li><strong>Grupo de Anúncios 2a:</strong> Frete barato + desconto</li>
+                        <li><strong>Grupo de Anúncios 2b:</strong> Frete grátis</li>
+                        <li><strong>Grupo de Anúncios 2c:</strong> Melhor preço</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Campanha 3: Serviços Específicos (Search)</div>
+                <div class="card-content">
+                    <ul>
+                        <li><strong>Grupo de Anúncios 3a:</strong> Rastreamento</li>
+                        <li><strong>Grupo de Anúncios 3b:</strong> PAC / Sedex / Específicos</li>
+                        <li><strong>Grupo de Anúncios 3c:</strong> Fretes para lojas (B2B)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Campanha 4: Brand Defense (Search)</div>
+                <div class="card-content">
+                    <ul>
+                        <li><strong>Grupo de Anúncios 4a:</strong> ConectEnvios (exato)</li>
+                        <li><strong>Grupo de Anúncios 4b:</strong> FreteBarato (exato)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 24px;">Palavras-chave Negativas (obrigatório)</h3>
+            <div class="card">
+                <div class="card-title">Negativas em nível de campanha</div>
+                <div class="card-content">
+                    <strong>-emprego</strong> (não busca trabalho), <strong>-vaga</strong>, <strong>-curriculum</strong>, <strong>-pizza</strong> (erros de autocomplete), <strong>-salário</strong>, <strong>-homem</strong> (para evitar buscas indevidas)
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title">Negativas em nível de grupo de anúncios</div>
+                <div class="card-content">
+                    Exemplo grupo "Frete barato": <strong>-caro</strong>, <strong>-cobertura</strong> (usuários buscando "frete caro" ou cobertura de seguro não convertem aqui)
+                </div>
+            </div>
+        </div>
+
+        <!-- MÉTRICAS & MONITORING -->
+        <div class="section">
+            <h2>Métricas para Monitorar</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Métrica</th>
+                        <th>Benchmark</th>
+                        <th>O que fazer se baixo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>CTR (Click-Through Rate)</strong></td>
+                        <td>2-5% para Google Search</td>
+                        <td>Revisar títulos/descrições; testar variações; aumentar relevância</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Quality Score</strong></td>
+                        <td>6+ (objetivo: 8+)</td>
+                        <td>Melhorar relevância entre palavra-chave, anúncio e landing page</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CPC (Custo Por Clique)</strong></td>
+                        <td>R$ 0,80 - R$ 2,50 (busca)</td>
+                        <td>Aumentar Quality Score; revisar palavra-chave; ajustar bid</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Conversion Rate</strong></td>
+                        <td>2-5% (comparador frete)</td>
+                        <td>Testar landing pages; melhorar CTA; simplificar formulário</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CPA (Custo Por Ação)</strong></td>
+                        <td>Depende de mix (ver bid strategy)</td>
+                        <td>Revisar bid strategy; cortar palavras-chave de baixo CPA; focar HIGH INTENT</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ROAS (Retorno do Anúncio)</strong></td>
+                        <td>3:1 (mínimo aceitável)</td>
+                        <td>Cortar grupos com ROAS <2:1; focar em HIGH INTENT; testar criativos</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- IMPLEMENTAÇÃO -->
+        <div class="section">
+            <h2>Checklist de Implementação</h2>
+            
+            <div class="note" style="background: #E8F5E9; border-left: 4px solid #2E7D32;">
+                <strong>✓ Passo a Passo:</strong>
+            </div>
+
+            <ol style="margin-left: 20px; margin-bottom: 20px;">
+                <li><strong>Criar campanhas</strong> conforme estrutura (Campanha 1, 2, 3, 4)</li>
+                <li><strong>Criar grupos de anúncios</strong> dentro de cada campanha</li>
+                <li><strong>Adicionar palavras-chave</strong> da tabela acima com tipo correto (Frase / Exata / Ampla)</li>
+                <li><strong>Adicionar palavras-chave negativas</strong> (lista acima)</li>
+                <li><strong>Criar anúncios</strong> usando títulos/descrições dos exemplos (adaptar conforme sua marca)</li>
+                <li><strong>Configurar landing page:</strong> 
+                    <ul style="margin-left: 20px; margin-top: 8px;">
+                        <li>URL: https://fretebarato.conectenvios.com.br/ (ou /comparador-fretes)</li>
+                        <li>Garantir que página tem formulário/CTA clara para cotação</li>
+                        <li>Testar velocidade de carregamento</li>
+                    </ul>
+                </li>
+                <li><strong>Configurar conversão tracking</strong>:
+                    <ul style="margin-left: 20px; margin-top: 8px;">
+                        <li>Conversão = "Cotação simulada" ou "Clique em "Buscar fretes""</li>
+                        <li>Ou: Lead (preencheu formulário)</li>
+                    </ul>
+                </li>
+                <li><strong>Configurar bid strategy</strong> (Maximize Conversions ou Target CPA)</li>
+                <li><strong>Rodar campanhas por 2-3 semanas</strong> (acumular dados)</li>
+                <li><strong>Analisar & otimizar</strong>:
+                    <ul style="margin-left: 20px; margin-top: 8px;">
+                        <li>Remover palavras-chave de baixo performance (<5 clicks ou CPA 3x acima do target)</li>
+                        <li>Duplicar anúncios que performam bem</li>
+                        <li>Testar novas variações de títulos/descrições</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <!-- FINAL -->
+        <div class="section">
+            <h2>Resumo Executivo</h2>
+            <div class="note" style="background: #FFF9C4; border-left: 4px solid #F57F17; padding: 20px; border-radius: 4px;">
+                <p><strong>Objetivo:</strong> Capturar volume alto de pesquisas qualificadas de usuários buscando comparar e simular fretes.</p>
+                <p style="margin-top: 12px;"><strong>Estratégia:</strong> 4 campanhas (Comparação Direta, Frete Barato, Serviços Específicos, Brand Defense) com 70% do orçamento em HIGH e MEDIUM-HIGH INTENT.</p>
+                <p style="margin-top: 12px;"><strong>KPI de sucesso:</strong> CPM <R$2, CTR >3%, CPA <R$5, ROAS >3:1 (ajustar conforme histórico).</p>
+                <p style="margin-top: 12px;"><strong>Timeline:</strong> Implementação completa em 3-5 dias; otimização contínua após 2-3 semanas de dados.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if (window.matchMedia("screen").matches) {
+            setTimeout(() => {
+                const hint = document.createElement('div');
+                hint.style.cssText = `
+                    position: fixed;
+                    bottom: 20px;
+                    right: 20px;
+                    background: #0a0a0a;
+                    color: white;
+                    padding: 16px 20px;
+                    border-radius: 6px;
+                    font-size: 13px;
+                    z-index: 9999;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                `;
+                hint.textContent = '💡 ⌘P → Salvar como PDF';
+                document.body.appendChild(hint);
+                setTimeout(() => hint.remove(), 5000);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Encerramento · Vimase Motos</title>
+<style>
+  :root {
+    --bg: #FAFAFA;
+    --bg-elevated: #FFFFFF;
+    --bg-subtle: #F4F4F4;
+    --ink-1: #0A0A0A;
+    --ink-2: #525252;
+    --ink-3: #A3A3A3;
+    --ink-4: #D4D4D4;
+    --line: #E7E7E7;
+    --line-strong: #D4D4D4;
+    --accent: #FF5A1F;
+    --accent-hover: #E84A0F;
+    --accent-tint: rgba(255, 90, 31, 0.08);
+    --ok: #16A34A;
+    --ok-tint: rgba(22, 163, 74, 0.06);
+    --warn: #D97706;
+    --warn-tint: rgba(217, 119, 6, 0.06);
+    --danger: #DC2626;
+    --danger-tint: rgba(220, 38, 38, 0.06);
+    --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+    --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+    --topbar-h: 56px; --actionbar-h: 72px; --content-w: 840px;
+    --sidenav-w: 220px; --max-w: 1440px;
+    --font-serif: 'Iowan Old Style','Charter','Bitstream Charter','Sitka Text',Cambria,Georgia,ui-serif,serif;
+    --font-sans: -apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',system-ui,sans-serif;
+    --font-mono: ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono','Courier New',monospace;
+    --radius: 6px; --radius-sm: 4px; --radius-pill: 999px;
+    --shadow-sm: 0 1px 2px rgba(10,10,10,0.04);
+    --shadow-md: 0 6px 24px -8px rgba(10,10,10,0.10);
+    --shadow-focus: 0 0 0 3px rgba(255,90,31,0.18);
+    --transition: 180ms cubic-bezier(0.4,0,0.2,1);
+    --transition-fast: 120ms cubic-bezier(0.4,0,0.2,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  *{margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--topbar-h) + var(--s-5))}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
+  body{background:var(--bg);color:var(--ink-1);font-family:var(--font-sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:var(--actionbar-h);min-height:100vh}
+  button,input,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;border:none;background:none}
+  ol,ul{list-style:none}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--accent);color:#FFF}
+  :focus{outline:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:var(--radius-sm)}
+
+  .topbar{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line);height:var(--topbar-h);transform:translateZ(0);will-change:transform;contain:layout style paint}
+  .topbar__inner{max-width:var(--max-w);margin:0 auto;height:100%;padding:0 var(--s-6);display:flex;align-items:center;gap:var(--s-5)}
+  .topbar__brand{display:flex;align-items:center;gap:var(--s-3);flex:0 0 auto;margin-right:auto}
+  .topbar__mark{width:26px;height:26px;background:var(--ink-1);color:var(--bg);display:grid;place-items:center;border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:-0.02em}
+  .topbar__label{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:0.06em;color:var(--ink-2);text-transform:uppercase}
+  .topbar__progress{display:flex;align-items:center;gap:var(--s-4);flex:0 1 auto;min-width:0}
+  .topbar__progress-text{font-family:var(--font-mono);font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .topbar__progress-text strong{color:var(--ink-1);font-weight:600}
+  .topbar__progress-sep{color:var(--ink-3);margin:0 4px}
+  .topbar__progress-track{width:200px;height:3px;background:var(--line);border-radius:var(--radius-pill);overflow:hidden;position:relative}
+  .topbar__progress-fill{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0%;transition:width 320ms cubic-bezier(0.4,0,0.2,1)}
+  .modo-toggle{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--bg-elevated);font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-2);transition:all var(--transition-fast);flex:0 0 auto;font-weight:500;white-space:nowrap}
+  .modo-toggle:hover{border-color:var(--ink-3);color:var(--ink-1)}
+  .modo-toggle__dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:0 0 auto;transition:background var(--transition);box-shadow:0 0 0 3px rgba(255,90,31,0.15)}
+  body[data-modo="cliente"] .modo-toggle__dot{background:var(--ok);box-shadow:0 0 0 3px rgba(22,163,74,0.15)}
+  .modo-toggle__label{font-weight:700;color:var(--ink-1)}
+
+  .sidenav{display:none}
+  @media(min-width:1280px){
+    .sidenav{display:block;position:fixed;left:max(var(--s-6),calc((100vw - var(--max-w)) / 2 + var(--s-6)));top:calc(var(--topbar-h) + var(--s-7));width:var(--sidenav-w);max-height:calc(100vh - var(--topbar-h) - var(--actionbar-h) - var(--s-9));overflow-y:auto;padding-right:var(--s-2);transform:translateZ(0);contain:layout style paint}
+    .sidenav__heading{font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:var(--ink-3);margin-bottom:var(--s-4);padding-bottom:var(--s-3);border-bottom:1px solid var(--line)}
+    .sidenav__list{display:flex;flex-direction:column;gap:2px}
+    .sidenav__link{display:flex;align-items:baseline;gap:var(--s-3);padding:8px var(--s-3);font-size:13px;color:var(--ink-3);transition:color var(--transition-fast),background var(--transition-fast);border-radius:var(--radius-sm);position:relative;line-height:1.35}
+    .sidenav__link:hover{color:var(--ink-1);background:var(--bg-subtle)}
+    .sidenav__link[aria-current="true"]{color:var(--ink-1);font-weight:500}
+    .sidenav__link[aria-current="true"]::before{content:'';position:absolute;left:-1px;top:50%;transform:translateY(-50%);width:2px;height:18px;background:var(--accent);border-radius:var(--radius-pill)}
+    .sidenav__num{font-family:var(--font-mono);font-size:10px;color:var(--ink-3);font-variant-numeric:tabular-nums;flex:0 0 auto;letter-spacing:0.04em}
+    .sidenav__link[aria-current="true"] .sidenav__num{color:var(--accent)}
+    .sidenav__label{letter-spacing:-0.005em}
+    .sidenav__count{margin-left:auto;font-family:var(--font-mono);font-size:10px;font-variant-numeric:tabular-nums;color:var(--ink-3);flex:0 0 auto}
+  }
+
+  main{max-width:var(--max-w);margin:0 auto;padding:0 var(--s-6)}
+  @media(min-width:1280px){main{padding-left:calc(var(--sidenav-w) + var(--s-9));padding-right:var(--s-7)}}
+  @media(max-width:768px){main{padding:0 var(--s-4)}}
+
+  .capa{min-height:calc(100vh - var(--topbar-h) - var(--actionbar-h));padding:var(--s-9) 0 var(--s-7);display:flex;flex-direction:column;justify-content:center;max-width:var(--content-w);position:relative}
+  .capa__eyebrow{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.18em;color:var(--ink-3);margin-bottom:var(--s-7);display:flex;align-items:center;gap:var(--s-3)}
+  .capa__eyebrow-rule{flex:0 1 80px;height:1px;background:linear-gradient(to right,var(--line-strong),transparent)}
+  .capa__title{font-family:var(--font-serif);font-size:clamp(44px,7vw,88px);line-height:0.98;letter-spacing:-0.022em;color:var(--ink-1);margin-bottom:var(--s-6);font-weight:600;word-break:break-word;hyphens:auto}
+  .capa__title-prefix{display:block;font-family:var(--font-mono);font-size:12px;color:var(--ink-3);font-weight:400;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:var(--s-3)}
+  .capa__meta{font-family:var(--font-mono);font-size:13px;color:var(--ink-2);margin-bottom:var(--s-7);letter-spacing:0.01em;display:flex;flex-wrap:wrap;gap:var(--s-5);align-items:center;padding-top:var(--s-5);border-top:1px solid var(--line)}
+  .capa__meta-item{display:flex;align-items:baseline;gap:var(--s-2)}
+  .capa__meta-label{color:var(--ink-3);font-size:10px;text-transform:uppercase;letter-spacing:0.10em}
+  .capa__notice{border:1px solid var(--line);background:var(--bg-elevated);padding:var(--s-4) var(--s-5);border-radius:var(--radius);margin-bottom:var(--s-6);font-size:13.5px;color:var(--ink-2);line-height:1.5;max-width:580px;display:flex;gap:var(--s-3);align-items:flex-start}
+  .capa__notice strong{color:var(--ink-1);font-weight:600}
+  .capa__notice-icon{flex:0 0 auto;color:var(--accent);margin-top:2px}
+  .capa__cta-row{display:flex;align-items:center;gap:var(--s-5);flex-wrap:wrap}
+  .keyboard-hint{font-size:12.5px;color:var(--ink-3);display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.6}
+
+  .secao{padding:var(--s-9) 0 var(--s-8);border-top:1px solid var(--line);max-width:var(--content-w);position:relative;scroll-margin-top:var(--topbar-h)}
+  .secao__header{margin-bottom:var(--s-7);display:grid;grid-template-columns:minmax(64px,auto) 1fr;column-gap:var(--s-5);row-gap:var(--s-3);align-items:baseline}
+  .secao__num{font-family:var(--font-mono);font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;letter-spacing:0.04em;white-space:nowrap;text-transform:uppercase;padding-top:8px}
+  .secao__num-strong{color:var(--ink-1);font-weight:600}
+  .secao__title{font-family:var(--font-serif);font-size:clamp(28px,3.5vw,38px);line-height:1.1;color:var(--ink-1);letter-spacing:-0.018em;font-weight:500;grid-column:2}
+  .secao__sub{grid-column:2;font-size:14.5px;color:var(--ink-2);max-width:60ch;line-height:1.5}
+  .secao__list{display:flex;flex-direction:column;gap:var(--s-3)}
+  .secao__empty{border:1px dashed var(--line-strong);padding:var(--s-7) var(--s-6);text-align:center;color:var(--ink-3);font-size:14px;border-radius:var(--radius);font-style:italic}
+
+  .bloco{background:var(--bg-elevated);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s-5) var(--s-6);position:relative;transition:border-color var(--transition),box-shadow var(--transition),background var(--transition);outline:none}
+  .bloco:hover{border-color:var(--line-strong)}
+  .bloco:focus-visible{border-color:var(--ink-3);box-shadow:var(--shadow-focus)}
+  .bloco::before{content:'';position:absolute;left:-1px;top:-1px;bottom:-1px;width:3px;background:transparent;border-radius:var(--radius) 0 0 var(--radius);transition:background var(--transition)}
+  .bloco[data-estado="confirmado"]::before{background:var(--ok)}
+  .bloco[data-estado="ajustar"]::before{background:var(--warn)}
+  .bloco[data-estado="lacuna"]::before{background:var(--danger)}
+  .bloco[data-estado="confirmado"]{background:linear-gradient(to right,var(--ok-tint) 0%,transparent 40%)}
+  .bloco[data-estado="ajustar"]{background:linear-gradient(to right,var(--warn-tint) 0%,transparent 40%)}
+  .bloco[data-estado="lacuna"]{background:linear-gradient(to right,var(--danger-tint) 0%,transparent 40%)}
+  .bloco__cabecalho{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s-4);margin-bottom:var(--s-3)}
+  .bloco__title-row{display:flex;align-items:baseline;gap:var(--s-3);flex-wrap:wrap;flex:1;min-width:0}
+  .bloco__titulo{font-family:var(--font-serif);font-size:19px;line-height:1.3;color:var(--ink-1);letter-spacing:-0.005em;font-weight:500;word-break:break-word}
+  .bloco__conteudo{color:var(--ink-2);font-size:15px;line-height:1.6;margin-top:2px}
+  .bloco__conteudo strong{color:var(--ink-1);font-weight:600}
+  .bloco__acoes{display:flex;gap:1px;flex:0 0 auto;border:1px solid var(--line);border-radius:var(--radius-sm);padding:1px;background:var(--bg)}
+  .acao{width:32px;height:30px;border-radius:3px;display:grid;place-items:center;color:var(--ink-3);transition:all var(--transition-fast)}
+  .acao:hover{background:var(--bg-subtle);color:var(--ink-1)}
+  .acao:active{transform:scale(0.94)}
+  .acao svg{width:16px;height:16px;stroke-width:2}
+  .bloco[data-estado="confirmado"] .acao--confirmado{background:var(--ok);color:#FFF}
+  .bloco[data-estado="ajustar"] .acao--ajustar{background:var(--warn);color:#FFF}
+  .bloco[data-estado="lacuna"] .acao--lacuna{background:var(--danger);color:#FFF}
+  .bloco__ajuste{margin-top:var(--s-4);border-top:1px dashed var(--line);padding-top:var(--s-4);overflow:hidden;transition:max-height 220ms cubic-bezier(0.4,0,0.2,1),opacity 180ms;max-height:240px;opacity:1}
+  .bloco__ajuste[hidden]{display:block!important;max-height:0!important;margin-top:0!important;padding-top:0!important;border-top-width:0!important;opacity:0;pointer-events:none}
+  .bloco__ajuste-label{display:block;font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.10em;color:var(--ink-3);margin-bottom:var(--s-2)}
+  .bloco__ajuste-textarea{width:100%;min-height:76px;border:1px solid var(--line-strong);background:var(--bg);border-radius:var(--radius-sm);padding:var(--s-3);font-size:14px;line-height:1.5;color:var(--ink-1);resize:vertical;transition:border-color var(--transition)}
+  .bloco__ajuste-textarea:focus{outline:none;border-color:var(--accent);box-shadow:var(--shadow-focus)}
+  .bloco__ajuste-textarea::placeholder{color:var(--ink-3)}
+  .chip{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 10px;border-radius:var(--radius-pill);font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:0.08em;font-weight:600;border:1px solid currentColor;flex:0 0 auto;line-height:1;white-space:nowrap}
+  .chip--factivel{color:var(--ok)}
+  .chip--otimista{color:var(--warn)}
+  .chip--perigoso{color:var(--danger);background:var(--danger-tint);border-color:var(--danger)}
+  .chip__dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
+  .alerta-interno{margin-top:var(--s-3);padding:var(--s-3) var(--s-4);background:var(--accent-tint);border-left:2px solid var(--accent);border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-family:var(--font-mono);font-size:12px;line-height:1.55;color:var(--ink-1);letter-spacing:0.005em}
+  .alerta-interno::before{content:'INTERNO · ACCOUNT ONLY';display:block;font-size:9.5px;letter-spacing:0.14em;color:var(--accent);font-weight:700;margin-bottom:4px}
+  .alerta-interno strong{color:var(--ink-1);font-weight:700}
+  body[data-modo="cliente"] .chip,body[data-modo="cliente"] .alerta-interno{display:none!important}
+
+  .actionbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bg-elevated);border-top:1px solid var(--line);height:var(--actionbar-h);transform:translateZ(0);will-change:transform;contain:layout style paint}
+  .actionbar__inner{max-width:var(--max-w);margin:0 auto;height:100%;padding:0 var(--s-6);display:flex;align-items:center;justify-content:space-between;gap:var(--s-5)}
+  @media(max-width:768px){.actionbar__inner{padding:0 var(--s-4)}}
+  .counts{display:flex;gap:var(--s-3);flex-wrap:wrap}
+  .count{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 var(--s-3);border-radius:var(--radius-pill);border:1px solid var(--line);background:var(--bg-elevated);font-family:var(--font-mono);font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink-2);letter-spacing:0.01em;transition:border-color var(--transition)}
+  .count svg{width:13px;height:13px;flex:0 0 auto}
+  .count strong{color:var(--ink-1);font-weight:700;font-size:13px}
+  .count--confirmado{color:var(--ok);border-color:rgba(22,163,74,0.28)}
+  .count--confirmado strong{color:var(--ok)}
+  .count--ajustar{color:var(--warn);border-color:rgba(217,119,6,0.28)}
+  .count--ajustar strong{color:var(--warn)}
+  .count--lacuna{color:var(--danger);border-color:rgba(220,38,38,0.28)}
+  .count--lacuna strong{color:var(--danger)}
+  .count--pendente{color:var(--ink-3)}
+  .count--pendente strong{color:var(--ink-1)}
+  .count__dot-empty{width:9px;height:9px;border:1px solid var(--ink-3);border-radius:50%;background:transparent;flex:0 0 auto}
+  .actionbar__buttons{display:flex;gap:var(--s-3);flex:0 0 auto}
+  .btn{display:inline-flex;align-items:center;gap:var(--s-2);height:40px;padding:0 var(--s-5);border-radius:var(--radius);font-size:14px;font-weight:500;letter-spacing:-0.005em;border:1px solid transparent;transition:all var(--transition-fast);white-space:nowrap}
+  .btn:active{transform:scale(0.98)}
+  .btn svg{width:14px;height:14px}
+  .btn--primary{background:var(--accent);color:#FFF;border-color:var(--accent)}
+  .btn--primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);box-shadow:0 4px 14px -4px rgba(255,90,31,0.4)}
+  .btn--ghost{border-color:var(--line);color:var(--ink-2);background:var(--bg-elevated)}
+  .btn--ghost:hover{border-color:var(--ink-3);color:var(--ink-1)}
+  .btn--cover{height:48px;padding:0 var(--s-6);font-size:15px}
+  .btn--cover svg{width:16px;height:16px}
+  .kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:3px;font-family:var(--font-mono);font-size:11px;color:var(--ink-2);background:var(--bg-elevated);line-height:1;font-weight:500}
+  .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media print{.topbar,.sidenav,.actionbar,.bloco__acoes,.keyboard-hint,.capa__cta-row{display:none!important}body{padding:0;background:#FFF}main{padding:0!important;max-width:100%!important}.secao,.capa{break-inside:avoid;max-width:100%}.bloco{break-inside:avoid;box-shadow:none}}
+  @media(max-width:768px){.topbar__progress-track{width:100px}.topbar__label{display:none}.modo-toggle{padding:0 10px;gap:6px}.counts{gap:6px}.count{font-size:11.5px;padding:0 10px;gap:6px}.actionbar__inner{gap:var(--s-3)}.btn{font-size:13px;padding:0 var(--s-4)}.secao__header{grid-template-columns:1fr;row-gap:var(--s-2)}.secao__title,.secao__sub{grid-column:1}.bloco{padding:var(--s-4) var(--s-5)}.bloco__cabecalho{flex-direction:column;gap:var(--s-3)}.bloco__acoes{align-self:flex-start}}
+</style>
+</head>
+<body data-modo="account">
+
+<header class="topbar" role="banner">
+  <div class="topbar__inner">
+    <div class="topbar__brand">
+      <span class="topbar__mark" aria-hidden="true">V4</span>
+      <span class="topbar__label">Builders Hub · Encerramento</span>
+    </div>
+    <div class="topbar__progress" aria-label="Progresso da revisão">
+      <span class="topbar__progress-text">
+        <strong id="progressDone">0</strong><span class="topbar__progress-sep">/</span><span id="progressTotal">0</span>
+        <span style="color:var(--ink-3);"> blocos</span>
+      </span>
+      <div class="topbar__progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <div class="topbar__progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+    <button class="modo-toggle" type="button" id="btnModo" aria-pressed="false" title="Trocar modo de exibição">
+      <span class="modo-toggle__dot" aria-hidden="true"></span>
+      <span>Modo: <span class="modo-toggle__label" id="modoLabel">Account</span></span>
+    </button>
+  </div>
+</header>
+
+<aside class="sidenav" id="sidenav" aria-label="Navegação das seções">
+  <div class="sidenav__heading">Seções</div>
+  <ol class="sidenav__list" id="sidenavList"></ol>
+</aside>
+
+<main id="main" role="main">
+  <section class="capa" id="capa" aria-labelledby="capaTitulo">
+    <div class="capa__eyebrow">
+      <span>Encerramento de Conta</span>
+      <span class="capa__eyebrow-rule" aria-hidden="true"></span>
+      <span id="capaDate"></span>
+    </div>
+    <h1 class="capa__title" id="capaTitulo">
+      <span class="capa__title-prefix">Encerramento</span>
+      <span id="capaCliente"></span>
+    </h1>
+    <div class="capa__meta">
+      <span class="capa__meta-item">
+        <span class="capa__meta-label">Squad</span>
+        <span id="capaSquad">—</span>
+      </span>
+      <span class="capa__meta-item">
+        <span class="capa__meta-label">Account</span>
+        <span id="capaAccount">—</span>
+      </span>
+      <span class="capa__meta-item">
+        <span class="capa__meta-label">Período</span>
+        <span id="capaVendedor">—</span>
+      </span>
+    </div>
+    <div class="capa__notice" role="note">
+      <svg class="capa__notice-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <span><strong>Deck de encerramento interno.</strong> Em <em>Modo Account</em> você vê análise crítica e alertas internos. Antes de compartilhar tela com o cliente ou novos gestores, troque pra <em>Modo Cliente</em>. Use os botões ✅ ✏️ ❓ para marcar cada ponto.</span>
+    </div>
+    <div class="capa__cta-row">
+      <button class="btn btn--cover btn--primary" type="button" id="btnComecar">
+        Revisar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+      <span class="keyboard-hint">
+        ou aperte <span class="kbd">↓</span> · marque blocos com <span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> · exporte com <span class="kbd">E</span>
+      </span>
+    </div>
+  </section>
+  <div id="sectionsRoot"></div>
+</main>
+
+<footer class="actionbar" role="contentinfo">
+  <div class="actionbar__inner">
+    <div class="counts" aria-live="polite">
+      <span class="count count--confirmado" title="Confirmado">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <strong id="countConfirmado">0</strong> confirmados
+      </span>
+      <span class="count count--ajustar" title="Ajustar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        <strong id="countAjustar">0</strong> ajustes
+      </span>
+      <span class="count count--lacuna" title="Lacuna">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <strong id="countLacuna">0</strong> lacunas
+      </span>
+      <span class="count count--pendente" title="Pendentes">
+        <span class="count__dot-empty" aria-hidden="true"></span>
+        <strong id="countPendente">0</strong> pendentes
+      </span>
+    </div>
+    <div class="actionbar__buttons">
+      <button class="btn btn--ghost" id="btnLimpar" type="button">Limpar tudo</button>
+      <button class="btn btn--primary" id="btnExportar" type="button">
+        Exportar JSON
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<script id="dados-handoff" type="application/json">
+{
+  "capa": {
+    "cliente": "Vimase Motos",
+    "squad": "trafego-squad",
+    "account": "Vitor Barbosa",
+    "dataGeracao": "2026-05-04",
+    "vendedor": "Q2/2025 – abr/2026"
+  },
+  "resumoVendas": [
+    {
+      "titulo": "Encerramento por indicação da Honda",
+      "conteudo": "O contrato foi encerrado em **30/04/2026** por decisão da Honda, que indicou um novo parceiro de marketing para as concessionárias da rede. Não houve insatisfação com a V4.",
+      "alertaInterno": "Eliane declarou literalmente: 'Foi maravilhoso. O motivo foi por indicação da Honda mesmo.' Saída limpa, sem churn por insatisfação. Porta aberta para recontratação se o projeto Honda não der certo."
+    },
+    {
+      "titulo": "Resultados consolidados do período (abr/25–abr/26)",
+      "conteudo": "**R$ 30.821** investidos em mídia → **R$ 1.724.034** faturados. ROAS de **55,9x**. **97 transações** (71 vendas + 26 consórcios). Taxa de conversão leads→venda: **1,3%** (bench: 1%). Melhor mês: nov/25 com **R$ 246.020**.",
+      "alertaInterno": "Projeto classificado por Samuel como 'um dos mais saudáveis da unidade'. ROAS 61x mencionado em check-in dez/25 referia-se ao acumulado parcial de 2025 — 55,9x é o período completo conforme Growth Pack. Referência interna positiva — pode ser usado como case."
+    },
+    {
+      "titulo": "Evolução por quarter (fonte: Growth Pack)",
+      "conteudo": "Q2/2025: **R$ 379k** (abr–jun) → Q3/2025: **R$ 498k** (jul–set) → Q4/2025: **R$ 459k** (out–dez, melhor quarter) → Q1/2026: **R$ 364k** (jan–mar, ROAS 74x) → abr/26 parcial: R$ 22k.",
+      "alertaInterno": "Melhor quarter em faturamento absoluto foi Q4/2025 (R$459k), não Q3 como citado no check-in de retrospectiva — possível diferença de metodologia de atribuição. Melhor quarter em ROAS foi Q1/2026 (74x, mas com verba muito baixa). Queda no dez/25 foi sazonalidade confirmada. Último mês (abr/26) parcial — conta encerrada antes do fim do mês."
+    },
+    {
+      "titulo": "Time V4 no projeto",
+      "conteudo": "Samuel Torres (Coordenador, do início ao fim) · Nathan Bruno (GT inicial) · **Vitor Barbosa** (GT nov/25–abr/26) · Renan Diego (Growth Advisor mar/26–abr/26) · Bianca Iachak + Alan (Criação)."
+    }
+  ],
+  "empresa": [
+    {
+      "titulo": "Quem é a Vimase",
+      "conteudo": "Concessionária Honda em **Apucarana/PR**. Pequeno porte. Foco em venda de motos (financiamento + à vista), consórcio Honda e financiamento Banco Honda. Site: mkt.vimase.com.br"
+    },
+    {
+      "titulo": "Stakeholders",
+      "conteudo": "**Lauane** — ponto focal operacional, quem realmente acompanha os resultados e aprova criativos. **Eliane** — sócia/dona, estratégica, raramente nas calls. **Lucas e os meninos** — comercial, gravam os vídeos, raramente nas reuniões.",
+      "alertaInterno": "Lauane é quem deve ser abordada para retomada de contrato. Eliane aparece em momentos estratégicos. O comercial grava vídeos e performa bem na conversão — manter essa dinâmica."
+    },
+    {
+      "titulo": "Metas oficiais (Honda)",
+      "conteudo": "**60 motos/mês** (inclui consórcios contemplados) · **30 cotas de consórcio/mês** · **12 contratos Banco Honda/mês**.",
+      "alertaInterno": "Meta de 60 motos é difícil de atingir só via tráfego pago com R$3k de verba — média histórica foi ~6 vendas diretas/mês. A meta inclui consórcios contemplados e estoque Honda que não dependem só de ads. Nunca foi documentado esse gap explicitamente."
+    },
+    {
+      "titulo": "Restrições estruturais do negócio",
+      "conteudo": "Dependência de estoque da Honda (motos chegam mais na 2ª quinzena). Sazonalidade local: **jan/fev sempre fraco** (férias + aniversário de Apucarana + carnaval). Alta de juros (Selic) afetando poder de compra desde fin/2025.",
+      "alertaInterno": "Esses fatores foram confirmados pelo cliente. Qualquer projeção de crescimento precisa levar em conta sazonalidade jan/fev (reduzir verba) e a limitação de estoque da Honda."
+    }
+  ],
+  "promessas": [
+    {
+      "titulo": "ROAS e faturamento",
+      "conteudo": "Meta implícita: crescimento de faturamento via tráfego pago. **Entregue:** R$1,4M faturados em 2025 com ROAS 61x. Último Q1/2026: meta mensal superada em 12%.",
+      "factibilidade": "factivel",
+      "alertaInterno": "✅ Superentregue. Melhor case de faturamento da unidade no período."
+    },
+    {
+      "titulo": "Meta de 60 motos/mês",
+      "conteudo": "Meta estabelecida pela Honda. Resultado médio via tráfego: ~6 vendas diretas/mês. Meta global incluía consórcios e estoque.",
+      "factibilidade": "otimista",
+      "alertaInterno": "🟡 Nunca foi atingida só via tráfego pago. A meta é de operação total da concessionária, não só de ads. Importante separar esse KPI em futuras conversas: 'vendas atribuídas ao tráfego' vs 'meta Honda total'."
+    },
+    {
+      "titulo": "LP de consórcio",
+      "conteudo": "Uma landing page dedicada para consórcio estava planejada para melhorar a performance do Google Ads.",
+      "factibilidade": "perigoso",
+      "alertaInterno": "🔴 Nunca foi ao ar. Problema de acesso ao domínio (agência terceira do site). Isso travou a estratégia de escalar Google para consórcio. Se a conta voltar, essa LP precisa ser a primeira entrega."
+    },
+    {
+      "titulo": "CRM para visibilidade de funil",
+      "conteudo": "Sugerido em abr/26 para entender atribuição de canal (qual lead virou venda, qual foi consórcio).",
+      "factibilidade": "perigoso",
+      "alertaInterno": "🔴 Nunca implementado. Sem CRM, a atribuição era parcial — planilha manual de vendas só registrava nota fiscal emitida. Recomendação deixada mas não executada antes do encerramento."
+    },
+    {
+      "titulo": "Google como canal principal",
+      "conteudo": "Estratégia de pivotar verba para Google foi iniciada e validada. Custo por venda no Google: R$ 186 vs Meta (sem venda direta no último período).",
+      "factibilidade": "factivel",
+      "alertaInterno": "✅ Decisão certa e validada pelos dados. Estava sendo executada no encerramento. Budget final: R$24/dia (~R$720/mês) no Google, limitado pelo orçamento — ferramenta pedia aumento."
+    }
+  ],
+  "acessos": [
+    {
+      "titulo": "Meta Ads — estrutura ativa",
+      "conteudo": "Campanha principal ('sol'): criativos validados rodando. Campanha de teste: novos criativos. CTR evoluiu de **~0,4%** no início para picos de **1,37%** no Q1/2026. CPL ~R$ 4–4,50. Foco em mensagens WhatsApp.",
+      "alertaInterno": "Meta funcionava para volume de mensagens, não para conversão direta. Estratégia planejada: pivotar Meta para awareness/remarketing, deixar aquisição para o Google. Nota: o CTR de 8,1% mencionado em check-in anterior era específico de um criativo/período isolado — o CTR médio consolidado do Growth Pack foi de ~1,37% no pico."
+    },
+    {
+      "titulo": "Google Ads — estrutura ativa",
+      "conteudo": "Campanha de pesquisa (search) focada em LP de motos. Campanha Pemex (Performance Max). Remarketing para LP. Budget: **R$ 24/dia**.",
+      "alertaInterno": "🔴 ATENÇÃO: Pemex está trazendo leads de DDD 67 (Mato Grosso) — inaproveitáveis. Sugestão não implementada: desligar Pemex e focar só em Search. Fazer isso primeiro ao retomar."
+    },
+    {
+      "titulo": "Criativos em uso no encerramento",
+      "conteudo": "Vídeos com vendedores (melhor custo). Carrossel de consórcio (campeão histórico). Banners novos em teste (desde mar/26). Criativos de vídeo novos gravados em mar/26 começando a rodar.",
+      "alertaInterno": "Os vídeos com os vendedores geraram ~60% dos leads do ano. Eles topam gravar e ficam felizes ao ver os resultados. Manter essa dinâmica é crítico."
+    },
+    {
+      "titulo": "Bloqueios geográficos no Google",
+      "conteudo": "Arapongas, Londrina e Mandaguari identificadas como cidades que 'ficam complicado vender'. Verificar se já estão excluídas nas configurações.",
+      "alertaInterno": "Mencionado em jan/26. Vitor disse que ia anotar e fazer as alterações. Verificar se foi implementado antes de retomar."
+    }
+  ],
+  "combinados": [
+    {
+      "titulo": "PPT final de métricas (prometido no último check-in)",
+      "conteudo": "Vitor se comprometeu a enviar um PPT final com visão semanal e mensal do mês de abril para Lauane e Eliane.",
+      "alertaInterno": "⚠️ Verificar com Vitor se foi enviado. Se não, enviar — foi promessa explícita no check-in de encerramento."
+    },
+    {
+      "titulo": "LP de consórcio",
+      "conteudo": "Estava em construção mas não foi entregue antes do encerramento do contrato.",
+      "alertaInterno": "🔴 Entrega pendente. Cliente sabe que estava em andamento. Se a conta voltar, essa LP precisa ser a primeira prioridade."
+    },
+    {
+      "titulo": "Ajuste Pemex no Google (leads MT)",
+      "conteudo": "Identificado no último check-in: campanha Pemex trazendo leads de fora da região (DDD 67, MT).",
+      "alertaInterno": "Solução sugerida mas não implementada: desligar Pemex, focar só em Search. Se a conta voltar, fazer isso na primeira semana."
+    },
+    {
+      "titulo": "C7 (pesquisa de satisfação)",
+      "conteudo": "Samuel orientou não enviar o C7 durante o processo de encerramento.",
+      "alertaInterno": "Decisão foi não enviar porque estava em churn. Registrado para não cobrar depois."
+    }
+  ],
+  "perguntas": [
+    {
+      "titulo": "O que mais funcionou",
+      "conteudo": "Vídeos com os vendedores (~60% dos leads do ano). Carrossel de consórcio (CPL histórico mais baixo). Google Ads para conversão direta (R$186/venda). Check-in quinzenal com PPT estruturado.",
+      "alertaInterno": "Replicar esses elementos em qualquer conta de concessionária similar."
+    },
+    {
+      "titulo": "O que travar no início",
+      "conteudo": "LP de consórcio precisa existir antes de escalar Google para esse objetivo. Sem LP dedicada, tráfego de consórcio cai em LP de motos — intencionalidade perdida.",
+      "alertaInterno": "Foi o principal bloqueio tático do projeto. Demorou meses para resolver (problema de acesso ao domínio da agência terceira do site)."
+    },
+    {
+      "titulo": "Comunicação de consórcio não explorada",
+      "conteudo": "O 'consórcio em andamento' (fúrio) — onde o cliente tem entrada e é contemplado no 1º mês — foi identificado como oportunidade em mar/26 mas nunca virou criativo.",
+      "alertaInterno": "Insight direto da Lauane: 'cliente com o valor de entrada ao invés de financiamento faz consórcio contemplado no primeiro mês já.' Comunicação fácil de criar, alto potencial de conversão."
+    },
+    {
+      "titulo": "Sazonalidade confirmada em dois anos",
+      "conteudo": "Janeiro e fevereiro são consistentemente fracos em Apucarana/PR: férias + aniversário da cidade + carnaval. Melhor estratégia: reduzir verba nesses meses, intensificar a partir de março.",
+      "alertaInterno": "Documentado pelo próprio cliente no check-in de dezembro e confirmado pelo histórico de quarters. Não ignorar isso em projeções."
+    },
+    {
+      "titulo": "Atribuição e CRM",
+      "conteudo": "Sem CRM, a atribuição de canal era parcial. Vendas registradas manualmente só na emissão de nota fiscal — cliente que entra em um mês e compra no seguinte não é capturado no mês de origem.",
+      "alertaInterno": "Isso distorcia o CAC e o ROAS. Com CRM simples (Kommo free ou planilha estruturada) dá pra fechar esse gap. Sugerido em abr/26 mas não implementado."
+    }
+  ],
+  "proximosPassos": [
+    {
+      "titulo": "Se a conta voltar: LP de consórcio primeiro",
+      "conteudo": "Antes de qualquer outra coisa, resolver o acesso ao domínio e publicar a LP de consórcio. Só depois escalar Google para consórcio.",
+      "alertaInterno": "Foi o maior bloqueio tático do projeto. Resolver isso na semana 1."
+    },
+    {
+      "titulo": "Desligar Pemex, focar em Search",
+      "conteudo": "Parar a campanha Performance Max (Pemex) no Google que está trazendo leads de Mato Grosso. Concentrar orçamento em campanhas de pesquisa geo-restritas.",
+      "alertaInterno": "Ação imediata. O cliente já reclamou de leads de DDD 67 no último check-in."
+    },
+    {
+      "titulo": "Criar comunicação do 'consórcio em andamento'",
+      "conteudo": "Briefe para criativo explorando o plano contemplado (cliente com entrada opta por consórcio contemplado no 1º mês ao invés de financiamento). Alto potencial, insight direto do cliente.",
+      "alertaInterno": "Informação veio da própria Lauane em 25/mar/26. Nunca foi executada. Coletar com a Bianca o briefing."
+    },
+    {
+      "titulo": "Implantar CRM simples",
+      "conteudo": "Kommo, HubSpot free ou planilha estruturada. Objetivo: ligar o lead de origem ao fechamento de venda real, independente do mês.",
+      "alertaInterno": "Sem isso, qualquer análise de CAC/ROAS é parcial. Priorizar na primeira semana de retomada."
+    },
+    {
+      "titulo": "Manter contato com Lauane",
+      "conteudo": "Ela é o contato operacional e avaliou positivamente o trabalho. Caso o projeto Honda não funcione, ela tende a recomendar a retomada com a V4.",
+      "alertaInterno": "Eliane disse que o motivo foi indicação da Honda — não insatisfação. Lauane foi sempre muito engajada. Vale um contato cordial em 3-6 meses perguntando como está."
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+'use strict';
+var dados;
+try{dados=JSON.parse(document.getElementById('dados-handoff').textContent);}
+catch(err){document.body.innerHTML='<pre style="padding:32px;font-family:ui-monospace,monospace;color:#DC2626">Erro: JSON inválido.\n\n'+(err&&err.message?err.message:err)+'</pre>';return;}
+
+var SECOES=[
+  {key:'resumoVendas',   titulo:'Histórico do projeto',      sub:'Linha do tempo, resultados gerais e contexto do encerramento.'},
+  {key:'empresa',        titulo:'Quem é a Vimase',           sub:'Perfil do negócio, stakeholders e restrições operacionais.'},
+  {key:'promessas',      titulo:'Resultados entregues',      sub:'O que foi combinado e como performou — avaliação por entrega.'},
+  {key:'acessos',        titulo:'Estrutura de mídia ativa',  sub:'Campanhas, canais e configurações em operação no encerramento.'},
+  {key:'combinados',     titulo:'Pendências na saída',       sub:'O que ficou em aberto e precisa de ação.'},
+  {key:'perguntas',      titulo:'Lições aprendidas',         sub:'O que funcionou, o que não funcionou, oportunidades não capturadas.'},
+  {key:'proximosPassos', titulo:'Recomendações',             sub:'Se a conta voltar ou para referência interna do time.'}
+];
+var FACTIBILIDADE={factivel:'Atingido',otimista:'Parcial',perigoso:'Não entregue'};
+var SLUG=(dados.capa&&dados.capa.slug)||slugify((dados.capa&&dados.capa.cliente)||'cliente');
+var STORAGE_KEY='handoff-'+SLUG;
+var STORAGE_KEY_MODO='handoff-modo';
+var estado={};
+try{var raw=localStorage.getItem(STORAGE_KEY);if(raw)estado=JSON.parse(raw)||{};}catch(e){estado={};}
+var salvarEstado=debounce(function(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(estado));}catch(e){}},80);
+
+function slugify(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/&/g,'e').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+function pad2(n){return String(n).padStart(2,'0');}
+function escapeHTML(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function renderConteudo(s){return escapeHTML(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');}
+function debounce(fn,ms){var t;return function(){var args=arguments,ctx=this;clearTimeout(t);t=setTimeout(function(){fn.apply(ctx,args);},ms);};}
+
+var ICONS={
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+  pencil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+  help:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+};
+
+function renderCapa(){var c=dados.capa||{};document.getElementById('capaCliente').textContent=c.cliente||'[Cliente]';document.getElementById('capaSquad').textContent=c.squad||'—';document.getElementById('capaAccount').textContent=c.account||'—';document.getElementById('capaVendedor').textContent=c.vendedor||'—';document.getElementById('capaDate').textContent=c.dataGeracao||new Date().toISOString().slice(0,10);document.title='Encerramento · '+(c.cliente||'Cliente');}
+
+function renderSecoes(){var root=document.getElementById('sectionsRoot');var nav=document.getElementById('sidenavList');var total=SECOES.length;SECOES.forEach(function(sec,idx){var itens=Array.isArray(dados[sec.key])?dados[sec.key]:[];var sectionId='secao-'+sec.key;var $sec=document.createElement('section');$sec.className='secao';$sec.id=sectionId;$sec.dataset.secao=sec.key;$sec.setAttribute('aria-labelledby',sectionId+'-title');var html='';html+='<header class="secao__header">';html+='<div class="secao__num"><span class="secao__num-strong">'+escapeHTML(pad2(idx+1))+'</span> <span style="color:var(--ink-3)">/ '+pad2(total)+'</span></div>';html+='<h2 class="secao__title" id="'+sectionId+'-title">'+escapeHTML(sec.titulo)+'</h2>';if(sec.sub)html+='<p class="secao__sub">'+escapeHTML(sec.sub)+'</p>';html+='</header>';if(!itens.length){html+='<div class="secao__empty">— Sem itens nesta seção.</div>';}else{html+='<div class="secao__list">';itens.forEach(function(item,i){html+=renderBloco(sec.key,i,item);});html+='</div>';}$sec.innerHTML=html;root.appendChild($sec);var $li=document.createElement('li');$li.innerHTML='<a class="sidenav__link" href="#'+sectionId+'" data-target="'+sectionId+'"><span class="sidenav__num">'+pad2(idx+1)+'</span><span class="sidenav__label">'+escapeHTML(sec.titulo)+'</span><span class="sidenav__count" data-secao-count="'+sec.key+'">'+itens.length+'</span></a>';nav.appendChild($li);});}
+
+function renderBloco(secaoKey,idx,item){var id=secaoKey+'-'+idx;var st=estado[id]||{};var acao=st.acao||'';var nota=st.nota||'';var fact=item.factibilidade;var chipHtml='';if(fact&&FACTIBILIDADE[fact]){chipHtml='<span class="chip chip--'+escapeHTML(fact)+'"><span class="chip__dot" aria-hidden="true"></span>'+escapeHTML(FACTIBILIDADE[fact])+'</span>';}var alertaHtml=item.alertaInterno?'<div class="alerta-interno">'+renderConteudo(item.alertaInterno)+'</div>':'';var ajusteHidden=acao!=='ajustar'?' hidden':'';return('<article class="bloco" data-id="'+escapeHTML(id)+'" data-secao="'+escapeHTML(secaoKey)+'"'+(acao?' data-estado="'+escapeHTML(acao)+'"':'')+' tabindex="0" aria-labelledby="'+escapeHTML(id)+'-title"><header class="bloco__cabecalho"><div class="bloco__title-row"><h3 class="bloco__titulo" id="'+escapeHTML(id)+'-title">'+escapeHTML(item.titulo||'')+'</h3>'+chipHtml+'</div><div class="bloco__acoes" role="group"><button class="acao acao--confirmado" data-acao="confirmado" type="button" title="Confirmado · 1">'+ICONS.check+'</button><button class="acao acao--ajustar" data-acao="ajustar" type="button" title="Ajustar · 2">'+ICONS.pencil+'</button><button class="acao acao--lacuna" data-acao="lacuna" type="button" title="Lacuna · 3">'+ICONS.help+'</button></div></header>'+(item.conteudo?'<div class="bloco__conteudo">'+renderConteudo(item.conteudo)+'</div>':'')+alertaHtml+'<div class="bloco__ajuste"'+ajusteHidden+'><label class="bloco__ajuste-label" for="nota-'+escapeHTML(id)+'">Nota</label><textarea class="bloco__ajuste-textarea" id="nota-'+escapeHTML(id)+'" placeholder="Anote o ponto...">'+escapeHTML(nota)+'</textarea></div></article>');}
+
+function handleClick(e){var btn=e.target.closest('.acao');if(!btn)return;var bloco=btn.closest('.bloco');if(!bloco)return;var id=bloco.dataset.id;var novaAcao=btn.dataset.acao;var acaoAtual=(estado[id]&&estado[id].acao)||null;if(acaoAtual===novaAcao){if(estado[id]){delete estado[id].acao;if(!estado[id].nota)delete estado[id];}bloco.removeAttribute('data-estado');}else{estado[id]=estado[id]||{};estado[id].acao=novaAcao;bloco.setAttribute('data-estado',novaAcao);}var ajuste=bloco.querySelector('.bloco__ajuste');if(ajuste){var isAjustar=estado[id]&&estado[id].acao==='ajustar';if(isAjustar){ajuste.removeAttribute('hidden');setTimeout(function(){var ta=ajuste.querySelector('textarea');if(ta)ta.focus();},60);}else{ajuste.setAttribute('hidden','');}}salvarEstado();atualizarContadores();}
+
+var handleInput=debounce(function(e){var ta=e.target.closest('.bloco__ajuste-textarea');if(!ta)return;var bloco=ta.closest('.bloco');if(!bloco)return;var id=bloco.dataset.id;estado[id]=estado[id]||{};estado[id].nota=ta.value;if(!estado[id].acao&&!estado[id].nota)delete estado[id];salvarEstado();},280);
+
+function atualizarContadores(){var total=0,conf=0,aj=0,lac=0;SECOES.forEach(function(sec){var itens=Array.isArray(dados[sec.key])?dados[sec.key]:[];total+=itens.length;itens.forEach(function(_,i){var id=sec.key+'-'+i;var a=estado[id]&&estado[id].acao;if(a==='confirmado')conf++;else if(a==='ajustar')aj++;else if(a==='lacuna')lac++;});});var respondidos=conf+aj+lac;var pendentes=total-respondidos;var pct=total>0?(respondidos/total)*100:0;document.getElementById('progressDone').textContent=respondidos;document.getElementById('progressTotal').textContent=total;document.getElementById('progressFill').style.width=pct+'%';var bar=document.getElementById('progressBar');if(bar)bar.setAttribute('aria-valuenow',String(Math.round(pct)));document.getElementById('countConfirmado').textContent=conf;document.getElementById('countAjustar').textContent=aj;document.getElementById('countLacuna').textContent=lac;document.getElementById('countPendente').textContent=pendentes;}
+
+function setupScrollSpy(){var sections=Array.prototype.slice.call(document.querySelectorAll('.secao'));var links=Array.prototype.slice.call(document.querySelectorAll('.sidenav__link'));if(!sections.length||!links.length)return;var raf=0;var lastId='';function update(){raf=0;var scrollY=window.scrollY||0;var probe=scrollY+window.innerHeight*0.35;var active=sections[0];for(var i=0;i<sections.length;i++){if(sections[i].offsetTop<=probe)active=sections[i];}var id=active.id;if(id===lastId)return;lastId=id;links.forEach(function(l){if(l.dataset.target===id)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current');});}function onScroll(){if(raf)return;raf=requestAnimationFrame(update);}window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll,{passive:true});update();}
+
+function setupModo(){var btn=document.getElementById('btnModo');var label=document.getElementById('modoLabel');if(!btn||!label)return;var modo='account';try{var saved=localStorage.getItem(STORAGE_KEY_MODO);if(saved==='cliente'||saved==='account')modo=saved;}catch(e){}function aplicar(){document.body.setAttribute('data-modo',modo);label.textContent=modo==='cliente'?'Cliente':'Account';btn.setAttribute('aria-pressed',modo==='cliente'?'true':'false');}btn.addEventListener('click',function(){modo=(modo==='account')?'cliente':'account';try{localStorage.setItem(STORAGE_KEY_MODO,modo);}catch(e){}aplicar();});aplicar();}
+
+function exportarJSON(){atualizarContadores();var conf=parseInt(document.getElementById('countConfirmado').textContent,10)||0;var aj=parseInt(document.getElementById('countAjustar').textContent,10)||0;var lac=parseInt(document.getElementById('countLacuna').textContent,10)||0;var pend=parseInt(document.getElementById('countPendente').textContent,10)||0;var out={meta:Object.assign({},dados.capa||{},{slug:SLUG,exportadoEm:new Date().toISOString(),modo:document.body.getAttribute('data-modo')||'account',totais:{confirmado:conf,ajustar:aj,lacuna:lac,pendente:pend}}),secoes:{}};SECOES.forEach(function(sec){var itens=Array.isArray(dados[sec.key])?dados[sec.key]:[];out.secoes[sec.key]=itens.map(function(item,i){var id=sec.key+'-'+i;var st=estado[id]||{};var merged=Object.assign({},item);merged.id=id;merged.estado=st.acao||null;merged.nota=st.nota||'';return merged;});});var json=JSON.stringify(out,null,2);var blob=new Blob([json],{type:'application/json'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download='encerramento-vimase.json';document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url);},0);}
+
+function getFocusedBloco(){var active=document.activeElement;if(!active||active===document.body)return null;if(active.classList&&active.classList.contains('bloco'))return active;return active.closest&&active.closest('.bloco');}
+function aplicarAcaoTeclado(acao){var bloco=getFocusedBloco();if(!bloco)return false;var btn=bloco.querySelector('.acao--'+acao);if(btn)btn.click();return true;}
+function setupKeyboard(){document.addEventListener('keydown',function(e){var target=e.target;var isTextField=target&&(target.tagName==='TEXTAREA'||target.tagName==='INPUT');if(isTextField)return;if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='1'){if(aplicarAcaoTeclado('confirmado'))e.preventDefault();}else if(e.key==='2'){if(aplicarAcaoTeclado('ajustar'))e.preventDefault();}else if(e.key==='3'){if(aplicarAcaoTeclado('lacuna'))e.preventDefault();}else if(e.key==='e'||e.key==='E'){e.preventDefault();exportarJSON();}else if(e.key==='ArrowDown'&&(document.activeElement===document.body||document.activeElement===document.documentElement)){var first=document.querySelector('.secao');if(first){e.preventDefault();first.scrollIntoView({behavior:'smooth'});}}});}
+
+function init(){setupModo();renderCapa();renderSecoes();atualizarContadores();setupScrollSpy();setupKeyboard();var root=document.getElementById('sectionsRoot');root.addEventListener('click',handleClick);root.addEventListener('input',handleInput);document.getElementById('btnComecar').addEventListener('click',function(){var first=document.querySelector('.secao');if(first)first.scrollIntoView({behavior:'smooth'});});document.getElementById('btnExportar').addEventListener('click',exportarJSON);document.getElementById('btnLimpar').addEventListener('click',function(){var ok=confirm('Limpar todas as marcações?\n\nNão dá pra desfazer.');if(!ok)return;try{localStorage.removeItem(STORAGE_KEY);}catch(e){}location.reload();});document.querySelectorAll('.sidenav__link').forEach(function(link){link.addEventListener('click',function(e){var id=link.dataset.target;var target=document.getElementById(id);if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth'});if(history&&history.replaceState)history.replaceState(null,'','#'+id);}});});}
+
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script>
+</body>
+</html>

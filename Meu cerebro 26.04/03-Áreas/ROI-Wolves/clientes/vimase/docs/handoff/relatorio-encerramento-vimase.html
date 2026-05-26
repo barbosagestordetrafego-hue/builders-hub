@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório de Encerramento · Vimase Motos</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #0A0A0A;
+    --ink2: #404040;
+    --ink3: #737373;
+    --ink4: #A3A3A3;
+    --line: #E5E5E5;
+    --bg: #FFFFFF;
+    --bg2: #FAFAFA;
+    --accent: #CC2200;
+    --accent-light: #FFF5F5;
+    --ok: #15803D;
+    --ok-light: #F0FDF4;
+    --warn: #B45309;
+    --warn-light: #FFFBEB;
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --page-w: 794px;
+  }
+
+  html { background: #E8E8E8; font-family: var(--font); }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 10pt;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    width: var(--page-w);
+    margin: 0 auto;
+  }
+
+  /* ── COVER PAGE ── */
+  .cover {
+    height: 100vh;
+    min-height: 900px;
+    display: flex;
+    flex-direction: column;
+    padding: 64px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 320px; height: 320px;
+    background: var(--accent);
+    border-radius: 0 0 0 100%;
+    opacity: 0.06;
+  }
+
+  .cover__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font-size: 8pt;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    width: fit-content;
+    margin-bottom: 48px;
+  }
+
+  .cover__badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .cover__main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+  .cover__label {
+    font-size: 9pt;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 16px;
+  }
+
+  .cover__title {
+    font-size: 38pt;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+
+  .cover__title span { color: var(--accent); }
+
+  .cover__subtitle {
+    font-size: 14pt;
+    font-weight: 400;
+    color: var(--ink2);
+    margin-bottom: 48px;
+  }
+
+  .cover__divider {
+    width: 48px; height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin-bottom: 40px;
+  }
+
+  .cover__meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 48px;
+    max-width: 420px;
+  }
+
+  .cover__meta-item { }
+  .cover__meta-key {
+    font-size: 7.5pt;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink4);
+    margin-bottom: 3px;
+  }
+  .cover__meta-val {
+    font-size: 10pt;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .cover__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+    margin-top: 64px;
+  }
+
+  .cover__footer-left {
+    font-size: 8pt;
+    color: var(--ink3);
+  }
+
+  .cover__v4 {
+    font-size: 9pt;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  /* ── CONTENT PAGES ── */
+  .page {
+    padding: 56px 72px;
+    border-top: 3px solid var(--bg2);
+  }
+
+  .page-break { page-break-before: always; }
+
+  /* ── SECTION HEADER ── */
+  .section-number {
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .section-title {
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 6px;
+    letter-spacing: -0.015em;
+  }
+
+  .section-subtitle {
+    font-size: 10pt;
+    color: var(--ink3);
+    margin-bottom: 32px;
+  }
+
+  .section-rule {
+    width: 100%;
+    height: 1px;
+    background: var(--line);
+    margin-bottom: 32px;
+  }
+
+  /* ── KPI CARDS ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .kpi-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kpi-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .kpi {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px 20px 18px;
+    background: var(--bg2);
+  }
+
+  .kpi--accent {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+
+  .kpi--ok {
+    border-color: #86EFAC;
+    background: var(--ok-light);
+  }
+
+  .kpi__label {
+    font-size: 7.5pt;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 8px;
+  }
+
+  .kpi--accent .kpi__label { color: var(--accent); }
+  .kpi--ok .kpi__label { color: var(--ok); }
+
+  .kpi__value {
+    font-size: 20pt;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+
+  .kpi--accent .kpi__value { color: var(--accent); }
+  .kpi--ok .kpi__value { color: var(--ok); }
+
+  .kpi__note {
+    font-size: 8pt;
+    color: var(--ink3);
+    line-height: 1.4;
+  }
+
+  /* ── TABLES ── */
+  .table-wrap { margin-bottom: 28px; overflow: hidden; border-radius: 8px; border: 1px solid var(--line); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+  }
+
+  thead tr {
+    background: var(--ink);
+    color: #FFF;
+  }
+
+  thead th {
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    font-size: 7.5pt;
+    text-transform: uppercase;
+  }
+
+  thead th:not(:first-child) { text-align: right; }
+
+  tbody tr { border-bottom: 1px solid var(--line); }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:nth-child(even) { background: var(--bg2); }
+
+  tbody td {
+    padding: 9px 12px;
+    color: var(--ink2);
+  }
+
+  tbody td:not(:first-child) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  tbody td:first-child { font-weight: 500; color: var(--ink); }
+
+  tbody tr.total-row { background: #F5F5F5 !important; }
+  tbody tr.total-row td { font-weight: 700; color: var(--ink); }
+
+  tbody tr.highlight-row { background: #FFF7ED !important; }
+  tbody tr.highlight-row td { color: var(--ink); }
+
+  .tfoot-note {
+    font-size: 7.5pt;
+    color: var(--ink4);
+    padding: 8px 12px;
+    border-top: 1px solid var(--line);
+    background: var(--bg2);
+  }
+
+  /* ── TWO COLUMN ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 28px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+
+  /* ── LIST BLOCKS ── */
+  .block {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 20px;
+    background: var(--bg2);
+  }
+
+  .block--ok { border-color: #86EFAC; background: var(--ok-light); }
+  .block--warn { border-color: #FCD34D; background: var(--warn-light); }
+  .block--accent { border-color: var(--accent); background: var(--accent-light); }
+
+  .block__title {
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-bottom: 12px;
+  }
+
+  .block--ok .block__title { color: var(--ok); }
+  .block--warn .block__title { color: var(--warn); }
+  .block--accent .block__title { color: var(--accent); }
+
+  .block ul { padding-left: 14px; list-style: disc; }
+  .block ul li { margin-bottom: 7px; color: var(--ink2); font-size: 9pt; line-height: 1.45; }
+  .block ul li:last-child { margin-bottom: 0; }
+  .block ul li strong { color: var(--ink); }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .timeline-dot {
+    width: 25px; height: 25px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #FFF;
+    font-size: 7pt;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 25px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .timeline-dot--ok { background: var(--ok); }
+  .timeline-dot--warn { background: var(--warn); }
+
+  .timeline-content { padding-top: 3px; }
+  .timeline-label {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .timeline-text {
+    font-size: 8.5pt;
+    color: var(--ink2);
+    line-height: 1.45;
+  }
+
+  /* ── PILLS ── */
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 7.5pt;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .pill--ok { background: var(--ok-light); color: var(--ok); }
+  .pill--warn { background: var(--warn-light); color: var(--warn); }
+  .pill--danger { background: var(--accent-light); color: var(--accent); }
+
+  /* ── QUOTE ── */
+  .quote {
+    border-left: 3px solid var(--accent);
+    padding: 14px 18px;
+    background: var(--bg2);
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 24px;
+    font-style: italic;
+    color: var(--ink2);
+    font-size: 9.5pt;
+    line-height: 1.55;
+  }
+
+  .quote cite {
+    display: block;
+    font-style: normal;
+    font-size: 8pt;
+    font-weight: 600;
+    color: var(--ink3);
+    margin-top: 8px;
+  }
+
+  /* ── BODY TEXT ── */
+  .body-text { font-size: 9.5pt; color: var(--ink2); line-height: 1.65; margin-bottom: 20px; }
+  .body-text strong { color: var(--ink); }
+
+  /* ── RECOM CARDS ── */
+  .recom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+
+  .recom {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px;
+    background: var(--bg2);
+  }
+
+  .recom__num {
+    font-size: 22pt;
+    font-weight: 800;
+    color: var(--line);
+    line-height: 1;
+    margin-bottom: 8px;
+    letter-spacing: -0.03em;
+  }
+
+  .recom__title {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .recom__text {
+    font-size: 8.5pt;
+    color: var(--ink2);
+    line-height: 1.5;
+  }
+
+  /* ── CHANNEL COMPARISON ── */
+  .channel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+
+  .channel {
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid var(--line);
+  }
+
+  .channel__name {
+    font-size: 9pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+
+  .channel__stat { margin-bottom: 10px; }
+  .channel__stat-label {
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink4);
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .channel__stat-value {
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* ── FOOTER ── */
+  .doc-footer {
+    padding: 24px 72px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .doc-footer__left { font-size: 7.5pt; color: var(--ink4); }
+  .doc-footer__right { font-size: 7.5pt; color: var(--ink4); }
+
+  /* ── PRINT ── */
+  @media print {
+    html { background: #FFF; }
+    body { width: 100%; margin: 0; font-size: 9pt; }
+    .cover { height: auto; min-height: 0; padding: 48px 56px; page-break-after: always; }
+    .page { padding: 40px 56px; }
+    .page-break { page-break-before: always; }
+    .no-break { page-break-inside: avoid; }
+    .doc-footer { display: none; }
+    @page { margin: 0; size: A4; }
+    a { color: inherit; text-decoration: none; }
+  }
+
+  @media screen {
+    body { box-shadow: 0 4px 40px rgba(0,0,0,0.12); margin: 32px auto; }
+    .doc-footer { background: var(--bg2); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ COVER ══════════════════════════════ -->
+<div class="cover">
+  <div class="cover__badge">
+    <span class="cover__badge-dot"></span>
+    Encerramento de Contrato
+  </div>
+
+  <div class="cover__main">
+    <div class="cover__label">Relatório Final</div>
+    <div class="cover__title">Vimase<br><span>Motos</span></div>
+    <div class="cover__subtitle">Gestão de tráfego pago · abr/2025 – abr/2026</div>
+    <div class="cover__divider"></div>
+
+    <div class="cover__meta">
+      <div class="cover__meta-item">
+        <div class="cover__meta-key">Período</div>
+        <div class="cover__meta-val">abr/2025 – abr/2026</div>
+      </div>
+      <div class="cover__meta-item">
+        <div class="cover__meta-key">Encerramento</div>
+        <div class="cover__meta-val">30 de abril de 2026</div>
+      </div>
+      <div class="cover__meta-item">
+        <div class="cover__meta-key">Account</div>
+        <div class="cover__meta-val">Vitor Barbosa</div>
+      </div>
+      <div class="cover__meta-item">
+        <div class="cover__meta-key">Squad</div>
+        <div class="cover__meta-val">ROI Wolves</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover__footer">
+    <div class="cover__footer-left">
+      Documento confidencial · Para uso exclusivo de Vimase Motos e V4 Company
+    </div>
+    <div class="cover__v4">V4 Company</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ S1 — RESUMO EXECUTIVO ══════════════════════════════ -->
+<div class="page">
+  <div class="section-number">01</div>
+  <div class="section-title">Resumo executivo</div>
+  <div class="section-subtitle">Visão consolidada do projeto</div>
+  <div class="section-rule"></div>
+
+  <div class="kpi-grid no-break">
+    <div class="kpi kpi--accent">
+      <div class="kpi__label">Faturamento total atribuído</div>
+      <div class="kpi__value">R$ 1,72M</div>
+      <div class="kpi__note">abr/2025 – abr/2026</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi__label">Investimento em mídia</div>
+      <div class="kpi__value">R$ 30.821</div>
+      <div class="kpi__note">Total aplicado no período</div>
+    </div>
+    <div class="kpi kpi--ok">
+      <div class="kpi__label">ROAS do período</div>
+      <div class="kpi__value">55,9×</div>
+      <div class="kpi__note">Para cada R$ 1 investido</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid kpi-grid-4 no-break">
+    <div class="kpi">
+      <div class="kpi__label">Vendas geradas</div>
+      <div class="kpi__value">71</div>
+      <div class="kpi__note">Financiamento + à vista</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi__label">Consórcios</div>
+      <div class="kpi__value">26</div>
+      <div class="kpi__note">Via tráfego pago</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi__label">Total de transações</div>
+      <div class="kpi__value">97</div>
+      <div class="kpi__note">No período V4</div>
+    </div>
+    <div class="kpi kpi--ok">
+      <div class="kpi__label">Conversão lead→venda</div>
+      <div class="kpi__value">1,3%</div>
+      <div class="kpi__note">Bench do setor: 1%</div>
+    </div>
+  </div>
+
+  <div class="quote no-break">
+    "O projeto foi um dos mais saudáveis da unidade. ROAS de 61x no acumulado de 2025 — acima de qualquer referência do setor."
+    <cite>Samuel Torres · Coordenador V4 · Check-in de Retrospectiva dez/2025</cite>
+  </div>
+
+  <div class="body-text no-break">
+    O contrato foi encerrado em <strong>30/04/2026 por indicação da Honda</strong>, que direcionou as concessionárias da rede para um novo parceiro de marketing. O encerramento não foi motivado por insatisfação com os resultados — ao contrário, a Vimase encerrou o ciclo em seu melhor momento de eficiência, com KPIs acima do benchmark do setor.
+  </div>
+
+  <div class="body-text no-break">
+    Ao longo de <strong>13 meses de contrato</strong>, a V4 foi responsável pela gestão completa de Meta Ads e Google Ads, criação de criativos e check-ins quinzenais de performance. A estratégia evoluiu de um modelo Meta-centrado para um modelo Google-prioritário, com custo por venda de <strong>R$ 186 no Google</strong> vs. zero conversão direta no Meta no último trimestre.
+  </div>
+</div>
+
+<!-- ══════════════════════════════ S2 — EVOLUÇÃO MENSAL ══════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-number">02</div>
+  <div class="section-title">Evolução mês a mês</div>
+  <div class="section-subtitle">Fonte: Growth Pack 3.0 — Acompanhamento Mensal</div>
+  <div class="section-rule"></div>
+
+  <div class="table-wrap no-break">
+    <table>
+      <thead>
+        <tr>
+          <th>Mês</th>
+          <th>Investimento</th>
+          <th>Faturamento</th>
+          <th>ROAS</th>
+          <th>Leads</th>
+          <th>Vendas</th>
+          <th>Consórcio</th>
+          <th>CAC</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>abr/25</td>
+          <td>R$ 1.309</td>
+          <td>R$ 74.307</td>
+          <td>56,8×</td>
+          <td>—</td>
+          <td>3</td>
+          <td>—</td>
+          <td>R$ 1.770</td>
+        </tr>
+        <tr>
+          <td>mai/25</td>
+          <td>R$ 2.826</td>
+          <td>R$ 242.725</td>
+          <td>85,9×</td>
+          <td>4</td>
+          <td>12</td>
+          <td>—</td>
+          <td>R$ 569</td>
+        </tr>
+        <tr>
+          <td>jun/25</td>
+          <td>R$ 2.276</td>
+          <td>R$ 62.820</td>
+          <td>27,6×</td>
+          <td>12</td>
+          <td>3</td>
+          <td>—</td>
+          <td>R$ 2.092</td>
+        </tr>
+        <tr>
+          <td>jul/25</td>
+          <td>R$ 2.616</td>
+          <td>R$ 209.120</td>
+          <td>79,9×</td>
+          <td>37</td>
+          <td>10</td>
+          <td>—</td>
+          <td>R$ 662</td>
+        </tr>
+        <tr>
+          <td>ago/25</td>
+          <td>R$ 2.383</td>
+          <td>R$ 177.198</td>
+          <td>74,4×</td>
+          <td>84</td>
+          <td>4</td>
+          <td>4</td>
+          <td>R$ 1.596</td>
+        </tr>
+        <tr>
+          <td>set/25</td>
+          <td>R$ 4.097</td>
+          <td>R$ 112.000</td>
+          <td>27,3×</td>
+          <td>151</td>
+          <td>5</td>
+          <td>6</td>
+          <td>R$ 1.619</td>
+        </tr>
+        <tr>
+          <td>out/25</td>
+          <td>R$ 2.987</td>
+          <td>R$ 156.096</td>
+          <td>52,3×</td>
+          <td>312</td>
+          <td>8</td>
+          <td>2</td>
+          <td>R$ 873</td>
+        </tr>
+        <tr class="highlight-row">
+          <td>nov/25 ★</td>
+          <td>R$ 3.218</td>
+          <td>R$ 246.020</td>
+          <td>76,5×</td>
+          <td>280</td>
+          <td>11</td>
+          <td>3</td>
+          <td>R$ 656</td>
+        </tr>
+        <tr>
+          <td>dez/25</td>
+          <td>R$ 2.274</td>
+          <td>R$ 57.269</td>
+          <td>25,2×</td>
+          <td>67</td>
+          <td>3</td>
+          <td>1</td>
+          <td>R$ 2.091</td>
+        </tr>
+        <tr>
+          <td>jan/26</td>
+          <td>R$ 629</td>
+          <td>R$ 136.036</td>
+          <td>216×</td>
+          <td>36</td>
+          <td>3</td>
+          <td>5</td>
+          <td>R$ 1.543</td>
+        </tr>
+        <tr>
+          <td>fev/26</td>
+          <td>R$ 1.634</td>
+          <td>R$ 138.046</td>
+          <td>84,5×</td>
+          <td>113</td>
+          <td>4</td>
+          <td>2</td>
+          <td>R$ 1.408</td>
+        </tr>
+        <tr>
+          <td>mar/26</td>
+          <td>R$ 2.632</td>
+          <td>R$ 90.100</td>
+          <td>34,2×</td>
+          <td>135</td>
+          <td>4</td>
+          <td>2</td>
+          <td>R$ 1.658</td>
+        </tr>
+        <tr>
+          <td>abr/26 ¹</td>
+          <td>R$ 1.940</td>
+          <td>R$ 22.297</td>
+          <td>11,5×</td>
+          <td>—</td>
+          <td>1</td>
+          <td>1</td>
+          <td>—</td>
+        </tr>
+        <tr class="total-row">
+          <td>Total</td>
+          <td>R$ 30.821</td>
+          <td>R$ 1.724.034</td>
+          <td>55,9×</td>
+          <td>1.231+</td>
+          <td>71</td>
+          <td>26</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="tfoot-note">★ Melhor mês em faturamento · ¹ Mês parcial (contrato encerrado em 30/abr) · Fonte: Growth Pack 3.0</div>
+  </div>
+
+  <div class="two-col no-break" style="margin-top: 8px;">
+    <div>
+      <p style="font-size:8pt;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-bottom:10px;">Por quarter</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Quarter</th>
+              <th>Investimento</th>
+              <th>Faturamento</th>
+              <th>ROAS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Q2/2025 (abr–jun)</td>
+              <td>R$ 6.411</td>
+              <td>R$ 379.852</td>
+              <td>59×</td>
+            </tr>
+            <tr>
+              <td>Q3/2025 (jul–set)</td>
+              <td>R$ 9.096</td>
+              <td>R$ 498.318</td>
+              <td>55×</td>
+            </tr>
+            <tr>
+              <td>Q4/2025 (out–dez)</td>
+              <td>R$ 8.479</td>
+              <td>R$ 459.385</td>
+              <td>54×</td>
+            </tr>
+            <tr>
+              <td>Q1/2026 (jan–mar)</td>
+              <td>R$ 4.895</td>
+              <td>R$ 364.182</td>
+              <td>74×</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:8pt;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-bottom:10px;">Mix de vendas (97 transações)</p>
+      <div class="kpi-grid" style="grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="kpi">
+          <div class="kpi__label">Financiamento</div>
+          <div class="kpi__value" style="font-size:16pt;">39</div>
+          <div class="kpi__note">40% das transações</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi__label">Consórcio</div>
+          <div class="kpi__value" style="font-size:16pt;">39</div>
+          <div class="kpi__note">40% das transações</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi__label">À Vista</div>
+          <div class="kpi__value" style="font-size:16pt;">20</div>
+          <div class="kpi__note">21% das transações</div>
+        </div>
+        <div class="kpi kpi--ok">
+          <div class="kpi__label">Vendedores top</div>
+          <div class="kpi__value" style="font-size:12pt;">Leo &amp; Lucas</div>
+          <div class="kpi__note">49% e 42% das vendas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ S3 — CANAIS ══════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-number">03</div>
+  <div class="section-title">Performance por canal</div>
+  <div class="section-subtitle">Comparativo Meta Ads × Google Ads no último período</div>
+  <div class="section-rule"></div>
+
+  <div class="channel-grid no-break">
+    <div class="channel" style="border-color:#1877F2;background:#F0F6FF;">
+      <div class="channel__name" style="color:#1877F2;">Meta Ads</div>
+      <div class="channel__stat">
+        <div class="channel__stat-label">Papel na estratégia</div>
+        <div class="channel__stat-value" style="font-size:9.5pt;">Volume de mensagens e awareness</div>
+      </div>
+      <div class="channel__stat">
+        <div class="channel__stat-label">CPL médio (último período)</div>
+        <div class="channel__stat-value">R$ 4,10–4,48</div>
+      </div>
+      <div class="channel__stat">
+        <div class="channel__stat-label">CTR (evolução no contrato)</div>
+        <div class="channel__stat-value">~0,4% → 1,37%</div>
+      </div>
+      <div class="channel__stat">
+        <div class="channel__stat-label">Conversão direta (abr/26)</div>
+        <div class="channel__stat-value">0 vendas diretas</div>
+      </div>
+      <div style="margin-top:12px;">
+        <span class="pill pill--warn">Volume alto · conversão baixa</span>
+      </div>
+    </div>
+    <div class="channel" style="border-color:#EA4335;background:#FFF5F5;">
+      <div class="channel__name" style="color:#EA4335;">Google Ads</div>
+      <div class="channel__stat">
+        <div class="channel__stat-label">Papel na estratégia</div>
+        <div class="channel__stat-value" style="font-size:9.5pt;">Conversão e intenção de compra</div>
+      </div>
+      <div class="channel__stat">
+        <div class="channel__stat-label">CPL médio (último período)</div>
+        <div class="channel__stat-value">R$ 3,87</div>
+      </div>
+      <div class="channel__stat">
+        <div class="channel__stat-label">Custo por venda</div>
+        <div class="channel__stat-value" style="color:var(--ok);font-weight:800;">R$ 186</div>
+      </div>
+      <div class="channel__stat">
+        <div class="channel__stat-label">Vendas diretas (abr/26)</div>
+        <div class="channel__stat-value">3 vendas (financiamento)</div>
+      </div>
+      <div style="margin-top:12px;">
+        <span class="pill pill--ok">Maior ROI · canal principal</span>
+      </div>
+    </div>
+  </div>
+
+  <p style="font-size:8.5pt;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-bottom:16px;">Dados do último check-in (25/mar–07/abr/2026)</p>
+  <div class="table-wrap no-break">
+    <table>
+      <thead>
+        <tr>
+          <th>Canal</th>
+          <th>Investimento</th>
+          <th>Impressões</th>
+          <th>Leads</th>
+          <th>CPL</th>
+          <th>Vendas</th>
+          <th>Custo/venda</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Meta Ads</td>
+          <td>R$ 980</td>
+          <td>116.000</td>
+          <td>144</td>
+          <td>R$ 4,48</td>
+          <td>0</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>Google Ads</td>
+          <td>R$ 502</td>
+          <td>—</td>
+          <td>—</td>
+          <td>R$ 3,87</td>
+          <td>3</td>
+          <td>R$ 186</td>
+        </tr>
+        <tr class="total-row">
+          <td>Total</td>
+          <td>R$ 1.482</td>
+          <td>125.000</td>
+          <td>383</td>
+          <td>R$ 3,87</td>
+          <td>3</td>
+          <td>R$ 326</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-top:24px;" class="no-break">
+    <p style="font-size:8.5pt;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-bottom:16px;">Criativos top do período</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Criativo</th>
+            <th>Formato</th>
+            <th>CPL / CPM</th>
+            <th>Observação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Vídeos com os vendedores</td>
+            <td>Vídeo</td>
+            <td>—</td>
+            <td>~60% dos leads do ano</td>
+          </tr>
+          <tr>
+            <td>Carrossel consórcio</td>
+            <td>Carrossel</td>
+            <td>R$ 3,60–8,59/msg</td>
+            <td>Campeão histórico em CPL</td>
+          </tr>
+          <tr>
+            <td>Carrossel consórcio (mar/26)</td>
+            <td>Imagem</td>
+            <td>R$ 3,73/conversa</td>
+            <td>Superou vídeo naquele período</td>
+          </tr>
+          <tr>
+            <td>Moto Biz</td>
+            <td>Imagem</td>
+            <td>—</td>
+            <td>Girou estoque pontualmente</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ S4 — O QUE FUNCIONOU ══════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-number">04</div>
+  <div class="section-title">O que funcionou</div>
+  <div class="section-subtitle">Aprendizados validados ao longo do contrato</div>
+  <div class="section-rule"></div>
+
+  <div class="three-col no-break">
+    <div class="block block--ok">
+      <div class="block__title">Criativos</div>
+      <ul>
+        <li><strong>Vídeos com Leonardo e Lucas</strong> foram os criativos mais eficientes do ano (~60% dos leads)</li>
+        <li><strong>Carrossel de consórcio</strong> — CPL mais baixo historicamente (R$ 3,60/mensagem)</li>
+        <li>Replicar os melhores criativos com variações supera criar do zero</li>
+        <li>Divulgar modelo específico (ex: Biz) quando há estoque funcionou bem</li>
+      </ul>
+    </div>
+    <div class="block block--ok">
+      <div class="block__title">Canais</div>
+      <ul>
+        <li><strong>Google Ads</strong> foi o canal de conversão mais eficiente: R$ 186/venda</li>
+        <li><strong>Meta Ads</strong> eficiente para volume de mensagens e alcance regional</li>
+        <li>Estrutura "campanha sol + campanha de teste" organizou bem a análise</li>
+        <li>Pivotar verba gradualmente para Google no Q4/25 foi a decisão certa</li>
+      </ul>
+    </div>
+    <div class="block block--ok">
+      <div class="block__title">Operação</div>
+      <ul>
+        <li><strong>Check-in quinzenal com PPT</strong> foi o formato favorito da Lauane — nunca reclamou, sempre confirmou</li>
+        <li>Lauane como ponto focal operacional funcionou muito bem</li>
+        <li>Taxa de conversão da Vimase (1,3%) <strong>acima do benchmark</strong> do setor (1%)</li>
+        <li>O problema nunca foi o time comercial — era volume e qualificação de leads</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top: 8px;" class="no-break">
+    <p style="font-size:8.5pt;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-bottom:16px;">Apostas validadas no período</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Hipótese</th>
+            <th>Resultado</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Google Ads é o canal de conversão mais eficiente</td>
+            <td>R$ 186/venda no Google vs. Meta sem conversão direta no último período</td>
+            <td><span class="pill pill--ok">✓ Confirmada</span></td>
+          </tr>
+          <tr>
+            <td>Vídeos com os vendedores convertem melhor</td>
+            <td>~60% dos leads do ano vieram desses criativos</td>
+            <td><span class="pill pill--ok">✓ Confirmada</span></td>
+          </tr>
+          <tr>
+            <td>Jan/fev são meses fracos estruturalmente</td>
+            <td>Confirmado pelo histórico de dois anos e pelo cliente</td>
+            <td><span class="pill pill--ok">✓ Confirmada</span></td>
+          </tr>
+          <tr>
+            <td>LP de consórcio separada melhoraria Google</td>
+            <td>Nunca foi ao ar — problema de acesso ao domínio</td>
+            <td><span class="pill pill--warn">? Não testada</span></td>
+          </tr>
+          <tr>
+            <td>Consórcio "fúrio" seria comunicação forte</td>
+            <td>Insight identificado em mar/26, nunca virou criativo</td>
+            <td><span class="pill pill--warn">? Não testada</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ S5 — ESTRUTURA ATIVA ══════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-number">05</div>
+  <div class="section-title">Estrutura ativa no encerramento</div>
+  <div class="section-subtitle">Estado das campanhas em 30/04/2026</div>
+  <div class="section-rule"></div>
+
+  <div class="two-col no-break">
+    <div class="block">
+      <div class="block__title">Meta Ads</div>
+      <ul>
+        <li><strong>Campanha principal ("sol"):</strong> criativos validados em veiculação contínua</li>
+        <li><strong>Campanha de teste:</strong> novos criativos testados em rotação</li>
+        <li>CPL médio: R$ 4,10–4,48 por conversa no WhatsApp</li>
+        <li>CTR evoluiu de ~0,4% para pico de 1,37% ao longo do contrato</li>
+        <li>Foco: geração de volume e presença regional</li>
+      </ul>
+    </div>
+    <div class="block">
+      <div class="block__title">Google Ads</div>
+      <ul>
+        <li><strong>Search:</strong> campanhas focadas em LP de motos (palavras-chave de intenção)</li>
+        <li><strong>Performance Max (Pemex):</strong> ativo, porém gerando leads fora da região (DDD 67)</li>
+        <li><strong>Remarketing:</strong> campanhas para visitantes da LP</li>
+        <li>Budget: R$ 24/dia (~R$ 720/mês) — restrito pelo orçamento</li>
+        <li>Sistema indicava pedido de aumento para melhorar entrega</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:16px;" class="no-break">
+    <div class="block block--warn">
+      <div class="block__title">⚠ Pontos de atenção no encerramento</div>
+      <ul>
+        <li><strong>Pemex trazendo leads de Mato Grosso (DDD 67)</strong> sistematicamente — sugestão de desligar e focar em Search não foi implementada antes do encerramento</li>
+        <li><strong>LP de consórcio nunca foi ao ar</strong> — estava em construção desde jan/26, travada por problema de acesso ao domínio (agência terceira que cuida do site)</li>
+        <li><strong>Sem CRM implantado</strong> — atribuição de vendas por canal era parcial (planilha manual, só registrava nota fiscal)</li>
+        <li><strong>PPT final de métricas de abril</strong> prometido no último check-in — verificar envio</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ S6 — RECOMENDAÇÕES ══════════════════════════════ -->
+<div class="page page-break">
+  <div class="section-number">06</div>
+  <div class="section-title">Recomendações</div>
+  <div class="section-subtitle">Para continuidade do projeto com qualquer parceiro</div>
+  <div class="section-rule"></div>
+
+  <div class="recom-grid no-break">
+    <div class="recom">
+      <div class="recom__num">01</div>
+      <div class="recom__title">LP de consórcio: prioridade imediata</div>
+      <div class="recom__text">Resolver o acesso ao domínio e publicar a landing page dedicada para consórcio. Enquanto não existir, o tráfego de consórcio do Google cai em LP de motos — intenções misturadas, conversão prejudicada.</div>
+    </div>
+    <div class="recom">
+      <div class="recom__num">02</div>
+      <div class="recom__title">Começar pelo Google Ads</div>
+      <div class="recom__text">O ROI está no Google. Com R$ 186/venda comprovados, pivotar maior parcela da verba para Search (desligando ou reduzindo Meta) aumenta o retorno por real investido.</div>
+    </div>
+    <div class="recom">
+      <div class="recom__num">03</div>
+      <div class="recom__title">Desligar Pemex ou restringir geo</div>
+      <div class="recom__text">A campanha Performance Max está trazendo leads de MT (DDD 67) que são inaproveitáveis. Desligar e concentrar em Search com geo-restrição para Apucarana e cidades vizinhas que convertem.</div>
+    </div>
+    <div class="recom">
+      <div class="recom__num">04</div>
+      <div class="recom__title">Criar o criativo do "consórcio em andamento"</div>
+      <div class="recom__text">Oportunidade identificada em mar/26 pela própria Lauane: cliente com o valor de entrada pode optar pelo consórcio contemplado no primeiro mês ao invés de financiamento. Comunicação fácil de criar, alto potencial.</div>
+    </div>
+    <div class="recom">
+      <div class="recom__num">05</div>
+      <div class="recom__title">Implantar CRM simples</div>
+      <div class="recom__text">Kommo, HubSpot gratuito ou planilha estruturada. Sem rastrear qual lead virou qual venda, a análise de canal é parcial e o ROAS real pode estar distorcido.</div>
+    </div>
+    <div class="recom">
+      <div class="recom__num">06</div>
+      <div class="recom__title">Reduzir verba em jan/fev</div>
+      <div class="recom__text">Sazonalidade comprovada por dois anos: janeiro e fevereiro são consistentemente fracos em Apucarana (férias + aniversário da cidade + carnaval). Intensificar a partir de março.</div>
+    </div>
+    <div class="recom">
+      <div class="recom__num">07</div>
+      <div class="recom__title">Manter vídeos com Leonardo e Lucas</div>
+      <div class="recom__text">Responsáveis por ~60% dos leads do ano. Eles topam gravar e os resultados comprovam o formato. Cara regional, autoridade com o produto — não trocar por criativos genéricos.</div>
+    </div>
+    <div class="recom">
+      <div class="recom__num">08</div>
+      <div class="recom__title">Usar este projeto como referência</div>
+      <div class="recom__text">ROAS 55,9x em 13 meses, taxa de conversão 30% acima do benchmark do setor, 97 transações. Dados completos disponíveis no Growth Pack para benchmarking em novas contas de concessionária.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
+<div class="doc-footer">
+  <div class="doc-footer__left">Vimase Motos · Relatório de Encerramento · V4 Company · Gerado em 05/05/2026</div>
+  <div class="doc-footer__right">Documento confidencial</div>
+</div>
+
+<script>
+// Print helper: show message on screen only
+if (typeof window !== 'undefined') {
+  const hint = document.createElement('div');
+  hint.style.cssText = 'position:fixed;bottom:24px;right:24px;background:#0A0A0A;color:#FFF;padding:10px 16px;border-radius:8px;font-size:11px;font-family:monospace;z-index:999;';
+  hint.textContent = '⌘P → Salvar como PDF';
+  document.body.appendChild(hint);
+  setTimeout(() => hint.remove(), 5000);
+}
+</script>
+</body>
+</html>

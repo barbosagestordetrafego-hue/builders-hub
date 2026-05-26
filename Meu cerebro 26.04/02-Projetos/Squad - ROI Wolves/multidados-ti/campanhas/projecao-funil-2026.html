@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projeção de Funil 2026 — Multidados TI</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #232637;
+      --border: #2e3248;
+      --accent: #6366f1;
+      --accent2: #22d3ee;
+      --green: #10b981;
+      --yellow: #f59e0b;
+      --red: #ef4444;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; padding: 2rem; min-height: 100vh; }
+    h1 { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+    .card h2 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.5rem; }
+    .card .value { font-size: 2rem; font-weight: 700; }
+    .card .detail { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+    .tag { display: inline-block; font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 99px; font-weight: 600; margin-top: 0.5rem; }
+    .tag-green { background: rgba(16,185,129,0.15); color: var(--green); }
+    .tag-yellow { background: rgba(245,158,11,0.15); color: var(--yellow); }
+    .tag-red { background: rgba(239,68,68,0.15); color: var(--red); }
+    .tag-blue { background: rgba(99,102,241,0.15); color: var(--accent); }
+    .section-title { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; color: var(--text); }
+    .chart-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; }
+    .chart-wrap canvas { max-height: 300px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th { background: var(--surface2); color: var(--muted); text-align: left; padding: 0.6rem 0.8rem; font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    td { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--border); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--surface2); }
+    .highlight { color: var(--accent2); font-weight: 700; }
+    .up { color: var(--green); }
+    .warn { color: var(--yellow); }
+    .danger { color: var(--red); }
+    .scenario-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+    .tab { padding: 0.4rem 1rem; border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 600; border: 1px solid var(--border); color: var(--muted); background: var(--surface); }
+    .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .funnel-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem; }
+    .funnel-label { width: 120px; font-size: 0.8rem; color: var(--muted); text-align: right; }
+    .funnel-bar-wrap { flex: 1; background: var(--surface2); border-radius: 4px; height: 32px; position: relative; overflow: hidden; }
+    .funnel-bar { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 0.75rem; font-size: 0.8rem; font-weight: 700; transition: width 0.4s ease; }
+    .funnel-value { width: 80px; font-size: 0.85rem; font-weight: 700; text-align: right; }
+    .info-box { background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 2rem; font-size: 0.85rem; line-height: 1.6; }
+    .info-box strong { color: var(--accent2); }
+    .gap-highlight { background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.2); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 2rem; font-size: 0.85rem; line-height: 1.6; }
+    .gap-highlight strong { color: var(--red); }
+    @media (max-width: 768px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<h1>Projeção de Funil 2026 — Multidados TI</h1>
+<p class="subtitle">Baseado no check-in 04/05/2026 · Investimento R$ 7k/mês · Meta 40 clientes/ano</p>
+
+<!-- KPIs base -->
+<div class="grid-3">
+  <div class="card">
+    <h2>Custo por Lead (CPL)</h2>
+    <div class="value" style="color:var(--accent2)">R$ 72,69</div>
+    <div class="detail">Abril/26 · R$ 2.398 → 33 leads</div>
+    <span class="tag tag-yellow">Referência atual</span>
+  </div>
+  <div class="card">
+    <h2>Custo por MQL</h2>
+    <div class="value" style="color:var(--yellow)">R$ 299</div>
+    <div class="detail">CPL ÷ taxa Lead→MQL (24%)</div>
+    <span class="tag tag-yellow">Ponto de melhoria</span>
+  </div>
+  <div class="card">
+    <h2>MQL → SQL</h2>
+    <div class="value" style="color:var(--green)">24%</div>
+    <div class="detail">Taxa de qualificação para reunião</div>
+    <span class="tag tag-green">Dado interno</span>
+  </div>
+  <div class="card">
+    <h2>Win Rate (SQL → Venda)</h2>
+    <div class="value" style="color:var(--accent)">11%</div>
+    <div class="detail">10–12% conforme Neto (04/05)</div>
+    <span class="tag tag-blue">Ciclo longo</span>
+  </div>
+  <div class="card">
+    <h2>Janela de Compra</h2>
+    <div class="value" style="color:var(--yellow)">45–90d</div>
+    <div class="detail">Média ~67 dias · Processo Sales</div>
+    <span class="tag tag-yellow">Delay real</span>
+  </div>
+  <div class="card">
+    <h2>Ticket Médio</h2>
+    <div class="value" style="color:var(--green)">R$ 9,5k</div>
+    <div class="detail">Recorrente/mês por cliente</div>
+    <span class="tag tag-green">MRR</span>
+  </div>
+</div>
+
+<!-- Funil com R$ 7k -->
+<div class="chart-wrap">
+  <div class="section-title">Funil Mensal com R$ 7.000 de Investimento</div>
+  <div style="margin-bottom: 1rem; font-size: 0.8rem; color: var(--muted);">
+    O que R$ 7k gera por mês no funil atual
+  </div>
+
+  <div class="funnel-row">
+    <div class="funnel-label">Leads</div>
+    <div class="funnel-bar-wrap">
+      <div class="funnel-bar" style="width:100%; background: linear-gradient(90deg,#6366f1,#818cf8);">96 leads</div>
+    </div>
+    <div class="funnel-value" style="color:var(--accent)">96</div>
+  </div>
+
+  <div class="funnel-row">
+    <div class="funnel-label">MQL (24%)</div>
+    <div class="funnel-bar-wrap">
+      <div class="funnel-bar" style="width:24%; background: linear-gradient(90deg,#22d3ee,#67e8f9);">23</div>
+    </div>
+    <div class="funnel-value" style="color:var(--accent2)">23</div>
+  </div>
+
+  <div class="funnel-row">
+    <div class="funnel-label">SQL (24% do MQL)</div>
+    <div class="funnel-bar-wrap">
+      <div class="funnel-bar" style="width:5.7%; background: linear-gradient(90deg,#f59e0b,#fbbf24);">5,5</div>
+    </div>
+    <div class="funnel-value" style="color:var(--yellow)">5,5</div>
+  </div>
+
+  <div class="funnel-row">
+    <div class="funnel-label">Vendas (11%)</div>
+    <div class="funnel-bar-wrap">
+      <div class="funnel-bar" style="width:0.6%; background: linear-gradient(90deg,#10b981,#34d399); min-width: 60px;">~0,6</div>
+    </div>
+    <div class="funnel-value" style="color:var(--green)">~0,6</div>
+  </div>
+</div>
+
+<!-- Info sobre delay -->
+<div class="info-box">
+  <strong>Efeito janela de compra:</strong> leads que entram hoje viram venda em média 2-3 meses depois.<br>
+  → Lead entra em <strong>Maio</strong> → Reunião em <strong>Junho</strong> → Venda fecha em <strong>Julho/Agosto</strong><br>
+  → Isso significa que <strong>os primeiros resultados do investimento atual aparecem só no mês 3</strong>.
+  A projeção abaixo já considera esse delay de 2 meses.
+</div>
+
+<!-- Gráfico de projeção mensal -->
+<div class="chart-wrap">
+  <div class="section-title">Projeção Mensal de Vendas — Mai a Dez 2026</div>
+  <div style="margin-bottom: 1rem; font-size: 0.8rem; color: var(--muted);">
+    Considerando delay de 60 dias · Cenário base (R$ 7k, CPL R$ 72,69)
+  </div>
+  <canvas id="vendaChart"></canvas>
+</div>
+
+<!-- Tabela mensal -->
+<div class="chart-wrap">
+  <div class="section-title">Tabela Detalhada — Mês a Mês</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Mês</th>
+        <th>Invest.</th>
+        <th>Leads gerados</th>
+        <th>MQL gerados</th>
+        <th>SQL (reuniões)</th>
+        <th>Vendas fechadas*</th>
+        <th>MRR novo</th>
+        <th>Acum. clientes</th>
+      </tr>
+    </thead>
+    <tbody id="tabelaMeses"></tbody>
+  </table>
+  <div style="font-size: 0.75rem; color: var(--muted); margin-top: 0.75rem;">* Delay de 60 dias aplicado — vendas fechadas refletem leads gerados 2 meses antes.</div>
+</div>
+
+<!-- Gap analysis -->
+<div class="gap-highlight">
+  <strong>⚠ Gap para a meta:</strong> com R$ 7k, o tráfego pago projeta ~4-5 vendas/ano.<br>
+  Para fechar as outras <strong>35–36 vendas</strong>, precisam vir de: eventos/parcerias (já validado: 1 venda da Laí em abril),
+  indicações, base existente (upsell) e expansão de investimento conforme o canal escala.
+</div>
+
+<!-- Cenários -->
+<div class="chart-wrap">
+  <div class="section-title">Cenários de Escala — O que precisa mudar para atingir 40/ano só com tráfego</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Cenário</th>
+        <th>Custo/MQL</th>
+        <th>Win Rate</th>
+        <th>Investimento necessário</th>
+        <th>MQL/mês</th>
+        <th>Vendas/mês</th>
+        <th>Vendas/ano</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Atual (R$ 7k)</strong></td>
+        <td>R$ 299</td>
+        <td>11%</td>
+        <td class="warn">R$ 7.000</td>
+        <td>23</td>
+        <td>0,6</td>
+        <td class="danger">~5</td>
+      </tr>
+      <tr>
+        <td><strong>Otimizado (CPL cai 50%)</strong></td>
+        <td>R$ 150</td>
+        <td>15%</td>
+        <td class="warn">R$ 7.000</td>
+        <td>47</td>
+        <td>1,7</td>
+        <td class="warn">~14</td>
+      </tr>
+      <tr>
+        <td><strong>Escala 2x budget</strong></td>
+        <td>R$ 150</td>
+        <td>15%</td>
+        <td class="warn">R$ 14.000</td>
+        <td>93</td>
+        <td>3,3</td>
+        <td class="up">~28</td>
+      </tr>
+      <tr>
+        <td><strong>Meta total (só tráfego)</strong></td>
+        <td>R$ 150</td>
+        <td>20%</td>
+        <td class="danger">R$ 18.000+</td>
+        <td>112</td>
+        <td>3,4</td>
+        <td class="up">~40</td>
+      </tr>
+      <tr style="background: rgba(16,185,129,0.05);">
+        <td><strong>✅ Realista (tráfego + eventos)</strong></td>
+        <td>R$ 150</td>
+        <td>15%</td>
+        <td class="up">R$ 7.000</td>
+        <td>47</td>
+        <td>1,7 tráfego + 2,0 outros</td>
+        <td class="up">~40 (mix)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- O que precisa acontecer -->
+<div class="chart-wrap">
+  <div class="section-title">Alavancas para Atingir a Meta</div>
+  <div class="grid-2">
+    <div>
+      <div style="font-size: 0.85rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--accent2)">No tráfego pago</div>
+      <ul style="list-style: none; font-size: 0.82rem; line-height: 2;">
+        <li>📉 Reduzir CPL de R$ 72 → R$ 40-50 (formulários + perguntas qualificadoras)</li>
+        <li>📈 Aumentar MQL→SQL de 24% → 35%+ (mensagens de SDR melhoradas)</li>
+        <li>💰 Reinvestir budget conforme leads qualificados chegam</li>
+        <li>🎯 Google Search = canal principal (ROI validado)</li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-size: 0.85rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--green)">Fora do tráfego</div>
+      <ul style="list-style: none; font-size: 0.82rem; line-height: 2;">
+        <li>🤝 Parcerias: 1 venda validada (Laí, abril). Meta: 2/mês</li>
+        <li>📺 Lives mensais: pipeline próprio de leads qualificados</li>
+        <li>🔁 Base existente: expansão modular (transacional + pós-venda)</li>
+        <li>📦 Novo produto (aquisição): 15 dias para subir campanha</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ROI check -->
+<div class="chart-wrap">
+  <div class="section-title">Checagem de ROI — R$ 7k vs Retorno Esperado</div>
+  <div class="grid-3">
+    <div class="card">
+      <h2>Custo de Aquisição (CAC)</h2>
+      <div class="value" style="color:var(--accent)">R$ 11.667</div>
+      <div class="detail">R$ 7.000 ÷ 0,6 vendas/mês</div>
+      <span class="tag tag-yellow">Alto no cenário atual</span>
+    </div>
+    <div class="card">
+      <h2>LTV estimado (12m)</h2>
+      <div class="value" style="color:var(--green)">R$ 114k</div>
+      <div class="detail">R$ 9.500/mês × 12 meses</div>
+      <span class="tag tag-green">Alto valor</span>
+    </div>
+    <div class="card">
+      <h2>Payback do investimento</h2>
+      <div class="value" style="color:var(--accent2)">~1,2 meses</div>
+      <div class="detail">Após a venda fechada</div>
+      <span class="tag tag-green">Rápido após conversão</span>
+    </div>
+  </div>
+  <div style="font-size: 0.8rem; color: var(--muted); margin-top: 1rem; line-height: 1.7;">
+    O CAC elevado hoje é temporário — reflexo do ajuste fino do funil. Com otimização do formulário (perguntas qualificadoras)
+    e melhora no MQL→SQL, o CAC cai proporcionalmente. Com CAC de R$ 7k e ticket de R$ 9,5k/mês,
+    <strong style="color:var(--green)">o ROI do canal se paga em menos de 1 mês após a venda.</strong>
+  </div>
+</div>
+
+<script>
+  // Dados da projeção com delay de 60 dias
+  const meses = ['Mai/26','Jun/26','Jul/26','Ago/26','Set/26','Out/26','Nov/26','Dez/26'];
+  const investimento = 7000;
+  const cpl = 72.69;
+  const txMqlSql = 0.24;
+  const txSqlVenda = 0.11;
+  const ticketMedio = 9500;
+
+  // leads gerados por mês
+  const leadsGerados = meses.map(() => Math.round(investimento / cpl));
+  const mqlGerados = leadsGerados.map(l => Math.round(l * 0.24));
+  const sqlGerados = mqlGerados.map(m => +(m * txMqlSql).toFixed(1));
+
+  // vendas com delay de 2 meses (0 nos primeiros 2 meses)
+  const vendas = meses.map((_, i) => {
+    if (i < 2) return 0;
+    return +(mqlGerados[i - 2] * txMqlSql * txSqlVenda).toFixed(2);
+  });
+
+  // acumulado
+  let acum = 0;
+  const acumClientes = vendas.map(v => { acum += v; return +acum.toFixed(1); });
+  const mrrNovo = vendas.map(v => Math.round(v * ticketMedio));
+
+  // preenche tabela
+  const tbody = document.getElementById('tabelaMeses');
+  meses.forEach((m, i) => {
+    const tr = document.createElement('tr');
+    const vendasClass = vendas[i] === 0 ? 'warn' : vendas[i] >= 1 ? 'up' : '';
+    tr.innerHTML = `
+      <td><strong>${m}</strong></td>
+      <td>R$ 7.000</td>
+      <td>${leadsGerados[i]}</td>
+      <td>${mqlGerados[i]}</td>
+      <td>${sqlGerados[i]}</td>
+      <td class="${vendasClass}">${vendas[i] === 0 ? '— (ramp up)' : vendas[i]}</td>
+      <td>${vendas[i] === 0 ? '—' : 'R$ ' + mrrNovo[i].toLocaleString('pt-BR')}</td>
+      <td>${acumClientes[i].toFixed(1)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  // Gráfico
+  const ctx = document.getElementById('vendaChart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: meses,
+      datasets: [
+        {
+          label: 'Vendas/mês (tráfego)',
+          data: vendas,
+          backgroundColor: 'rgba(99,102,241,0.7)',
+          borderColor: '#6366f1',
+          borderWidth: 1,
+          yAxisID: 'y',
+        },
+        {
+          label: 'Clientes acumulados',
+          data: acumClientes,
+          type: 'line',
+          borderColor: '#22d3ee',
+          backgroundColor: 'rgba(34,211,238,0.1)',
+          borderWidth: 2,
+          pointRadius: 4,
+          fill: true,
+          yAxisID: 'y1',
+          tension: 0.3,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { labels: { color: '#94a3b8' } },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => {
+              if (ctx.datasetIndex === 0) return ` Vendas: ${ctx.raw}`;
+              return ` Acumulado: ${ctx.raw} clientes`;
+            }
+          }
+        }
+      },
+      scales: {
+        x: { ticks: { color: '#94a3b8' }, grid: { color: '#2e3248' } },
+        y: {
+          type: 'linear', position: 'left',
+          ticks: { color: '#94a3b8' }, grid: { color: '#2e3248' },
+          title: { display: true, text: 'Vendas/mês', color: '#94a3b8' },
+          min: 0, max: 2
+        },
+        y1: {
+          type: 'linear', position: 'right',
+          ticks: { color: '#22d3ee' }, grid: { drawOnChartArea: false },
+          title: { display: true, text: 'Acumulado', color: '#22d3ee' },
+          min: 0
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

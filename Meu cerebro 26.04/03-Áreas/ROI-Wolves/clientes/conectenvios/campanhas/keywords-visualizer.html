@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keywords Visualizer — ConectEnvios</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        h1 { margin-bottom: 10px; color: #0a0a0a; }
+        .controls { display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap; }
+        button { padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: 500; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-primary:hover { background: #5568d3; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 8px; border-left: 4px solid #667eea; }
+        .card h2 { font-size: 16px; margin-bottom: 15px; color: #667eea; }
+        .keyword-item { padding: 8px; margin: 5px 0; background: #f9f9f9; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+        .keyword-text { flex: 1; }
+        .btn-copy { background: #667eea; color: white; padding: 4px 8px; border: none; border-radius: 3px; cursor: pointer; font-size: 11px; }
+        .btn-copy:hover { background: #5568d3; }
+        .ads { margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee; font-size: 12px; }
+        .ad-title { color: #667eea; font-weight: 600; margin: 8px 0 4px 0; }
+        .toast { position: fixed; bottom: 20px; right: 20px; background: #10b981; color: white; padding: 12px 20px; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚡ Keywords Visualizer — ConectEnvios</h1>
+            <p style="color: #666; margin-bottom: 15px;">Clique em "Copiar" para copiar direto pro Google Ads</p>
+            <div class="controls">
+                <button class="btn-primary" onclick="exportAllCSV()">📥 Exportar CSV</button>
+                <button class="btn-primary" onclick="copyAllKeywords()">📋 Copiar Todas</button>
+            </div>
+        </div>
+        <div class="grid" id="grid"></div>
+    </div>
+
+    <script>
+        const data = {
+            "campanhas": [
+                {
+                    "nome": "1. Comparação Direta (HIGH INTENT)",
+                    "grupos": [
+                        {
+                            "nome": "Comparador de Fretes",
+                            "keywords": ["comparador de fretes", "comparador de frete", "cotação de frete", "simular frete online", "calcular frete", "comparar fretes", "frete mais barato"],
+                            "titulos": ["Comparador de Fretes", "Simule seu Frete Agora", "Frete em Segundos Online"],
+                            "desc": "Compare os melhores preços de frete do mercado. Rápido, seguro e sem complicação."
+                        }
+                    ]
+                },
+                {
+                    "nome": "2. Frete Barato (MEDIUM-HIGH INTENT)",
+                    "grupos": [
+                        {
+                            "nome": "Frete Barato & Desconto",
+                            "keywords": ["frete barato", "frete promocional", "frete com desconto", "frete grátis", "melhor preço frete"],
+                            "titulos": ["Frete Barato Garantido", "Melhores Preços do Mercado", "Economize no seu Frete"],
+                            "desc": "Encontre as transportadoras com os menores preços. Sem taxa oculta."
+                        }
+                    ]
+                },
+                {
+                    "nome": "3. Rastreamento (MEDIUM INTENT)",
+                    "grupos": [
+                        {
+                            "nome": "Rastreamento de Encomenda",
+                            "keywords": ["rastreamento de encomenda", "como rastrear encomenda", "onde rastrear frete", "rastrear encomenda online"],
+                            "titulos": ["Rastreie sua Encomenda", "Acompanhe em Tempo Real", "Segurança e Transparência"],
+                            "desc": "Saiba exatamente onde está seu pedido. Notificações em cada etapa da entrega."
+                        }
+                    ]
+                },
+                {
+                    "nome": "4. Brand Defense (DEFENSIVA)",
+                    "grupos": [
+                        {
+                            "nome": "ConectEnvios Brand",
+                            "keywords": ["ConectEnvios", "FreteBarato", "melhor comparador de fretes"],
+                            "titulos": ["ConectEnvios — Fretes", "Sua Solução de Frete", "Entrega Confiável"],
+                            "desc": "Site oficial ConectEnvios. Compare, simule e contrate seu frete com segurança."
+                        }
+                    ]
+                }
+            ]
+        };
+
+        function renderGrid() {
+            const grid = document.getElementById('grid');
+            grid.innerHTML = '';
+            
+            data.campanhas.forEach(camp => {
+                camp.grupos.forEach(grupo => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    
+                    let html = `<h2>${camp.nome}</h2><h3 style="font-size: 13px; color: #0a0a0a; margin-bottom: 10px;">${grupo.nome}</h3>`;
+                    
+                    grupo.keywords.forEach(kw => {
+                        html += `
+                            <div class="keyword-item">
+                                <span class="keyword-text">"${kw}"</span>
+                                <button class="btn-copy" onclick="copyText('${kw}')">Copiar</button>
+                            </div>
+                        `;
+                    });
+                    
+                    html += `
+                        <div class="ads">
+                            <div class="ad-title">📌 Títulos:</div>
+                    `;
+                    grupo.titulos.forEach((t, i) => {
+                        html += `<div style="margin: 4px 0; font-size: 12px;">${i+1}. "${t}"</div>`;
+                    });
+                    
+                    html += `
+                            <div class="ad-title" style="margin-top: 8px;">✍️ Descrição:</div>
+                            <div style="margin: 4px 0; font-size: 12px;">${grupo.desc}</div>
+                        </div>
+                    `;
+                    
+                    card.innerHTML = html;
+                    grid.appendChild(card);
+                });
+            });
+        }
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast(`✓ "${text}" copiado!`);
+            });
+        }
+
+        function copyAllKeywords() {
+            let allKeywords = [];
+            data.campanhas.forEach(c => {
+                c.grupos.forEach(g => {
+                    allKeywords = allKeywords.concat(g.keywords);
+                });
+            });
+            navigator.clipboard.writeText(allKeywords.join('\n')).then(() => {
+                showToast(`✓ ${allKeywords.length} keywords copiadas!`);
+            });
+        }
+
+        function exportAllCSV() {
+            let csv = 'Campaign,Ad Group,Keyword,Match Type\n';
+            data.campanhas.forEach(camp => {
+                camp.grupos.forEach(grupo => {
+                    grupo.keywords.forEach(kw => {
+                        csv += `"${camp.nome}","${grupo.nome}","${kw}","Phrase"\n`;
+                    });
+                });
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ConectEnvios_keywords.csv';
+            a.click();
+            showToast('✓ CSV baixado!');
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
+        }
+
+        renderGrid();
+    </script>
+</body>
+</html>
