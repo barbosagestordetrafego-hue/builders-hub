@@ -29,7 +29,8 @@ O pré-voo encontrou o CLI `gbrain` instalado, mas o processo `gbrain serve` man
 - Encerrado o `gbrain serve` concorrente e reconectado o MCP do Claude Code.
 - Aplicada a política `read-write` ao remoto deste projeto.
 - Executado full sync filtrado: 73 arquivos de código avaliados, 16 páginas importadas, 57 inalteradas e 0 erros; 47 arquivos legados/fora do escopo foram excluídos.
-- Ativado `gbrain-everything` e executado `dream`: backlinks e extrações concluídos; call graph resolveu 0 edges porque não há embeddings/provider e arquivos Bash usam fallback textual.
+- Ativado `gbrain-everything` e executado `dream`: backlinks e extrações concluídos; `extract_atoms` ficou disponível, mas não encontrou transcripts/páginas processáveis; `resolve_symbol_edges` caminhou 2.000 chunks e resolveu 0 edges.
+- Embeddings seguem pendentes porque o brain foi inicializado com `--no-embedding` e nenhum provider está configurado; arquivos Bash usam fallback textual.
 
 ## Arquivos e links relacionados
 
