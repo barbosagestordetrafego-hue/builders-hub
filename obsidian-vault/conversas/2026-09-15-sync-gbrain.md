@@ -13,19 +13,23 @@ Sincronizar o projeto e o Obsidian em `obsidian-vault/` com `/sync-gbrain --full
 
 ## Resumo
 
-O pré-voo encontrou o CLI `gbrain` instalado, mas o engine PGlite está com configuração quebrada (`gbrain_local_status: broken-config`). A skill exige interromper o reindex antes do orquestrador para evitar sincronização parcial.
+O pré-voo encontrou o CLI `gbrain` instalado, mas o processo `gbrain serve` mantinha o engine PGlite ocupado. Depois de encerrar o processo concorrente, o setup e o sync foram concluídos com avisos de qualidade conhecidos.
 
 ## Decisões e aprendizados
 
 - O mapa local do Obsidian pode ser atualizado com `scripts/sync-obsidian-vault.sh`, que indexa somente arquivos Markdown.
 - Arquivos `.env`, tokens fora de Markdown, binários e caches não entram nesse mapa.
-- O reindex completo do gbrain depende de reparar a configuração local com `/setup-gbrain` ou recriar o engine PGlite.
+- A fonte existente `default` não pode ser duplicada nem arquivada enquanto for a fonte padrão; o worktree foi pinado nela com `.gbrain-source`.
+- O pack `gbrain-everything` habilita as fases de engenharia, mas embeddings ainda dependem de um provider configurado.
 
 ## Ações realizadas
 
 - Regenerado `obsidian-vault/00-Mapa-do-Vault.md`.
 - Confirmado que o mapa não contém caminhos `.env`, `cache`, `caches` ou `__pycache__`.
-- Não executado `/sync-gbrain --full` enquanto o engine permanecer quebrado.
+- Encerrado o `gbrain serve` concorrente e reconectado o MCP do Claude Code.
+- Aplicada a política `read-write` ao remoto deste projeto.
+- Executado full sync filtrado: 73 arquivos de código avaliados, 16 páginas importadas, 57 inalteradas e 0 erros; 47 arquivos legados/fora do escopo foram excluídos.
+- Ativado `gbrain-everything` e executado `dream`: backlinks e extrações concluídos; call graph resolveu 0 edges porque não há embeddings/provider e arquivos Bash usam fallback textual.
 
 ## Arquivos e links relacionados
 
