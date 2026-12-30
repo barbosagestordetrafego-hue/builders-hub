@@ -3,7 +3,7 @@ name: gt-arquitetura-tracking-completo-lp
 description: Arquitetura completa de tracking profissional para landing pages. Mapeia jornada 100%, padroniza eventos em GTM, estrutura automação n8n, cria validação de conversão e UX Analytics. Use quando precisar rastrear leads do início ao fim, integrar com CRM/Sheets, detectar gargalos de funil, implementar tracking enterprise ou preparar LP para escala. Gera JSON GTM pronto, workflow n8n pronto e estrutura de sheets automática.
 area: gt
 author: vitorbarbosa
-version: 1.0.0
+version: 1.1.0
 ---
 
 # Arquitetura de Tracking Completo para Landing Pages
@@ -11,6 +11,35 @@ version: 1.0.0
 Uma arquitetura **enterprise-grade** para rastrear 100% da jornada do usuário em landing pages, desde a entrada até a conversão validada. Entrega JSONs prontos, estruturas padronizadas e automações completas.
 
 ---
+
+## Protocolo Obrigatório do Agente
+
+Antes de entregar qualquer JSON ou plano de GTM, execute este fluxo:
+
+1. **Auditar a LP real**: identificar tecnologia da página, presença de GTM/GA4/Google Ads/Meta, formulários, CTAs, WhatsApp, telefone, mapas, obrigado/sucesso e scripts externos.
+2. **Definir a conversão primária**: classificar se a LP converte por formulário, WhatsApp, telefone, agenda, checkout ou página de obrigado. Não assumir formulário quando a página só tem WhatsApp.
+3. **Separar eventos de mídia e eventos analíticos**: conversão enviada para Ads precisa ser mais restrita que evento de comportamento. Clique em CTA pode ser micro; clique em WhatsApp/agendamento pode ser conversão.
+4. **Proteger PII**: nunca enviar nome, email, telefone, CPF, CRM ID ou dados de saúde em texto aberto para GA4, Google Ads, Meta Pixel ou dataLayer exposto sem justificativa e consentimento. Use hashes só quando a plataforma aceitar advanced/enhanced matching e quando houver base legal.
+5. **Preservar click IDs e UTMs**: capturar `gclid`, `gbraid`, `wbraid`, `fbclid`, UTMs, referrer e landing page em first-party storage para conectar Google Ads, CRM e conversões offline.
+6. **Gerar entrega importável e auditável**: quando criar JSON GTM, entregar também dicionário de eventos, snippets necessários, checklist de QA e recomendação de conversões primárias/secundárias.
+7. **Explicitar premissas**: se não houver acesso ao GTM, Google Ads, CRM, n8n ou código da LP, marcar claramente o que é pronto para importar e o que precisa de IDs finais.
+
+## Decisão GA4 / Google Ads
+
+Regra prática:
+
+- **Mesmo cliente, mesma marca e mesmo funil**: manter a mesma propriedade GA4 para preservar histórico, públicos, vínculo com Google Ads e aprendizado. Criar uma **nova Web Data Stream** ou eventos nomeados por LP quando precisar segmentar a análise.
+- **Dados históricos sujos, propriedade compartilhada com outro negócio ou governança confusa**: criar nova propriedade GA4 e conectar ao Google Ads, mantendo um plano de migração.
+- **LP nova dentro de cliente já ativo**: não precisa "zerar" dados para ter bom tracking. O mais importante é criar eventos e conversões específicos, por exemplo `hospi_whatsapp_click`, `hospi_service_click` e `generate_lead_hospi`.
+- **Otimização de Google Ads**: preferir uma conversão primária nativa do Google Ads para o clique qualificado/lead validado, e usar eventos GA4 como apoio/observação. Importar GA4 como conversão primária só se a conta ainda não tiver setup nativo ou se a governança exigir centralização no GA4.
+
+## Convenções de Segurança de Dados
+
+- Não envie PII bruta para GA4 em parâmetros como `leadEmail`, `leadPhone`, `nome`, `cpf`, `especialidade_medica` ou similares.
+- Para saúde, estética, jurídico, financeiro e outros contextos sensíveis, evite parâmetros que revelem condição, diagnóstico, tratamento ou dado pessoal sensível.
+- Para WhatsApp, registre o tipo de clique e o contexto do CTA, não a identidade do usuário.
+- Para Google Ads Enhanced Conversions ou Meta Advanced Matching, use hashes SHA-256 normalizados apenas em tags específicas e com consentimento adequado.
+- Use parâmetros como `cta_text`, `cta_area`, `cta_position`, `service_name`, `session_id`, `page_location`, `utm_*`, `gclid`, `gbraid`, `wbraid` e `engagement_score`.
 
 ## 🎯 Objetivo
 
@@ -144,9 +173,9 @@ dataLayer.push({
   formErrorCount: 0,                       // erros na validação
   formSubmissionTime: 45000,               // ms para submeter
   
-  leadFirstName: "João",                   // dados do lead (encrypted em produção)
-  leadEmail: "joao@email.com",             // dados do lead
-  leadPhone: "+5511999999999",             // dados do lead
+  leadFirstName: "João",                   // uso interno/n8n; não enviar para GA4/Ads
+  leadEmailSha256: "hash_sha256",          // hash normalizado quando houver consentimento
+  leadPhoneSha256: "hash_sha256",          // hash normalizado quando houver consentimento
   leadStatus: "new|qualified|unqualified", // status
   leadScore: 85,                           // 0-100
   
@@ -244,9 +273,9 @@ dataLayer.push({
   formErrorCount: 0,
   formSubmissionTime: 52000,
   
-  leadFirstName: "João",
-  leadEmail: "joao@empresa.com",
-  leadPhone: "+5511999999999",
+  leadFirstName: "João",           // somente para n8n/CRM, não para GA4/Ads
+  leadEmailSha256: "hash_sha256",  // usar hash apenas em enhanced/advanced matching
+  leadPhoneSha256: "hash_sha256",
   leadStatus: "new",
   leadScore: 85,
   
@@ -1044,6 +1073,7 @@ Consulte os arquivos de suporte para detalhes completos:
 - `references/validation-framework.md` — Metodologia de validação
 - `references/ux-analytics-metrics.md` — Métricas avançadas de UX
 - `references/checklist-implementacao.md` — Passo a passo detalhado
+- `references/monitoria-gtm-inside-sales-2026-03-21-transcricao.md` — Transcrição de monitoria prática sobre GTM para Inside Sales: organização do container, variáveis constantes, IP/location, UTMs, advanced matching, dados fornecidos pelo usuário e conversões offline
 
 ---
 

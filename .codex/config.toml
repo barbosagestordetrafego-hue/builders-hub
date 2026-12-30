@@ -1,0 +1,23 @@
+[shell_environment_policy]
+inherit = "core"
+
+[shell_environment_policy.set]
+GEMINI_API_KEY = "AIzaSyBLgfFIwiLYQLMcA1QG2cQG-ru9wsdTzpc"
+GOOGLE_CLOUD_PROJECT = "385271720251"
+
+[mcp_servers.datacrazy]
+url = "https://mcp.g1.datacrazy.io/api/mcp"
+bearer_token_env_var = "DATACRAZY_MCP_TOKEN"
+startup_timeout_sec = 30
+tool_timeout_sec = 120
+
+[mcp_servers.n8n-mcp]
+command = "npx"
+args = ["n8n-mcp"]
+
+[mcp_servers.n8n-mcp.env]
+MCP_MODE = "stdio"
+LOG_LEVEL = "error"
+DISABLE_CONSOLE_OUTPUT = "true"
+N8N_API_URL = "https://n8n-n8n.xoavmo.easypanel.host/"
+N8N_API_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyODExMzhlOS03ZWVhLTQ5NWUtYjVhOS00YzczZTBmM2Y1MjciLCJpc3MiOiJuOG4iLCJhdWQiOiJwdWJsaWMtYXBpIiwianRpIjoiYTJkMGUzZDItNWEzMS00NDEyLTk3M2EtNThjZjUxOGM5MzQzIiwiaWF0IjoxNzgwNDkxMzkyfQ.uvRlutvSeeCmSBrvESIE6n1rY_rEgURLKbl-r-skp0Q"

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise Projeção Maio 2026 - Multidados TI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #E63946 0%, #A4161A 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.2);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* Tabela */
+        .table-wrapper {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: linear-gradient(135deg, #E63946 0%, #A4161A 100%);
+            color: white;
+            padding: 16px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: none;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #e5e5e5;
+            font-size: 14px;
+        }
+
+        /* Coluna métrica */
+        .metric {
+            font-weight: 600;
+            color: #333;
+            background: #f9f9f9;
+            border-left: 4px solid #E63946;
+            padding-left: 14px;
+        }
+
+        /* Valores */
+        .realizado {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .projetado {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .diferenca {
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .diferenca.negativo {
+            color: #E63946;
+            background: rgba(230, 57, 70, 0.08);
+        }
+
+        .diferenca.positivo {
+            color: #28a745;
+            background: rgba(40, 167, 69, 0.08);
+        }
+
+        /* Destaque crítico */
+        tr.critico td {
+            background: rgba(230, 57, 70, 0.12);
+            font-weight: 600;
+            border-left: 4px solid #E63946;
+        }
+
+        tr.critico .metric {
+            background: rgba(230, 57, 70, 0.15);
+        }
+
+        /* Destaque bom */
+        tr.bom td {
+            background: rgba(40, 167, 69, 0.08);
+        }
+
+        tr.bom .metric {
+            background: rgba(40, 167, 69, 0.12);
+        }
+
+        tr:hover {
+            background: rgba(230, 57, 70, 0.04);
+        }
+
+        tr.critico:hover {
+            background: rgba(230, 57, 70, 0.18);
+        }
+
+        /* Alert box */
+        .insights {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .insight {
+            padding: 15px;
+            border-left: 4px solid #E63946;
+            background: rgba(230, 57, 70, 0.08);
+            border-radius: 6px;
+        }
+
+        .insight-title {
+            color: #E63946;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .insight-text {
+            color: #333;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Rodapé */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .table-wrapper {
+                padding: 20px;
+            }
+
+            th, td {
+                padding: 12px;
+                font-size: 12px;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📊 Análise da Projeção • Maio 2026</h1>
+            <p>Comparação: Realizado vs Projetado — Pontos Críticos & Learnings</p>
+        </div>
+
+        <!-- Tabela -->
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 40%;">Métrica</th>
+                        <th style="width: 20%;">Realizado</th>
+                        <th style="width: 20%;">Projetado</th>
+                        <th style="width: 20%;">Diferença</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="metric">Investimento</td>
+                        <td class="realizado">R$ 4.085</td>
+                        <td class="projetado">R$ 5.000</td>
+                        <td class="diferenca negativo">-R$ 915</td>
+                    </tr>
+
+                    <tr>
+                        <td class="metric">Impressões</td>
+                        <td class="realizado">117.810</td>
+                        <td class="projetado">113.636</td>
+                        <td class="diferenca positivo">+4.174</td>
+                    </tr>
+
+                    <tr class="bom">
+                        <td class="metric">CPM</td>
+                        <td class="realizado">R$ 34,67</td>
+                        <td class="projetado">R$ 44,00</td>
+                        <td class="diferenca positivo">-R$ 9,33 ✓</td>
+                    </tr>
+
+                    <tr class="bom">
+                        <td class="metric">CTR</td>
+                        <td class="realizado">3,85%</td>
+                        <td class="projetado">5,00%</td>
+                        <td class="diferenca">-1,15%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="metric">Cliques</td>
+                        <td class="realizado">4.532</td>
+                        <td class="projetado">5.682</td>
+                        <td class="diferenca negativo">-1.150</td>
+                    </tr>
+
+                    <tr class="bom">
+                        <td class="metric">CPC</td>
+                        <td class="realizado">R$ 0,90</td>
+                        <td class="projetado">R$ 0,88</td>
+                        <td class="diferenca">+R$ 0,02</td>
+                    </tr>
+
+                    <tr>
+                        <td class="metric">Taxa Cliques → Leads</td>
+                        <td class="realizado">1,02%</td>
+                        <td class="projetado">2,00%</td>
+                        <td class="diferenca negativo">-0,98%</td>
+                    </tr>
+
+                    <tr class="critico">
+                        <td class="metric">⚠️ Leads</td>
+                        <td class="realizado"><strong>46</strong></td>
+                        <td class="projetado"><strong>114</strong></td>
+                        <td class="diferenca negativo"><strong>-68 (60%)</strong></td>
+                    </tr>
+
+                    <tr class="bom">
+                        <td class="metric">Custo por Lead</td>
+                        <td class="realizado">R$ 88,80</td>
+                        <td class="projetado">R$ 43,86</td>
+                        <td class="diferenca positivo">R$ 44,94 ✓</td>
+                    </tr>
+
+                    <tr class="critico">
+                        <td class="metric">🔴 Taxa Leads → MQLs</td>
+                        <td class="realizado"><strong>0%</strong></td>
+                        <td class="projetado"><strong>35%</strong></td>
+                        <td class="diferenca negativo"><strong>-35%</strong></td>
+                    </tr>
+
+                    <tr class="critico">
+                        <td class="metric">🔴 MQLs</td>
+                        <td class="realizado"><strong>0</strong></td>
+                        <td class="projetado"><strong>40</strong></td>
+                        <td class="diferenca negativo"><strong>-40</strong></td>
+                    </tr>
+
+                    <tr>
+                        <td class="metric">Custo por MQL</td>
+                        <td class="realizado">#DIV/0!</td>
+                        <td class="projetado">R$ 125,00</td>
+                        <td class="diferenca">—</td>
+                    </tr>
+
+                    <tr>
+                        <td class="metric">Taxa MQL → SQL</td>
+                        <td class="realizado">—</td>
+                        <td class="projetado">25%</td>
+                        <td class="diferenca">—</td>
+                    </tr>
+
+                    <tr class="critico">
+                        <td class="metric">🔴 SQLs</td>
+                        <td class="realizado"><strong>0</strong></td>
+                        <td class="projetado"><strong>10</strong></td>
+                        <td class="diferenca negativo"><strong>-10</strong></td>
+                    </tr>
+
+                    <tr>
+                        <td class="metric">Custo por SQL</td>
+                        <td class="realizado">#DIV/0!</td>
+                        <td class="projetado">R$ 500,00</td>
+                        <td class="diferenca">—</td>
+                    </tr>
+
+                    <tr>
+                        <td class="metric">Taxa SQL → Vendas</td>
+                        <td class="realizado">—</td>
+                        <td class="projetado">30%</td>
+                        <td class="diferenca">—</td>
+                    </tr>
+
+                    <tr class="critico">
+                        <td class="metric">🔴 Vendas</td>
+                        <td class="realizado"><strong>0</strong></td>
+                        <td class="projetado"><strong>3</strong></td>
+                        <td class="diferenca negativo"><strong>-3</strong></td>
+                    </tr>
+
+                    <tr>
+                        <td class="metric">CAC</td>
+                        <td class="realizado">#DIV/0!</td>
+                        <td class="projetado">R$ 1.666,67</td>
+                        <td class="diferenca">—</td>
+                    </tr>
+
+                    <tr>
+                        <td class="metric">Taxa de Conversão</td>
+                        <td class="realizado">0,00%</td>
+                        <td class="projetado">2,63%</td>
+                        <td class="diferenca negativo">-2,63%</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Insights -->
+            <div class="insights">
+                <div class="insight">
+                    <div class="insight-title">🎯 Ponto Crítico Principal</div>
+                    <div class="insight-text">
+                        <strong>Taxa Lead → MQL zerou (0% vs 35% projetado).</strong> Isso é o gargalo. Os 46 leads que entraram não foram qualificados pela Rosângela/Comercial — ou chegavam muito desqualificados no formulário, ou a falta de contato rápido perde a oportunidade.
+                    </div>
+                </div>
+
+                <div class="insight">
+                    <div class="insight-title">✅ O que funcionou bem</div>
+                    <div class="insight-text">
+                        <strong>CPM:</strong> R$ 34,67 vs R$ 44,00 (25% melhor) e <strong>CPC:</strong> R$ 0,90 (muito competitivo). O tráfego está barato e de qualidade. O problema não é o canal, é a qualificação posterior.
+                    </div>
+                </div>
+
+                <div class="insight">
+                    <div class="insight-title">📊 Lição de Maio</div>
+                    <div class="insight-text">
+                        Aumentamos volumetria de leads (46 mesmo com menos orçamento), mas perdemos qualificação. Junho precisava focar em: (1) qualificar melhor no formulário, (2) contato rápido + persistência, (3) definir MQL de fato com Neto. É o que a gente fez.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Multidados TI • Análise Projeção Maio 2026 • V4 Company</p>
+        </div>
+    </div>
+</body>
+</html>

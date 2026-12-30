@@ -1,0 +1,28 @@
+# Apostas Vivas — Q3 2026
+
+| Aposta (o que cremos) | Por que apostamos | Como mata (sinal + prazo) | Plano B se morrer |
+|---|---|---|---|
+| **Fragmentação marca (2 domínios + homonímia) dispersa tráfego orgânico; unificação = +20-30% visibilidade** | Pesquisa Profunda DR-1/DR-4 validou que SEO Local penalizado por inconsistência Google; 2 Menudinno confundem algoritmo. Google prioriza estabelecimentos com nome/endereço/telefone consistentes. | **Sinal:** Pesquisa "Mega Pastel Guarulhos" em Google Maps = 1º resultado único vs hoje (2 domínios dispersos). **Prazo:** agosto 2026 (30 dias após unificação) | Persistir com tráfego pago puro (sem ganhos SEO), custo CAC +40% vs cenário otimizado |
+| **"Pastel murcho" é #1 atrito em delivery; embalagem térmica autoventilada elimina = recorrência +70%** | DR-3 coletou reviews: "pastel murcho" é reclamação padrão no setor; condensação em embalagem comum. Clientes satisfeitos voltam 2-3x/semana. Uma experiência ruim = cliente perdido. | **Sinal:** Reviews iFood/Google = redução -70% menções "pastel murcho" após mudança embalagem. **Prazo:** setembro 2026 (60 dias em campo) | Persistir com "pastel murcho", concorrentes (Rafa Burger app + 20min) ganham recorrência |
+| **Comunidade religiosa (igrejas presentes em Pimentas) é diferenciador único vs concorrentes; combos comunitários (R$ 59,90) = ticket +30%** | DR-3 mapeou alta presença religiosa (Adventista, Católica, Evangélica, LDS). Consumidor vai pra loja post-celebração. Rafa Burger + Pega Pastel NÃO exploram. **[INFERIDO — confirmar com Eric]** | **Sinal:** Combos "Família Pimentas" = 15%+ das transações no mês. Ticket médio sobe pra R$ 35-40 vs R$ 14-26 hoje. **Prazo:** setembro 2026 (post-lançamento campanha) | Voltar pra tráfego puro genérico sem segmento comunitário |
+| **Tráfego pago local estruturado (Meta/Instagram 18h-23h, raio 3-5km) converte melhor que tráfego atual não-geolocalizado; ROAS +150% vs benchmark anterior** | DR-2/DR-4 validaram que consumidor de Pimentas é pendular noturno (trabalha até 22h, quer comer perto de casa). Rafa Burger entrega 20min. Foco geolocalizado reduz CAC vs campanha Brasil. **[INFERIDO — testar primero com R$ 2.5k/mês]** | **Sinal:** ROAS Nov-Dez 2026 >= 2.5 (vs ~0.8-1.0 tráfego anterior). CPL <= R$ 25. Vendas diretas Menudinno +40% vs junho baseline. **Prazo:** dezembro 2026 (3 meses em campo) | Voltar pro tráfego anterior (agência externa, ~R$ 4-6k/mês, sem estrutura), admitir que geo não funciona |
+| **Produto incopiável (massa própria + 50+ sabores + tamanho gigante) + prova social consolidada (4.8★ iFood, 10º Restaurant Guru) é vantagem defensável se marca estiver clara** | DR-1/DR-3/DR-4 validaram que qualidade é diferenciador real. 10+ anos boca-a-boca = confiança. Rafa Burger não tem massa própria. Pega Pastel não tem variedade. | **Sinal:** Passado INPI, mercado orgânico sobe +30%. Reviews mencionam "massa própria" espontaneamente em +50% novos comentários (vs hoje ~20%). Clientes defendem marca vs concorrentes em comentários. **Prazo:** 6 meses (dezembro 2026) | Concorrentes copiam variedade, comida fica commodity, vence quem tem mais escala/capilaridade |
+
+| **Ticket médio está abaixo do que o mercado aceitaria dado o nível de qualidade percebido; dá pra subir preço/combos sem perder conversão** | Benchmark (1º/jul) confirmou Mega Pastel mais barato (R$20-40/pessoa) E melhor avaliado (4.4-4.9★/2.500 reviews) que o líder Rafa Burger (R$40-60, 4.2★/970 reviews). Bianca validou com Eric que o problema não é preço, é percepção de valor comunicada. **[INFERIDO — testar com combo, não com reajuste direto]** | **Sinal:** Combo teste (validação de criativos, ago/2026) mantém ou melhora CTR/CPL mesmo com ticket maior. **Prazo:** agosto 2026 (Campanha 1 de validação) | Manter ticket atual, focar só em volume via geolocalização |
+
+| **Compra concentra pesadamente em sexta-sábado-domingo (74% do volume), não distribuída igual pela semana; pico isolado é sexta 19h-21h** | Cruzamento real (MCP Meta Ads, 30/07/2026) de 111 compras nas 3 campanhas de Compra ativas (mai-jun/2026) por dia+hora: Sex 30% / Sáb 23% / Dom 21% vs Seg-Qui somados 26%. Slot único "Sexta 20h" concentrou 13 compras sozinho — mais que qualquer dia inteiro de segunda a quinta. | **Sinal:** já validado — é leitura de dado histórico, não hipótese a testar. Reavaliar se o padrão se mantém após 30-60 dias de campanha nova no ar. | Se o padrão não se repetir com a campanha nova (dado antigo pode refletir criativo/oferta que não será reaproveitado), voltar a distribuir budget uniforme pela semana |
+
+---
+
+## Histórico de Validação
+- **Kickoff (jun):** Eric confirmou massa própria é "extremamente importante", produto é inconteste
+- **Call Vendas (mar):** Eduardo confirmou que "marketing só é marketing quando vende" — validou tese que produtoem é forte mas falta visibilidade
+- **FMA (jun):** Bianca validou que atendimento inconsistente é gargalo real; também confirmou que operação é "a facão" (sem processos documentados)
+- **Pesquisa Profunda (jul):** Validou competição local (Rafa, Pega, Pastéis JM), atrito "pastel murcho", sazonalidade
+- **Benchmark Competitivo (01 jul):** 
+  - ✅ Confirmado: Você é LÍDER em avaliação (4.9 vs Pega 3.7 / Rafa 4.2)
+  - ✅ Confirmado: Nenhum concorrente tem website centralizado (Pega tem pegapastel.com.br, Rafa tem site + app, você está sem)
+  - ✅ Confirmado: Pega Pastel principal ameaça = aberta 24h (você até 00h)
+  - ⚠️ Descoberta: "Maiores empresas de pastelaria em Guarulhos" (1001 Pastels + Pastel Planet) SEM presença digital = oportunidade de monopolizar busca online
+  - 🔄 Próxima validação: Eric confirmar volume perdido por "pastel murcho" (estimar -70% recorrência)
+

@@ -1,0 +1,27 @@
+Plataforma,Métrica,Pessimista,Realista,Otimista
+Google,Investimento,750,750,750
+Google,CPM (Search Est.),65,45,30
+Google,Impressões,11538,16667,25000
+Google,CTR,3.0%,5.0%,7.0%
+Google,Cliques,346,833,1750
+Google,CPC,2.17,0.90,0.43
+Google,Tx Conv. Clique -> Pedido,3.0%,5.0%,7.0%
+Google,Pedidos,10,42,123
+Google,Ticket Médio,30,35,40
+Google,Faturamento,300,1470,4920
+Google,ROAS,0.4x,2.0x,6.6x
+Meta,Investimento,1750,1750,1750
+Meta,CPM,40,25,18
+Meta,Impressões,43750,70000,97222
+Meta,CTR,1.5%,2.5%,3.5%
+Meta,Cliques,656,1750,3403
+Meta,CPC,2.67,1.00,0.51
+Meta,Tx Conv. Clique -> Pedido,4.0%,7.0%,10.0%
+Meta,Pedidos,26,123,340
+Meta,Ticket Médio,30,35,40
+Meta,Faturamento,780,4305,13600
+Meta,ROAS,0.4x,2.5x,7.8x
+TOTAL,Investimento,2500,2500,2500
+TOTAL,Pedidos,36,165,463
+TOTAL,Faturamento,1080,5775,18520
+TOTAL,ROAS,0.4x,2.3x,7.4x

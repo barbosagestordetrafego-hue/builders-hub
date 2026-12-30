@@ -1,0 +1,5 @@
+# Um caminho de cliente por linha (relativo a raiz do repo), so os clientes ativos entram aqui.
+# Adicione/remova linhas pra mudar o escopo da auditoria semanal — nao precisa mexer em mais nada.
+squads/ROI Wolves/clientes/conectenvios
+squads/ROI Wolves/clientes/multidados-ti
+squads/ROI Wolves/clientes/galli

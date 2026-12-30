@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist de Slides — MerchanMe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #0d0d0d;
+            color: #fff;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #dc3545;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #dc3545;
+            background: transparent;
+            color: #dc3545;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .filter-btn:hover {
+            background: #dc3545;
+            color: #fff;
+        }
+
+        .filter-btn.active {
+            background: #dc3545;
+            color: #fff;
+        }
+
+        .stats {
+            background: rgba(220, 53, 69, 0.1);
+            border: 2px solid #dc3545;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .stats-item {
+            display: inline-block;
+            margin: 0 20px;
+            font-size: 1.1rem;
+        }
+
+        .stats-number {
+            color: #dc3545;
+            font-weight: 900;
+            font-size: 1.5rem;
+        }
+
+        .slides-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .slide-card {
+            background: #1a1a1a;
+            border-left: 4px solid #dc3545;
+            padding: 25px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .slide-card:hover {
+            background: #222;
+            transform: translateX(5px);
+        }
+
+        .slide-card.hidden {
+            display: none;
+        }
+
+        .slide-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .slide-number {
+            background: #dc3545;
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            font-weight: 900;
+            font-size: 1.3rem;
+        }
+
+        .slide-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .slide-status {
+            margin-left: auto;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-pronto {
+            background: rgba(40, 167, 69, 0.2);
+            color: #28a745;
+            border: 1px solid #28a745;
+        }
+
+        .status-critico {
+            background: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+            border: 1px solid #dc3545;
+        }
+
+        .status-importante {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+            border: 1px solid #ffc107;
+        }
+
+        .status-nice {
+            background: rgba(23, 162, 184, 0.2);
+            color: #17a2b8;
+            border: 1px solid #17a2b8;
+        }
+
+        .slide-items {
+            margin-top: 15px;
+        }
+
+        .item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            padding: 10px;
+            background: rgba(220, 53, 69, 0.05);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .item:hover {
+            background: rgba(220, 53, 69, 0.1);
+        }
+
+        .item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: #dc3545;
+            flex-shrink: 0;
+        }
+
+        .item-text {
+            flex: 1;
+            line-height: 1.5;
+            color: #ddd;
+        }
+
+        .item input[type="checkbox"]:checked + .item-text {
+            color: #888;
+            text-decoration: line-through;
+        }
+
+        .summary {
+            background: rgba(40, 167, 69, 0.1);
+            border: 2px solid #28a745;
+            padding: 20px;
+            border-radius: 4px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .summary h3 {
+            color: #28a745;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-size: 1.2rem;
+        }
+
+        .summary p {
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .slide-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .slide-status {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .filter-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CHECKLIST DE SLIDES</h1>
+            <p class="subtitle">MerchanMe — Entrega 3 | O que preencher em cada slide</p>
+        </header>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterSlides('todos')">Todos</button>
+            <button class="filter-btn" onclick="filterSlides('critico')">🔴 Crítico</button>
+            <button class="filter-btn" onclick="filterSlides('importante')">🟡 Importante</button>
+            <button class="filter-btn" onclick="filterSlides('nice')">🟢 Nice to Have</button>
+            <button class="filter-btn" onclick="filterSlides('pronto')">✅ Pronto</button>
+        </div>
+
+        <div class="stats">
+            <div class="stats-item">
+                <div class="stats-number" id="total-tasks">0</div>
+                <div>Total de Tarefas</div>
+            </div>
+            <div class="stats-item">
+                <div class="stats-number" id="completed-tasks">0</div>
+                <div>Completas</div>
+            </div>
+            <div class="stats-item">
+                <div class="stats-number" id="pending-tasks">0</div>
+                <div>Pendentes</div>
+            </div>
+        </div>
+
+        <div class="slides-grid">
+            <!-- SLIDE 1 -->
+            <div class="slide-card" data-filter="critico">
+                <div class="slide-header">
+                    <div class="slide-number">1</div>
+                    <div class="slide-title">Capa</div>
+                    <div class="slide-status status-critico">Crítico</div>
+                </div>
+                <div class="slide-items">
+                    <label class="item">
+                        <input type="checkbox" onchange="updateStats()">
+                        <span class="item-text">Logo V4 + MerchanMe</span>
+                    </label>
+                    <label class="item">
+                        <input type="checkbox" onchange="updateStats()">
+                        <span class="item-text">Data: 24/06/2026</span>
+                    </label>
+                    <label class="item">
+                        <input type="checkbox" onchange="updateStats()">
+                        <span class="item-text">Nomes: Vitor Barbosa + Bianca Iachak</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- SLIDE 2 -->
+            <div class="slide-card" data-filter="pronto">
+                <div class="slide-header">
+                    <div class="slide-number">2</div>
+                    <div class="slide-title">Estrutura Atual vs Proposta</div>
+                    <div class="slide-status status-pronto">✅ Pronto</div>
+                </div>
+                <div class="slide-items">
+                    <div class="item" style="background: rgba(40, 167, 69, 0.1);">
+                        <span class="item-text" style="color: #28a745;">✅ Copie direto — nada a preencher</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 3 -->
+            <div class="slide-card" data-filter="pronto">
+                <div class="slide-header">
+                    <div class="slide-number">3</div>
+                    <div class="slide-title">Plano de Mídia</div>
+                    <div class="slide-status status-pronto">✅ Pronto</div>
+                </div>
+                <div class="slide-items">
+                    <div class="item" style="background: rgba(40, 167, 69, 0.1);">
+                        <span class="item-text" style="color: #28a745;">✅ Budget: R$ 1.900 | Distribuição: 70/20/10</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 4 -->
+            <div class="slide-card" data-filter="pronto">
+                <div class="slide-header">
+                    <div class="slide-number">4</div>
+                    <div class="slide-title">Funil de Conversão</div>
+                    <div class="slide-status status-pronto">✅ Pronto</div>
+                </div>
+                <div class="slide-items">
+                    <div class="item" style="background: rgba(40, 167, 69, 0.1);">
+                        <span class="item-text" style="color: #28a745;">✅ Números já estão (50K → 40 → 30 → 5 → 4)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 5 -->
+            <div class="slide-card" data-filter="importante">
+                <div class="slide-header">
+                    <div class="slide-number">5</div>
+                    <div class="slide-title">Personas & Narrativas</div>
+                    <div class="slide-status status-importante">Importante</div>
+                </div>
+                <div class="slide-items">
+                    <label class="item">
+                        <input type="checkbox" onchange="updateStats()">
+                        <span class="item-text">Adicionar 1 frase de "gancho" por persona<br/><small>Ex: "CFO investe R$ 1M sem saber o resultado"</small></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- SLIDE 6 -->
+            <div class="slide-card" data-filter="critico">
+                <div class="slide-header">
+                    <div class="slide-number">6</div>
+                    <div class="slide-title">LinkedIn Strategy</div>
+                    <div class="slide-status status-critico">Crítico</div>
+                </div>
+                <div class="slide-items">
+                    <label class="item">
+                        <input type="checkbox" onchange="updateStats()">
+                        <span class="item-text">Foto de Anderson (se autorizar) — placeholder: "FOTO ANDERSON"</span>
+                    </label>
+                    <label class="item">
+                        <input type="checkbox" onchange="updateStats()">
+                        <span class="item-text">Confirmar CTA: "Baixar audit" ou "Agendar"?</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- SLIDE 7 -->
+            <div class="slide-card" data-filter="pronto">
+                <div class="slide-header">
+                    <div class="slide-number">7</div>
+                    <div class="slide-title">Google Search Keywords</div>
+                    <div class="slide-status status-pronto">✅ Pronto</div>
+                </div>
+                <div class="slide-items">
+                    <div class="item" style="background: rgba(40, 167, 69, 0.1);">
+                        <span class="item-text" style="color: #28a745;">✅ Keywords já estão prontas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 8 -->
+            <div class="slide-card" data-filter="importante">
+                <div class="slide-header">
+                    <div class="slide-number">8</div>
+                    <div class="slide-title">Análise de Concorrência</div>
+                    <div class="slide-status status-importante">Importante</div>
+                </div>
+                <div class="slide-items">
+                    <label class="item">
+                        <input type="checkbox" onchange="updateStats()">
+                        <span class="item-text">Adicionar logo/nome de 2-3 concorrentes (VIDI, Teleporting)</span>
+                    </label>
+                    <label class="item">
+                        <input type="checkbox" onchange="updateStats()">
+                        <span class="item-text">Opcional: benchmark de CPM/CPC vs eles</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- SLIDE 9 -->
+            <div class="slide-card" data-filter="pronto">
+                <div class="slide-header">
+                    <div class="slide-number">9</div>
+                    <div class="slide-title">Diagnóstico de Vendas</div>
+                    <div class="slide-status status-pronto">✅ Pronto</div>
+                </div>
+                <div class="slide-items">
+                    <div class="item" style="background: rgba(40, 167, 69, 0.1);">
+                        <span class="item-text" style="color: #28a745;">✅ Timeline já pronta</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 10 -->
+            <div class="slide-card" data-filter="pronto">
+                <div class="slide-header">
+                    <div class="slide-number">10</div>
+                    <div class="slide-title">SLA por Etapa</div>
+                    <div class="slide-status status-pronto">✅ Pronto</div>
+                </div>
+                <div class="slide-items">
+                    <div class="item" style="background: rgba(40, 167, 69, 0.1);">
+                        <span class="item-text" style="color: #28a745;">✅ Tabela já pronta</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 11 -->
+            <div class="slide-card" data-filter="nice">
+                <div class="slide-header">
+                    <div class="slide-number">11</div>
+                    <div class="slide-title">Descentralização</div>
+                    <div class="slide-status status-nice">Nice to Have</div>
+                </div>
+                <div class="slide-items">
+                    <label class="item">
+                        <input type="checkbox" onchange="updateStats()">
+                        <span class="item-text">Nome do SDR (quando contratar) ou deixar "SDR TBD"</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- SLIDE 12 -->
+            <div class="slide-card" data-filter="pronto">
+                <div class="slide-header">
+                    <div class="slide-number">12</div>
+                    <div class="slide-title">Cronograma</div>
+                    <div class="slide-status status-pronto">✅ Pronto</div>
+                </div>
+                <div class="slide-items">
+                    <div class="item" style="background: rgba(40, 167, 69, 0.1);">
+                        <span class="item-text" style="color: #28a745;">✅ Datas corretas (07/07 → 04/08)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 13 -->
+            <div class="slide-card" data-filter="importante">
+                <div class="slide-header">
+                    <div class="slide-number">13</div>
+                    <div class="slide-title">Pré-requisitos Técnicos</div>
+                    <div class="slide-status status-importante">Importante</div>
+                </div>
+                <div class="slide-items">
+                    <label class="item">
+                        <input type="checkbox" onchange="updateStats()">
+                        <span class="item-text">Adicionar nomes dos responsáveis (Vitor em tudo?)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- SLIDE 14 -->
+            <div class="slide-card" data-filter="pronto">
+                <div class="slide-header">
+                    <div class="slide-number">14</div>
+                    <div class="slide-title">Responsabilidades</div>
+                    <div class="slide-status status-pronto">✅ Pronto</div>
+                </div>
+                <div class="slide-items">
+                    <div class="item" style="background: rgba(40, 167, 69, 0.1);">
+                        <span class="item-text" style="color: #28a745;">✅ Nomes + ações já estão</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 15 -->
+            <div class="slide-card" data-filter="pronto">
+                <div class="slide-header">
+                    <div class="slide-number">15</div>
+                    <div class="slide-title">Resumo Executivo</div>
+                    <div class="slide-status status-pronto">✅ Pronto</div>
+                </div>
+                <div class="slide-items">
+                    <div class="item" style="background: rgba(40, 167, 69, 0.1);">
+                        <span class="item-text" style="color: #28a745;">✅ Pronto</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 16 -->
+            <div class="slide-card" data-filter="critico">
+                <div class="slide-header">
+                    <div class="slide-number">16</div>
+                    <div class="slide-title">Obrigado</div>
+                    <div class="slide-status status-critico">Crítico</div>
+                </div>
+                <div class="slide-items">
+                    <label class="item">
+                        <input type="checkbox" onchange="updateStats()">
+                        <span class="item-text">Logo V4 Company</span>
+                    </label>
+                    <label class="item">
+                        <input type="checkbox" onchange="updateStats()">
+                        <span class="item-text">Nomes: Vitor + Bianca</span>
+                    </label>
+                    <label class="item">
+                        <input type="checkbox" onchange="updateStats()">
+                        <span class="item-text">Data reunião: 07/07/2026 14h</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary">
+            <h3>📊 Progresso Geral</h3>
+            <div id="progress-bar" style="background: #333; height: 10px; border-radius: 4px; margin: 15px 0; overflow: hidden;">
+                <div id="progress-fill" style="background: #28a745; height: 100%; width: 0%; transition: width 0.3s;"></div>
+            </div>
+            <p><span id="progress-text">0%</span> completo</p>
+        </div>
+
+        <div class="footer">
+            <p>⏱️ Tempo total pra preencher: <strong>15 min max</strong></p>
+            <p style="margin-top: 10px;">Clique nos checkboxes para marcar como feito</p>
+        </div>
+    </div>
+
+    <script>
+        function filterSlides(filter) {
+            const slides = document.querySelectorAll('.slide-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            // Update active button
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter slides
+            slides.forEach(slide => {
+                if (filter === 'todos') {
+                    slide.classList.remove('hidden');
+                } else {
+                    if (slide.dataset.filter === filter) {
+                        slide.classList.remove('hidden');
+                    } else {
+                        slide.classList.add('hidden');
+                    }
+                }
+            });
+
+            updateStats();
+        }
+
+        function updateStats() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const checked = document.querySelectorAll('input[type="checkbox"]:checked').length;
+            const total = checkboxes.length;
+            const percent = Math.round((checked / total) * 100);
+
+            document.getElementById('total-tasks').textContent = total;
+            document.getElementById('completed-tasks').textContent = checked;
+            document.getElementById('pending-tasks').textContent = total - checked;
+            document.getElementById('progress-text').textContent = percent + '%';
+            document.getElementById('progress-fill').style.width = percent + '%';
+        }
+
+        // Initialize
+        updateStats();
+    </script>
+</body>
+</html>

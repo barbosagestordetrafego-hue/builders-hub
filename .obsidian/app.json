@@ -1,0 +1,31 @@
+{
+  "userIgnoreFilters": [
+    "_arquivo",
+    ".git",
+    ".github",
+    ".obsidian",
+    ".agents",
+    ".claude",
+    ".aiox",
+    ".aiox-core",
+    ".antigravity",
+    ".codex",
+    ".codex-build",
+    ".codex-finalizer",
+    ".cursor",
+    ".gemini",
+    ".kimi",
+    "node_modules",
+    ".tmp",
+    "tmp",
+    "output",
+    "obsidian-vault/conversas/codex-legacy",
+    "obsidian-vault/clients"
+  ],
+  "alwaysUpdateLinks": true,
+  "newLinkFormat": "relative",
+  "useMarkdownLinks": false,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "obsidian-vault/conversas",
+  "attachmentFolderPath": "obsidian-vault/anexos"
+}

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Kickoff Interativo - Hospi | V4</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            height: 100vh;
+            gap: 0;
+            overflow: hidden;
+        }
+
+        /* PAINEL ESQUERDO - PERGUNTAS */
+        .panel-left {
+            background: white;
+            overflow-y: auto;
+            padding: 40px;
+            border-right: 3px solid #e50914;
+        }
+
+        .header {
+            margin-bottom: 30px;
+            border-bottom: 3px solid #e50914;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #e50914;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .section {
+            margin-bottom: 25px;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: #e50914;
+            color: white;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .section-header:hover {
+            background: #b20710;
+        }
+
+        .toggle-icon {
+            font-size: 18px;
+            transition: transform 0.3s;
+        }
+
+        .section.collapsed .toggle-icon {
+            transform: rotate(-90deg);
+        }
+
+        .section-content {
+            padding: 20px;
+            display: none;
+        }
+
+        .section.active .section-content {
+            display: block;
+        }
+
+        .question-group {
+            margin-bottom: 20px;
+        }
+
+        .question-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .question-number {
+            background: #e50914;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            margin-right: 10px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .question-input,
+        .question-textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            transition: border-color 0.3s;
+        }
+
+        .question-input:focus,
+        .question-textarea:focus {
+            outline: none;
+            border-color: #e50914;
+            box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.1);
+        }
+
+        .question-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* PAINEL DIREITO - OUTPUT */
+        .panel-right {
+            background: #f5f5f5;
+            overflow-y: auto;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .output-header {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #e50914;
+        }
+
+        .output-header h2 {
+            font-size: 20px;
+            color: #e50914;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .output-header p {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .output-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .markdown-output {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-y: auto;
+            flex: 1;
+            line-height: 1.5;
+            color: #333;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .copy-button {
+            background: #e50914;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .copy-button:hover {
+            background: #b20710;
+        }
+
+        .copy-button.copied {
+            background: #52cc5a;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: #e5e5e5;
+            border-radius: 2px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #e50914;
+            transition: width 0.3s;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+
+            .panel-left {
+                border-right: none;
+                border-bottom: 3px solid #e50914;
+            }
+
+            .panel-right {
+                border-top: 3px solid #e50914;
+            }
+        }
+
+        /* SCROLLBAR STYLING */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #e50914;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b20710;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- PAINEL ESQUERDO -->
+        <div class="panel-left">
+            <div class="header">
+                <h1>🎯 Kickoff Hospi</h1>
+                <p>Preencha as respostas e veja o markdown sendo gerado em tempo real</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 1: DIAGNÓSTICO ATUAL -->
+            <div class="section active" data-section="1">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>📍 SEÇÃO 1: Diagnóstico Atual (Tráfego & Leads)</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">1</span> Volume de leads/mês via WhatsApp</div>
+                        <input type="text" class="question-input" id="q1" data-section="1" placeholder="Ex: 50 leads/mês">
+                    </div>
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">2</span> De onde vêm os leads? (%)  </div>
+                        <textarea class="question-textarea" id="q2" data-section="1" placeholder="Ex: Indicação 80%, Google 10%, Instagram 5%, Outros 5%"></textarea>
+                    </div>
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">3</span> Taxa de resposta (lead → agendamento)</div>
+                        <input type="text" class="question-input" id="q3" data-section="1" placeholder="Ex: 40%">
+                    </div>
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">4</span> Taxa de comparecimento (agendado → compareceu)</div>
+                        <input type="text" class="question-input" id="q4" data-section="1" placeholder="Ex: 85%">
+                    </div>
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">5</span> Faturamento mensal atual</div>
+                        <input type="text" class="question-input" id="q5" data-section="1" placeholder="Ex: R$ 150.000">
+                    </div>
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">6</span> Ticket médio por paciente</div>
+                        <input type="text" class="question-input" id="q6" data-section="1" placeholder="Ex: R$ 1.200">
+                    </div>
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">7</span> % de reativação da base (últimos 3/6/12 meses)</div>
+                        <textarea class="question-textarea" id="q7" data-section="1" placeholder="Ex: 3 meses: 15%, 6 meses: 30%, 12 meses: 50%"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 2: DIGITAL & MARKETING -->
+            <div class="section active" data-section="2">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>🎯 SEÇÃO 2: Digital & Marketing</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">8</span> Taxa de conversão da landing page (visitante → lead)</div>
+                        <input type="text" class="question-input" id="q8" data-section="2" placeholder="Ex: 3%">
+                    </div>
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">9</span> Tráfego do site (visitas/mês)</div>
+                        <input type="text" class="question-input" id="q9" data-section="2" placeholder="Ex: 2.500 visitas">
+                    </div>
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">10</span> Seguidores Instagram atual</div>
+                        <input type="text" class="question-input" id="q10" data-section="2" placeholder="Ex: 1.200 seguidores">
+                    </div>
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">11</span> Frequência de postagem Instagram</div>
+                        <input type="text" class="question-input" id="q11" data-section="2" placeholder="Ex: 2x/semana">
+                    </div>
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">12</span> Engajamento médio Instagram (%)</div>
+                        <input type="text" class="question-input" id="q12" data-section="2" placeholder="Ex: 1.5%">
+                    </div>
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">13</span> Está rodando Google Ads ou Meta Ads?</div>
+                        <input type="text" class="question-input" id="q13" data-section="2" placeholder="Ex: Não, ou Sim - R$500/mês">
+                    </div>
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">14</span> Email marketing em uso? (plataforma)</div>
+                        <input type="text" class="question-input" id="q14" data-section="2" placeholder="Ex: MTIC, Mailchimp, Nenhum">
+                    </div>
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">15</span> Quantos emails válidos na base?</div>
+                        <input type="text" class="question-input" id="q15" data-section="2" placeholder="Ex: 8.000 emails">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 3: OPERAÇÃO & RESTRIÇÕES -->
+            <div class="section active" data-section="3">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>🏥 SEÇÃO 3: Operação & Restrições</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">16</span> Henrique consegue executar tudo ou precisa V4?</div>
+                        <input type="text" class="question-input" id="q16" data-section="3" placeholder="Ex: Precisa de V4 (sobrecarregado)">
+                    </div>
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">17</span> Capacidade máxima de consultas/mês</div>
+                        <input type="text" class="question-input" id="q17" data-section="3" placeholder="Ex: 400 consultas/mês">
+                    </div>
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">18</span> Capacidade máxima de cirurgias/mês</div>
+                        <input type="text" class="question-input" id="q18" data-section="3" placeholder="Ex: 60 cirurgias/mês">
+                    </div>
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">19</span> Pronto para crescer 2-3x de leads?</div>
+                        <input type="text" class="question-input" id="q19" data-section="3" placeholder="Ex: Sim, desde que + margem (premium)">
+                    </div>
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">20</span> Há LGPD implementado?</div>
+                        <input type="text" class="question-input" id="q20" data-section="3" placeholder="Ex: Sim / Parcial / Não">
+                    </div>
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">21</span> Pacientes dispostos para antes/depois + depoimentos?</div>
+                        <input type="text" class="question-input" id="q21" data-section="3" placeholder="Ex: Sim, ~5-10 pacientes">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO 4: ROADMAP & PRIORIDADES -->
+            <div class="section active" data-section="4">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>📅 SEÇÃO 4: Roadmap & Prioridades</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">22</span> Oportunidade #1 para Hospi?</div>
+                        <input type="text" class="question-input" id="q22" data-section="4" placeholder="Ex: Reativação dos 30k pacientes">
+                    </div>
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">23</span> Métrica de vitória em 6 meses</div>
+                        <textarea class="question-textarea" id="q23" data-section="4" placeholder="Ex: Faturamento +20%, CAC < R$150, 500 pacientes reativados"></textarea>
+                    </div>
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">24</span> Há deadline de mercado? (sazonalidade)</div>
+                        <input type="text" class="question-input" id="q24" data-section="4" placeholder="Ex: Cirurgias de catarata aumentam em inverno">
+                    </div>
+                    <div class="question-group">
+                        <div class="question-label"><span class="question-number">25</span> Orçamento total aprovado para 6 meses?</div>
+                        <input type="text" class="question-input" id="q25" data-section="4" placeholder="Ex: R$ 30.000 (anúncios + dev)">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAINEL DIREITO - OUTPUT -->
+        <div class="panel-right">
+            <div class="output-header">
+                <h2>📝 Markdown Output</h2>
+                <p>Seu feedback será consolidado aqui. Copie e cole no arquivo após o kickoff.</p>
+            </div>
+            <div class="output-container">
+                <div class="markdown-output" id="markdownOutput"># Respostas do Kickoff Hospi
+**Data:** 08/06/2026
+**Facilitador:** Vitor Barbosa (V4)
+
+---
+
+Preencha as perguntas à esquerda para ver as respostas consolidadas aqui...</div>
+                <button class="copy-button" id="copyButton" onclick="copyToClipboard()">📋 Copiar para Clipboard</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const inputs = document.querySelectorAll('.question-input, .question-textarea');
+
+        inputs.forEach(input => {
+            input.addEventListener('input', updateMarkdown);
+        });
+
+        function toggleSection(header) {
+            const section = header.parentElement;
+            section.classList.toggle('active');
+            if (section.classList.contains('active')) {
+                section.classList.remove('collapsed');
+            } else {
+                section.classList.add('collapsed');
+            }
+        }
+
+        function updateMarkdown() {
+            const sections = {
+                '1': 'DIAGNÓSTICO ATUAL (Tráfego & Leads)',
+                '2': 'DIGITAL & MARKETING',
+                '3': 'OPERAÇÃO & RESTRIÇÕES',
+                '4': 'ROADMAP & PRIORIDADES'
+            };
+
+            const questions = {
+                '1': '1. Volume de leads/mês via WhatsApp',
+                '2': '2. De onde vêm os leads? (%)',
+                '3': '3. Taxa de resposta (lead → agendamento)',
+                '4': '4. Taxa de comparecimento',
+                '5': '5. Faturamento mensal atual',
+                '6': '6. Ticket médio por paciente',
+                '7': '7. % de reativação da base',
+                '8': '8. Taxa de conversão landing page',
+                '9': '9. Tráfego do site (visitas/mês)',
+                '10': '10. Seguidores Instagram',
+                '11': '11. Frequência de postagem Instagram',
+                '12': '12. Engajamento médio Instagram',
+                '13': '13. Google Ads ou Meta Ads?',
+                '14': '14. Email marketing em uso?',
+                '15': '15. Emails válidos na base',
+                '16': '16. Henrique consegue executar tudo?',
+                '17': '17. Capacidade máxima de consultas/mês',
+                '18': '18. Capacidade máxima de cirurgias/mês',
+                '19': '19. Pronto para crescer 2-3x de leads?',
+                '20': '20. Há LGPD implementado?',
+                '21': '21. Pacientes para antes/depois + depoimentos?',
+                '22': '22. Oportunidade #1 para Hospi?',
+                '23': '23. Métrica de vitória em 6 meses',
+                '24': '24. Há deadline de mercado?',
+                '25': '25. Orçamento total aprovado para 6 meses?'
+            };
+
+            let markdown = `# 📋 Respostas do Kickoff Hospi
+**Data:** 08/06/2026
+**Facilitador:** Vitor Barbosa (V4)
+**Cliente:** Hospi
+
+---
+
+`;
+
+            let currentSection = null;
+            let filledCount = 0;
+            let totalCount = 0;
+
+            inputs.forEach(input => {
+                const inputId = input.id;
+                const sectionNum = input.dataset.section;
+                const value = input.value.trim();
+
+                totalCount++;
+                if (value) filledCount++;
+
+                if (currentSection !== sectionNum) {
+                    currentSection = sectionNum;
+                    markdown += `\n## ${sections[sectionNum]}\n\n`;
+                }
+
+                markdown += `**${questions[inputId]}**\n`;
+                markdown += value ? `${value}\n\n` : `_[sem resposta]_\n\n`;
+            });
+
+            markdown += `---\n\n## 📊 Progresso\n**${filledCount}/${totalCount}** perguntas respondidas\n`;
+
+            document.getElementById('markdownOutput').textContent = markdown;
+            document.getElementById('progressFill').style.width = (filledCount / totalCount * 100) + '%';
+        }
+
+        function copyToClipboard() {
+            const markdown = document.getElementById('markdownOutput').textContent;
+            navigator.clipboard.writeText(markdown).then(() => {
+                const btn = document.getElementById('copyButton');
+                btn.textContent = '✅ Copiado!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '📋 Copiar para Clipboard';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Inicializar
+        updateMarkdown();
+    </script>
+</body>
+</html>

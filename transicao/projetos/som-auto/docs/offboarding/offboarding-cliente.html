@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offboarding | Som Auto</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    :root { --ink:#111; --muted:#626262; --line:#e4e4e1; --soft:#f6f6f2; --brand:#cc2200; --green:#15803d; }
+    * { box-sizing:border-box; }
+    html { background:#e9e9e6; }
+    body { margin:0; color:var(--ink); background:#fff; font:10pt/1.5 Inter,system-ui,sans-serif; }
+    .page { width:210mm; min-height:297mm; margin:18px auto; padding:17mm 17mm 14mm; background:#fff; box-shadow:0 8px 35px #0002; }
+    .cover { min-height:245mm; display:flex; flex-direction:column; justify-content:space-between; padding-top:25mm; }
+    .eyebrow, .kicker { color:var(--brand); font-size:8pt; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    h1 { max-width:155mm; margin:14mm 0 5mm; font-size:43pt; line-height:1; letter-spacing:-.06em; }
+    h2 { margin:0 0 7mm; font-size:22pt; line-height:1.08; letter-spacing:-.04em; }
+    h3 { margin:0 0 2mm; font-size:11pt; }
+    p { margin:0 0 4mm; }
+    .lead { max-width:145mm; color:#383838; font-size:13pt; }
+    .meta { display:grid; grid-template-columns:repeat(3,1fr); gap:7mm; border-top:2px solid var(--ink); padding-top:5mm; }
+    .meta span { display:block; color:var(--muted); font-size:7.5pt; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+    .meta strong { display:block; margin-top:1mm; font-size:10pt; }
+    .section { page-break-before:always; padding-top:3mm; }
+    .section:first-of-type { page-break-before:auto; }
+    .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; margin:0 0 7mm; }
+    .card { min-height:27mm; padding:4mm; border:1px solid var(--line); background:var(--soft); }
+    .label { display:block; color:var(--muted); font-size:7pt; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+    .card strong { display:block; margin-top:2mm; font-size:14pt; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:5mm; }
+    .panel { padding:5mm; border:1px solid var(--line); background:#fff; break-inside:avoid; }
+    .panel.soft { background:var(--soft); }
+    .panel.brand { border-top:4px solid var(--brand); }
+    .quote { margin-top:6mm; padding:5mm 6mm; border-left:4px solid var(--brand); background:#fff5f2; font-size:12pt; font-weight:600; }
+    table { width:100%; border-collapse:collapse; margin:4mm 0 3mm; font-size:8pt; }
+    th { padding:3mm 2mm; color:#fff; background:#202020; text-align:left; }
+    td { padding:3mm 2mm; border-bottom:1px solid var(--line); vertical-align:top; }
+    tfoot td { background:#f0f0ed; font-weight:700; }
+    ul, ol { margin:2mm 0 0 5mm; padding:0; }
+    li { margin:2.5mm 0; }
+    .tag { display:inline-block; padding:1mm 2mm; color:var(--green); background:#eaf6ed; border-radius:99px; font-size:7pt; font-weight:700; }
+    .footer { display:flex; justify-content:space-between; margin-top:10mm; padding-top:4mm; border-top:1px solid var(--line); color:var(--muted); font-size:7.5pt; }
+    .hint { position:fixed; right:18px; bottom:18px; padding:10px 14px; color:#fff; background:#202020; border-radius:7px; box-shadow:0 8px 25px #0003; }
+    @media print {
+      @page { margin:0; size:A4; }
+      html, body { background:#fff; }
+      .page { width:auto; min-height:0; margin:0; padding:15mm 15mm 13mm; box-shadow:none; }
+      .cover { min-height:263mm; }
+      .hint { display:none; }
+      a { color:inherit; text-decoration:none; }
+    }
+    @media (max-width:720px) {
+      html { background:#fff; }
+      .page { width:auto; min-height:0; margin:0; padding:30px 20px; box-shadow:none; }
+      .cover { min-height:75vh; padding-top:55px; }
+      h1 { font-size:38pt; }
+      .meta, .cards, .grid { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hint" id="hint">⌘P → Salvar como PDF</div>
+  <main class="page">
+    <section class="cover">
+      <div>
+        <div class="eyebrow">Registro de transição · 04/09/2026</div>
+        <h1>Offboarding<br>Som Auto</h1>
+        <p class="lead">Um resumo compartilhado do trabalho realizado, dos aprendizados preservados e dos registros administrativos que permanecem para completar o encerramento.</p>
+      </div>
+      <div class="meta">
+        <div><span>Squad</span><strong>ROI Wolves</strong></div>
+        <div><span>Cliente</span><strong>Som Auto</strong></div>
+        <div><span>Status</span><strong>Projeto encerrado</strong></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="kicker">01 · Resumo executivo</div>
+      <h2>O que consolidamos juntos</h2>
+      <div class="cards">
+        <div class="card"><span class="label">Investimento jul.</span><strong>R$ 445</strong></div>
+        <div class="card"><span class="label">Alcance</span><strong>45.961</strong></div>
+        <div class="card"><span class="label">Contatos</span><strong>13</strong></div>
+        <div class="card"><span class="label">Qualificados</span><strong>4</strong></div>
+      </div>
+      <div class="grid">
+        <div class="panel soft"><h3>O negócio</h3><p>A Som Auto atua com proteção e acabamento automotivo premium em Cuiabá, incluindo PPF, película, detalhamento e cuidados externos.</p></div>
+        <div class="panel brand"><h3>O próximo cuidado</h3><p>Vamos registrar os detalhes administrativos remanescentes, os responsáveis pelos ativos e eventuais entregas finais do encerramento.</p></div>
+      </div>
+      <div class="quote">“Eu não quero vender por preço. Eu quero que mostre o nosso diferencial.”</div>
+      <div class="footer"><span>Som Auto · Offboarding</span><span>02</span></div>
+    </section>
+
+    <section class="section">
+      <div class="kicker">02 · Performance disponível</div>
+      <h2>Os números que ficaram registrados</h2>
+      <table>
+        <thead><tr><th>Período</th><th>Investimento</th><th>Alcance</th><th>Cliques</th><th>CTR</th><th>Contatos</th><th>Qualificados</th><th>PPF</th></tr></thead>
+        <tbody>
+          <tr><td>Junho / topo</td><td>A confirmar</td><td>A confirmar</td><td>A confirmar</td><td>2,3%</td><td>A confirmar</td><td>A confirmar</td><td>A confirmar</td></tr>
+          <tr><td>Julho</td><td>R$ 445</td><td>45.961</td><td>881</td><td>1,9%</td><td>13</td><td>4</td><td>3</td></tr>
+        </tbody>
+        <tfoot><tr><td>Observação</td><td colspan="7">Parte da verba de julho foi associada a uma campanha de contratação de aplicador de PPF.</td></tr></tfoot>
+      </table>
+      <p>Os registros disponíveis não permitem consolidar receita, vendas, CAC ou ROAS atribuídos à mídia. Esses dados ficam como ponto de confirmação, sem interpretação além do que foi documentado.</p>
+      <div class="grid">
+        <div class="panel green"><h3>Meta / Instagram</h3><p><span class="tag">dados localizados</span></p><p>Os indicadores de alcance, cliques e contatos acima foram registrados nos check-ins.</p></div>
+        <div class="panel"><h3>Google Ads</h3><p><span class="tag" style="color:#9a6200;background:#fff4df;">a confirmar</span></p><p>Vamos confirmar campanhas, investimento e conversões do canal.</p></div>
+      </div>
+      <div class="footer"><span>Som Auto · Performance</span><span>03</span></div>
+    </section>
+
+    <section class="section">
+      <div class="kicker">03 · Escopo e aprendizados</div>
+      <h2>O que levamos deste ciclo</h2>
+      <div class="grid">
+        <div class="panel soft"><h3>Frentes trabalhadas</h3><ul><li>Meta Ads e Instagram.</li><li>Google Ads/PMax, com status final a confirmar.</li><li>Conteúdo, branding, roteiros e criativos.</li><li>Landing page, WhatsApp e tracking previsto.</li><li>Kommo, Tintim e acompanhamento comercial.</li></ul></div>
+        <div class="panel"><h3>Aprendizados</h3><ul><li>Processo e bastidores comunicam melhor o valor do trabalho.</li><li>Experiência e mão de obra precisam aparecer na comunicação.</li><li>PPF frontal/parcial é uma hipótese de oferta, ainda a validar.</li><li>Origem, responsável, etapa e desfecho do lead devem ficar conectados.</li></ul></div>
+      </div>
+      <div class="panel brand" style="margin-top:6mm;"><h3>Ativos preservados</h3><p>Handoff operacional, briefing de landing page, guia comercial, materiais de conteúdo, links recorrentes, Mission Control e primeira versão local da landing page.</p></div>
+      <div class="footer"><span>Som Auto · Escopo e aprendizados</span><span>04</span></div>
+    </section>
+
+    <section class="section">
+      <div class="kicker">04 · Transição</div>
+      <h2>Registros finais do encerramento</h2>
+      <div class="grid">
+        <div class="panel"><h3>Formalização</h3><ol><li>Registrar data efetiva e último dia de operação.</li><li>Registrar o motivo formal da saída.</li><li>Registrar responsável pelo aceite e canal de entrega.</li><li>Confirmar eventuais entregas finais.</li></ol></div>
+        <div class="panel"><h3>Ativos e acessos</h3><ol><li>Responsáveis por Meta, Google, Kommo e Tintim.</li><li>Status da landing page e tracking.</li><li>Pasta oficial de materiais.</li><li>Rotação de credenciais após aceite, se necessária.</li></ol></div>
+      </div>
+      <div class="panel soft" style="margin-top:6mm;"><h3>Compromisso de transição</h3><p>Entregamos o que estiver confirmado e registramos claramente o que depender de validação. Nenhuma alteração de campanha ou acesso é feita automaticamente como parte deste documento.</p></div>
+      <div class="footer"><span>Som Auto · Transição</span><span>05</span></div>
+    </section>
+
+    <section class="section">
+      <div class="kicker">05 · Encerramento</div>
+      <h2>Um fechamento claro preserva o próximo passo.</h2>
+      <p>Consolidamos o histórico disponível para que a Som Auto tenha uma visão organizada do trabalho, dos números registrados e dos aprendizados de comunicação e operação.</p>
+      <div class="grid">
+        <div class="panel brand"><h3>Se houver retomada</h3><p>Recomendamos começar por mensuração comercial, oferta prioritária, capacidade de aplicação e fluxo de atendimento.</p></div>
+        <div class="panel soft"><h3>Registros a completar</h3><p>Ficam para registro a data, o motivo, o aceite, os responsáveis pelos ativos e eventuais entregas finais.</p></div>
+      </div>
+      <div class="footer"><span>Som Auto · Registro de transição</span><span>06</span></div>
+    </section>
+  </main>
+  <script>window.setTimeout(function(){var e=document.getElementById("hint");if(e)e.style.display="none";},5000);</script>
+</body>
+</html>

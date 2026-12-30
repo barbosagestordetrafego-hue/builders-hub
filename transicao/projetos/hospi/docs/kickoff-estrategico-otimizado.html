@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kickoff Estratégico Otimizado - Hospi | V4</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: #1a1a1a;
+            color: white;
+            overflow-y: auto;
+            padding: 20px;
+            border-right: 3px solid #e50914;
+        }
+
+        .sidebar-logo {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #e50914;
+            text-align: center;
+        }
+
+        .sidebar-subtitle {
+            font-size: 12px;
+            color: #999;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 8px;
+        }
+
+        .sidebar-menu button {
+            width: 100%;
+            background: #262626;
+            border: 2px solid transparent;
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .sidebar-menu button:hover {
+            background: #333333;
+            border-color: #e50914;
+        }
+
+        .sidebar-menu button.active {
+            background: #e50914;
+            border-color: #e50914;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            background: #e50914;
+            color: white;
+            padding: 20px 30px;
+            border-bottom: 3px solid #b20710;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+            display: none;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        .info-card {
+            background: white;
+            border-left: 4px solid #e50914;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .info-card h3 {
+            color: #e50914;
+            margin-bottom: 10px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .info-card p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .context-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .form-section {
+            background: white;
+            border-radius: 6px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .form-section h4 {
+            color: #e50914;
+            margin-bottom: 15px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .question-block {
+            margin-bottom: 20px;
+        }
+
+        .question-label {
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+        }
+
+        .question-number {
+            background: #e50914;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            margin-right: 10px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .question-input,
+        .question-textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            transition: border-color 0.3s;
+        }
+
+        .question-input:focus,
+        .question-textarea:focus {
+            outline: none;
+            border-color: #e50914;
+            box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.1);
+        }
+
+        .question-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .output-box {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .markdown-output {
+            background: #f5f5f5;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            max-height: 400px;
+            overflow-y: auto;
+            color: #333;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            line-height: 1.5;
+        }
+
+        .copy-button {
+            background: #e50914;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .copy-button:hover {
+            background: #b20710;
+        }
+
+        .copy-button.copied {
+            background: #52cc5a;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e5e5e5;
+            border-radius: 3px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #e50914;
+            transition: width 0.3s;
+        }
+
+        .time-estimate {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 15px;
+            font-size: 12px;
+            color: #155724;
+            font-weight: 600;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #e50914;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="sidebar-logo">🎯 KICKOFF ESTRATÉGICO</div>
+            <div class="sidebar-subtitle">Apenas 12 perguntas<br>20-25 min</div>
+
+            <ul class="sidebar-menu">
+                <li><button class="nav-btn active" data-tab="contexto">📋 Contexto & Já Feito</button></li>
+                <li><button class="nav-btn" data-tab="perguntas">❓ 12 Perguntas</button></li>
+                <li><button class="nav-btn" data-tab="output">📝 Output Markdown</button></li>
+            </ul>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <div class="header">
+                <h1>🎯 Kickoff Estratégico Otimizado</h1>
+                <p>Apenas perguntas estratégicas do nicho + específicas não respondidas. 20-25 min de conversa.</p>
+            </div>
+
+            <!-- TAB: CONTEXTO -->
+            <div class="content active" id="contexto">
+                <div class="info-card">
+                    <h3>✅ Já Respondido nas Calls (02-03/06)</h3>
+                    <p><strong>Isso NÃO será perguntado de novo:</strong></p>
+                    <ul style="margin-top: 15px; list-style: none; font-size: 13px; line-height: 1.8;">
+                        <li>✓ Histórico da empresa (2 consultórios → 4+2 salas cirúrgicas, 10-12 → 45 colaboradores)</li>
+                        <li>✓ Diferenciais (Rapidez: 2 dias, equipamentos, qualidade, jornada rápida)</li>
+                        <li>✓ Problemas (Lotação, sobrecarga Lucas/Henrique, faturamento dependente de parceiros)</li>
+                        <li>✓ Oportunidade: Base 30k, Convênio governo 200k vidas (participação baixa)</li>
+                        <li>✓ Objetivo: Aumentar ticket médio (não volume)</li>
+                        <li>✓ Proposta V4: Estruturação R$20k + Execução V4 (R$5-8k/mês, inclui comunicação, design, tráfego, CRM)</li>
+                        <li>✓ Decisão executiva: Henrique confirmou que não consegue executar tudo</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>❓ O Que AINDA Precisa Entender</h3>
+                    <p>Essas 12 perguntas vão dar clareza sobre:</p>
+                    <ul style="margin-top: 15px; list-style: none; font-size: 13px; line-height: 1.8;">
+                        <li>🔹 <strong>Segmentação & Ticket:</strong> Premium vs popular, ticket médio, diferença SUS/convênio/particular</li>
+                        <li>🔹 <strong>Procedimentos:</strong> Qual gera mais receita? Qual é menos explorado digitalmente?</li>
+                        <li>🔹 <strong>Sazonalidade:</strong> Quando aumenta demanda? Ciclo de venda?</li>
+                        <li>🔹 <strong>Reativação:</strong> Por que não reativam 30k? ROI aceitável?</li>
+                        <li>🔹 <strong>Convênio Governo:</strong> Participação atual? Como competem?</li>
+                        <li>🔹 <strong>Concorrência:</strong> Quem são? Como atuam em digital?</li>
+                        <li>🔹 <strong>Financeiro:</strong> Faturamento, margem, ROI esperado da V4</li>
+                    </ul>
+                </div>
+
+                <div class="time-estimate">
+                    ⏱️ <strong>Timeline:</strong> 20-25 minutos (vs 50 min do painel genérico)
+                </div>
+
+                <div class="info-card">
+                    <h3>🎙️ Como Usar</h3>
+                    <p>Clique em "❓ 12 Perguntas" → Preencha as respostas conforme fala com Lucas/Henrique → O markdown é gerado em tempo real → Copie ao final.</p>
+                </div>
+            </div>
+
+            <!-- TAB: PERGUNTAS -->
+            <div class="content" id="perguntas">
+                <div class="context-box">
+                    <strong>💡 Dica:</strong> Essas perguntas são super focadas. Cada uma traz clareza sobre um pilar estratégico do nicho oftalmológico. Não há "filler".
+                </div>
+
+                <!-- SEÇÃO 1: ALOCAÇÃO & TICKET -->
+                <div class="form-section">
+                    <h4>💰 Ticket & Alocação de Agenda</h4>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">1</span> Qual é o ticket médio HOJE? (Geral, SUS, Convênio, Particular)</label>
+                        <textarea class="question-textarea" id="q1" data-section="1" placeholder="Ex: Geral R$1.200 | SUS R$30-40 | Convênio (Medclub) R$30-40 | Particular R$300-400"></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">2</span> Qual % da agenda HOJE é convênio vs particular? [CRÍTICO]</label>
+                        <input type="text" class="question-input" id="q2" data-section="1" placeholder="Ex: 60% convênio / 40% particular">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">3</span> Como vocês definem um paciente "premium" vs "popular"?</label>
+                        <textarea class="question-textarea" id="q3" data-section="1" placeholder="Ex: Premium = procedimentos eletivos (plástica, glaucoma avançado) | Popular = SUS, consultas básicas"></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">4</span> Qual % da base é premium vs popular?</label>
+                        <input type="text" class="question-input" id="q4" data-section="1" placeholder="Ex: 30% premium / 70% popular">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">5</span> Qual seria o ticket IDEAL para aumentar margem? (Meta 6 meses)</label>
+                        <input type="text" class="question-input" id="q5" data-section="1" placeholder="Ex: R$1.800 (50% acima de hoje)">
+                    </div>
+                </div>
+
+                <!-- SEÇÃO 2: PROCEDIMENTOS & OPORTUNIDADES -->
+                <div class="form-section">
+                    <h4>📊 Procedimentos & Oportunidades</h4>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">6</span> Ranking: Qual procedimento gera MAIS RECEITA? (Top 3)</label>
+                        <textarea class="question-textarea" id="q6" data-section="2" placeholder="Ex: 1) Catarata (40% receita) | 2) Glaucoma (30%) | 3) Plástica Ocular (20%)"></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">7</span> Qual procedimento é MENOS explorado digitalmente ou mal posicionado?</label>
+                        <textarea class="question-textarea" id="q7" data-section="2" placeholder="Ex: Glaucoma (as pessoas não sabem que têm ou que pode ser tratado cedo)"></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">8</span> Quantos particulares estão na FILA esperando? [CRÍTICO]</label>
+                        <input type="text" class="question-input" id="q8" data-section="2" placeholder="Ex: ~50 particulares aguardando agenda nos próximos 30 dias">
+                    </div>
+                </div>
+
+                <!-- SEÇÃO 3: REATIVAÇÃO & CONVÊNIOS -->
+                <div class="form-section">
+                    <h4>📈 Reativação da Base & Convênios</h4>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">9</span> Qual % da base é "dormida"? (Não consultou em >12 meses)</label>
+                        <input type="text" class="question-input" id="q9" data-section="3" placeholder="Ex: 40% não consultou em 12+ meses">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">10</span> Qual é o ROI aceitável para reativação? (Ex: 5x, 10x?)</label>
+                        <input type="text" class="question-input" id="q10" data-section="3" placeholder="Ex: Gastamos R$2k em email/SMS, queremos retorno de R$10k em 3 meses (ROAS 5x)">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">11</span> Qual é a MARGEM de CADA convênio? (Além de Medclub R$30-40, quais outros?) [CRÍTICO]</label>
+                        <textarea class="question-textarea" id="q11" data-section="3" placeholder="Ex: Medclub R$30-40 | Unimed R$150-200 | SUS R$30-40 | Outros: ___"></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">12</span> Como vocês veem PARAR/REDUZIR convênios de baixa margem? (Agressivo ou gradual?) [CRÍTICO]</label>
+                        <textarea class="question-textarea" id="q12" data-section="3" placeholder="Ex: Parar Medclub imediatamente | Reduzir SUS em 30 dias | Manter Unimed (margem ok)"></textarea>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TAB: OUTPUT -->
+            <div class="content" id="output">
+                <div class="info-card">
+                    <h3>📝 Markdown Output</h3>
+                    <p>Cole em: `docs/11-respostas-kickoff.md`</p>
+                </div>
+
+                <div class="output-box">
+                    <div class="markdown-output" id="markdownOutput"># 📋 Respostas Kickoff Estratégico - Hospi
+**Data:** 08/06/2026
+**Facilitador:** Vitor Barbosa (V4)
+**Cliente:** Hospi | **Duração:** 20-25 min
+
+---
+
+Preencha as 12 perguntas para ver o markdown sendo gerado aqui...</div>
+                    <button class="copy-button" id="copyButton" onclick="copyToClipboard()">📋 Copiar para Clipboard</button>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabId = this.dataset.tab;
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        const inputs = document.querySelectorAll('.question-input, .question-textarea');
+        inputs.forEach(input => {
+            input.addEventListener('input', updateMarkdown);
+        });
+
+        function updateMarkdown() {
+            const sections = {
+                '1': 'TICKET & ALOCAÇÃO DE AGENDA',
+                '2': 'PROCEDIMENTOS & OPORTUNIDADES',
+                '3': 'REATIVAÇÃO DA BASE & CONVÊNIOS'
+            };
+
+            const questions = {
+                '1': '1. Ticket médio HOJE (Geral, SUS, Convênio, Particular)',
+                '2': '2. % da agenda HOJE é convênio vs particular? [CRÍTICO]',
+                '3': '3. Como definem "premium" vs "popular"?',
+                '4': '4. % da base premium vs popular',
+                '5': '5. Ticket IDEAL em 6 meses',
+                '6': '6. Procedimento que gera MAIS RECEITA (Top 3)',
+                '7': '7. Procedimento MENOS explorado digitalmente',
+                '8': '8. Quantos particulares estão na FILA esperando? [CRÍTICO]',
+                '9': '9. % da base "dormida" (>12 meses sem consultar)',
+                '10': '10. ROI aceitável para reativação (Ex: 5x, 10x?)',
+                '11': '11. MARGEM de CADA convênio? (Além Medclub) [CRÍTICO]',
+                '12': '12. Como PARAR/REDUZIR convênios de baixa margem? [CRÍTICO]'
+            };
+
+            let markdown = `# 📋 Respostas Kickoff Estratégico - Hospi
+**Data:** 08/06/2026
+**Facilitador:** Vitor Barbosa (V4)
+**Cliente:** Hospi | **Duração:** 20-25 min
+
+---
+
+`;
+
+            let currentSection = null;
+            let filledCount = 0;
+
+            inputs.forEach(input => {
+                const inputId = input.id;
+                const sectionNum = input.dataset.section;
+                const value = input.value.trim();
+
+                if (value) filledCount++;
+
+                if (currentSection !== sectionNum) {
+                    currentSection = sectionNum;
+                    markdown += `\n## ${sections[sectionNum]}\n\n`;
+                }
+
+                markdown += `**${questions[inputId]}**\n`;
+                markdown += value ? `${value}\n\n` : `_[sem resposta]_\n\n`;
+            });
+
+            markdown += `---\n\n**Progresso:** ${filledCount}/12 respondidas\n`;
+
+            document.getElementById('markdownOutput').textContent = markdown;
+            document.getElementById('progressFill').style.width = (filledCount / 12 * 100) + '%';
+        }
+
+        function copyToClipboard() {
+            const markdown = document.getElementById('markdownOutput').textContent;
+            navigator.clipboard.writeText(markdown).then(() => {
+                const btn = document.getElementById('copyButton');
+                btn.textContent = '✅ Copiado!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '📋 Copiar para Clipboard';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        updateMarkdown();
+    </script>
+</body>
+</html>

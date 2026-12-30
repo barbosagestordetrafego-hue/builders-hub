@@ -1,1 +1,5 @@
-Use a skill designer-criar-lp para criar uma landing page completa de alta conversão. Siga o fluxo da skill: faça o briefing com o usuário, gere o copy, monte o HTML semântico com todas as seções, adicione tracking completo (Meta Pixel + CAPI + GA4 + Clarity), SEO técnico e oriente o deploy na Vercel.
+Atalho para a skill `designer-criar-lp`.
+
+Invoque `designer-criar-lp` e siga o fluxo dela integralmente. A escolha de estilo (Conversão ou Futurista) é o passo zero da própria skill — não pergunte aqui.
+
+Se o usuário já deixou claro o estilo ("igual à da Conectenvios", "futurista", "premium", "dark" → Futurista · "vender", "oferta", "curso", "checkout" → Conversão), passe isso adiante para a skill não perguntar de novo.

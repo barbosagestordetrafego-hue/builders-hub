@@ -1,0 +1,58 @@
+{
+  "collapse-filter": false,
+  "search": "",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": true,
+  "showOrphans": false,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "file:(HOME OR MOC-ROI-Wolves OR MOC-MerchanMe OR MOC-Conectenvios OR MOC-Produtos-V4)",
+      "color": {
+        "a": 1,
+        "rgb": 14461684
+      }
+    },
+    {
+      "query": "path:squads/ROI Wolves/clientes/merchan-me/mission-control",
+      "color": {
+        "a": 1,
+        "rgb": 16744272
+      }
+    },
+    {
+      "query": "path:squads/ROI Wolves/clientes/merchan-me/docs",
+      "color": {
+        "a": 1,
+        "rgb": 5025616
+      }
+    },
+    {
+      "query": "path:squads/ROI Wolves/clientes/conectenvios",
+      "color": {
+        "a": 1,
+        "rgb": 8978380
+      }
+    },
+    {
+      "query": "path:bases/produtos-v4",
+      "color": {
+        "a": 1,
+        "rgb": 9699539
+      }
+    }
+  ],
+  "collapse-display": false,
+  "showArrow": false,
+  "textFadeMultiplier": -0.5,
+  "nodeSizeMultiplier": 0.780082536924413,
+  "lineSizeMultiplier": 0.314454821894005,
+  "collapse-forces": false,
+  "centerStrength": 0.585469157254561,
+  "repelStrength": 18.2563,
+  "linkStrength": 0.756516072980017,
+  "linkDistance": 89,
+  "scale": 0.05324620459161531,
+  "close": true
+}

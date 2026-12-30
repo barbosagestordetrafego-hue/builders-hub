@@ -1,0 +1,257 @@
+{"kind":"deck","id":"pr/oncbgm","name":"Deck"}
+{"kind":"layout","layoutId":"97ed81db-5ff8-43a9-bb65-9257d28f3b43","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"e2b0d6db-10d6-4db5-a4aa-fb702a424698","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/064akn","slide":1,"title":"V4 COMPANY","textShapes":8}
+{"kind":"textbox","id":"sh/ypkn2pon","slide":1,"text":"V4 COMPANY","textPreview":"V4 COMPANY","textChars":10,"textLines":1,"bbox":[72,56,300,22]}
+{"kind":"textbox","id":"sh/lcv6dkny","slide":1,"text":"09.09.2026","textPreview":"09.09.2026","textChars":10,"textLines":1,"bbox":[1080,56,128,22]}
+{"kind":"shape","id":"sh/0b254f6d","slide":1,"bbox":[72,144,1136,2]}
+{"kind":"textbox","id":"sh/nedofu54","slide":1,"text":"PLANO DE MÍDIA","textPreview":"PLANO DE MÍDIA","textChars":14,"textLines":1,"bbox":[72,190,620,30]}
+{"kind":"textbox","id":"sh/md4n6p4j","slide":1,"text":"Espaço\nGlam","textPreview":"Espaço | Glam","textChars":11,"textLines":2,"bbox":[72,238,720,170]}
+{"kind":"textbox","id":"sh/9gv6h4na","slide":1,"text":"Atrair clientes qualificadas\nsem perder o valor do atendimento","textPreview":"Atrair clientes qualificadas | sem perder o valor do atendimento","textChars":62,"textLines":2,"bbox":[72,446,650,72]}
+{"kind":"textbox","id":"sh/8fm58zmp","slide":1,"text":"Fran Camargo  |  Plano final de aquisição, conversão e recorrência","textPreview":"Fran Camargo  |  Plano final de aquisição, conversão e recorrência","textChars":66,"textLines":1,"bbox":[72,612,700,26]}
+{"kind":"shape","id":"sh/3i943q50","slide":1,"bbox":[1000,226,208,208]}
+{"kind":"textbox","id":"sh/2h0nu5of","slide":1,"text":"GL","textPreview":"GL","textChars":2,"textLines":1,"bbox":[1000,266,208,92]}
+{"kind":"textbox","id":"sh/g72dkbih","slide":1,"text":"curadoria\nconsultiva","textPreview":"curadoria | consultiva","textChars":20,"textLines":2,"bbox":[1000,366,208,48]}
+{"kind":"notes","id":"nt/064akn","slide":1,"text":"Fontes internas: CLAUDE.md atualizado em 09/09/2026; calls de 15/07, 17/07, 23/07, 13/08 e 31/08/2026.\nNota: metas e verbas apresentadas no deck são declaradas ou planejadas, não resultados garantidos."}
+{"kind":"slide","id":"sl/50w8tb","slide":2,"title":"02 — A RESTRIÇÃO QUE DEFINE O PLANO","textShapes":17}
+{"kind":"shape","id":"sh/mpc7at4b","slide":2,"bbox":[0,76,4,570]}
+{"kind":"textbox","id":"sh/9sn6583m","slide":2,"text":"02 — A RESTRIÇÃO QUE DEFINE O PLANO","textPreview":"02 — A RESTRIÇÃO QUE DEFINE O PLANO","textChars":35,"textLines":1,"bbox":[72,58,520,24]}
+{"kind":"textbox","id":"sh/orepw3mh","slide":2,"text":"A capacidade da Fran é o limite atual","textPreview":"A capacidade da Fran é o limite atual","textChars":37,"textLines":1,"bbox":[72,104,1040,68]}
+{"kind":"textbox","id":"sh/bu5o7yls","slide":2,"text":"A mídia precisa aumentar o valor por oportunidade antes de aumentar o volume.","textPreview":"A mídia precisa aumentar o valor por oportunidade antes de aumentar o volume.","textChars":77,"textLines":1,"bbox":[72,178,900,42]}
+{"kind":"shape","id":"sh/atw7yd47","slide":2,"bbox":[72,664,1136,1]}
+{"kind":"textbox","id":"sh/xwnq983y","slide":2,"text":"V4 COMPANY  /  ROI WOLVES","textPreview":"V4 COMPANY  /  ROI WOLVES","textChars":25,"textLines":1,"bbox":[72,678,360,20]}
+{"kind":"textbox","id":"sh/wvep032d","slide":2,"text":"PLANO DE MÍDIA","textPreview":"PLANO DE MÍDIA","textChars":14,"textLines":1,"bbox":[470,678,340,20]}
+{"kind":"textbox","id":"sh/jip8bil4","slide":2,"text":"02  /  09","textPreview":"02  /  09","textChars":9,"textLines":1,"bbox":[1080,678,128,20]}
+{"kind":"shape","id":"sh/yxg72dkj","slide":2,"bbox":[72,258,500,300]}
+{"kind":"textbox","id":"sh/cjeh036d","slide":2,"text":"“Eu não quero leads,\neu quero qualidade.”","textPreview":"“Eu não quero leads, | eu quero qualidade.”","textChars":41,"textLines":2,"bbox":[108,292,420,110]}
+{"kind":"textbox","id":"sh/xk7i98ny","slide":2,"text":"A operação entrega uma experiência longa e consultiva. Cada conversa consome tempo de venda, conteúdo e gestão da loja.","textPreview":"A operação entrega uma experiência longa e consultiva. Cada conversa consome tempo de venda, conteúdo e gestão da loja.","textChars":119,"textLines":1,"bbox":[108,440,402,90]}
+{"kind":"shape","id":"sh/ahwzyton","slide":2,"bbox":[612,258,1,300]}
+{"kind":"textbox","id":"sh/bi507y5s","slide":2,"text":"R$700–800","textPreview":"R$700–800","textChars":9,"textLines":1,"bbox":[664,270,230,42]}
+{"kind":"textbox","id":"sh/knyh4n6p","slide":2,"text":"TICKET MÉDIO INFORMADO","textPreview":"TICKET MÉDIO INFORMADO","textChars":22,"textLines":1,"bbox":[664,316,230,28]}
+{"kind":"textbox","id":"sh/lo7idsna","slide":2,"text":"R$100k","textPreview":"R$100k","textChars":6,"textLines":1,"bbox":[950,270,230,42]}
+{"kind":"textbox","id":"sh/ylgz2doj","slide":2,"text":"FATURAMENTO ATUAL INFORMADO","textPreview":"FATURAMENTO ATUAL INFORMADO","textChars":27,"textLines":1,"bbox":[950,316,230,28]}
+{"kind":"shape","id":"sh/zmp0bi54","slide":2,"bbox":[664,388,516,1]}
+{"kind":"textbox","id":"sh/8bih8n6l","slide":2,"text":"R$1.000–2.200","textPreview":"R$1.000–2.200","textChars":13,"textLines":1,"bbox":[664,420,270,42]}
+{"kind":"textbox","id":"sh/9crihsn6","slide":2,"text":"VENDA TÍPICA POR ATENDIMENTO","textPreview":"VENDA TÍPICA POR ATENDIMENTO","textChars":28,"textLines":1,"bbox":[664,466,270,28]}
+{"kind":"textbox","id":"sh/h8nilsfa","slide":2,"text":"2,0–3,2x","textPreview":"2,0–3,2x","textChars":8,"textLines":1,"bbox":[1000,420,180,42]}
+{"kind":"textbox","id":"sh/g7ehsnyp","slide":2,"text":"MARKUP INFORMADO","textPreview":"MARKUP INFORMADO","textChars":16,"textLines":1,"bbox":[1000,466,180,28]}
+{"kind":"textbox","id":"sh/v650zix4","slide":2,"text":"R$150k é a meta declarada de crescimento. Calls anteriores registram faixas diferentes de faturamento.","textPreview":"R$150k é a meta declarada de crescimento. Calls anteriores registram faixas diferentes de faturamento.","textChars":102,"textLines":1,"bbox":[664,532,500,38]}
+{"kind":"notes","id":"nt/50w8tb","slide":2,"text":"Fontes: Reunião de vendas (15/07/2026), Kick Off 17.07, Kickoff 23.07.\nFatos: faturamento atual de R$100k/mês, ticket médio e markup foram informados por Fran.\nCuidado: R$150k é meta declarada de crescimento, não histórico. Calls anteriores registram faixas diferentes de faturamento."}
+{"kind":"slide","id":"sl/ott3uv","slide":3,"title":"03 — PÚBLICO PRIORITÁRIO","textShapes":23}
+{"kind":"shape","id":"sh/pw3atsfm","slide":3,"bbox":[0,76,4,570]}
+{"kind":"textbox","id":"sh/2tsrydwv","slide":3,"text":"03 — PÚBLICO PRIORITÁRIO","textPreview":"03 — PÚBLICO PRIORITÁRIO","textChars":24,"textLines":1,"bbox":[72,58,520,24]}
+{"kind":"textbox","id":"sh/nu1srixg","slide":3,"text":"A cliente compra clareza para escolher","textPreview":"A cliente compra clareza para escolher","textChars":38,"textLines":1,"bbox":[72,104,1040,68]}
+{"kind":"textbox","id":"sh/07a9w3y5","slide":3,"text":"O produto entra como consequência de uma curadoria que reduz o risco de errar.","textPreview":"O produto entra como consequência de uma curadoria que reduz o risco de errar.","textChars":78,"textLines":1,"bbox":[72,178,900,42]}
+{"kind":"shape","id":"sh/18jap8fa","slide":3,"bbox":[72,664,1136,1]}
+{"kind":"textbox","id":"sh/e5srutgz","slide":3,"text":"V4 COMPANY  /  ROI WOLVES","textPreview":"V4 COMPANY  /  ROI WOLVES","textChars":25,"textLines":1,"bbox":[72,678,360,20]}
+{"kind":"textbox","id":"sh/f61snyxk","slide":3,"text":"PLANO DE MÍDIA","textPreview":"PLANO DE MÍDIA","textChars":14,"textLines":1,"bbox":[470,678,340,20]}
+{"kind":"textbox","id":"sh/s3a9s3yt","slide":3,"text":"03  /  09","textPreview":"03  /  09","textChars":9,"textLines":1,"bbox":[1080,678,128,20]}
+{"kind":"shape","id":"sh/d4jal8fe","slide":3,"bbox":[72,258,430,310]}
+{"kind":"textbox","id":"sh/94r21kby","slide":3,"text":"MARIANA","textPreview":"MARIANA","textChars":7,"textLines":1,"bbox":[108,288,330,26]}
+{"kind":"textbox","id":"sh/83il8fut","slide":3,"text":"38–55 anos","textPreview":"38–55 anos","textChars":10,"textLines":1,"bbox":[108,330,330,36]}
+{"kind":"textbox","id":"sh/729kzat8","slide":3,"text":"Empresária, executiva ou profissional liberal. Tem dinheiro para comprar, mas pouco tempo e pouca tolerância para escolher errado.","textPreview":"Empresária, executiva ou profissional liberal. Tem dinheiro para comprar, mas pouco tempo e pouca tolerância para escolher errado.","textChars":130,"textLines":1,"bbox":[108,386,338,90]}
+{"kind":"textbox","id":"sh/m1g365cn","slide":3,"text":"Valoriza exclusividade, praticidade, opinião especializada e atendimento que entende sua rotina.","textPreview":"Valoriza exclusividade, praticidade, opinião especializada e atendimento que entende sua rotina.","textChars":96,"textLines":1,"bbox":[108,502,338,54]}
+{"kind":"textbox","id":"sh/l072x0b2","slide":3,"text":"Contextos de compra","textPreview":"Contextos de compra","textChars":19,"textLines":1,"bbox":[566,258,300,24]}
+{"kind":"textbox","id":"sh/kzyl4vuh","slide":3,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[566,300,48,30]}
+{"kind":"textbox","id":"sh/zypkvatw","slide":3,"text":"Ocasião","textPreview":"Ocasião","textChars":7,"textLines":1,"bbox":[566,334,270,32]}
+{"kind":"textbox","id":"sh/yxg325cb","slide":3,"text":"Evento, viagem ou compromisso em que a imagem importa.","textPreview":"Evento, viagem ou compromisso em que a imagem importa.","textChars":54,"textLines":1,"bbox":[566,372,270,90]}
+{"kind":"textbox","id":"sh/xw72t0b6","slide":3,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[866,300,48,30]}
+{"kind":"textbox","id":"sh/cvy10vul","slide":3,"text":"Renovação","textPreview":"Renovação","textChars":9,"textLines":1,"bbox":[866,334,270,32]}
+{"kind":"textbox","id":"sh/of2lgv2h","slide":3,"text":"Mudança de fase, corpo, carreira ou guarda-roupa.","textPreview":"Mudança de fase, corpo, carreira ou guarda-roupa.","textChars":49,"textLines":1,"bbox":[866,372,270,90]}
+{"kind":"textbox","id":"sh/pgb290jm","slide":3,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[566,468,48,30]}
+{"kind":"textbox","id":"sh/2d03elkb","slide":3,"text":"Curadoria","textPreview":"Curadoria","textChars":9,"textLines":1,"bbox":[566,502,270,32]}
+{"kind":"textbox","id":"sh/3e9k7q1w","slide":3,"text":"Desejo de comprar um conjunto que já funcione.","textPreview":"Desejo de comprar um conjunto que já funcione.","textChars":46,"textLines":1,"bbox":[566,540,270,90]}
+{"kind":"textbox","id":"sh/gbilcv25","slide":3,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[866,468,48,30]}
+{"kind":"textbox","id":"sh/1cr25gjq","slide":3,"text":"Praças","textPreview":"Praças","textChars":6,"textLines":1,"bbox":[866,502,270,32]}
+{"kind":"textbox","id":"sh/e903alkz","slide":3,"text":"POA primeiro. SP, SC e PR depois. Curitiba, Goiânia e MT são hipóteses.","textPreview":"POA primeiro. SP, SC e PR depois. Curitiba, Goiânia e MT são hipóteses.","textChars":71,"textLines":1,"bbox":[866,540,270,90]}
+{"kind":"notes","id":"nt/ott3uv","slide":3,"text":"Fontes: Planejamento Espaço Glam 13.08, Kickoff 23.07 e briefing de pesquisa profunda.\nA persona “Mariana” foi apresentada por Bianca na call de planejamento.\nPraças fora de Porto Alegre foram relatadas como oportunidade percebida, ainda sem validação quantitativa."}
+{"kind":"slide","id":"sl/zf8qg8","slide":4,"title":"04 — JORNADA DE CONVERSÃO","textShapes":22}
+{"kind":"shape","id":"sh/yts72x8j","slide":4,"bbox":[0,76,4,570]}
+{"kind":"textbox","id":"sh/lwjqxc7u","slide":4,"text":"04 — JORNADA DE CONVERSÃO","textPreview":"04 — JORNADA DE CONVERSÃO","textChars":25,"textLines":1,"bbox":[72,58,520,24]}
+{"kind":"textbox","id":"sh/kvap47q9","slide":4,"text":"Cada canal prepara o próximo","textPreview":"Cada canal prepara o próximo","textChars":28,"textLines":1,"bbox":[72,104,1040,68]}
+{"kind":"textbox","id":"sh/bqh8r2ps","slide":4,"text":"O anúncio cria a primeira faísca. A confiança e o atendimento fazem a venda.","textPreview":"O anúncio cria a primeira faísca. A confiança e o atendimento fazem a venda.","textChars":76,"textLines":1,"bbox":[72,178,900,42]}
+{"kind":"shape","id":"sh/ap87yx87","slide":4,"bbox":[72,664,1136,1]}
+{"kind":"textbox","id":"sh/xszqtc7y","slide":4,"text":"V4 COMPANY  /  ROI WOLVES","textPreview":"V4 COMPANY  /  ROI WOLVES","textChars":25,"textLines":1,"bbox":[72,678,360,20]}
+{"kind":"textbox","id":"sh/crqp07qd","slide":4,"text":"PLANO DE MÍDIA","textPreview":"PLANO DE MÍDIA","textChars":14,"textLines":1,"bbox":[470,678,340,20]}
+{"kind":"textbox","id":"sh/n2honipw","slide":4,"text":"04  /  09","textPreview":"04  /  09","textChars":9,"textLines":1,"bbox":[1080,678,128,20]}
+{"kind":"shape","id":"sh/21o7ud8b","slide":4,"bbox":[72,300,180,220]}
+{"kind":"textbox","id":"sh/8f69czqt","slide":4,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[92,322,44,26]}
+{"kind":"textbox","id":"sh/tgfa5kre","slide":4,"text":"DESCOBERTA","textPreview":"DESCOBERTA","textChars":10,"textLines":1,"bbox":[88,364,148,46]}
+{"kind":"textbox","id":"sh/mdorap8n","slide":4,"text":"Meta mostra Fran, curadoria e peças para quem ainda não conhece a marca.","textPreview":"Meta mostra Fran, curadoria e peças para quem ainda não conhece a marca.","textChars":72,"textLines":1,"bbox":[92,428,138,76]}
+{"kind":"shape","id":"sh/7exs3u98","slide":4,"bbox":[252,408,48,2]}
+{"kind":"shape","id":"sh/kbm98fqx","slide":4,"bbox":[300,300,180,220]}
+{"kind":"textbox","id":"sh/lcfa1kri","slide":4,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[320,322,44,26]}
+{"kind":"textbox","id":"sh/y94r658r","slide":4,"text":"CONFIANÇA","textPreview":"CONFIANÇA","textChars":9,"textLines":1,"bbox":[316,364,148,46]}
+{"kind":"textbox","id":"sh/zad8za9c","slide":4,"text":"Instagram prova a experiência com bastidores, clientes e linguagem visual.","textPreview":"Instagram prova a experiência com bastidores, clientes e linguagem visual.","textChars":74,"textLines":1,"bbox":[320,428,138,76]}
+{"kind":"shape","id":"sh/47q94jq1","slide":4,"bbox":[480,408,48,2]}
+{"kind":"shape","id":"sh/58zado7m","slide":4,"bbox":[528,300,180,220]}
+{"kind":"textbox","id":"sh/dcbi1kve","slide":4,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[548,322,44,26]}
+{"kind":"textbox","id":"sh/sb218fet","slide":4,"text":"INTENÇÃO","textPreview":"INTENÇÃO","textChars":8,"textLines":1,"bbox":[544,364,148,46]}
+{"kind":"textbox","id":"sh/rat0zado","slide":4,"text":"Google e remarketing capturam quem já demonstrou interesse.","textPreview":"Google e remarketing capturam quem já demonstrou interesse.","textChars":59,"textLines":1,"bbox":[548,428,138,76]}
+{"kind":"shape","id":"sh/qpkj65w3","slide":4,"bbox":[708,408,48,2]}
+{"kind":"shape","id":"sh/5obix0vi","slide":4,"bbox":[756,300,180,220]}
+{"kind":"textbox","id":"sh/4n2h4vex","slide":4,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[776,322,44,26]}
+{"kind":"textbox","id":"sh/3mt0vadc","slide":4,"text":"ATENDIMENTO","textPreview":"ATENDIMENTO","textChars":11,"textLines":1,"bbox":[772,364,148,46]}
+{"kind":"textbox","id":"sh/ilkz25wr","slide":4,"text":"Triagem e agendamento protegem o tempo da Fran e levam à loja.","textPreview":"Triagem e agendamento protegem o tempo da Fran e levam à loja.","textChars":62,"textLines":1,"bbox":[776,428,138,76]}
+{"kind":"shape","id":"sh/hkrit0v6","slide":4,"bbox":[936,408,48,2]}
+{"kind":"shape","id":"sh/wjih0ve1","slide":4,"bbox":[984,300,180,220]}
+{"kind":"textbox","id":"sh/mpgfa1cj","slide":4,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[1004,322,44,26]}
+{"kind":"textbox","id":"sh/7qpg36t4","slide":4,"text":"RECORRÊNCIA","textPreview":"RECORRÊNCIA","textChars":11,"textLines":1,"bbox":[1000,364,148,46]}
+{"kind":"textbox","id":"sh/8ryxcrup","slide":4,"text":"CRM registra preferências, reativa e abre a próxima compra.","textPreview":"CRM registra preferências, reativa e abre a próxima compra.","textChars":59,"textLines":1,"bbox":[1004,428,138,76]}
+{"kind":"textbox","id":"sh/9s7y5wba","slide":4,"text":"Destino a definir: visita à loja, conversa qualificada no WhatsApp, agendamento ou LP.","textPreview":"Destino a definir: visita à loja, conversa qualificada no WhatsApp, agendamento ou LP.","textChars":86,"textLines":1,"bbox":[72,590,1000,28]}
+{"kind":"notes","id":"nt/zf8qg8","slide":4,"text":"Fontes: plano tático existente, Planejamento 13.08 e Brainstorming interno 27.07.\nA definição do destino principal ainda é uma pendência da conta.\nA jornada é uma síntese estratégica baseada nas calls, não uma descrição de performance já medida."}
+{"kind":"slide","id":"sl/rtbs7h","slide":5,"title":"05 — MIX DE MÍDIA INICIAL","textShapes":18}
+{"kind":"shape","id":"sh/kjq9grm5","slide":5,"bbox":[0,76,4,570]}
+{"kind":"textbox","id":"sh/jihs7ml0","slide":5,"text":"05 — MIX DE MÍDIA INICIAL","textPreview":"05 — MIX DE MÍDIA INICIAL","textChars":25,"textLines":1,"bbox":[72,58,520,24]}
+{"kind":"textbox","id":"sh/yh8reh4f","slide":5,"text":"R$1.500 para aprender com controle","textPreview":"R$1.500 para aprender com controle","textChars":34,"textLines":1,"bbox":[72,104,1040,68]}
+{"kind":"textbox","id":"sh/xgza5w3u","slide":5,"text":"A verba abaixo é uma referência de teste. Escala só entra quando a qualidade aparecer.","textPreview":"A verba abaixo é uma referência de teste. Escala só entra quando a qualidade aparecer.","textChars":86,"textLines":1,"bbox":[72,178,900,42]}
+{"kind":"shape","id":"sh/wf69crm9","slide":5,"bbox":[72,664,1136,1]}
+{"kind":"textbox","id":"sh/buxs3mlo","slide":5,"text":"V4 COMPANY  /  ROI WOLVES","textPreview":"V4 COMPANY  /  ROI WOLVES","textChars":25,"textLines":1,"bbox":[72,678,360,20]}
+{"kind":"textbox","id":"sh/atorah43","slide":5,"text":"PLANO DE MÍDIA","textPreview":"PLANO DE MÍDIA","textChars":14,"textLines":1,"bbox":[470,678,340,20]}
+{"kind":"textbox","id":"sh/psfa1c3i","slide":5,"text":"05  /  09","textPreview":"05  /  09","textChars":9,"textLines":1,"bbox":[1080,678,128,20]}
+{"kind":"textbox","id":"sh/or6987mx","slide":5,"text":"ALOCAÇÃO DE TESTE","textPreview":"ALOCAÇÃO DE TESTE","textChars":17,"textLines":1,"bbox":[72,258,260,22]}
+{"kind":"shape","id":"sh/yh4zqtkj","slide":5,"bbox":[72,300,1050,2]}
+{"kind":"shape","id":"sh/jid0zy14","slide":5,"bbox":[72,300,700,74]}
+{"kind":"textbox","id":"sh/kjmhsj2p","slide":5,"text":"META ADS","textPreview":"META ADS","textChars":8,"textLines":1,"bbox":[96,318,200,26]}
+{"kind":"textbox","id":"sh/lkvi1oja","slide":5,"text":"R$1.000/mês","textPreview":"R$1.000/mês","textChars":11,"textLines":1,"bbox":[572,318,160,26]}
+{"kind":"textbox","id":"sh/adkzm9kn","slide":5,"text":"Desejo, descoberta, prova social e remarketing no ecossistema Instagram/Facebook.","textPreview":"Desejo, descoberta, prova social e remarketing no ecossistema Instagram/Facebook.","textChars":81,"textLines":1,"bbox":[72,394,700,28]}
+{"kind":"shape","id":"sh/bed0ve18","slide":5,"bbox":[72,454,350,74]}
+{"kind":"textbox","id":"sh/wfmhoj2t","slide":5,"text":"GOOGLE ADS","textPreview":"GOOGLE ADS","textChars":10,"textLines":1,"bbox":[96,472,180,26]}
+{"kind":"textbox","id":"sh/xgvixojy","slide":5,"text":"R$500/mês","textPreview":"R$500/mês","textChars":9,"textLines":1,"bbox":[262,472,128,26]}
+{"kind":"textbox","id":"sh/m9kzi9kb","slide":5,"text":"Busca local e intenção de compra.","textPreview":"Busca local e intenção de compra.","textChars":33,"textLines":1,"bbox":[72,548,350,26]}
+{"kind":"shape","id":"sh/natgrelw","slide":5,"bbox":[460,454,312,74]}
+{"kind":"textbox","id":"sh/rupwzaho","slide":5,"text":"ORGÂNICO + CRM","textPreview":"ORGÂNICO + CRM","textChars":14,"textLines":1,"bbox":[484,472,190,26]}
+{"kind":"textbox","id":"sh/qtgfq503","slide":5,"text":"sem verba de mídia","textPreview":"sem verba de mídia","textChars":18,"textLines":1,"bbox":[484,548,230,26]}
+{"kind":"textbox","id":"sh/dgre10zu","slide":5,"text":"Instagram continua a prova de valor. CRM e Garotas GL ativam a base sem depender de mais investimento em aquisição.","textPreview":"Instagram continua a prova de valor. CRM e Garotas GL ativam a base sem depender de mais investimento em aquisição.","textChars":115,"textLines":1,"bbox":[812,300,320,142]}
+{"kind":"shape","id":"sh/cfixsfi9","slide":5,"bbox":[812,484,320,1]}
+{"kind":"textbox","id":"sh/zi9w3ah0","slide":5,"text":"SEGUNDA CAMADA","textPreview":"SEGUNDA CAMADA","textChars":14,"textLines":1,"bbox":[812,510,240,22]}
+{"kind":"textbox","id":"sh/eh0fu50f","slide":5,"text":"Remarketing em vídeo/YouTube entra depois que houver audiência e sinal de qualidade suficientes.","textPreview":"Remarketing em vídeo/YouTube entra depois que houver audiência e sinal de qualidade suficientes.","textChars":96,"textLines":1,"bbox":[812,544,320,62]}
+{"kind":"notes","id":"nt/rtbs7h","slide":5,"text":"Fonte: docs/plano-tatico-design-spec.md e calls de kickoff.\nA especificação anterior divide o teste em Meta R$1.000 e Google R$500, dentro da faixa planejada de R$1.500–2.000/mês.\nNão há histórico de mídia paga para estimar CPL, CAC ou ROAS."}
+{"kind":"slide","id":"sl/3u3gch","slide":6,"title":"06 — CRIATIVOS E MENSAGENS","textShapes":22}
+{"kind":"shape","id":"sh/9sz258j6","slide":6,"bbox":[0,76,4,570]}
+{"kind":"textbox","id":"sh/mp8jad0v","slide":6,"text":"06 — CRIATIVOS E MENSAGENS","textPreview":"06 — CRIATIVOS E MENSAGENS","textChars":26,"textLines":1,"bbox":[72,58,520,24]}
+{"kind":"textbox","id":"sh/nqhk3y1g","slide":6,"text":"O anúncio vende o olhar da Fran","textPreview":"O anúncio vende o olhar da Fran","textChars":31,"textLines":1,"bbox":[72,104,1040,68]}
+{"kind":"textbox","id":"sh/wfalgnix","slide":6,"text":"Três testes para descobrir qual promessa abre a conversa certa.","textPreview":"Três testes para descobrir qual promessa abre a conversa certa.","textChars":63,"textLines":1,"bbox":[72,178,900,42]}
+{"kind":"shape","id":"sh/xgj29sji","slide":6,"bbox":[72,664,1136,1]}
+{"kind":"textbox","id":"sh/at8jed0r","slide":6,"text":"V4 COMPANY  /  ROI WOLVES","textPreview":"V4 COMPANY  /  ROI WOLVES","textChars":25,"textLines":1,"bbox":[72,678,360,20]}
+{"kind":"textbox","id":"sh/bu1k7i1c","slide":6,"text":"PLANO DE MÍDIA","textPreview":"PLANO DE MÍDIA","textChars":14,"textLines":1,"bbox":[470,678,340,20]}
+{"kind":"textbox","id":"sh/kjalknit","slide":6,"text":"06  /  09","textPreview":"06  /  09","textChars":9,"textLines":1,"bbox":[1080,678,128,20]}
+{"kind":"shape","id":"sh/lkj2dsje","slide":6,"bbox":[72,270,336,288]}
+{"kind":"textbox","id":"sh/hkfudgfe","slide":6,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[96,294,50,24]}
+{"kind":"textbox","id":"sh/wj6t4bet","slide":6,"text":"CURADORIA","textPreview":"CURADORIA","textChars":9,"textLines":1,"bbox":[96,340,260,28]}
+{"kind":"textbox","id":"sh/vixcb6x8","slide":6,"text":"“Eu separo a peça que conversa com o teu corpo, tua rotina e tua ocasião.”","textPreview":"“Eu separo a peça que conversa com o teu corpo, tua rotina e tua ocasião.”","textChars":74,"textLines":1,"bbox":[96,390,286,82]}
+{"kind":"shape","id":"sh/uhob21wn","slide":6,"bbox":[96,490,286,1]}
+{"kind":"textbox","id":"sh/5ozuhgva","slide":6,"text":"CTA: conhecer a curadoria","textPreview":"CTA: conhecer a curadoria","textChars":25,"textLines":1,"bbox":[96,510,286,22]}
+{"kind":"textbox","id":"sh/4nqt8vep","slide":6,"text":"Sinal: conversa qualificada","textPreview":"Sinal: conversa qualificada","textChars":27,"textLines":1,"bbox":[96,540,286,22]}
+{"kind":"shape","id":"sh/jmhcfqd4","slide":6,"bbox":[440,270,336,288]}
+{"kind":"textbox","id":"sh/ilob6lwj","slide":6,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[464,294,50,24]}
+{"kind":"textbox","id":"sh/lsva5wf6","slide":6,"text":"PROVA SOCIAL","textPreview":"PROVA SOCIAL","textChars":12,"textLines":1,"bbox":[464,340,260,28]}
+{"kind":"textbox","id":"sh/krmtwrel","slide":6,"text":"Clientes reais, bastidores e a experiência que existe depois que a peça chega.","textPreview":"Clientes reais, bastidores e a experiência que existe depois que a peça chega.","textChars":78,"textLines":1,"bbox":[464,390,286,82]}
+{"kind":"shape","id":"sh/cvqtcrmh","slide":6,"bbox":[464,490,286,1]}
+{"kind":"textbox","id":"sh/dwzulwn2","slide":6,"text":"CTA: ver como funciona","textPreview":"CTA: ver como funciona","textChars":22,"textLines":1,"bbox":[464,510,286,22]}
+{"kind":"textbox","id":"sh/q98bah4b","slide":6,"text":"Sinal: visitas ao perfil","textPreview":"Sinal: visitas ao perfil","textChars":24,"textLines":1,"bbox":[464,540,286,22]}
+{"kind":"shape","id":"sh/buhcjm5w","slide":6,"bbox":[808,270,336,288]}
+{"kind":"textbox","id":"sh/0zqtgbmd","slide":6,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[832,294,50,24]}
+{"kind":"textbox","id":"sh/l0jupgny","slide":6,"text":"VISITA CONSULTIVA","textPreview":"VISITA CONSULTIVA","textChars":17,"textLines":1,"bbox":[832,340,260,28]}
+{"kind":"textbox","id":"sh/yx8be147","slide":6,"text":"“Uma peça pode mudar quando alguém olha o conjunto inteiro com você.”","textPreview":"“Uma peça pode mudar quando alguém olha o conjunto inteiro com você.”","textChars":69,"textLines":1,"bbox":[832,390,286,82]}
+{"kind":"shape","id":"sh/zyhcn65s","slide":6,"bbox":[832,490,286,1]}
+{"kind":"textbox","id":"sh/83atkbmp","slide":6,"text":"CTA: agendar atendimento","textPreview":"CTA: agendar atendimento","textChars":24,"textLines":1,"bbox":[832,510,286,22]}
+{"kind":"textbox","id":"sh/94jutgna","slide":6,"text":"Sinal: agendamento e comparecimento","textPreview":"Sinal: agendamento e comparecimento","textChars":35,"textLines":1,"bbox":[832,540,286,22]}
+{"kind":"textbox","id":"sh/jylwjapc","slide":6,"text":"Regra criativa: preço pode aparecer quando ajuda a qualificar, mas desconto agressivo não é a promessa da marca.","textPreview":"Regra criativa: preço pode aparecer quando ajuda a qualificar, mas desconto agressivo não é a promessa da marca.","textChars":112,"textLines":1,"bbox":[72,604,1000,26]}
+{"kind":"notes","id":"nt/3u3gch","slide":6,"text":"Fontes: Reunião de vendas, Kick Off 17.07, Planejamento 13.08 e plano tático.\nAs mensagens são propostas de teste baseadas nas dores e diferenciais relatados por Fran.\nA PUV final ainda precisa de aprovação da cliente."}
+{"kind":"slide","id":"sl/bqaxuc","slide":7,"title":"07 — PLANO DE 90 DIAS","textShapes":19}
+{"kind":"shape","id":"sh/el0vuhkb","slide":7,"bbox":[0,76,4,570]}
+{"kind":"textbox","id":"sh/1ore5c32","slide":7,"text":"07 — PLANO DE 90 DIAS","textPreview":"07 — PLANO DE 90 DIAS","textChars":21,"textLines":1,"bbox":[72,58,520,24]}
+{"kind":"textbox","id":"sh/0nidw72h","slide":7,"text":"Estruturar, aprender, escalar","textPreview":"Estruturar, aprender, escalar","textChars":29,"textLines":1,"bbox":[72,104,1040,68]}
+{"kind":"textbox","id":"sh/nq9w7ml8","slide":7,"text":"A conta ganha ritmo em três fases, com critérios claros antes de aumentar investimento.","textPreview":"A conta ganha ritmo em três fases, com critérios claros antes de aumentar investimento.","textChars":87,"textLines":1,"bbox":[72,178,900,42]}
+{"kind":"shape","id":"sh/2p0vyhkn","slide":7,"bbox":[72,664,1136,1]}
+{"kind":"textbox","id":"sh/pcbe9w3y","slide":7,"text":"V4 COMPANY  /  ROI WOLVES","textPreview":"V4 COMPANY  /  ROI WOLVES","textChars":25,"textLines":1,"bbox":[72,678,360,20]}
+{"kind":"textbox","id":"sh/ob2x0r2d","slide":7,"text":"PLANO DE MÍDIA","textPreview":"PLANO DE MÍDIA","textChars":14,"textLines":1,"bbox":[470,678,340,20]}
+{"kind":"textbox","id":"sh/3upwv2lo","slide":7,"text":"07  /  09","textPreview":"07  /  09","textChars":9,"textLines":1,"bbox":[1080,678,128,20]}
+{"kind":"shape","id":"sh/itgvmxk3","slide":7,"bbox":[144,352,980,3]}
+{"kind":"shape","id":"sh/wv2tczm1","slide":7,"bbox":[126,326,40,40]}
+{"kind":"textbox","id":"sh/xwbul43m","slide":7,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[126,337,40,18]}
+{"kind":"textbox","id":"sh/a9kbap4v","slide":7,"text":"BASE","textPreview":"BASE","textChars":4,"textLines":1,"bbox":[126,404,300,28]}
+{"kind":"textbox","id":"sh/vatcjulg","slide":7,"text":"Semanas 1–4","textPreview":"Semanas 1–4","textChars":11,"textLines":1,"bbox":[126,440,300,24]}
+{"kind":"textbox","id":"sh/kzmtgzmx","slide":7,"text":"Acessos, tracking, PUV, criativos, LP, Google Meu Negócio e playbook.","textPreview":"Acessos, tracking, PUV, criativos, LP, Google Meu Negócio e playbook.","textChars":69,"textLines":1,"bbox":[126,482,300,70]}
+{"kind":"shape","id":"sh/50vup43i","slide":7,"bbox":[512,326,40,40]}
+{"kind":"textbox","id":"sh/ixkbe947","slide":7,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[512,337,40,18]}
+{"kind":"textbox","id":"sh/jytcnels","slide":7,"text":"APRENDIZADO","textPreview":"APRENDIZADO","textChars":11,"textLines":1,"bbox":[512,404,300,28]}
+{"kind":"textbox","id":"sh/03it4fmt","slide":7,"text":"Dias 31–60","textPreview":"Dias 31–60","textChars":10,"textLines":1,"bbox":[512,440,300,24]}
+{"kind":"textbox","id":"sh/l4radk3e","slide":7,"text":"Meta + Google em teste. Medir qualidade das conversas, visitas, comparecimento e venda.","textPreview":"Meta + Google em teste. Medir qualidade das conversas, visitas, comparecimento e venda.","textChars":87,"textLines":1,"bbox":[512,482,300,70]}
+{"kind":"shape","id":"sh/hozilcr6","slide":7,"bbox":[898,326,40,40]}
+{"kind":"textbox","id":"sh/gnqhs7al","slide":7,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[898,337,40,18]}
+{"kind":"textbox","id":"sh/fmh0j2t0","slide":7,"text":"ESCALA","textPreview":"ESCALA","textChars":6,"textLines":1,"bbox":[898,404,300,28]}
+{"kind":"textbox","id":"sh/ul8zqxsf","slide":7,"text":"Dias 61–90","textPreview":"Dias 61–90","textChars":10,"textLines":1,"bbox":[898,440,300,24]}
+{"kind":"textbox","id":"sh/pcjipwr2","slide":7,"text":"Reforçar praça, criativo e audiência que produziram sinais de qualidade.","textPreview":"Reforçar praça, criativo e audiência que produziram sinais de qualidade.","textChars":72,"textLines":1,"bbox":[898,482,300,70]}
+{"kind":"shape","id":"sh/4ra1wrah","slide":7,"bbox":[72,594,1136,32]}
+{"kind":"textbox","id":"sh/3q10nm9w","slide":7,"text":"Bloqueio atual: acesso à conta principal do Facebook/Meta não concluído na call de 31/08. Resolver antes do go-live.","textPreview":"Bloqueio atual: acesso à conta principal do Facebook/Meta não concluído na call de 31/08. Resolver antes do go-live.","textChars":116,"textLines":1,"bbox":[92,601,1090,18]}
+{"kind":"notes","id":"nt/bqaxuc","slide":7,"text":"Fontes: plano tático, combinados do Mission Control e call de 31/08/2026.\nA duração das fases é um plano operacional proposto. A data de go-live ainda está pendente."}
+{"kind":"slide","id":"sl/mytt40","slide":8,"title":"08 — MÉTRICAS DE DECISÃO","textShapes":25}
+{"kind":"shape","id":"sh/czi94fip","slide":8,"bbox":[0,76,4,570]}
+{"kind":"textbox","id":"sh/be98vuh4","slide":8,"text":"08 — MÉTRICAS DE DECISÃO","textPreview":"08 — MÉTRICAS DE DECISÃO","textChars":24,"textLines":1,"bbox":[72,58,520,24]}
+{"kind":"textbox","id":"sh/ad0r2p0j","slide":8,"text":"Resultado aparece no comportamento da conta","textPreview":"Resultado aparece no comportamento da conta","textChars":43,"textLines":1,"bbox":[72,104,1040,68]}
+{"kind":"textbox","id":"sh/l4bq14z6","slide":8,"text":"Seguidores são contexto. A decisão de mídia vem da qualidade e da receita incremental.","textPreview":"Seguidores são contexto. A decisão de mídia vem da qualidade e da receita incremental.","textChars":86,"textLines":1,"bbox":[72,178,900,42]}
+{"kind":"shape","id":"sh/k3298zil","slide":8,"bbox":[72,664,1136,1]}
+{"kind":"textbox","id":"sh/z2t8zuhg","slide":8,"text":"V4 COMPANY  /  ROI WOLVES","textPreview":"V4 COMPANY  /  ROI WOLVES","textChars":25,"textLines":1,"bbox":[72,678,360,20]}
+{"kind":"textbox","id":"sh/y1kr6p0v","slide":8,"text":"PLANO DE MÍDIA","textPreview":"PLANO DE MÍDIA","textChars":14,"textLines":1,"bbox":[470,678,340,20]}
+{"kind":"textbox","id":"sh/98bq54zi","slide":8,"text":"08  /  09","textPreview":"08  /  09","textChars":9,"textLines":1,"bbox":[1080,678,128,20]}
+{"kind":"textbox","id":"sh/8729czix","slide":8,"text":"CAMADA","textPreview":"CAMADA","textChars":6,"textLines":1,"bbox":[72,260,150,22]}
+{"kind":"textbox","id":"sh/y9onuh8v","slide":8,"text":"INDICADOR","textPreview":"INDICADOR","textChars":9,"textLines":1,"bbox":[280,260,280,22]}
+{"kind":"textbox","id":"sh/jaxo3mpg","slide":8,"text":"PERGUNTA DE GESTÃO","textPreview":"PERGUNTA DE GESTÃO","textChars":18,"textLines":1,"bbox":[650,260,420,22]}
+{"kind":"shape","id":"sh/kb65w7q1","slide":8,"bbox":[72,294,1050,1]}
+{"kind":"textbox","id":"sh/lcf65c7m","slide":8,"text":"Entrada","textPreview":"Entrada","textChars":7,"textLines":1,"bbox":[72,316,150,26]}
+{"kind":"textbox","id":"sh/6d8nyh87","slide":8,"text":"Conversas qualificadas","textPreview":"Conversas qualificadas","textChars":22,"textLines":1,"bbox":[280,316,300,26]}
+{"kind":"textbox","id":"sh/7eho7mps","slide":8,"text":"Quem tem perfil e ocasião de compra?","textPreview":"Quem tem perfil e ocasião de compra?","textChars":36,"textLines":1,"bbox":[650,316,500,26]}
+{"kind":"shape","id":"sh/sfq50rqd","slide":8,"bbox":[72,358,1050,1]}
+{"kind":"textbox","id":"sh/tgz6tw7i","slide":8,"text":"Meio","textPreview":"Meio","textChars":4,"textLines":1,"bbox":[72,376,150,26]}
+{"kind":"textbox","id":"sh/mh4nmx8n","slide":8,"text":"Agendamentos e comparecimento","textPreview":"Agendamentos e comparecimento","textChars":29,"textLines":1,"bbox":[280,376,300,26]}
+{"kind":"textbox","id":"sh/nid4v2p8","slide":8,"text":"A mídia está levando pessoas certas à loja?","textPreview":"A mídia está levando pessoas certas à loja?","textChars":43,"textLines":1,"bbox":[650,376,500,26]}
+{"kind":"shape","id":"sh/rmtkny50","slide":8,"bbox":[72,418,1050,1]}
+{"kind":"textbox","id":"sh/ql03utof","slide":8,"text":"Venda","textPreview":"Venda","textChars":5,"textLines":1,"bbox":[72,436,150,26]}
+{"kind":"textbox","id":"sh/dob2pon6","slide":8,"text":"Ticket e peças por atendimento","textPreview":"Ticket e peças por atendimento","textChars":30,"textLines":1,"bbox":[280,436,300,26]}
+{"kind":"textbox","id":"sh/cn2lw36l","slide":8,"text":"A consultoria está elevando valor por oportunidade?","textPreview":"A consultoria está elevando valor por oportunidade?","textChars":51,"textLines":1,"bbox":[650,436,500,26]}
+{"kind":"shape","id":"sh/3y9kje54","slide":8,"bbox":[72,478,1050,1]}
+{"kind":"textbox","id":"sh/2x03q9oj","slide":8,"text":"Base","textPreview":"Base","textChars":4,"textLines":1,"bbox":[72,496,150,26]}
+{"kind":"textbox","id":"sh/pkr2lona","slide":8,"text":"Recompra, reativação e LTV","textPreview":"Recompra, reativação e LTV","textChars":26,"textLines":1,"bbox":[280,496,300,26]}
+{"kind":"textbox","id":"sh/4zilsj6p","slide":8,"text":"A cliente volta e compra mais vezes?","textPreview":"A cliente volta e compra mais vezes?","textChars":36,"textLines":1,"bbox":[650,496,500,26]}
+{"kind":"shape","id":"sh/nudkvi58","slide":8,"bbox":[72,538,1050,1]}
+{"kind":"textbox","id":"sh/mt432don","slide":8,"text":"Caixa","textPreview":"Caixa","textChars":5,"textLines":1,"bbox":[72,556,150,26]}
+{"kind":"textbox","id":"sh/kzehwfm5","slide":8,"text":"Receita incremental e margem","textPreview":"Receita incremental e margem","textChars":28,"textLines":1,"bbox":[280,556,300,26]}
+{"kind":"textbox","id":"sh/50nip03q","slide":8,"text":"O investimento cabe no modelo econômico?","textPreview":"O investimento cabe no modelo econômico?","textChars":40,"textLines":1,"bbox":[650,556,500,26]}
+{"kind":"shape","id":"sh/ixwzu54f","slide":8,"bbox":[72,598,1050,1]}
+{"kind":"shape","id":"sh/jy50nalk","slide":8,"bbox":[72,632,1136,24]}
+{"kind":"textbox","id":"sh/s3yh0fmh","slide":8,"text":"Thresholds de corte e escala: [A VALIDAR] após baseline, tracking e primeiros testes.","textPreview":"Thresholds de corte e escala: [A VALIDAR] após baseline, tracking e primeiros testes.","textChars":85,"textLines":1,"bbox":[92,635,1000,18]}
+{"kind":"notes","id":"nt/mytt40","slide":8,"text":"Fontes: Reunião de vendas, plano tático e Mission Control.\nNão há baseline confiável de CPL, CAC, ROAS, comparecimento ou LTV nos documentos disponíveis.\nPor isso o deck apresenta indicadores e perguntas de gestão, não metas inventadas."}
+{"kind":"slide","id":"sl/1ivfg6","slide":9,"title":"09 — PRÓXIMAS DECISÕES","textShapes":22}
+{"kind":"shape","id":"sh/v2p83uhc","slide":9,"bbox":[0,76,4,570]}
+{"kind":"textbox","id":"sh/w3i9czyh","slide":9,"text":"09 — PRÓXIMAS DECISÕES","textPreview":"09 — PRÓXIMAS DECISÕES","textChars":22,"textLines":1,"bbox":[72,58,520,24]}
+{"kind":"textbox","id":"sh/xorq54z2","slide":9,"text":"O plano começa quando a base estiver pronta","textPreview":"O plano começa quando a base estiver pronta","textChars":43,"textLines":1,"bbox":[72,104,1040,68]}
+{"kind":"textbox","id":"sh/mxg76pgf","slide":9,"text":"Cinco definições destravam a execução com segurança para a Fran.","textPreview":"Cinco definições destravam a execução com segurança para a Fran.","textChars":64,"textLines":1,"bbox":[72,178,900,42]}
+{"kind":"shape","id":"sh/nyp8fuh0","slide":9,"bbox":[72,664,1136,1]}
+{"kind":"textbox","id":"sh/8zyp8zyl","slide":9,"text":"V4 COMPANY  /  ROI WOLVES","textPreview":"V4 COMPANY  /  ROI WOLVES","textChars":25,"textLines":1,"bbox":[72,678,360,20]}
+{"kind":"textbox","id":"sh/907qhkz6","slide":9,"text":"PLANO DE MÍDIA","textPreview":"PLANO DE MÍDIA","textChars":14,"textLines":1,"bbox":[470,678,340,20]}
+{"kind":"textbox","id":"sh/ytw725gj","slide":9,"text":"09  /  09","textPreview":"09  /  09","textChars":9,"textLines":1,"bbox":[1080,678,128,20]}
+{"kind":"textbox","id":"sh/zu58bah4","slide":9,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[88,254,50,28]}
+{"kind":"textbox","id":"sh/jidgrmps","slide":9,"text":"ACESSO","textPreview":"ACESSO","textChars":6,"textLines":1,"bbox":[170,254,170,28]}
+{"kind":"textbox","id":"sh/ih4zyho7","slide":9,"text":"Meta/Facebook ou ativo alternativo aquecido","textPreview":"Meta/Facebook ou ativo alternativo aquecido","textChars":43,"textLines":1,"bbox":[390,254,600,28]}
+{"kind":"shape","id":"sh/5kfytw7y","slide":9,"bbox":[170,296,900,1]}
+{"kind":"textbox","id":"sh/4j6h0r6d","slide":9,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[88,316,50,28]}
+{"kind":"textbox","id":"sh/r6xgv6po","slide":9,"text":"DESTINO","textPreview":"DESTINO","textChars":7,"textLines":1,"bbox":[170,316,170,28]}
+{"kind":"textbox","id":"sh/65oz21oj","slide":9,"text":"Loja, WhatsApp com triagem, agendamento ou LP","textPreview":"Loja, WhatsApp com triagem, agendamento ou LP","textChars":45,"textLines":1,"bbox":[390,316,600,28]}
+{"kind":"shape","id":"sh/t8fyxg7u","slide":9,"bbox":[170,358,900,1]}
+{"kind":"textbox","id":"sh/s76h4b69","slide":9,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[88,378,50,28]}
+{"kind":"textbox","id":"sh/7atgj2pk","slide":9,"text":"MENSAGEM","textPreview":"MENSAGEM","textChars":8,"textLines":1,"bbox":[170,378,170,28]}
+{"kind":"textbox","id":"sh/m9kfqxoz","slide":9,"text":"PUV final e promessa de cada criativo","textPreview":"PUV final e promessa de cada criativo","textChars":37,"textLines":1,"bbox":[390,378,600,28]}
+{"kind":"shape","id":"sh/a5sjy58n","slide":9,"bbox":[170,420,900,1]}
+{"kind":"textbox","id":"sh/b61k7a98","slide":9,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[88,440,50,28]}
+{"kind":"textbox","id":"sh/c7a10fqt","slide":9,"text":"CAPACIDADE","textPreview":"CAPACIDADE","textChars":10,"textLines":1,"bbox":[170,440,170,28]}
+{"kind":"textbox","id":"sh/x8j29kre","slide":9,"text":"Quantas conversas e atendimentos cabem por semana","textPreview":"Quantas conversas e atendimentos cabem por semana","textChars":49,"textLines":1,"bbox":[390,440,600,28]}
+{"kind":"shape","id":"sh/218ju58r","slide":9,"bbox":[170,482,900,1]}
+{"kind":"textbox","id":"sh/n2h03a9w","slide":9,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[88,502,50,28]}
+{"kind":"textbox","id":"sh/o3a1wfqh","slide":9,"text":"BASE","textPreview":"BASE","textChars":4,"textLines":1,"bbox":[170,502,170,28]}
+{"kind":"textbox","id":"sh/p4j250r2","slide":9,"text":"CRM, dados mínimos e rotina de reativação","textPreview":"CRM, dados mínimos e rotina de reativação","textChars":41,"textLines":1,"bbox":[390,502,600,28]}
+{"kind":"shape","id":"sh/ed8jql8f","slide":9,"bbox":[170,544,900,1]}
+{"kind":"shape","id":"sh/feh0zq90","slide":9,"bbox":[72,584,1136,54]}
+{"kind":"textbox","id":"sh/hsnm5ori","slide":9,"text":"PRÓXIMO PASSO  |  Validar essas cinco decisões e marcar o go-live","textPreview":"PRÓXIMO PASSO  |  Validar essas cinco decisões e marcar o go-live","textChars":65,"textLines":1,"bbox":[100,599,1080,24]}
+{"kind":"notes","id":"nt/1ivfg6","slide":9,"text":"Fontes: combinados do Mission Control, calls de 13/08 e 31/08 e plano tático.\nPendências estão marcadas como [A CONFIRMAR] na memória da conta.\nO deck não presume que acessos, CRM ou data de go-live já estejam resolvidos."}

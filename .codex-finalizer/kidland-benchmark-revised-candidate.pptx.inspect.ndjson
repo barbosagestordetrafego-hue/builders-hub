@@ -1,0 +1,152 @@
+{"kind":"deck","id":"pr/xxdn8o","name":"Deck"}
+{"kind":"layout","layoutId":"72ca5d92-6a6f-47c0-8b31-9a360c83f5d5","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"6c2d9416-c3a7-4d2b-bf99-1542ae9f0649","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/d59cfo","slide":1,"title":"BENCHMARKING","textShapes":10}
+{"kind":"shape","id":"sh/svi5wfu9","slide":1,"bbox":[786,90,406,504]}
+{"kind":"textbox","id":"sh/jq9ozads","slide":1,"text":"BENCHMARKING","textPreview":"BENCHMARKING","textChars":12,"textLines":1,"bbox":[48,84,690,80]}
+{"kind":"textbox","id":"sh/ip0nq5c7","slide":1,"text":"KidLand Guarulhos","textPreview":"KidLand Guarulhos","textChars":17,"textLines":1,"bbox":[48,170,650,54]}
+{"kind":"textbox","id":"sh/5sr61kvi","slide":1,"text":"Onde os concorrentes ganham, onde a KidLand pode ganhar.","textPreview":"Onde os concorrentes ganham, onde a KidLand pode ganhar.","textChars":56,"textLines":1,"bbox":[48,246,610,72]}
+{"kind":"shape","id":"sh/kri5sfud","slide":1,"bbox":[48,380,610,1]}
+{"kind":"textbox","id":"sh/v2povqdg","slide":1,"text":"PRAÇA","textPreview":"PRAÇA","textChars":5,"textLines":1,"bbox":[48,408,90,20]}
+{"kind":"textbox","id":"sh/a1gnmlcv","slide":1,"text":"Guarulhos, SP","textPreview":"Guarulhos, SP","textChars":13,"textLines":1,"bbox":[48,435,240,34]}
+{"kind":"textbox","id":"sh/0vuhwzu1","slide":1,"text":"MOMENTO","textPreview":"MOMENTO","textChars":7,"textLines":1,"bbox":[330,408,100,20]}
+{"kind":"textbox","id":"sh/lg3i54vm","slide":1,"text":"Operação atual","textPreview":"Operação atual","textChars":14,"textLines":1,"bbox":[330,435,250,34]}
+{"kind":"textbox","id":"sh/ytszu9cb","slide":1,"text":"Imagem conceitual publicada no site da KidLand.","textPreview":"Imagem conceitual publicada no site da KidLand.","textChars":47,"textLines":1,"bbox":[790,604,398,24]}
+{"kind":"textbox","id":"sh/zu103edg","slide":1,"text":"10.09.2026","textPreview":"10.09.2026","textChars":10,"textLines":1,"bbox":[48,653,180,20]}
+{"kind":"textbox","id":"sh/crahszu5","slide":1,"text":"V4 COMPANY","textPreview":"V4 COMPANY","textChars":10,"textLines":1,"bbox":[1042,653,190,20]}
+{"kind":"image","id":"im/relkjilc","slide":1,"name":"","alt":"Textura escura em preto e vermelho","bbox":[0,0,1280,720]}
+{"kind":"image","id":"im/sfulc3mx","slide":1,"name":"","geometry":"roundRect","alt":"Representação visual do projeto KidLand","bbox":[790,92,398,500]}
+{"kind":"notes","id":"nt/d59cfo","slide":1,"text":"Fontes: https://buffetkidland.com.br/ e https://buffetkidland.com.br/sobre/\nImagem: página oficial da KidLand.\nNota de contexto: o site público ainda contém trechos antigos sobre pré-inauguração. Para este material, foi considerado o status informado pelo cliente: a KidLand já inaugurou e está em operação."}
+{"kind":"slide","id":"sl/n0yid5","slide":2,"title":"BENCHMARKING","textShapes":23}
+{"kind":"textbox","id":"sh/c3apszad","slide":2,"text":"BENCHMARKING","textPreview":"BENCHMARKING","textChars":12,"textLines":1,"bbox":[48,28,340,32]}
+{"kind":"textbox","id":"sh/x4jql4ri","slide":2,"text":"02  /  06","textPreview":"02  /  06","textChars":9,"textLines":1,"bbox":[1080,31,140,24]}
+{"kind":"shape","id":"sh/y5s7u9s3","slide":2,"bbox":[48,676,1184,1]}
+{"kind":"textbox","id":"sh/z618ne9o","slide":2,"text":"V4 COMPANY  /  BENCHMARKING","textPreview":"V4 COMPANY  /  BENCHMARKING","textChars":27,"textLines":1,"bbox":[48,687,420,18]}
+{"kind":"textbox","id":"sh/k7apwja9","slide":2,"text":"KIDLAND GUARULHOS","textPreview":"KIDLAND GUARULHOS","textChars":17,"textLines":1,"bbox":[1030,687,202,18]}
+{"kind":"textbox","id":"sh/l8jqporu","slide":2,"text":"O ataque de cada concorrente","textPreview":"O ataque de cada concorrente","textChars":28,"textLines":1,"bbox":[48,70,1000,72]}
+{"kind":"textbox","id":"sh/e9o7i5sz","slide":2,"text":"Eles vendem mais do que espaço: vendem uma razão para escolher","textPreview":"Eles vendem mais do que espaço: vendem uma razão para escolher","textChars":62,"textLines":1,"bbox":[48,137,1120,34]}
+{"kind":"shape","id":"sh/faxoba9k","slide":2,"bbox":[48,206,130,28]}
+{"kind":"textbox","id":"sh/fexcn61g","slide":2,"text":"KIDLAND","textPreview":"KIDLAND","textChars":7,"textLines":1,"bbox":[56,209,114,22]}
+{"kind":"textbox","id":"sh/ed4be1kv","slide":2,"text":"Experiência autoral: floresta encantada, conforto dos adultos e gastronomia.","textPreview":"Experiência autoral: floresta encantada, conforto dos adultos e gastronomia.","textChars":76,"textLines":1,"bbox":[48,246,470,58]}
+{"kind":"textbox","id":"sh/1gfupgjm","slide":2,"text":"A vantagem está no conceito. A desvantagem está na prova pública da entrega.","textPreview":"A vantagem está no conceito. A desvantagem está na prova pública da entrega.","textChars":76,"textLines":1,"bbox":[48,330,450,48]}
+{"kind":"shape","id":"sh/0f6tgb21","slide":2,"bbox":[48,420,470,1]}
+{"kind":"textbox","id":"sh/rqdsj614","slide":2,"text":"LEITURA EXECUTIVA","textPreview":"LEITURA EXECUTIVA","textChars":17,"textLines":1,"bbox":[48,442,220,22]}
+{"kind":"textbox","id":"sh/qp4ba1kz","slide":2,"text":"KidLand ganha quando a família compara experiência. Perde quando compara apenas reviews, tempo de mercado e quantidade de atrações.","textPreview":"KidLand ganha quando a família compara experiência. Perde quando compara apenas reviews, tempo de mercado e quantidade de atrações.","textChars":131,"textLines":1,"bbox":[48,470,450,76]}
+{"kind":"shape","id":"sh/srmtcb2p","slide":2,"bbox":[590,350,145,28]}
+{"kind":"textbox","id":"sh/3mdsfm18","slide":2,"text":"PROVA SOCIAL","textPreview":"PROVA SOCIAL","textChars":12,"textLines":1,"bbox":[598,353,129,22]}
+{"kind":"textbox","id":"sh/ilkb6hkn","slide":2,"text":"STAR KIDS MAIA","textPreview":"STAR KIDS MAIA","textChars":14,"textLines":1,"bbox":[590,386,145,24]}
+{"kind":"textbox","id":"sh/6hkbyh4f","slide":2,"text":"4,9★, milhares de avaliações, +30 atrações e WhatsApp direto.","textPreview":"4,9★, milhares de avaliações, +30 atrações e WhatsApp direto.","textChars":61,"textLines":1,"bbox":[590,420,145,112]}
+{"kind":"shape","id":"sh/8j2d0rml","slide":2,"bbox":[750,350,145,28]}
+{"kind":"textbox","id":"sh/tkbutwn6","slide":2,"text":"ESCADA DE OFERTA","textPreview":"ESCADA DE OFERTA","textChars":16,"textLines":1,"bbox":[758,353,129,22]}
+{"kind":"textbox","id":"sh/ulkv214r","slide":2,"text":"PIK TOTAL","textPreview":"PIK TOTAL","textChars":9,"textLines":1,"bbox":[750,386,145,24]}
+{"kind":"textbox","id":"sh/vmdcv65c","slide":2,"text":"3 pacotes, cardápio por perfil e operação desde 2011.","textPreview":"3 pacotes, cardápio por perfil e operação desde 2011.","textChars":53,"textLines":1,"bbox":[750,420,145,112]}
+{"kind":"shape","id":"sh/hovuxwn2","slide":2,"bbox":[910,350,145,28]}
+{"kind":"textbox","id":"sh/ip4v614n","slide":2,"text":"ESCALA","textPreview":"ESCALA","textChars":6,"textLines":1,"bbox":[918,353,129,22]}
+{"kind":"textbox","id":"sh/3adcz658","slide":2,"text":"PLANETA KIDS","textPreview":"PLANETA KIDS","textChars":12,"textLines":1,"bbox":[910,386,145,24]}
+{"kind":"textbox","id":"sh/d4fep07a","slide":2,"text":"Rede, segurança, equipe, degustação e estrutura de 900 m².","textPreview":"Rede, segurança, equipe, degustação e estrutura de 900 m².","textChars":58,"textLines":1,"bbox":[910,420,145,112]}
+{"kind":"shape","id":"sh/rixwnqpk","slide":2,"bbox":[1070,350,145,28]}
+{"kind":"textbox","id":"sh/qhofu5oz","slide":2,"text":"PROVA + AMBIENTE","textPreview":"PROVA + AMBIENTE","textChars":16,"textLines":1,"bbox":[1078,353,129,22]}
+{"kind":"textbox","id":"sh/18zytk7m","slide":2,"text":"CASA JABUTI","textPreview":"CASA JABUTI","textChars":11,"textLines":1,"bbox":[1070,386,145,24]}
+{"kind":"textbox","id":"sh/07qx0f61","slide":2,"text":"4,9★ e 341 avaliações; ambiente acolhedor e brinquedos para várias idades.","textPreview":"4,9★ e 341 avaliações; ambiente acolhedor e brinquedos para várias idades.","textChars":74,"textLines":1,"bbox":[1070,420,145,112]}
+{"kind":"image","id":"im/mxw3a1s7","slide":2,"name":"","alt":"Textura escura em preto e vermelho","bbox":[0,0,1280,720]}
+{"kind":"image","id":"im/idwzuh0b","slide":2,"name":"","geometry":"roundRect","alt":"STAR KIDS MAIA","bbox":[590,210,145,128]}
+{"kind":"image","id":"im/0zuxkrah","slide":2,"name":"","geometry":"roundRect","alt":"PIK TOTAL","bbox":[750,210,145,128]}
+{"kind":"image","id":"im/n2lgf698","slide":2,"name":"","geometry":"roundRect","alt":"PLANETA KIDS","bbox":[910,210,145,128]}
+{"kind":"image","id":"im/v2x4ze5g","slide":2,"name":"","geometry":"roundRect","alt":"CASA JABUTI","bbox":[1070,210,145,128]}
+{"kind":"notes","id":"nt/n0yid5","slide":2,"text":"Fontes: https://buffetkidland.com.br/; https://starkidsbuffetoficial.com.br/unidade-maia/; https://buffetpiktotal.com.br/; https://buffetpiktotal.com.br/atracoes/; https://planetakids.com.br/buffet-infantil-guarulhos/; https://casajabuti.com.br/; https://tudoaquiguarulhos.com.br/centro/casa-jabuti-buffet-guarulhos\nStar Kids comunica prova social, mais de 30 atrações, salão amplo, mezanino, ar-condicionado, DJ e WhatsApp. Pik Total comunica operação desde 2011, três pacotes, cardápio por perfil e atrações exclusivas. Planeta Kids comunica rede, segurança, equipe, degustação, 900 m² e atrações modernas. Casa Jabuti comunica experiência acolhedora, equipe especializada, menus infantil/escolar/personalizado, tour 360 e, no diretório local consultado, 4,9★ em 341 avaliações."}
+{"kind":"slide","id":"sl/88devg","slide":3,"title":"BENCHMARKING","textShapes":11}
+{"kind":"textbox","id":"sh/h4zytsnu","slide":3,"text":"BENCHMARKING","textPreview":"BENCHMARKING","textChars":12,"textLines":1,"bbox":[48,28,340,32]}
+{"kind":"textbox","id":"sh/g36x07m9","slide":3,"text":"03  /  06","textPreview":"03  /  06","textChars":9,"textLines":1,"bbox":[1080,31,140,24]}
+{"kind":"shape","id":"sh/36hgv250","slide":3,"bbox":[48,676,1184,1]}
+{"kind":"textbox","id":"sh/258fmx4f","slide":3,"text":"V4 COMPANY  /  BENCHMARKING","textPreview":"V4 COMPANY  /  BENCHMARKING","textChars":27,"textLines":1,"bbox":[48,687,420,18]}
+{"kind":"textbox","id":"sh/p8zyxcn6","slide":3,"text":"KIDLAND GUARULHOS","textPreview":"KIDLAND GUARULHOS","textChars":17,"textLines":1,"bbox":[1030,687,202,18]}
+{"kind":"textbox","id":"sh/47qxo7ml","slide":3,"text":"Onde a KidLand perde e ganha","textPreview":"Onde a KidLand perde e ganha","textChars":28,"textLines":1,"bbox":[48,70,1000,72]}
+{"kind":"textbox","id":"sh/jadwji5w","slide":3,"text":"Leitura relativa à comunicação pública atual","textPreview":"Leitura relativa à comunicação pública atual","textChars":44,"textLines":1,"bbox":[48,137,1120,34]}
+{"kind":"textbox","id":"sh/y94fqd4b","slide":3,"text":"A comparação mostra a arena em que cada marca tenta vencer a decisão da família.","textPreview":"A comparação mostra a arena em que cada marca tenta vencer a decisão da família.","textChars":80,"textLines":1,"bbox":[48,190,720,36]}
+{"kind":"shape","id":"sh/h8jqpgj2","slide":3,"bbox":[48,602,92,28]}
+{"kind":"textbox","id":"sh/u587u1kb","slide":3,"text":"GANHA","textPreview":"GANHA","textChars":5,"textLines":1,"bbox":[56,605,76,22]}
+{"kind":"textbox","id":"sh/v6h8n61w","slide":3,"text":"conceito autoral, conforto dos adultos e espaço para uma experiência premium","textPreview":"conceito autoral, conforto dos adultos e espaço para uma experiência premium","textChars":76,"textLines":1,"bbox":[152,604,420,24]}
+{"kind":"shape","id":"sh/4va90vit","slide":3,"bbox":[650,602,92,28]}
+{"kind":"textbox","id":"sh/5wjqt0je","slide":3,"text":"PERDE","textPreview":"PERDE","textChars":5,"textLines":1,"bbox":[658,605,76,22]}
+{"kind":"textbox","id":"sh/i9s7yl0n","slide":3,"text":"histórico de avaliações, clareza de oferta e repertório público de festas realizadas","textPreview":"histórico de avaliações, clareza de oferta e repertório público de festas realizadas","textChars":84,"textLines":1,"bbox":[754,604,442,36]}
+{"kind":"table","id":"tb/nud87q94","slide":3,"name":"","rows":6,"cols":6,"preview":"Arena | KidLand | Star Kids | Pik Total | Planeta Kids | Casa Jabuti","bbox":[48,260,1148,310]}
+{"kind":"image","id":"im/rapgf2ps","slide":3,"name":"","alt":"Textura escura em preto e vermelho","bbox":[0,0,1280,720]}
+{"kind":"notes","id":"nt/88devg","slide":3,"text":"Fontes: https://buffetkidland.com.br/; https://starkidsbuffetoficial.com.br/unidade-maia/; https://buffetpiktotal.com.br/; https://buffetpiktotal.com.br/atracoes/; https://planetakids.com.br/buffet-infantil-guarulhos/; https://casajabuti.com.br/; https://tudoaquiguarulhos.com.br/centro/casa-jabuti-buffet-guarulhos\nA matriz é uma leitura estratégica da comunicação pública. ‘GAP’ significa desvantagem de prova social visível no recorte pesquisado, não avaliação da qualidade real da operação. Na Casa Jabuti, o diretório consultado registrava 4,9★ e 341 avaliações na data da coleta."}
+{"kind":"slide","id":"sl/6rooa8","slide":4,"title":"BENCHMARKING","textShapes":11}
+{"kind":"textbox","id":"sh/gf214ne5","slide":4,"text":"BENCHMARKING","textPreview":"BENCHMARKING","textChars":12,"textLines":1,"bbox":[48,28,340,32]}
+{"kind":"textbox","id":"sh/hgvidsfa","slide":4,"text":"04  /  06","textPreview":"04  /  06","textChars":9,"textLines":1,"bbox":[1080,31,140,24]}
+{"kind":"shape","id":"sh/2h4j6xwv","slide":4,"bbox":[48,676,1184,1]}
+{"kind":"textbox","id":"sh/3id0fixg","slide":4,"text":"V4 COMPANY  /  BENCHMARKING","textPreview":"V4 COMPANY  /  BENCHMARKING","textChars":27,"textLines":1,"bbox":[48,687,420,18]}
+{"kind":"textbox","id":"sh/ojm18ne1","slide":4,"text":"KIDLAND GUARULHOS","textPreview":"KIDLAND GUARULHOS","textChars":17,"textLines":1,"bbox":[1030,687,202,18]}
+{"kind":"textbox","id":"sh/p4vihsfm","slide":4,"text":"Como o mercado apresenta preço e valor","textPreview":"Como o mercado apresenta preço e valor","textChars":38,"textLines":1,"bbox":[48,70,1000,72]}
+{"kind":"textbox","id":"sh/q54jaxw7","slide":4,"text":"Não encontramos preço público por convidado. Encontramos modelos de oferta","textPreview":"Não encontramos preço público por convidado. Encontramos modelos de oferta","textChars":74,"textLines":1,"bbox":[48,137,1120,34]}
+{"kind":"textbox","id":"sh/b6d0j2xs","slide":4,"text":"Preço não é a tabela. É a forma como cada buffet estrutura valor.","textPreview":"Preço não é a tabela. É a forma como cada buffet estrutura valor.","textChars":65,"textLines":1,"bbox":[48,190,730,40]}
+{"kind":"shape","id":"sh/pw3ipoju","slide":4,"bbox":[858,400,150,28]}
+{"kind":"textbox","id":"sh/4vu1wj29","slide":4,"text":"OPORTUNIDADE","textPreview":"OPORTUNIDADE","textChars":12,"textLines":1,"bbox":[866,403,134,22]}
+{"kind":"textbox","id":"sh/fq10je1s","slide":4,"text":"A KidLand pode ganhar clareza com três respostas visíveis:","textPreview":"A KidLand pode ganhar clareza com três respostas visíveis:","textChars":58,"textLines":1,"bbox":[858,442,338,32]}
+{"kind":"textbox","id":"sh/upsjq9k7","slide":4,"text":"1. O que entra no Play\n2. O que muda no Prime\n3. Qual é a faixa de investimento","textPreview":"1. O que entra no Play | 2. O que muda no Prime | 3. Qual é a faixa de investimento","textChars":79,"textLines":3,"bbox":[858,484,338,90]}
+{"kind":"textbox","id":"sh/hsjilojy","slide":4,"text":"O preço de cada concorrente não foi publicado nas páginas consultadas. A faixa genérica de mercado foi retirada para não sugerir que aqueles valores pertencem a uma marca específica.","textPreview":"O preço de cada concorrente não foi publicado nas páginas consultadas. A faixa genérica de mercado foi retirada para não sugerir que aque...","textChars":182,"textLines":1,"bbox":[48,590,1148,42]}
+{"kind":"table","id":"tb/cjq5cfy1","slide":4,"name":"","rows":6,"cols":4,"preview":"Marca | Preço público | Como estrutura a oferta | O que comunica","bbox":[48,276,760,286]}
+{"kind":"image","id":"im/u5wvihkn","slide":4,"name":"","alt":"Textura escura em preto e vermelho","bbox":[0,0,1280,720]}
+{"kind":"image","id":"im/5gv6xk3i","slide":4,"name":"","geometry":"roundRect","alt":"Representação conceitual da KidLand","bbox":[858,206,338,164]}
+{"kind":"notes","id":"nt/6rooa8","slide":4,"text":"Fontes: https://buffetkidland.com.br/; https://starkidsbuffetoficial.com.br/unidade-maia/; https://buffetpiktotal.com.br/; https://planetakids.com.br/buffet-infantil-guarulhos/; https://casajabuti.com.br/festas/festa-infantil/; https://casajabuti.com.br/festas/festa-escolar/; https://casajabuti.com.br/festas/festa-personalizada/\nNas páginas consultadas, os cinco negócios direcionam para orçamento, contato, condições ou degustação, sem exibir uma tabela comparável de preço por convidado. Por isso, o slide compara arquitetura da oferta, não preços individuais. A Casa Jabuti apresenta três modalidades de festa e horários personalizados."}
+{"kind":"slide","id":"sl/3q120c","slide":5,"title":"BENCHMARKING","textShapes":16}
+{"kind":"textbox","id":"sh/fyx07axg","slide":5,"text":"BENCHMARKING","textPreview":"BENCHMARKING","textChars":12,"textLines":1,"bbox":[48,28,340,32]}
+{"kind":"textbox","id":"sh/exoze5gv","slide":5,"text":"05  /  06","textPreview":"05  /  06","textChars":9,"textLines":1,"bbox":[1080,31,140,24]}
+{"kind":"shape","id":"sh/p4zidkfi","slide":5,"bbox":[48,676,1184,1]}
+{"kind":"textbox","id":"sh/o3q14fyd","slide":5,"text":"V4 COMPANY  /  BENCHMARKING","textPreview":"V4 COMPANY  /  BENCHMARKING","textChars":27,"textLines":1,"bbox":[48,687,420,18]}
+{"kind":"textbox","id":"sh/32h0baxs","slide":5,"text":"KIDLAND GUARULHOS","textPreview":"KIDLAND GUARULHOS","textChars":17,"textLines":1,"bbox":[1030,687,202,18]}
+{"kind":"textbox","id":"sh/218ji5g7","slide":5,"text":"Como os concorrentes capturam demanda","textPreview":"Como os concorrentes capturam demanda","textChars":37,"textLines":1,"bbox":[48,70,1000,72]}
+{"kind":"textbox","id":"sh/58fi1gze","slide":5,"text":"A disputa acontece antes do WhatsApp","textPreview":"A disputa acontece antes do WhatsApp","textChars":36,"textLines":1,"bbox":[48,137,1120,34]}
+{"kind":"shape","id":"sh/47mh8vyt","slide":5,"bbox":[48,220,122,28]}
+{"kind":"textbox","id":"sh/i9cbepgj","slide":5,"text":"BUSCA","textPreview":"BUSCA","textChars":5,"textLines":1,"bbox":[56,223,106,22]}
+{"kind":"textbox","id":"sh/3alc7uh4","slide":5,"text":"Star Kids e Pik Total apareceram como patrocinados na busca consultada por buffet infantil em Guarulhos.","textPreview":"Star Kids e Pik Total apareceram como patrocinados na busca consultada por buffet infantil em Guarulhos.","textChars":104,"textLines":1,"bbox":[194,221,530,40]}
+{"kind":"shape","id":"sh/4betgfyp","slide":5,"bbox":[48,277,676,1]}
+{"kind":"shape","id":"sh/5cnu9kzu","slide":5,"bbox":[48,302,122,28]}
+{"kind":"textbox","id":"sh/qdwbipgf","slide":5,"text":"PROVA","textPreview":"PROVA","textChars":5,"textLines":1,"bbox":[56,305,106,22]}
+{"kind":"textbox","id":"sh/re5cbuh0","slide":5,"text":"Star Kids, Pik Total, Planeta e Casa Jabuti combinam avaliações, fotos do espaço e volume de festas para reduzir o risco percebido.","textPreview":"Star Kids, Pik Total, Planeta e Casa Jabuti combinam avaliações, fotos do espaço e volume de festas para reduzir o risco percebido.","textChars":131,"textLines":1,"bbox":[194,303,530,40]}
+{"kind":"shape","id":"sh/sfedkzyl","slide":5,"bbox":[48,359,676,1]}
+{"kind":"shape","id":"sh/dgnud4z6","slide":5,"bbox":[48,384,122,28]}
+{"kind":"textbox","id":"sh/ehwvm9gr","slide":5,"text":"OFERTA","textPreview":"OFERTA","textChars":6,"textLines":1,"bbox":[56,387,106,22]}
+{"kind":"textbox","id":"sh/fipcfehc","slide":5,"text":"Pik Total usa três pacotes. Planeta usa degustação. Star usa condições especiais. Casa Jabuti separa infantil, escolar e personalizada.","textPreview":"Pik Total usa três pacotes. Planeta usa degustação. Star usa condições especiais. Casa Jabuti separa infantil, escolar e personalizada.","textChars":135,"textLines":1,"bbox":[194,385,530,40]}
+{"kind":"shape","id":"sh/b6ps3ed4","slide":5,"bbox":[48,441,676,1]}
+{"kind":"shape","id":"sh/a5gbu9wz","slide":5,"bbox":[48,466,138,28]}
+{"kind":"textbox","id":"sh/x87u5ova","slide":5,"text":"CONVERSÃO","textPreview":"CONVERSÃO","textChars":9,"textLines":1,"bbox":[56,469,122,22]}
+{"kind":"textbox","id":"sh/c7ytwjep","slide":5,"text":"WhatsApp, tour 360, visita e pedido de orçamento aparecem como próximos passos claros.","textPreview":"WhatsApp, tour 360, visita e pedido de orçamento aparecem como próximos passos claros.","textChars":86,"textLines":1,"bbox":[210,467,514,40]}
+{"kind":"shape","id":"sh/nipszux8","slide":5,"bbox":[48,523,676,1]}
+{"kind":"shape","id":"sh/edwbmpwr","slide":5,"bbox":[790,552,122,28]}
+{"kind":"textbox","id":"sh/4jupwvu9","slide":5,"text":"KIDLAND","textPreview":"KIDLAND","textChars":7,"textLines":1,"bbox":[798,555,106,22]}
+{"kind":"textbox","id":"sh/5k3q50vu","slide":5,"text":"A oportunidade é transformar a operação atual em conteúdo recorrente: tour real, festas realizadas, depoimentos e cardápios.","textPreview":"A oportunidade é transformar a operação atual em conteúdo recorrente: tour real, festas realizadas, depoimentos e cardápios.","textChars":124,"textLines":1,"bbox":[930,551,260,64]}
+{"kind":"image","id":"im/dsnip4na","slide":5,"name":"","alt":"Textura escura em preto e vermelho","bbox":[0,0,1280,720]}
+{"kind":"image","id":"im/loz2d43m","slide":5,"name":"","geometry":"roundRect","alt":"Star Kids","bbox":[790,218,190,128]}
+{"kind":"image","id":"im/y18ji94b","slide":5,"name":"","geometry":"roundRect","alt":"Pik Total","bbox":[1000,218,190,128]}
+{"kind":"image","id":"im/z2hkbulw","slide":5,"name":"","geometry":"roundRect","alt":"Planeta Kids","bbox":[790,370,190,128]}
+{"kind":"image","id":"im/kjulg3ml","slide":5,"name":"","geometry":"roundRect","alt":"Casa Jabuti","bbox":[1000,370,190,128]}
+{"kind":"notes","id":"nt/3q120c","slide":5,"text":"Fonte de mídia: consulta manual do Google em 10/09/2026 para ‘buffet infantil Guarulhos’. A busca exibiu anúncios patrocinados de Star Kids e Pik Total; Planeta Kids apareceu no pacote local e em resultados orgânicos.\nFontes oficiais: https://starkidsbuffetoficial.com.br/; https://buffetpiktotal.com.br/; https://planetakids.com.br/buffet-infantil-guarulhos/; https://casajabuti.com.br/\nLimitação: a busca pública não comprova sozinha atividade em Meta Ads. A validação final deve ocorrer na Biblioteca de Anúncios da Meta. A Casa Jabuti entrou no benchmark por presença local, estrutura pública, tour 360, menus e prova social consultada."}
+{"kind":"slide","id":"sl/ivjahh","slide":6,"title":"INSIGHT","textShapes":16}
+{"kind":"textbox","id":"sh/rutczep8","slide":6,"text":"INSIGHT","textPreview":"INSIGHT","textChars":7,"textLines":1,"bbox":[48,28,340,32]}
+{"kind":"textbox","id":"sh/qtkb698n","slide":6,"text":"06  /  06","textPreview":"06  /  06","textChars":9,"textLines":1,"bbox":[1080,31,140,24]}
+{"kind":"shape","id":"sh/5sbux472","slide":6,"bbox":[48,676,1184,1]}
+{"kind":"textbox","id":"sh/4r2t4jqh","slide":6,"text":"V4 COMPANY  /  BENCHMARKING","textPreview":"V4 COMPANY  /  BENCHMARKING","textChars":27,"textLines":1,"bbox":[48,687,420,18]}
+{"kind":"textbox","id":"sh/3q9cvepw","slide":6,"text":"KIDLAND GUARULHOS","textPreview":"KIDLAND GUARULHOS","textChars":17,"textLines":1,"bbox":[1030,687,202,18]}
+{"kind":"textbox","id":"sh/ip0b298b","slide":6,"text":"Prioridade competitiva","textPreview":"Prioridade competitiva","textChars":22,"textLines":1,"bbox":[48,70,1000,72]}
+{"kind":"textbox","id":"sh/9ovu9876","slide":6,"text":"A maior desvantagem hoje é a prova, não o produto","textPreview":"A maior desvantagem hoje é a prova, não o produto","textChars":49,"textLines":1,"bbox":[48,137,1120,34]}
+{"kind":"shape","id":"sh/onmtg36l","slide":6,"bbox":[48,200,520,328]}
+{"kind":"shape","id":"sh/qtw7258z","slide":6,"bbox":[84,234,172,28]}
+{"kind":"textbox","id":"sh/ru58vap4","slide":6,"text":"KIDLAND JÁ TEM","textPreview":"KIDLAND JÁ TEM","textChars":14,"textLines":1,"bbox":[92,237,156,22]}
+{"kind":"textbox","id":"sh/svep4fqp","slide":6,"text":"Conceito autoral\nExperiência para adultos\nMenus Play e Prime\nAtrações + gastronomia","textPreview":"Conceito autoral | Experiência para adultos | Menus Play e Prime | Atrações + gastronomia","textChars":83,"textLines":4,"bbox":[84,282,410,136]}
+{"kind":"shape","id":"sh/dwnqxk7a","slide":6,"bbox":[84,440,410,1]}
+{"kind":"textbox","id":"sh/ipc7y58n","slide":6,"text":"A base do produto permite disputar valor, não apenas desconto.","textPreview":"A base do produto permite disputar valor, não apenas desconto.","textChars":62,"textLines":1,"bbox":[84,458,410,48]}
+{"kind":"shape","id":"sh/3ql8rqp8","slide":6,"bbox":[650,234,178,28]}
+{"kind":"textbox","id":"sh/4rup0vqt","slide":6,"text":"PRECISA PROVAR","textPreview":"PRECISA PROVAR","textChars":14,"textLines":1,"bbox":[658,237,162,22]}
+{"kind":"textbox","id":"sh/5snqt07e","slide":6,"text":"Experiência real em fotos\nReviews e depoimentos\nDiferença entre Play e Prime\nVelocidade de resposta comercial","textPreview":"Experiência real em fotos | Reviews e depoimentos | Diferença entre Play e Prime | Velocidade de resposta comercial","textChars":109,"textLines":4,"bbox":[650,282,500,136]}
+{"kind":"shape","id":"sh/2lg7apo7","slide":6,"bbox":[650,440,500,1]}
+{"kind":"textbox","id":"sh/nmp83upc","slide":6,"text":"Sem essa prova, a comparação volta para o terreno em que os concorrentes já têm vantagem.","textPreview":"Sem essa prova, a comparação volta para o terreno em que os concorrentes já têm vantagem.","textChars":89,"textLines":1,"bbox":[650,458,500,48]}
+{"kind":"shape","id":"sh/z6h4vm54","slide":6,"bbox":[48,594,142,28]}
+{"kind":"textbox","id":"sh/y58n2hoj","slide":6,"text":"ONDE GANHAR","textPreview":"ONDE GANHAR","textChars":11,"textLines":1,"bbox":[56,597,126,22]}
+{"kind":"textbox","id":"sh/l8zmxwnu","slide":6,"text":"Experiência premium percebida","textPreview":"Experiência premium percebida","textChars":29,"textLines":1,"bbox":[206,596,300,24]}
+{"kind":"shape","id":"sh/k7q54r69","slide":6,"bbox":[650,594,142,28]}
+{"kind":"textbox","id":"sh/7a14z650","slide":6,"text":"ONDE PERDER","textPreview":"ONDE PERDER","textChars":11,"textLines":1,"bbox":[658,597,126,22]}
+{"kind":"textbox","id":"sh/m9sn61of","slide":6,"text":"Reviews, escala e clareza de oferta","textPreview":"Reviews, escala e clareza de oferta","textChars":35,"textLines":1,"bbox":[808,596,360,24]}
+{"kind":"image","id":"im/50nmx4v6","slide":6,"name":"","alt":"Textura escura em preto e vermelho","bbox":[0,0,1280,720]}
+{"kind":"notes","id":"nt/ivjahh","slide":6,"text":"Síntese estratégica baseada nas fontes públicas e no contexto informado pelo cliente de que a KidLand já inaugurou.\nA recomendação central é transformar a operação em prova pública de valor: conteúdo real, reviews, depoimentos, cardápios claros e velocidade de resposta. A próxima restrição provável, conforme a demanda crescer, será a consistência do atendimento comercial e da experiência entregue."}

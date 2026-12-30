@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page - Pronta para Tracking</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        nav {
+            background: #f5f5f5;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Section Styles */
+        section {
+            margin-bottom: 60px;
+            padding: 40px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        section h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        section p {
+            font-size: 1.05em;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        /* CTA Buttons */
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            margin: 10px 5px 10px 0;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+            cursor: pointer;
+            border: none;
+            font-size: 1em;
+        }
+
+        .cta-button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .cta-button.secondary {
+            background: #764ba2;
+        }
+
+        .cta-button.secondary:hover {
+            background: #65398a;
+        }
+
+        /* Feature Grid */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .feature {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .feature h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        /* Pricing Section */
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .pricing-card:hover {
+            border-color: #667eea;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .pricing-card .price {
+            font-size: 2.5em;
+            color: #667eea;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        /* Form Styles */
+        .form-container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            max-width: 500px;
+            margin: 40px auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .form-container h3 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 1.5em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group input[type="checkbox"],
+        .form-group input[type="radio"] {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .form-submit:hover {
+            background: #5568d3;
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            background: #f5f5f5;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #e8e8e8;
+        }
+
+        .faq-answer {
+            padding: 20px;
+            display: none;
+            background: white;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin-bottom: 15px;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Utility Classes */
+        .above-fold {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-40 {
+            margin-top: 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- GTM DataLayer Initialization -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.pageStartTime = Date.now();
+        window.sessionId = localStorage.getItem('sessionId');
+
+        if (!window.sessionId) {
+            window.sessionId = 'sess_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+            localStorage.setItem('sessionId', window.sessionId);
+        }
+
+        window.dataLayer.push({
+            'event': 'page_view',
+            'sessionId': window.sessionId,
+            'pageUrl': window.location.href,
+            'pageTitle': document.title,
+            'timestamp': new Date().toISOString()
+        });
+    </script>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>Sua Solução Aqui</h1>
+            <p>Transforme seu negócio com nossa plataforma</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#features" data-cta="nav-features">Features</a>
+        <a href="#pricing" data-cta="nav-pricing">Preços</a>
+        <a href="#faq" data-cta="nav-faq">FAQ</a>
+        <a href="#contact" data-cta="nav-contact">Contato</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="above-fold" data-section="hero">
+            <div class="text-center">
+                <h2>Bem-vindo à Nossa Plataforma</h2>
+                <p style="font-size: 1.2em; margin: 20px 0;">Solução completa para seu negócio crescer</p>
+                <button class="cta-button" data-cta="cta-hero-primary">Comece Agora</button>
+                <button class="cta-button secondary" data-cta="cta-hero-secondary">Ver Demo</button>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section data-section="features" id="features">
+            <h2>Por que nos escolher?</h2>
+            <div class="features">
+                <div class="feature" data-feature="feature-1">
+                    <h3>Feature 1</h3>
+                    <p>Descrição do benefício 1. Explique como isso resolve um problema do cliente.</p>
+                </div>
+                <div class="feature" data-feature="feature-2">
+                    <h3>Feature 2</h3>
+                    <p>Descrição do benefício 2. Explique como isso resolve um problema do cliente.</p>
+                </div>
+                <div class="feature" data-feature="feature-3">
+                    <h3>Feature 3</h3>
+                    <p>Descrição do benefício 3. Explique como isso resolve um problema do cliente.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section data-section="pricing" id="pricing">
+            <h2 class="text-center">Tabela de Preços</h2>
+            <div class="pricing-cards">
+                <div class="pricing-card" data-pricing="starter">
+                    <h3>Starter</h3>
+                    <div class="price">R$ 99</div>
+                    <p>/mês</p>
+                    <ul style="text-align: left; margin: 20px 0; line-height: 2;">
+                        <li>✓ Feature 1</li>
+                        <li>✓ Feature 2</li>
+                    </ul>
+                    <button class="cta-button" data-cta="cta-pricing-starter">Escolher</button>
+                </div>
+                <div class="pricing-card" data-pricing="professional">
+                    <h3>Professional</h3>
+                    <div class="price">R$ 299</div>
+                    <p>/mês</p>
+                    <ul style="text-align: left; margin: 20px 0; line-height: 2;">
+                        <li>✓ Todas do Starter</li>
+                        <li>✓ Feature 3</li>
+                        <li>✓ Suporte 24/7</li>
+                    </ul>
+                    <button class="cta-button" data-cta="cta-pricing-professional">Escolher</button>
+                </div>
+                <div class="pricing-card" data-pricing="enterprise">
+                    <h3>Enterprise</h3>
+                    <div class="price">Customizado</div>
+                    <p>&nbsp;</p>
+                    <ul style="text-align: left; margin: 20px 0; line-height: 2;">
+                        <li>✓ Tudo incluído</li>
+                        <li>✓ Dedicated Manager</li>
+                        <li>✓ API customizada</li>
+                    </ul>
+                    <button class="cta-button" data-cta="cta-pricing-enterprise">Falar com time</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section data-section="faq" id="faq">
+            <h2>Perguntas Frequentes</h2>
+            <div class="faq-item" data-faq="faq-1">
+                <div class="faq-question">
+                    <span>Como funciona a plataforma?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Resposta detalhada sobre como a plataforma funciona. Explique o processo passo-a-passo.</p>
+                </div>
+            </div>
+            <div class="faq-item" data-faq="faq-2">
+                <div class="faq-question">
+                    <span>Quanto tempo leva pra implementar?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Tempo estimado de implementação e próximos passos após contratação.</p>
+                </div>
+            </div>
+            <div class="faq-item" data-faq="faq-3">
+                <div class="faq-question">
+                    <span>Posso cancelar a qualquer momento?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Informações sobre política de cancelamento e termos contratados.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section data-section="contact" id="contact">
+            <div class="form-container">
+                <h3>Solicitar Demonstração</h3>
+                <form id="leadForm" data-form-name="contact-form">
+                    <div class="form-group">
+                        <label for="firstName">Primeiro Nome *</label>
+                        <input
+                            type="text"
+                            id="firstName"
+                            name="firstName"
+                            data-field="firstName"
+                            required
+                            placeholder="João"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            data-field="email"
+                            required
+                            placeholder="seu@email.com"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Telefone *</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            data-field="phone"
+                            required
+                            placeholder="(11) 99999-9999"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company">Empresa</label>
+                        <input
+                            type="text"
+                            id="company"
+                            name="company"
+                            data-field="company"
+                            placeholder="Sua Empresa"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Mensagem</label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            data-field="message"
+                            placeholder="Conte-nos sobre seu projeto..."
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            name="terms"
+                            data-field="terms"
+                            required
+                        >
+                        <label for="terms" style="display: inline; font-weight: normal;">
+                            Concordo com os termos e política de privacidade *
+                        </label>
+                    </div>
+
+                    <button type="submit" class="form-submit" data-cta="form-submit">
+                        Enviar
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Sua Empresa. Todos os direitos reservados.</p>
+            <p>
+                <a href="#privacy" data-cta="footer-privacy">Privacidade</a> |
+                <a href="#terms" data-cta="footer-terms">Termos</a> |
+                <a href="#contact" data-cta="footer-contact">Contato</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Tracking & Interactivity Scripts -->
+    <script>
+        // ============================================
+        // SCROLL DEPTH TRACKING
+        // ============================================
+        window.scrollThresholds = {};
+        const scrollThresholds = [25, 50, 75, 90];
+
+        window.addEventListener('scroll', function() {
+            const scrollPercent = Math.round(
+                (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100
+            );
+
+            scrollThresholds.forEach(threshold => {
+                if (scrollPercent >= threshold && !window.scrollThresholds[threshold]) {
+                    window.scrollThresholds[threshold] = true;
+                    window.dataLayer.push({
+                        'event': 'scroll_depth',
+                        'eventCategory': 'engagement',
+                        'eventAction': 'scroll_' + threshold,
+                        'eventLabel': threshold + '%',
+                        'scrollDepth': scrollPercent,
+                        'sessionId': window.sessionId,
+                        'timestamp': new Date().toISOString()
+                    });
+                }
+            });
+        }, { passive: true });
+
+        // ============================================
+        // CTA CLICK TRACKING
+        // ============================================
+        document.querySelectorAll('[data-cta]').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ctaLabel = this.getAttribute('data-cta');
+                const rect = this.getBoundingClientRect();
+                let position = 'mid';
+
+                if (rect.top < window.innerHeight * 0.33) {
+                    position = 'above_fold';
+                } else if (rect.top > window.innerHeight * 0.66) {
+                    position = 'below_fold';
+                }
+
+                window.dataLayer.push({
+                    'event': 'cta_click',
+                    'eventCategory': 'engagement',
+                    'eventAction': 'button_click',
+                    'eventLabel': ctaLabel,
+                    'ctaPosition': position,
+                    'sessionId': window.sessionId,
+                    'timestamp': new Date().toISOString()
+                });
+            });
+        });
+
+        // ============================================
+        // FEATURE/SECTION VIEW TRACKING
+        // ============================================
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.dataset.tracked) {
+                    entry.target.dataset.tracked = 'true';
+                    const sectionName = entry.target.getAttribute('data-section');
+
+                    window.dataLayer.push({
+                        'event': 'section_viewed',
+                        'eventCategory': 'engagement',
+                        'eventAction': 'section_view',
+                        'eventLabel': sectionName,
+                        'sessionId': window.sessionId,
+                        'timestamp': new Date().toISOString()
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('[data-section]').forEach(section => {
+            observer.observe(section);
+        });
+
+        // ============================================
+        // FEATURE EXPANSION TRACKING
+        // ============================================
+        document.querySelectorAll('[data-feature]').forEach(feature => {
+            feature.addEventListener('click', function() {
+                window.dataLayer.push({
+                    'event': 'feature_clicked',
+                    'eventCategory': 'engagement',
+                    'eventAction': 'feature_view',
+                    'eventLabel': this.getAttribute('data-feature'),
+                    'sessionId': window.sessionId,
+                    'timestamp': new Date().toISOString()
+                });
+            });
+        });
+
+        // ============================================
+        // PRICING CARD TRACKING
+        // ============================================
+        document.querySelectorAll('[data-pricing]').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                window.dataLayer.push({
+                    'event': 'pricing_viewed',
+                    'eventCategory': 'engagement',
+                    'eventAction': 'pricing_hover',
+                    'eventLabel': this.getAttribute('data-pricing'),
+                    'sessionId': window.sessionId,
+                    'timestamp': new Date().toISOString()
+                });
+            });
+        });
+
+        // ============================================
+        // FAQ EXPANSION TRACKING
+        // ============================================
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const faqItem = this.closest('.faq-item');
+                const faqId = faqItem.getAttribute('data-faq');
+                const isOpen = faqItem.classList.contains('active');
+
+                faqItem.classList.toggle('active');
+
+                window.dataLayer.push({
+                    'event': 'faq_toggled',
+                    'eventCategory': 'engagement',
+                    'eventAction': isOpen ? 'faq_close' : 'faq_open',
+                    'eventLabel': faqId,
+                    'sessionId': window.sessionId,
+                    'timestamp': new Date().toISOString()
+                });
+            });
+        });
+
+        // ============================================
+        // FORM TRACKING
+        // ============================================
+        const form = document.getElementById('leadForm');
+        let formFocused = false;
+
+        form.addEventListener('focus', function(e) {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+                if (!formFocused) {
+                    formFocused = true;
+                    window.dataLayer.push({
+                        'event': 'form_focus',
+                        'eventCategory': 'conversion',
+                        'eventAction': 'form_engaged',
+                        'eventLabel': 'lead_form',
+                        'sessionId': window.sessionId,
+                        'timeToFormFocus': Date.now() - window.pageStartTime,
+                        'timestamp': new Date().toISOString()
+                    });
+                }
+            }
+        }, true);
+
+        form.addEventListener('change', function(e) {
+            if (e.target.dataset.field) {
+                window.dataLayer.push({
+                    'event': 'form_field_change',
+                    'eventCategory': 'conversion',
+                    'eventAction': 'field_filled',
+                    'eventLabel': e.target.dataset.field,
+                    'fieldName': e.target.name,
+                    'sessionId': window.sessionId,
+                    'timestamp': new Date().toISOString()
+                });
+            }
+        });
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(form);
+            const leadData = {
+                'event': 'lead_created',
+                'eventCategory': 'conversion',
+                'eventAction': 'form_submit',
+                'eventLabel': 'lead_form',
+                'leadFirstName': formData.get('firstName'),
+                'leadEmail': formData.get('email'),
+                'leadPhone': formData.get('phone'),
+                'company': formData.get('company'),
+                'message': formData.get('message'),
+                'sessionId': window.sessionId,
+                'timeToConversion': Date.now() - window.pageStartTime,
+                'timestamp': new Date().toISOString()
+            };
+
+            window.dataLayer.push(leadData);
+
+            // Aqui vai o webhook pra n8n (você configurará depois)
+            // fetch('https://seu-n8n.com/webhook/lead-validation', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify(leadData)
+            // });
+
+            alert('Obrigado! Entraremos em contato em breve.');
+            form.reset();
+            formFocused = false;
+        });
+
+        // ============================================
+        // SESSION END TRACKING
+        // ============================================
+        window.addEventListener('beforeunload', function() {
+            window.dataLayer.push({
+                'event': 'session_end',
+                'eventCategory': 'session',
+                'eventAction': 'page_exit',
+                'sessionId': window.sessionId,
+                'sessionDuration': Date.now() - window.pageStartTime,
+                'timestamp': new Date().toISOString()
+            });
+        });
+    </script>
+
+</body>
+</html>

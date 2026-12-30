@@ -1,0 +1,18 @@
+{
+  "name": "ads-manager-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP unificado para Google Ads e Meta Ads, com separação de leitura e escrita.",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "inspect": "node scripts/inspect-tools.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.0.0",
+    "@modelcontextprotocol/server": "^2.0.0",
+    "dotenv": "^17.2.2",
+    "zod": "^4.5.4"
+  }
+}

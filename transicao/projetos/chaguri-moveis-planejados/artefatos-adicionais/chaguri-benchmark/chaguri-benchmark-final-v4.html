@@ -1,0 +1,1567 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Estudo competitivo e comercial da Chaguri Móveis Planejados."><title>Chaguri | Estudo competitivo + CRM</title><style>
+    :root {
+      --bg: #F6F9FD;
+      --surface: #FFFFFF;
+      --surface-soft: #FAFCFF;
+      --ink: #07111F;
+      --text: #344256;
+      --muted: #6E7D92;
+      --line: #DDE9F6;
+      --line-soft: #EAF1FA;
+      --blue: #0967FF;
+      --blue-soft: #EEF5FF;
+      --cyan: #19AEEB;
+      --green: #149354;
+      --green-soft: #EAF8F0;
+      --orange: #D96D18;
+      --orange-soft: #FFF5EA;
+      --shadow: 0 18px 48px rgba(15, 35, 65, .075);
+      --shadow-soft: 0 10px 28px rgba(15, 35, 65, .045);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 8% -8%, rgba(9, 103, 255, .10), transparent 30%),
+        radial-gradient(circle at 90% 0%, rgba(25, 174, 235, .08), transparent 28%),
+        linear-gradient(180deg, #FBFDFF 0%, var(--bg) 100%);
+      color: var(--text);
+      padding: 24px;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .wrap {
+      width: min(1280px, 100%);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 22px;
+      align-items: center;
+      padding: 28px 30px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: rgba(255, 255, 255, .84);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 132px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #075CFF, #12B5FF);
+      border: 1px solid rgba(255,255,255,.20);
+    }
+
+    .brand img {
+      width: 190px;
+      max-width: 88%;
+      height: auto;
+      display: block;
+    }
+
+    .topcopy {
+      max-width: 900px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: #0C55C9;
+      font-size: 10.5px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      margin-bottom: 11px;
+    }
+
+    h1 {
+      color: var(--ink);
+      font-size: clamp(30px, 3.7vw, 48px);
+      line-height: .98;
+      letter-spacing: -.065em;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .topcopy p {
+      color: #5B6B80;
+      max-width: 750px;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .top-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      color: #405064;
+      font-size: 11.5px;
+      font-weight: 760;
+      box-shadow: 0 5px 14px rgba(15, 35, 65, .035);
+    }
+.tabs {
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      padding: 7px;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, .86);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(16px);
+    }
+
+    .tab {
+      border: 0;
+      cursor: pointer;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: transparent;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 820;
+      transition: .16s ease;
+    }
+
+    .tab:hover {
+      background: #F0F6FF;
+      color: var(--blue);
+    }
+
+    .tab.active {
+      background: #0A63F6;
+      color: white;
+      box-shadow: 0 10px 20px rgba(9, 103, 255, .18);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: panelIn .16s ease both;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes panelIn {
+      from { opacity: .35; transform: translateY(4px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0 14px;
+    }
+
+    .section-label::before,
+    .section-label::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, var(--line), transparent);
+    }
+
+    .section-label span {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.9);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 880;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .hero-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(320px, .75fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .main-card {
+      position: relative;
+      overflow: hidden;
+      padding: 24px;
+      border-radius: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .main-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--blue), var(--cyan));
+    }
+
+    .main-card h2 {
+      color: var(--ink);
+      max-width: 900px;
+      font-size: clamp(26px, 3vw, 40px);
+      line-height: 1.02;
+      letter-spacing: -.06em;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .main-card p {
+      max-width: 840px;
+      color: #53647A;
+      font-size: 13.8px;
+      line-height: 1.68;
+    }
+
+    .main-card strong {
+      color: var(--ink);
+    }
+
+    .side-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .side-card,
+    .metric,
+    .panel,
+    .media-card,
+    .mini,
+    .formula {
+      background: rgba(255,255,255,.94);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .side-card {
+      position: relative;
+      overflow: hidden;
+      padding: 17px;
+      border-radius: 22px;
+    }
+
+    .side-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+    }
+
+    .side-card.green::before,
+    .metric.green::before {
+      background: linear-gradient(90deg, var(--green), #74D39A);
+    }
+
+    .side-card.orange::before,
+    .metric.orange::before {
+      background: linear-gradient(90deg, var(--orange), #FEB36D);
+    }
+
+    .side-card span,
+    .metric span,
+    .mini span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 860;
+      text-transform: uppercase;
+      letter-spacing: .085em;
+    }
+
+    .side-card strong {
+      display: block;
+      margin-top: 8px;
+      color: var(--ink);
+      font-size: 29px;
+      line-height: 1;
+      letter-spacing: -.055em;
+      font-weight: 900;
+    }
+
+    .side-card small,
+    .metric small,
+    .mini small {
+      display: block;
+      margin-top: 7px;
+      color: #64748B;
+      font-size: 11.6px;
+      line-height: 1.4;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .metric {
+      position: relative;
+      overflow: hidden;
+      min-height: 124px;
+      padding: 16px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #FFFFFF, #FBFDFF);
+    }
+
+    .metric::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+    }
+
+    .metric.dark::before {
+      background: linear-gradient(90deg, #0F172A, #48576B);
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 14px;
+      color: var(--ink);
+      font-size: clamp(22px, 2.15vw, 32px);
+      line-height: .98;
+      letter-spacing: -.06em;
+      font-weight: 900;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .panel {
+      padding: 20px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.92);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .panel h2 {
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1.12;
+      letter-spacing: -.04em;
+      font-weight: 900;
+    }
+
+    .sub {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: #075AD7;
+      font-size: 10px;
+      line-height: 1;
+      font-weight: 880;
+      text-transform: uppercase;
+      letter-spacing: .045em;
+      white-space: nowrap;
+    }
+
+    .badge.ok {
+      background: var(--green-soft);
+      color: #12804A;
+    }
+
+    .badge.warn {
+      background: var(--orange-soft);
+      color: #B65712;
+    }
+
+    .badge.dark {
+      background: #EEF2F7;
+      color: #0F172A;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      overflow: hidden;
+      border-radius: 16px;
+      background: white;
+      border: 1px solid var(--line-soft);
+    }
+
+    th {
+      padding: 12px 13px;
+      background: #F6F9FE;
+      color: #718198;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 10px;
+      font-weight: 880;
+      letter-spacing: .085em;
+      text-transform: uppercase;
+      text-align: left;
+    }
+
+    td {
+      padding: 12px 13px;
+      color: #405064;
+      border-bottom: 1px solid #EEF3F9;
+      font-size: 12.7px;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: #FBFDFF;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    th:not(:first-child),
+    td:not(:first-child) {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    td strong {
+      color: var(--ink);
+      font-weight: 850;
+    }
+
+    .highlight {
+      background: #F1FBF5 !important;
+      color: #12683F !important;
+      font-weight: 860;
+    }
+
+    .left {
+      text-align: left !important;
+      white-space: normal !important;
+    }
+
+    .note {
+      margin-top: 12px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: #F8FBFF;
+      border: 1px solid var(--line-soft);
+      color: #5B6B80;
+      font-size: 12.4px;
+      line-height: 1.55;
+    }
+
+    .note strong {
+      color: var(--ink);
+    }
+
+    .insights {
+      display: grid;
+      gap: 9px;
+    }
+
+    .insight {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 11px;
+      padding: 13px;
+      border-radius: 16px;
+      background: #FBFDFF;
+      border: 1px solid var(--line-soft);
+    }
+
+    .insight b {
+      width: 30px;
+      height: 30px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0A63F6;
+      color: white;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .insight p {
+      color: #4D5F75;
+      font-size: 12.7px;
+      line-height: 1.54;
+    }
+
+    .insight strong {
+      color: var(--ink);
+    }
+
+    .media-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .media-card {
+      position: relative;
+      overflow: hidden;
+      padding: 22px;
+      border-radius: 24px;
+      background: #FFFFFF;
+    }
+
+    .media-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--blue), var(--cyan));
+    }
+
+    .media-card.google::before {
+      background: linear-gradient(180deg, #4285F4, #0F9D58);
+    }
+
+    .media-card h3 {
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -.04em;
+      margin-bottom: 11px;
+    }
+
+    .media-card .big {
+      display: block;
+      color: var(--ink);
+      font-size: 36px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -.06em;
+      margin-bottom: 8px;
+    }
+
+    .media-card p {
+      color: #607089;
+      font-size: 12.8px;
+      line-height: 1.55;
+    }
+
+    .mini-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .mini {
+      padding: 11px;
+      border-radius: 14px;
+      background: #F8FBFF;
+    }
+
+    .mini strong {
+      display: block;
+      margin-top: 7px;
+      color: var(--ink);
+      font-size: 17px;
+      line-height: 1;
+      letter-spacing: -.04em;
+      font-weight: 890;
+    }
+
+    .payback-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .payback-box {
+      position: relative;
+      overflow: hidden;
+      padding: 24px;
+      border-radius: 26px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .payback-box::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--green), #7BD49F);
+    }
+
+    .payback-box h2 {
+      color: var(--ink);
+      font-size: clamp(26px, 2.7vw, 38px);
+      line-height: 1.03;
+      letter-spacing: -.06em;
+      font-weight: 900;
+      margin: 12px 0 10px;
+    }
+
+    .payback-box p {
+      color: #53647A;
+      font-size: 13.6px;
+      line-height: 1.65;
+    }
+
+    .payback-box strong {
+      color: var(--ink);
+    }
+
+    .formula-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .formula {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 13px;
+      border-radius: 16px;
+      background: #FFFFFF;
+    }
+
+    .formula span {
+      color: #5A6A80;
+      font-size: 12.2px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .formula strong {
+      color: var(--ink);
+      font-size: 12.7px;
+      font-weight: 880;
+      white-space: nowrap;
+    }
+.footer {
+      text-align: center;
+      margin: 18px 0 4px;
+      padding: 13px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.80);
+      border: 1px solid var(--line);
+      color: #6B7A90;
+      font-size: 11.8px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    @media (max-width: 1180px) {
+      .topbar,
+      .hero-panel,
+      .payback-hero {
+        grid-template-columns: 1fr;
+      }
+
+      .brand {
+        justify-content: flex-start;
+        padding-left: 20px;
+        min-height: 96px;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 14px;
+      }
+
+      .grid-2,
+      .grid-3,
+      .media-split,
+      .mini-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .tabs {
+        position: relative;
+        top: auto;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+
+      th,
+      td {
+        min-width: 126px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar,
+      .main-card,
+      .panel,
+      .payback-box,
+      .media-card {
+        padding: 17px;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+    }
+  
+    /* Payback corrigido e isolado */
+    .payback-fixed-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+      align-items: stretch;
+    }
+
+    .payback-fixed-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 24px;
+      border-radius: 26px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .payback-fixed-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--green), #7BD49F);
+    }
+
+    .payback-fixed-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #EAF8F0;
+      color: #12804A;
+      font-size: 10px;
+      font-weight: 880;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .payback-fixed-hero h2 {
+      color: var(--ink);
+      font-size: clamp(26px, 2.6vw, 38px);
+      line-height: 1.03;
+      letter-spacing: -.06em;
+      font-weight: 900;
+      max-width: 780px;
+      margin-bottom: 10px;
+    }
+
+    .payback-fixed-hero p {
+      color: #53647A;
+      font-size: 13.6px;
+      line-height: 1.65;
+      max-width: 840px;
+    }
+
+    .payback-fixed-hero strong {
+      color: var(--ink);
+    }
+
+    .payback-fixed-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .payback-fixed-card {
+      position: relative;
+      overflow: hidden;
+      padding: 16px;
+      min-height: 128px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .payback-fixed-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+    }
+
+    .payback-fixed-card.green::before {
+      background: linear-gradient(90deg, var(--green), #7BD49F);
+    }
+
+    .payback-fixed-card.dark::before {
+      background: linear-gradient(90deg, #0F172A, #48576B);
+    }
+
+    .payback-fixed-card.wide {
+      grid-column: span 2;
+    }
+
+    .payback-fixed-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 880;
+      letter-spacing: .085em;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+
+    .payback-fixed-card strong {
+      display: block;
+      margin-top: 12px;
+      color: var(--ink);
+      font-size: clamp(23px, 2vw, 31px);
+      line-height: 1;
+      letter-spacing: -.055em;
+      font-weight: 900;
+    }
+
+    .payback-fixed-card small {
+      display: block;
+      margin-top: 8px;
+      color: #64748B;
+      font-size: 11.7px;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 1180px) {
+      .payback-fixed-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .payback-fixed-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .payback-fixed-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .payback-fixed-card.wide {
+        grid-column: auto;
+      }
+    }
+
+  
+    /* Junho parcial corrigido e isolado */
+    .june-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.16fr) minmax(330px, .84fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .june-main {
+      position: relative;
+      overflow: hidden;
+      padding: 24px;
+      border-radius: 26px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .june-main::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--blue), var(--cyan));
+    }
+
+    .june-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--orange-soft);
+      color: #B65712;
+      font-size: 10px;
+      font-weight: 880;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .june-main h2 {
+      color: var(--ink);
+      font-size: clamp(26px, 2.7vw, 38px);
+      line-height: 1.03;
+      letter-spacing: -.06em;
+      font-weight: 900;
+      max-width: 880px;
+      margin-bottom: 10px;
+    }
+
+    .june-main p {
+      color: #53647A;
+      font-size: 13.6px;
+      line-height: 1.65;
+      max-width: 860px;
+    }
+
+    .june-main strong {
+      color: var(--ink);
+    }
+
+    .june-side {
+      display: grid;
+      gap: 12px;
+    }
+
+    .june-side-card {
+      position: relative;
+      overflow: hidden;
+      padding: 18px;
+      border-radius: 22px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .june-side-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+    }
+
+    .june-side-card.google::before {
+      background: linear-gradient(90deg, #4285F4, #0F9D58);
+    }
+
+    .june-side-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 880;
+      letter-spacing: .085em;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+
+    .june-side-card strong {
+      display: block;
+      margin-top: 10px;
+      color: var(--ink);
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: -.055em;
+      font-weight: 900;
+    }
+
+    .june-side-card small {
+      display: block;
+      margin-top: 8px;
+      color: #64748B;
+      font-size: 11.7px;
+      line-height: 1.4;
+    }
+
+    .june-media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .june-media-card {
+      position: relative;
+      overflow: hidden;
+      padding: 20px;
+      border-radius: 24px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .june-media-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--blue), var(--cyan));
+    }
+
+    .june-media-card.google::before {
+      background: linear-gradient(180deg, #4285F4, #0F9D58);
+    }
+
+    .june-media-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 13px;
+    }
+
+    .june-media-head h3 {
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1.15;
+      letter-spacing: -.04em;
+      font-weight: 900;
+    }
+
+    .june-media-head p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .june-media-head span {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: #075AD7;
+      font-size: 10px;
+      font-weight: 880;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .june-media-card.google .june-media-head span {
+      background: #EAF8F0;
+      color: #12804A;
+    }
+
+    .june-media-value {
+      display: block;
+      color: var(--ink);
+      font-size: 34px;
+      line-height: 1;
+      letter-spacing: -.06em;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .june-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .june-mini-grid div {
+      padding: 11px;
+      border-radius: 14px;
+      background: #F8FBFF;
+      border: 1px solid var(--line-soft);
+    }
+
+    .june-mini-grid span {
+      display: block;
+      color: var(--muted);
+      font-size: 9.5px;
+      font-weight: 860;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+
+    .june-mini-grid strong {
+      display: block;
+      margin-top: 7px;
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1;
+      letter-spacing: -.035em;
+      font-weight: 900;
+    }
+
+    @media (max-width: 1180px) {
+      .june-hero,
+      .june-media-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .june-mini-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  
+    .payback-receita-inline {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .payback-receita-item {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: #F8FBFF;
+      border: 1px solid var(--line-soft);
+    }
+
+    .payback-receita-item.green {
+      background: #F3FBF6;
+      border-color: #DDEFE4;
+    }
+
+    .payback-receita-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 880;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+
+    .payback-receita-item strong {
+      display: block;
+      margin-top: 8px;
+      color: var(--ink);
+      font-size: 26px;
+      line-height: 1;
+      letter-spacing: -.045em;
+      font-weight: 900;
+    }
+
+    .payback-receita-item small {
+      display: block;
+      margin-top: 7px;
+      color: #64748B;
+      font-size: 11.7px;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 720px) {
+      .payback-receita-inline {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  
+    .media-maio-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    @media (max-width: 1180px) {
+      .media-maio-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .media-maio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .media-maio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  
+
+
+    /* Funil de junho corrigido */
+    .june-funnel-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(420px, .92fr);
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 16px;
+    }
+
+    .funnel-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .funnel-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 74px;
+      gap: 14px;
+      align-items: center;
+      padding: 13px 14px;
+      border-radius: 17px;
+      background: #FBFDFF;
+      border: 1px solid var(--line-soft);
+    }
+
+    .funnel-row .label {
+      min-width: 0;
+    }
+
+    .funnel-row .label strong {
+      display: block;
+      color: var(--ink);
+      font-size: 13.1px;
+      line-height: 1.25;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .funnel-row .label small {
+      display: block;
+      color: #61728A;
+      font-size: 11.5px;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .funnel-row .number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      border-radius: 14px;
+      background: #F1F6FF;
+      color: #0A63F6;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: -.045em;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .funnel-row.warn .number {
+      background: #FFF5EA;
+      color: #B65712;
+    }
+
+    .funnel-row.ok .number {
+      background: #EAF8F0;
+      color: #12804A;
+    }
+
+    .funnel-bar {
+      position: relative;
+      overflow: hidden;
+      height: 8px;
+      width: 100%;
+      border-radius: 999px;
+      background: #EAF1FA;
+    }
+
+    .funnel-bar i {
+      display: block;
+      height: 100%;
+      min-width: 5px;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+    }
+
+    .funnel-row.warn .funnel-bar i {
+      background: linear-gradient(90deg, var(--orange), #FEB36D);
+    }
+
+    .funnel-row.ok .funnel-bar i {
+      background: linear-gradient(90deg, var(--green), #7BD49F);
+    }
+
+    @media (max-width: 1180px) {
+      .june-funnel-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .funnel-row {
+        grid-template-columns: 1fr;
+      }
+
+      .funnel-row .number {
+        justify-content: flex-start;
+        width: fit-content;
+        min-width: 62px;
+        padding: 0 14px;
+      }
+    }
+
+
+    /* Correção de alinhamento dos cards — evita sobreposição e quebra de layout */
+    .metrics-grid,
+    .grid-2,
+    .grid-3,
+    .june-media-grid,
+    .june-mini-grid,
+    .june-funnel-grid,
+    .payback-fixed-cards {
+      align-items: stretch;
+    }
+
+    .metric,
+    .panel,
+    .june-media-card,
+    .payback-fixed-card,
+    .side-card,
+    .main-card,
+    .media-card {
+      min-width: 0;
+      height: auto;
+    }
+
+    .metric strong,
+    .side-card strong,
+    .june-side-card strong,
+    .june-media-value,
+    .payback-fixed-card strong {
+      overflow-wrap: anywhere;
+    }
+
+    .metrics-grid.projection-metrics {
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    }
+
+    .metrics-grid.june-costs {
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    }
+
+    .june-funnel-grid {
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    }
+
+    .june-funnel-grid .panel,
+    .grid-2 .panel {
+      overflow-x: auto;
+    }
+
+    .june-funnel-grid table,
+    .grid-2 table {
+      min-width: 620px;
+    }
+
+    @media (max-width: 1180px) {
+      .june-funnel-grid,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .metrics-grid.projection-metrics,
+      .metrics-grid.june-costs,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-2 table,
+      .june-funnel-grid table {
+        min-width: 560px;
+      }
+    }
+
+  
+
+    :root { --blue: #e50914; --blue-soft: #fff0f1; --cyan: #b20710; --green: #52cc5a; --orange: #ffc02a; --ink: #1a1a1a; }
+    body { background: radial-gradient(circle at 8% -8%, rgba(229, 9, 20, .08), transparent 30%), radial-gradient(circle at 90% 0%, rgba(255, 192, 42, .08), transparent 28%), linear-gradient(180deg, #fff 0%, #f6f6f6 100%); }
+    .brand { background: linear-gradient(135deg, #400306, #e50914) !important; color: #fff; }
+    .brand-mark { display:grid; place-items:center; width:190px; max-width:88%; height:72px; border:1px solid rgba(255,255,255,.25); border-radius:16px; color:#fff; font-weight:900; font-size:38px; letter-spacing:-.08em; }
+    .crm-board { display:grid; grid-template-columns:repeat(6, minmax(145px,1fr)); gap:9px; overflow-x:auto; padding-bottom:4px; }
+    .crm-stage { min-height:164px; padding:12px; border:1px solid var(--line); border-radius:15px; background:#fbfbfb; transition:.18s ease; }
+    .crm-stage.current { border:2px solid var(--blue); background:#fff7f7; box-shadow:0 12px 24px rgba(229,9,20,.11); transform:translateY(-3px); }
+    .crm-stage.done { background:#1a1a1a; color:#fff; border-color:#1a1a1a; }
+    .crm-stage.done h3,.crm-stage.done p,.crm-stage.done small { color:#fff; }
+    .crm-stage .stage-no { color:#888; font-weight:900; font-size:10px; letter-spacing:.08em; }
+    .crm-stage h3 { color:var(--ink); font-size:14px; margin:12px 0 7px; }
+    .crm-stage p { color:#687386; font-size:10px; line-height:1.45; }
+    .crm-stage small { display:inline-flex; margin-top:12px; border-radius:6px; padding:4px 6px; background:#fff0f1; color:#b20710; font-size:9px; font-weight:900; letter-spacing:.05em; }
+    .crm-stage.done small { background:rgba(82,204,90,.16); color:#7be681; }
+    .crm-controls { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:16px; flex-wrap:wrap; }
+    .crm-controls p { color:var(--muted); font-size:12px; }
+    .crm-controls strong { color:var(--ink); }
+    .crm-controls button { border:0; cursor:pointer; border-radius:9px; padding:10px 14px; background:#e50914; color:#fff; font-weight:800; font-size:11px; }
+    .crm-controls button:hover { background:#b20710; }
+    .qual-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
+    .qual-box { border:1px solid var(--line); border-radius:14px; padding:16px; background:#fff; }
+    .qual-box.mql { border-top:4px solid #ffc02a; }
+    .qual-box.sql { border-top:4px solid #52cc5a; }
+    .qual-box h3 { font-size:15px; color:var(--ink); }
+    .qual-box p { margin-top:7px; color:#687386; font-size:11px; line-height:1.55; }
+    .qual-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:11px; }
+    .qual-tags span { border:1px solid var(--line); border-radius:999px; padding:5px 7px; color:#515d6e; font-size:9px; font-weight:800; background:#fafafa; }
+    .message-preview { border-left:3px solid #e50914; padding:10px 12px; background:#fff7f7; border-radius:8px; color:#4b5665; font-size:11px; line-height:1.55; }
+    .decision-list { display:grid; gap:9px; margin-top:15px; }
+    .decision-list div { display:flex; gap:10px; align-items:flex-start; }
+    .decision-list b { display:grid; place-items:center; width:22px; height:22px; flex:none; border-radius:7px; background:#fff0f1; color:#e50914; font-size:10px; }
+    .decision-list p { font-size:11px; color:#687386; line-height:1.45; }
+    @media (max-width: 900px) { .qual-grid { grid-template-columns:1fr; } .crm-board { grid-template-columns:repeat(6, 155px); } }
+</style></head><body>
+<main class="wrap">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">V4</div></div>
+    <div class="topcopy">
+      <span class="eyebrow">Estudo competitivo + comercial</span>
+      <h1>Chaguri Móveis Planejados</h1>
+      <p>Leitura enxuta do cenário competitivo e do fluxo comercial que conecta marketing, CRM e vendas.</p>
+      <div class="top-chips"><span class="chip">Botucatu e região</span><span class="chip">Marcenaria · Marmoraria · Automação</span><span class="chip">Demonstração conceitual</span></div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Navegação do estudo">
+    <button class="tab active" data-tab="resumo">Resumo</button>
+    <button class="tab" data-tab="concorrencia">Concorrência</button>
+    <button class="tab" data-tab="crm">CRM + MQL/SQL</button>
+    <button class="tab" data-tab="decisoes">Decisões da reunião</button>
+  </nav>
+
+  <section class="tab-panel active" id="tab-resumo">
+    <div class="section-label"><span>Resumo executivo</span></div>
+    <section class="hero-panel">
+      <article class="main-card"><span class="badge">Leitura central</span><h2>Chaguri já tem amplitude de oferta. O próximo ganho é transformar essa capacidade em confiança percebida.</h2><p>O estudo aponta uma disputa local que começa no preço, mas pode ser vencida com processo, prova, garantia, showroom, acompanhamento e pós-venda.</p></article>
+      <aside class="side-stack"><div class="side-card green"><span>Frentes integradas</span><strong>03</strong><small>Marcenaria, marmoraria e automação.</small></div><div class="side-card orange"><span>Concorrentes citados no kickoff</span><strong>08</strong><small>5 de marcenaria e 3 de marmoraria.</small></div><div class="side-card"><span>Diferencial comunicado</span><strong>5 anos</strong><small>Garantia declarada para móveis.</small></div></aside>
+    </section>
+    <section class="metrics-grid"><article class="metric dark"><span>Mercado</span><strong>Confiança</strong><small>O cliente compara preço, mas compra segurança.</small></article><article class="metric"><span>Entrada</span><strong>Obra na planta</strong><small>Compra programada e parcerias com arquitetos.</small></article><article class="metric green"><span>Prova</span><strong>Showroom + 3D</strong><small>Materializar qualidade antes do fechamento.</small></article><article class="metric orange"><span>Restrição</span><strong>Comunicação</strong><small>O produto existe. A proposta ainda precisa aparecer.</small></article></section>
+    <section class="grid-2"><article class="panel"><div class="panel-head"><div><h2>O que o cliente precisa perceber</h2><p class="sub">Sinais que reduzem risco na decisão.</p></div><span class="badge ok">Valor</span></div><div class="insights"><div class="insight"><b>1</b><p><strong>Processo:</strong> clareza sobre briefing, projeto, prazo e montagem.</p></div><div class="insight"><b>2</b><p><strong>Segurança:</strong> garantia, acompanhamento técnico e pós-venda.</p></div><div class="insight"><b>3</b><p><strong>Experiência:</strong> showroom, materiais e projeto 3D.</p></div></div></article><article class="panel"><div class="panel-head"><div><h2>Onde o marketing entra</h2><p class="sub">Mídia e vendas precisam compartilhar o mesmo critério.</p></div><span class="badge dark">Ponte</span></div><div class="insights"><div class="insight"><b>1</b><p>Captar demanda em Google, Instagram, indicações, arquitetos e WhatsApp.</p></div><div class="insight"><b>2</b><p>Classificar MQL antes de entregar o contato para vendas.</p></div><div class="insight"><b>3</b><p>Transformar SQL em diagnóstico, proposta e follow-up visível.</p></div></div></article></section>
+  </section>
+
+  <section class="tab-panel" id="tab-concorrencia">
+    <div class="section-label"><span>Mapa competitivo</span></div>
+    <section class="hero-panel"><article class="main-card"><span class="badge warn">Leitura do estudo</span><h2>Preço é a comparação inicial. Confiança é o território que a Chaguri pode ocupar.</h2><p>O kickoff citou concorrentes diretos por categoria. A pesquisa pública adiciona sinais de oferta, processo, reputação e presença digital para orientar a diferenciação.</p></article><aside class="side-stack"><div class="side-card"><span>Marcenaria</span><strong>05</strong><small>Soares, Corte Fácil, Miqueias, R Cruz e Ponto Planejado.</small></div><div class="side-card orange"><span>Marmoraria</span><strong>03</strong><small>Alpha, Sete Colinas e Dura Grand.</small></div></aside></section>
+    <section class="grid-2"><article class="panel"><div class="panel-head"><div><h2>Concorrência citada pelo cliente</h2><p class="sub">Mapa interno do kickoff, ainda a validar em cliente oculto.</p></div><span class="badge">Kickoff</span></div><table><thead><tr><th>Frente</th><th>Nomes citados</th><th>Próxima leitura</th></tr></thead><tbody><tr><td><strong>Marcenaria</strong></td><td>Soares · Corte Fácil · Miqueias · R Cruz · Ponto Planejado</td><td>Proposta, prazo e atendimento</td></tr><tr><td><strong>Marmoraria</strong></td><td>Alpha · Sete Colinas · Dura Grand</td><td>Entrega, integração e acabamento</td></tr></tbody></table></article><article class="panel"><div class="panel-head"><div><h2>Sinais públicos</h2><p class="sub">Marcas usadas como referência no benchmark.</p></div><span class="badge dark">Pesquisa</span></div><div class="insights"><div class="insight"><b>01</b><p><strong>Forseti:</strong> produção própria, showroom e confiança técnica.</p></div><div class="insight"><b>02</b><p><strong>Corte Fácil:</strong> loja, showroom e estrutura exposta.</p></div><div class="insight"><b>03</b><p><strong>Cuesta:</strong> prazo, garantia e condições de pagamento.</p></div></div></article></section>
+    <div class="section-label"><span>Espaço de entrada</span></div>
+    <section class="grid-3"><article class="panel"><div class="panel-head"><div><h2>Prova</h2><p class="sub">Antes e depois, montagem e depoimentos.</p></div></div><p class="note">Aumentar o volume de histórias que diminuem o risco percebido.</p></article><article class="panel"><div class="panel-head"><div><h2>Processo</h2><p class="sub">Briefing, projeto, prazo e garantia.</p></div></div><p class="note">Mostrar por que o orçamento é diferente de uma comparação por m².</p></article><article class="panel"><div class="panel-head"><div><h2>Pós-venda</h2><p class="sub">Entrega, avaliação e indicação.</p></div></div><p class="note">Transformar cada projeto entregue em ativo de aquisição.</p></article></section>
+  </section>
+
+  <section class="tab-panel" id="tab-crm">
+    <div class="section-label"><span>CRM demonstrativo</span></div>
+    <section class="hero-panel"><article class="main-card"><span class="badge">Aquisição + vendas</span><h2>O CRM transforma intenção em próxima ação.</h2><p>O lead entra, recebe contexto, avança com critério e não desaparece depois do orçamento. Abaixo, um fluxo compacto para explicar ao cliente.</p></article><aside class="side-stack"><div class="side-card orange"><span>Entrada</span><strong>MQL</strong><small>Perfil ideal + intenção demonstrada.</small></div><div class="side-card green"><span>Qualificação</span><strong>SQL</strong><small>Diagnóstico + próximo passo comercial.</small></div><div class="side-card"><span>Resultado</span><strong>Venda</strong><small>Contrato, montagem e pós-venda.</small></div></aside></section>
+    <section class="panel"><div class="panel-head"><div><h2>Mariana & Pedro · cozinha + bancada</h2><p class="sub">Lead demonstrativo de Instagram · obra na planta · Botucatu</p></div><span class="badge ok" id="crmStageLabel">Novo lead</span></div><div class="crm-board" id="crmBoard"><div class="crm-stage current"><span class="stage-no">01 / ENTRADA</span><h3>Novo lead</h3><p>Instagram, Google, indicação ou WhatsApp.</p><small>MQL</small></div><div class="crm-stage"><span class="stage-no">02 / CONTATO</span><h3>Qualificação</h3><p>Perfil, ambiente, obra e intenção.</p><small>MQL</small></div><div class="crm-stage"><span class="stage-no">03 / DIAGNÓSTICO</span><h3>Próximo passo</h3><p>Showroom, briefing ou visita técnica.</p><small>SQL</small></div><div class="crm-stage"><span class="stage-no">04 / PROPOSTA</span><h3>3D + orçamento</h3><p>Materiais, prazo e garantia.</p><small>SQL</small></div><div class="crm-stage"><span class="stage-no">05 / FOLLOW-UP</span><h3>Negociação</h3><p>Retomar D+2 e tratar objeções.</p><small>SQL</small></div><div class="crm-stage"><span class="stage-no">06 / RESULTADO</span><h3>Venda</h3><p>Contrato, montagem e pós-venda.</p><small>VENDA</small></div></div><div class="crm-controls"><p><strong>Mensagem:</strong> <span id="crmMessage">“Oi, Mariana! A obra já começou ou ainda está na fase de projeto?”</span></p><button id="crmAdvance">Avançar lead →</button></div></section>
+    <section class="qual-grid"><article class="qual-box mql"><h3>MQL · Marketing Qualified Lead</h3><p>Tem perfil de cliente ideal e mostrou intenção suficiente para ser acompanhado.</p><div class="qual-tags"><span>Botucatu/região</span><span>Obra ou reforma</span><span>Ambiente de interesse</span><span>Contato ativo</span></div></article><article class="qual-box sql"><h3>SQL · Sales Qualified Lead</h3><p>Passou pelo diagnóstico e aceitou um próximo passo comercial.</p><div class="qual-tags"><span>Projeto mais claro</span><span>Prazo da obra</span><span>Faixa de investimento</span><span>Visita/briefing/proposta</span></div></article></section>
+    <section class="panel"><div class="panel-head"><div><h2>O que o CRM registra</h2><p class="sub">A automação lembra. A equipe conduz a experiência.</p></div><span class="badge dark">Operação</span></div><div class="insights"><div class="insight"><b>1</b><p><strong>Origem e contexto:</strong> canal, ambiente, cidade e fase da obra.</p></div><div class="insight"><b>2</b><p><strong>Próxima ação:</strong> resposta, diagnóstico, showroom, proposta ou follow-up.</p></div><div class="insight"><b>3</b><p><strong>Histórico:</strong> mensagens, objeções, prazo, valor e decisão.</p></div></div></section>
+  </section>
+
+  <section class="tab-panel" id="tab-decisoes">
+    <div class="section-label"><span>Saída proposta da reunião</span></div>
+    <section class="hero-panel"><article class="main-card"><span class="badge ok">Validação</span><h2>Marketing e vendas começam com a mesma definição de lead.</h2><p>A proposta é sair da reunião com MQL, SQL, campos obrigatórios e próxima ação combinados. Os critérios podem ser ajustados com o time da Chaguri.</p></article><aside class="side-stack"><div class="side-card green"><span>Primeiro acordo</span><strong>MQL</strong><small>O que o marketing entrega para vendas.</small></div><div class="side-card"><span>Segundo acordo</span><strong>SQL</strong><small>Quando o comercial assume a oportunidade.</small></div></aside></section>
+    <section class="grid-2"><article class="panel"><div class="panel-head"><div><h2>Definições para validar</h2><p class="sub">Critérios mínimos antes de iniciar as campanhas.</p></div><span class="badge warn">Discussão</span></div><div class="decision-list"><div><b>1</b><p><strong>MQL:</strong> qual combinação de região, obra, ambiente e intenção já justifica acompanhamento?</p></div><div><b>2</b><p><strong>SQL:</strong> qual informação precisa existir para o vendedor assumir o lead?</p></div><div><b>3</b><p><strong>Campos:</strong> quais dados serão obrigatórios no CRM antes de avançar a etapa?</p></div><div><b>4</b><p><strong>SLA:</strong> em quanto tempo o primeiro contato deve acontecer e quando o follow-up volta?</p></div></div></article><article class="panel"><div class="panel-head"><div><h2>Próximas ações</h2><p class="sub">Como transformar o estudo em operação.</p></div><span class="badge dark">Plano</span></div><div class="insights"><div class="insight"><b>1</b><p>Validar os critérios MQL e SQL com Jonatas e o time comercial.</p></div><div class="insight"><b>2</b><p>Desenhar o pipeline real e os responsáveis por cada etapa.</p></div><div class="insight"><b>3</b><p>Conectar campanhas, WhatsApp e CRM com rastreabilidade.</p></div><div class="insight"><b>4</b><p>Medir qualidade por SQL e venda, não apenas por volume de lead.</p></div></div></article></section>
+    <section class="panel"><div class="panel-head"><div><h2>Mensagem para apresentar ao cliente</h2><p class="sub">Resumo do valor do CRM em uma frase.</p></div><span class="badge">Narrativa</span></div><div class="message-preview">“A ideia não é colocar mais uma ferramenta na operação. É criar uma visão única de cada oportunidade, para que a Chaguri saiba quem precisa de resposta, quem está pronto para orçamento e quem precisa de acompanhamento até a venda.”</div></section>
+  </section>
+</main>
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.tab-panel');
+  tabs.forEach((tab) => tab.addEventListener('click', () => { const target = tab.dataset.tab; tabs.forEach((item) => item.classList.remove('active')); panels.forEach((panel) => panel.classList.remove('active')); tab.classList.add('active'); document.getElementById('tab-' + target).classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+  const crmStages = [...document.querySelectorAll('.crm-stage')]; let crmIndex = 0;
+  const messages = [
+    '“Oi, Mariana! A obra já começou ou ainda está na fase de projeto?”',
+    '“Para te orientar melhor, qual ambiente vocês querem planejar e para quando?”',
+    '“Faz sentido marcarmos um diagnóstico no showroom para vermos materiais e referências?”',
+    '“Enviei o 3D e a proposta com acabamentos, prazo e garantia de 5 anos.”',
+    '“Conseguiu olhar a proposta? Posso explicar as escolhas e ajustar o projeto com vocês.”',
+    '“Fechamos o projeto. Agora registramos contrato, montagem e pós-venda.”'
+  ];
+  const stageNames = ['Novo lead','Contato iniciado','Diagnóstico','Projeto e orçamento','Negociação','Venda'];
+  function renderCRM(){crmStages.forEach((stage,index)=>{stage.classList.toggle('current',index===crmIndex);stage.classList.toggle('done',index<crmIndex)});document.getElementById('crmStageLabel').textContent=stageNames[crmIndex];document.getElementById('crmMessage').textContent=messages[crmIndex];document.getElementById('crmAdvance').textContent=crmIndex===crmStages.length-1?'Recomeçar fluxo ↺':'Avançar lead →'}
+  document.getElementById('crmAdvance').addEventListener('click',()=>{crmIndex=crmIndex===crmStages.length-1?0:crmIndex+1;renderCRM()}); renderCRM();
+</script>
+</body></html>

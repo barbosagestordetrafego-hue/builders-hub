@@ -1,0 +1,1110 @@
+=== ASSET GROUPS ===
+[
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6660201825",
+   "name": "CRM Construção",
+   "status": "ENABLED"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6666910044",
+   "name": "Timesheet",
+   "status": "PAUSED"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6671402835",
+   "name": "Timehsheet - Concorrentes",
+   "status": "PAUSED"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1",
+   "status": "ENABLED"
+  }
+ }
+]
+=== ASSET GROUP ASSETS (headline/description) ===
+[
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/89645026006",
+   "textAsset": {
+    "text": "Atendimento ao Cliente"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~89645026006~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/323341036349",
+   "textAsset": {
+    "text": "Software de Gestão Imobiliária"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6660201825",
+   "name": "CRM Construção"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6660201825~323341036349~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/323341036352",
+   "textAsset": {
+    "text": "Soluções para Incorporadoras"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6660201825",
+   "name": "CRM Construção"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6660201825~323341036352~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/323341036355",
+   "textAsset": {
+    "text": "MultidadosTI: CRM Imobiliário"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6660201825",
+   "name": "CRM Construção"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6660201825~323341036355~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/323341036358",
+   "textAsset": {
+    "text": "Otimize a Produtividade"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6660201825",
+   "name": "CRM Construção"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6660201825~323341036358~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/323341036361",
+   "textAsset": {
+    "text": "Gestão empresarial completa para construtoras e incorporadoras."
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6660201825",
+   "name": "CRM Construção"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6660201825~323341036361~DESCRIPTION",
+   "fieldType": "DESCRIPTION"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/323341036364",
+   "textAsset": {
+    "text": "Soluções completas para construtoras, incorporadoras e loteadoras."
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6660201825",
+   "name": "CRM Construção"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6660201825~323341036364~DESCRIPTION",
+   "fieldType": "DESCRIPTION"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/323341036367",
+   "textAsset": {
+    "text": "MultidadosTI: Solução completa para construtoras, incorporadoras e loteadoras."
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6660201825",
+   "name": "CRM Construção"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6660201825~323341036367~DESCRIPTION",
+   "fieldType": "DESCRIPTION"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/323341036370",
+   "textAsset": {
+    "text": "Atendimento mais rápido, inteligente e escalável com IA integrada ao seu CRM."
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6660201825",
+   "name": "CRM Construção"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6660201825~323341036370~DESCRIPTION",
+   "fieldType": "DESCRIPTION"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/323341036373",
+   "textAsset": {
+    "text": "Aumente a satisfação dos seus clientes com o atendimento da MultidadosTI."
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6660201825",
+   "name": "CRM Construção"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6660201825~323341036373~DESCRIPTION",
+   "fieldType": "DESCRIPTION"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/323468921850",
+   "textAsset": {
+    "text": "Incorporação e Construção"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~323468921850~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/323468921853",
+   "textAsset": {
+    "text": "CRM Pré e Pós Venda"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~323468921853~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/323468921859",
+   "textAsset": {
+    "text": "Transforme Dados em Estratégia"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~323468921859~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/323469871611",
+   "textAsset": {
+    "text": "Suporte ao Cliente"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~323469871611~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/323627670594",
+   "textAsset": {
+    "text": "Segmento - incorporação"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6660201825",
+   "name": "CRM Construção"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6660201825~323627670594~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/326894280390",
+   "textAsset": {
+    "text": "Gestão de tempo para equipes"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6666910044",
+   "name": "Timesheet"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6666910044~326894280390~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/326894280390",
+   "textAsset": {
+    "text": "Gestão de tempo para equipes"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6671402835",
+   "name": "Timehsheet - Concorrentes"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6671402835~326894280390~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/326894280393",
+   "textAsset": {
+    "text": "Otimize a gestão do seu tempo"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6666910044",
+   "name": "Timesheet"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6666910044~326894280393~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/326894280393",
+   "textAsset": {
+    "text": "Otimize a gestão do seu tempo"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6671402835",
+   "name": "Timehsheet - Concorrentes"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6671402835~326894280393~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/326894280396",
+   "textAsset": {
+    "text": "Timesheet MultidadosTI"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6666910044",
+   "name": "Timesheet"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6666910044~326894280396~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/326894280396",
+   "textAsset": {
+    "text": "Timesheet MultidadosTI"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6671402835",
+   "name": "Timehsheet - Concorrentes"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6671402835~326894280396~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/326894280399",
+   "textAsset": {
+    "text": "Gestão de Tempo Estratégica"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6666910044",
+   "name": "Timesheet"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6666910044~326894280399~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/326894280399",
+   "textAsset": {
+    "text": "Gestão de Tempo Estratégica"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6671402835",
+   "name": "Timehsheet - Concorrentes"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6671402835~326894280399~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/326894280402",
+   "textAsset": {
+    "text": "Transparência e Precisão"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6666910044",
+   "name": "Timesheet"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6666910044~326894280402~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/326894280402",
+   "textAsset": {
+    "text": "Transparência e Precisão"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6671402835",
+   "name": "Timehsheet - Concorrentes"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6671402835~326894280402~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/326894280405",
+   "textAsset": {
+    "text": "Controle de tempo e produtividade para sua equipe."
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6666910044",
+   "name": "Timesheet"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6666910044~326894280405~DESCRIPTION",
+   "fieldType": "DESCRIPTION"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/326894280405",
+   "textAsset": {
+    "text": "Controle de tempo e produtividade para sua equipe."
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6671402835",
+   "name": "Timehsheet - Concorrentes"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6671402835~326894280405~DESCRIPTION",
+   "fieldType": "DESCRIPTION"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/326894280408",
+   "textAsset": {
+    "text": "Otimize a gestão de tempo da sua equipe com o Timesheet"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6666910044",
+   "name": "Timesheet"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6666910044~326894280408~DESCRIPTION",
+   "fieldType": "DESCRIPTION"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/326894280408",
+   "textAsset": {
+    "text": "Otimize a gestão de tempo da sua equipe com o Timesheet"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6671402835",
+   "name": "Timehsheet - Concorrentes"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6671402835~326894280408~DESCRIPTION",
+   "fieldType": "DESCRIPTION"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/326894280411",
+   "textAsset": {
+    "text": "Transparência, precisão e performance."
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6666910044",
+   "name": "Timesheet"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6666910044~326894280411~DESCRIPTION",
+   "fieldType": "DESCRIPTION"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/326894280411",
+   "textAsset": {
+    "text": "Transparência, precisão e performance."
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6671402835",
+   "name": "Timehsheet - Concorrentes"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6671402835~326894280411~DESCRIPTION",
+   "fieldType": "DESCRIPTION"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/326894280414",
+   "textAsset": {
+    "text": "Controle de Horas e Produtividade com Inteligência e Precisão"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6666910044",
+   "name": "Timesheet"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6666910044~326894280414~DESCRIPTION",
+   "fieldType": "DESCRIPTION"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/326894280414",
+   "textAsset": {
+    "text": "Controle de Horas e Produtividade com Inteligência e Precisão"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6671402835",
+   "name": "Timehsheet - Concorrentes"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6671402835~326894280414~DESCRIPTION",
+   "fieldType": "DESCRIPTION"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/326950716487",
+   "textAsset": {
+    "text": "Solução Timesheet v1"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6666910044",
+   "name": "Timesheet"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6666910044~326950716487~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23465589350",
+   "name": "[V4] [Pmax] [Validado] [CRM] [21.05]"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/326950716487",
+   "textAsset": {
+    "text": "Solução Timesheet v1"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6671402835",
+   "name": "Timehsheet - Concorrentes"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6671402835~326950716487~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/334601808262",
+   "textAsset": {
+    "text": "Conheça o MultiCRM"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~334601808262~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/339819605819",
+   "textAsset": {
+    "text": "Plataforma CRM Multidados"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~339819605819~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/339819605825",
+   "textAsset": {
+    "text": "CRM que se adapta aos processos da empresa e integra com ERP."
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~339819605825~DESCRIPTION",
+   "fieldType": "DESCRIPTION"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/357009100583",
+   "textAsset": {
+    "text": "CRM Integrado Multidata TI"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~357009100583~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/357009100586",
+   "textAsset": {
+    "text": "Soluções Multidata TI"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~357009100586~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/357009100589",
+   "textAsset": {
+    "text": "Software ERP Multidata TI"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~357009100589~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/357009100592",
+   "textAsset": {
+    "text": "Soluções de TI para Empresas"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~357009100592~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/357009100595",
+   "textAsset": {
+    "text": "Visão 360º do Relacionamento"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~357009100595~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/357009100598",
+   "textAsset": {
+    "text": "Centralize Vendas"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~357009100598~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/357009100601",
+   "textAsset": {
+    "text": "Finanças e Seguros"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~357009100601~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/357009100604",
+   "textAsset": {
+    "text": "Multidata IT"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~357009100604~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/357009100607",
+   "textAsset": {
+    "text": "Automatize Cobranças"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~357009100607~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/357009100610",
+   "textAsset": {
+    "text": "Automação Inteligente"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~357009100610~HEADLINE",
+   "fieldType": "HEADLINE"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/357009100613",
+   "textAsset": {
+    "text": "Multidata TI: Soluções de CRM para transformar a experiência do cliente."
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~357009100613~DESCRIPTION",
+   "fieldType": "DESCRIPTION"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/357009100616",
+   "textAsset": {
+    "text": "Multidata TI: CRM integrado com cobrança, service desk e inteligência artificial."
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~357009100616~DESCRIPTION",
+   "fieldType": "DESCRIPTION"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/357009100619",
+   "textAsset": {
+    "text": "Descubra o poder da integração perfeita com a Multidata IT."
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~357009100619~DESCRIPTION",
+   "fieldType": "DESCRIPTION"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/357009100622",
+   "textAsset": {
+    "text": "Transforme o seu negócio com as soluções especializadas da Multidata IT."
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~357009100622~DESCRIPTION",
+   "fieldType": "DESCRIPTION"
+  }
+ },
+ {
+  "campaign": {
+   "resourceName": "customers/2192656068/campaigns/23819388625",
+   "name": "[V4] [PMAX] Geração de Demanda"
+  },
+  "asset": {
+   "resourceName": "customers/2192656068/assets/357009100625",
+   "textAsset": {
+    "text": "Soluções por Segmento com um software CRM integrado"
+   }
+  },
+  "assetGroup": {
+   "resourceName": "customers/2192656068/assetGroups/6709347645",
+   "name": "Grupo de recursos 1"
+  },
+  "assetGroupAsset": {
+   "resourceName": "customers/2192656068/assetGroupAssets/6709347645~357009100625~DESCRIPTION",
+   "fieldType": "DESCRIPTION"
+  }
+ }
+]

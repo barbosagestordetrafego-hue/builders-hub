@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vitor Barbosa | Aquisição orientada por dados</title>
+  <meta name="description" content="Estratégia, mídia e mensuração para empresas que já investem em aquisição, mas ainda não encontraram o gargalo do crescimento." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Antes de aumentar a verba, descubra o que está travando o crescimento." />
+  <meta property="og:description" content="Pré-diagnóstico gratuito para identificar o gargalo entre mídia, oferta, landing page, dados e comercial." />
+  <meta property="og:locale" content="pt_BR" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080a0b;
+      --bg-raised: #0d1110;
+      --card: #111615;
+      --card-strong: #151b19;
+      --fg: #f1f5ee;
+      --muted: #98a39d;
+      --muted-strong: #c1cbc4;
+      --accent: #c8f36a;
+      --accent-strong: #d8ff86;
+      --accent-ink: #10150b;
+      --warning: #f5bf5f;
+      --danger: #ff8178;
+      --border: rgba(224, 244, 226, 0.13);
+      --border-strong: rgba(200, 243, 106, 0.35);
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+      --section-pad: clamp(4.5rem, 9vw, 8.5rem);
+      --max-width: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(200, 243, 106, 0.09), transparent 30rem),
+        var(--bg);
+      color: var(--fg);
+      font-family: "Manrope", system-ui, sans-serif;
+      line-height: 1.6;
+    }
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      content: "";
+      opacity: .18;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, black, transparent 68%);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+    .skip-link {
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      z-index: 100;
+      padding: .7rem 1rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      transform: translateY(-180%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .container { width: min(var(--max-width), calc(100% - 2.5rem)); margin: 0 auto; }
+    .mono { font-family: "DM Mono", ui-monospace, monospace; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .65rem;
+      color: var(--accent);
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 1.8rem; height: 1px; background: var(--accent); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { letter-spacing: -.045em; }
+    h1 { max-width: 850px; margin-bottom: 1.5rem; font-size: clamp(2.7rem, 7vw, 6.6rem); line-height: .99; }
+    h2 { max-width: 760px; margin-bottom: 1.25rem; font-size: clamp(2rem, 4vw, 4rem); line-height: 1.03; }
+    h3 { font-size: 1.1rem; line-height: 1.2; }
+    .lead { max-width: 680px; color: var(--muted-strong); font-size: clamp(1.08rem, 1.8vw, 1.35rem); line-height: 1.65; }
+    .section-intro { margin-bottom: 3rem; }
+    .section-intro p { max-width: 650px; color: var(--muted); }
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(224, 244, 226, .1);
+      background: rgba(8, 10, 11, .84);
+      backdrop-filter: blur(18px);
+    }
+    .nav-inner { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: inline-flex; align-items: center; gap: .75rem; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark { display: grid; width: 2rem; height: 2rem; place-items: center; border: 1px solid var(--accent); border-radius: .55rem; color: var(--accent); font-size: .76rem; }
+    .nav-links { display: flex; align-items: center; gap: 1.6rem; color: var(--muted); font-size: .85rem; }
+    .nav-links a:hover { color: var(--fg); }
+
+    .btn {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      padding: .78rem 1.15rem;
+      border: 1px solid transparent;
+      border-radius: .55rem;
+      cursor: pointer;
+      font-size: .86rem;
+      font-weight: 800;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 12px 32px rgba(200, 243, 106, .12); }
+    .btn-primary:hover { background: var(--accent-strong); }
+    .btn-ghost { border-color: var(--border); color: var(--fg); background: rgba(255, 255, 255, .02); }
+    .btn-ghost:hover { border-color: var(--border-strong); background: rgba(200, 243, 106, .05); }
+    .btn-small { min-height: 40px; padding: .55rem .85rem; font-size: .76rem; }
+    .btn[disabled] { cursor: not-allowed; opacity: .55; transform: none; }
+
+    .hero { padding: clamp(6rem, 13vw, 11rem) 0 var(--section-pad); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.13fr) minmax(300px, .87fr); align-items: end; gap: clamp(3rem, 8vw, 8rem); }
+    .hero h1 span { color: var(--accent); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin: 2rem 0 2.25rem; }
+    .hero-proof { display: flex; flex-wrap: wrap; gap: .7rem 1.25rem; color: var(--muted); font-size: .8rem; }
+    .hero-proof strong { color: var(--fg); }
+    .hero-visual { position: relative; min-height: 370px; }
+    .system-card { position: absolute; right: 0; bottom: 0; width: min(100%, 420px); padding: 1.25rem; border: 1px solid var(--border); border-radius: 1rem; background: linear-gradient(145deg, rgba(20, 29, 25, .98), rgba(12, 16, 15, .98)); box-shadow: var(--shadow); }
+    .system-card::before { position: absolute; top: -1px; left: 2rem; width: 42%; height: 2px; background: var(--accent); content: ""; }
+    .system-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; color: var(--muted); font-size: .7rem; }
+    .system-status { display: inline-flex; align-items: center; gap: .4rem; color: var(--accent); }
+    .system-status::before { width: .42rem; height: .42rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 .25rem rgba(200, 243, 106, .1); content: ""; }
+    .funnel { display: grid; gap: .65rem; }
+    .funnel-row { display: grid; grid-template-columns: 92px 1fr auto; align-items: center; gap: .75rem; color: var(--muted-strong); font-size: .75rem; }
+    .funnel-bar { height: 9px; overflow: hidden; border-radius: 999px; background: #29332e; }
+    .funnel-bar span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+    .funnel-row strong { color: var(--fg); font-size: .74rem; }
+    .system-note { margin: 1.4rem 0 0; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .75rem; }
+    .system-note strong { color: var(--warning); }
+
+    .proof-bar { padding: 1.1rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: rgba(255,255,255,.015); }
+    .proof-bar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+    .proof-bar p { margin: 0; color: var(--muted); font-size: .78rem; }
+    .proof-segments { display: flex; flex-wrap: wrap; gap: .5rem 1rem; color: var(--muted-strong); font-size: .78rem; }
+    .proof-segments span::before { margin-right: .55rem; color: var(--accent); content: "•"; }
+
+    .section { padding: var(--section-pad) 0; }
+    .section-dark { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: rgba(255, 255, 255, .018); }
+    .problem-grid, .service-grid, .case-grid, .fit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .card { padding: 1.4rem; border: 1px solid var(--border); border-radius: .85rem; background: rgba(17, 22, 21, .76); }
+    .card:hover { border-color: rgba(200, 243, 106, .27); }
+    .card-index { display: block; margin-bottom: 2.8rem; color: var(--accent); font: .72rem "DM Mono", monospace; }
+    .card p { margin-bottom: 0; color: var(--muted); font-size: .92rem; }
+    .problem-card { min-height: 235px; }
+    .problem-card h3 { max-width: 220px; }
+    .section-bridge { display: flex; max-width: 760px; align-items: center; gap: 1rem; margin-top: 2.5rem; padding: 1rem 0 0; color: var(--muted-strong); font-size: .95rem; }
+    .section-bridge::before { width: 3rem; height: 1px; flex: 0 0 auto; background: var(--accent); content: ""; }
+
+    .method-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .method-step { min-height: 240px; padding: 1.5rem 1.2rem 1.5rem 0; border-right: 1px solid var(--border); }
+    .method-step:not(:first-child) { padding-left: 1.2rem; }
+    .method-step:last-child { border-right: 0; }
+    .step-number { color: var(--accent); font: .78rem "DM Mono", monospace; }
+    .method-step h3 { margin-top: 3.6rem; }
+    .method-step p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+    .service-grid { grid-template-columns: repeat(5, 1fr); }
+    .service-card { min-height: 190px; }
+    .service-card h3 { font-size: 1rem; }
+    .service-card p { font-size: .84rem; }
+
+    .case-grid { grid-template-columns: repeat(3, 1fr); }
+    .case-card { display: flex; min-height: 390px; flex-direction: column; }
+    .case-label { margin-bottom: 1.5rem; color: var(--accent); font: .7rem "DM Mono", monospace; text-transform: uppercase; }
+    .case-card h3 { margin-bottom: .8rem; font-size: 1.35rem; }
+    .case-card > p { color: var(--muted); font-size: .88rem; }
+    .case-metrics { display: grid; gap: .65rem; margin-top: auto; padding-top: 1.7rem; }
+    .case-metric { display: flex; justify-content: space-between; gap: 1rem; padding-top: .65rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .73rem; }
+    .case-metric strong { color: var(--fg); text-align: right; }
+    .case-note { margin-top: 1.4rem; color: var(--muted); font-size: .75rem; }
+
+    .fit-grid { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .fit-card { padding: clamp(1.5rem, 4vw, 2.4rem); }
+    .fit-card.yes { border-color: rgba(200, 243, 106, .25); background: linear-gradient(145deg, rgba(200, 243, 106, .08), rgba(17, 22, 21, .7)); }
+    .fit-card.no { border-color: rgba(255, 129, 120, .18); }
+    .fit-card h3 { margin-bottom: 1.5rem; }
+    .fit-list { display: grid; gap: .9rem; margin: 0; padding: 0; list-style: none; color: var(--muted-strong); font-size: .9rem; }
+    .fit-list li { display: flex; gap: .75rem; }
+    .fit-list li::before { flex: 0 0 auto; color: var(--accent); content: "✓"; }
+    .fit-card.no .fit-list li::before { color: var(--danger); content: "×"; }
+
+    .diagnostic-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 340px; align-items: start; gap: 2rem; }
+    .diagnostic-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 1rem; background: rgba(17, 22, 21, .76); }
+    .diagnostic-table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: .83rem; }
+    .diagnostic-table th { padding: 1rem; border-bottom: 1px solid var(--border); color: var(--muted); font: .68rem "DM Mono", monospace; letter-spacing: .08em; text-align: left; text-transform: uppercase; }
+    .diagnostic-table td { padding: 1.05rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .diagnostic-table tr:last-child td { border-bottom: 0; }
+    .diagnostic-table td:first-child { width: 26%; color: var(--fg); font-weight: 800; }
+    .diagnostic-table td:nth-child(2) { color: var(--muted); }
+    .diagnostic-table td:nth-child(3) { width: 16%; color: var(--warning); font-family: "DM Mono", monospace; white-space: nowrap; }
+    .diagnostic-table tfoot td { color: var(--fg); font-weight: 800; }
+    .diagnostic-table tfoot td:nth-child(3) { color: var(--accent); }
+    .signal { display: inline-flex; align-items: center; gap: .4rem; color: var(--muted-strong); font-size: .75rem; }
+    .signal::before { width: .42rem; height: .42rem; border-radius: 50%; background: var(--warning); content: ""; }
+    .diagnostic-offer { position: sticky; top: 100px; padding: 1.6rem; border: 1px solid var(--border-strong); border-radius: 1rem; background: linear-gradient(160deg, rgba(200,243,106,.11), rgba(17,22,21,.85) 65%); }
+    .diagnostic-offer h3 { margin: 1rem 0 .7rem; font-size: 1.5rem; }
+    .diagnostic-offer p { color: var(--muted-strong); font-size: .86rem; }
+    .offer-total { margin: 1.35rem 0; padding: 1rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .offer-total small { display: block; color: var(--muted); font-size: .7rem; }
+    .offer-total strong { display: block; margin-top: .25rem; color: var(--fg); font: 1.8rem "DM Mono", monospace; text-decoration: line-through; text-decoration-color: var(--danger); }
+    .offer-free { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+    .offer-free span { color: var(--muted); font-size: .75rem; }
+    .offer-free strong { color: var(--accent); font: 1.55rem "DM Mono", monospace; }
+    .diagnostic-offer .btn { width: 100%; margin-top: 1.25rem; }
+
+    .form-section { padding-top: 2rem; }
+    .form-card { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 8vw, 7rem); padding: clamp(1.5rem, 5vw, 3rem); border: 1px solid var(--border); border-radius: 1.1rem; background: var(--card); }
+    .form-card h2 { font-size: clamp(2rem, 4vw, 3.3rem); }
+    .form-copy p { color: var(--muted); font-size: .9rem; }
+    .form { display: grid; gap: .9rem; }
+    .field { display: grid; gap: .4rem; }
+    .field label { color: var(--muted-strong); font-size: .75rem; font-weight: 700; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: .75rem .85rem; border: 1px solid var(--border); border-radius: .5rem; outline: 0; background: #0b0f0e; color: var(--fg); }
+    .field textarea { min-height: 100px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+    .form-submit { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: .4rem; }
+    .form-privacy { margin: 0; color: var(--muted); font-size: .7rem; }
+    .form-message { display: none; padding: 1rem; border: 1px solid rgba(200,243,106,.35); border-radius: .6rem; background: rgba(200,243,106,.08); color: var(--muted-strong); font-size: .83rem; }
+    .form-message.is-visible { display: block; }
+    .schedule-link { display: inline-flex; margin-top: .6rem; color: var(--accent); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+
+    .faq-list { max-width: 820px; border-top: 1px solid var(--border); }
+    .faq-list details { border-bottom: 1px solid var(--border); }
+    .faq-list summary { display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer; color: var(--fg); font-weight: 700; list-style: none; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { color: var(--accent); content: "+"; font: 1.25rem "DM Mono", monospace; }
+    .faq-list details[open] summary::after { content: "−"; }
+    .faq-list details p { max-width: 700px; padding: 0 3rem 1.2rem 0; color: var(--muted); font-size: .9rem; }
+
+    .site-footer { padding: 2rem 0 6rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .76rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .footer-inner p { margin: 0; }
+    .footer-inner a { color: var(--muted-strong); }
+    .footer-inner a:hover { color: var(--accent); }
+    .mobile-cta { display: none; }
+
+    @media (max-width: 980px) {
+      .hero-grid, .diagnostic-wrap, .form-card { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 340px; }
+      .system-card { left: 0; right: auto; }
+      .service-grid { grid-template-columns: repeat(3, 1fr); }
+      .diagnostic-offer { position: static; }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(var(--max-width), calc(100% - 1.5rem)); }
+      .nav-links a:not(.btn) { display: none; }
+      .nav-inner { min-height: 68px; }
+      .hero { padding-top: 5rem; }
+      .hero-visual { min-height: 310px; }
+      .system-card { position: relative; width: 100%; }
+      .problem-grid, .case-grid, .fit-grid { grid-template-columns: 1fr; }
+      .method-list { grid-template-columns: 1fr 1fr; }
+      .method-step { min-height: 210px; border-bottom: 1px solid var(--border); }
+      .method-step:nth-child(2) { border-right: 0; }
+      .method-step:nth-child(3), .method-step:nth-child(4) { border-bottom: 0; }
+      .service-grid { grid-template-columns: 1fr 1fr; }
+      .service-card { min-height: 160px; }
+      .mobile-cta { display: block; position: fixed; right: 0; bottom: 0; left: 0; z-index: 15; padding: .7rem .75rem calc(.7rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: rgba(8, 10, 11, .94); backdrop-filter: blur(16px); }
+      .mobile-cta .btn { width: 100%; }
+      .site-footer { padding-bottom: 6.5rem; }
+    }
+    @media (max-width: 460px) {
+      h1 { font-size: clamp(2.45rem, 14vw, 4rem); }
+      .hero-actions, .hero-actions .btn { width: 100%; }
+      .method-list, .service-grid { grid-template-columns: 1fr; }
+      .method-step, .method-step:not(:first-child) { min-height: auto; padding: 1.3rem 0; border-right: 0; border-bottom: 1px solid var(--border); }
+      .method-step:last-child { border-bottom: 0; }
+      .method-step h3 { margin-top: 1.7rem; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+
+  <!-- IDs de Meta Pixel, GA4, Google Ads e Clarity entram quando forem definidos. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Vitor Barbosa",
+    "jobTitle": "Gestor de tráfego e estrategista de aquisição",
+    "url": "",
+    "knowsAbout": ["marketing de performance", "tracking", "aquisição", "landing pages", "funil de vendas", "inteligência artificial"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-nav" aria-label="Navegação principal">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Vitor Barbosa, início">
+        <span class="brand-mark">VB</span>
+        <span>Vitor Barbosa</span>
+      </a>
+      <nav class="nav-links" aria-label="Links da página">
+        <a href="#metodo">Como penso</a>
+        <a href="#cases">Cases</a>
+        <a class="btn btn-primary btn-small" href="#diagnostico" data-cta="nav-diagnostic">Fazer pré-diagnóstico</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Para empresas que já investem em aquisição</span>
+          <h1 id="hero-title">Antes de aumentar a verba, descubra <span>o que está travando o crescimento.</span></h1>
+          <p class="lead">Eu encontro o gargalo entre mídia, oferta, landing page, dados e comercial, e transformo essa leitura em um plano de ação claro.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#diagnostico" data-cta="hero-primary">Fazer pré-diagnóstico gratuito <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="#metodo" data-cta="hero-secondary">Entender como eu penso</a>
+          </div>
+          <div class="hero-proof" aria-label="Resumo de experiência">
+            <span><strong>4+ anos</strong> em marketing</span>
+            <span><strong>múltiplos mercados</strong> analisados</span>
+            <span><strong>dados antes</strong> de opinião</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Visualização abstrata de um funil de aquisição">
+          <div class="system-card">
+            <div class="system-top">
+              <span class="mono">/ aquisição / leitura do sistema</span>
+              <span class="system-status">online</span>
+            </div>
+            <div class="funnel" aria-label="Exemplo de leitura do funil">
+              <div class="funnel-row"><span>atenção</span><div class="funnel-bar"><span style="width: 92%"></span></div><strong>92%</strong></div>
+              <div class="funnel-row"><span>clique</span><div class="funnel-bar"><span style="width: 68%"></span></div><strong>68%</strong></div>
+              <div class="funnel-row"><span>lead</span><div class="funnel-bar"><span style="width: 31%"></span></div><strong>31%</strong></div>
+              <div class="funnel-row"><span>oportunidade</span><div class="funnel-bar"><span style="width: 12%"></span></div><strong>12%</strong></div>
+            </div>
+            <p class="system-note"><strong>Hipótese:</strong> mais mídia não resolve uma queda entre lead e oportunidade.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof-bar" aria-label="Mercados em que Vitor já atuou">
+      <div class="container proof-bar-inner">
+        <p>Experiência aplicada em operações diferentes, não em uma fórmula única.</p>
+        <div class="proof-segments" aria-label="Segmentos atendidos">
+          <span>Automotivo</span><span>Varejo</span><span>SaaS B2B</span><span>Logística</span><span>Saúde</span><span>Educação</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="problema" aria-labelledby="problem-title">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">A real é que</span>
+          <h2 id="problem-title">Seu problema talvez não seja o anúncio.</h2>
+          <p>É fácil olhar para uma métrica isolada e começar a mexer em tudo. Mais difícil é descobrir qual parte do sistema está limitando o resultado.</p>
+        </div>
+        <div class="problem-grid">
+          <article class="card problem-card">
+            <span class="card-index">01 / sintoma</span>
+            <h3>Campanha traz volume, mas não traz negócio.</h3>
+            <p>Cliques, leads e conversas aparecem no relatório. A pergunta que continua sem resposta é: isso virou oportunidade?</p>
+          </article>
+          <article class="card problem-card">
+            <span class="card-index">02 / sintoma</span>
+            <h3>O tracking não permite confiar no número.</h3>
+            <p>Sem atribuição, qualquer decisão vira uma mistura de sensação, plataforma e planilha manual.</p>
+          </article>
+          <article class="card problem-card">
+            <span class="card-index">03 / sintoma</span>
+            <h3>A verba cresce antes da operação estar pronta.</h3>
+            <p>Se a oferta, a landing page ou o comercial são o gargalo, aumentar mídia só acelera o desperdício.</p>
+          </article>
+        </div>
+        <p class="section-bridge">O trabalho começa identificando a restrição dominante. Só depois decidimos o que merece mais verba, mais teste ou mais atenção.</p>
+      </div>
+    </section>
+
+    <section class="section" id="metodo" aria-labelledby="method-title">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">O método</span>
+          <h2 id="method-title">Eu não começo pela campanha. Começo pelo sistema.</h2>
+          <p>Minha forma de trabalhar parte de uma pergunta simples: qual é o elo mais fraco da operação agora?</p>
+        </div>
+        <ol class="method-list">
+          <li class="method-step"><span class="step-number">01</span><h3>Mapear</h3><p>Entender objetivo, oferta, público, processo comercial e números disponíveis.</p></li>
+          <li class="method-step"><span class="step-number">02</span><h3>Encontrar</h3><p>Separar sintoma de causa e localizar o ponto que realmente limita o crescimento.</p></li>
+          <li class="method-step"><span class="step-number">03</span><h3>Priorizar</h3><p>Transformar a leitura em um plano de ação com ordem, hipótese e critério.</p></li>
+          <li class="method-step"><span class="step-number">04</span><h3>Otimizar</h3><p>Executar, medir e aprender antes de mover a próxima peça do sistema.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="servicos" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">Onde eu entro</span>
+          <h2 id="services-title">A aquisição não termina no gerenciador de anúncios.</h2>
+          <p>Posso atuar na frente que está bloqueando o resultado ou conectar as peças para que a operação pare de trabalhar no escuro.</p>
+        </div>
+        <div class="service-grid">
+          <article class="card service-card"><span class="card-index">01</span><h3>Tráfego pago</h3><p>Meta Ads e Google Ads com estratégia, estrutura e leitura de negócio.</p></article>
+          <article class="card service-card"><span class="card-index">02</span><h3>Tracking</h3><p>Eventos, UTMs, Pixel, GA4 e CRM para aproximar mídia de receita.</p></article>
+          <article class="card service-card"><span class="card-index">03</span><h3>Landing page</h3><p>Diagnóstico de mensagem, fricção, oferta e conversão da página.</p></article>
+          <article class="card service-card"><span class="card-index">04</span><h3>Oferta e funil</h3><p>Clareza sobre o que vender, para quem, em qual momento e por quê.</p></article>
+          <article class="card service-card"><span class="card-index">05</span><h3>Plano de ação</h3><p>Prioridades práticas para o time saber o que fazer depois da análise.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cases" aria-labelledby="cases-title">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">Resultados e raciocínio</span>
+          <h2 id="cases-title">Cases não são só números. São decisões que mudaram o caminho.</h2>
+          <p>Os exemplos abaixo estão apresentados por mercado e sem expor nomes de clientes. Os dados finais de divulgação ainda precisam ser aprovados antes da publicação.</p>
+        </div>
+        <div class="case-grid">
+          <article class="card case-card">
+            <span class="case-label">Automotivo / aquisição local</span>
+            <h3>Escala com mídia enxuta e leitura de canal.</h3>
+            <p>Uma operação de motos combinou Meta e Google, ajustou o papel de cada canal e transformou investimento em vendas atribuídas ao trabalho.</p>
+            <div class="case-metrics">
+              <div class="case-metric"><span>Investimento consolidado</span><strong>R$ 23,2 mil</strong></div>
+              <div class="case-metric"><span>Faturamento atribuído</span><strong>R$ 1,43 mi</strong></div>
+              <div class="case-metric"><span>Transações registradas</span><strong>97</strong></div>
+            </div>
+          </article>
+          <article class="card case-card">
+            <span class="case-label">Varejo / moda premium</span>
+            <h3>O criativo mudou antes do orçamento.</h3>
+            <p>Ao trocar peças institucionais por criativos mais próximos do varejo, com produto e preço claros, a operação encontrou uma aquisição mais eficiente.</p>
+            <div class="case-metrics">
+              <div class="case-metric"><span>CAC antes</span><strong>R$ 12</strong></div>
+              <div class="case-metric"><span>CAC depois</span><strong>R$ 4</strong></div>
+              <div class="case-metric"><span>Decisão</span><strong>mudar a mensagem</strong></div>
+            </div>
+          </article>
+          <article class="card case-card">
+            <span class="case-label">Tecnologia / B2B</span>
+            <h3>Menos lead solto. Mais qualidade no funil.</h3>
+            <p>Em uma operação B2B, a análise separou volume de qualidade e mostrou que o problema estava em gerar MQL suficiente, não em avançar os leads qualificados.</p>
+            <div class="case-metrics">
+              <div class="case-metric"><span>Leads analisados</span><strong>33</strong></div>
+              <div class="case-metric"><span>MQLs</span><strong>8</strong></div>
+              <div class="case-metric"><span>MQL → oportunidade</span><strong>87%</strong></div>
+            </div>
+          </article>
+        </div>
+        <p class="case-note">Fonte interna de trabalho: Growth Pack, check-ins e relatórios de campanha. Métricas podem ter diferenças de janela e atribuição.</p>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="fit" aria-labelledby="fit-title">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">Filtro de entrada</span>
+          <h2 id="fit-title">Profundidade exige o cliente certo.</h2>
+          <p>Não quero construir uma operação de volume com dezenas de contas superficiais. Prefiro trabalhar perto de poucas empresas que valorizam clareza e responsabilidade compartilhada.</p>
+        </div>
+        <div class="fit-grid">
+          <article class="card fit-card yes">
+            <h3>Faz sentido se você:</h3>
+            <ul class="fit-list">
+              <li>Já investe ou está pronto para investir em aquisição.</li>
+              <li>Tem um produto ou serviço que consegue entregar.</li>
+              <li>Quer entender o sistema, não receber uma lista de “hacks”.</li>
+              <li>Aceita que marketing, oferta e comercial dividem a responsabilidade.</li>
+            </ul>
+          </article>
+          <article class="card fit-card no">
+            <h3>Provavelmente não é o momento se você:</h3>
+            <ul class="fit-list">
+              <li>Procura uma promessa de resultado sem contexto.</li>
+              <li>Quer terceirizar toda a responsabilidade pelo faturamento.</li>
+              <li>Ainda não consegue atender as oportunidades que já recebe.</li>
+              <li>Prefere quantidade de entregas a decisões bem priorizadas.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="diagnostico" aria-labelledby="diagnostic-title">
+      <div class="container">
+        <div class="section-intro">
+          <span class="eyebrow">Pré-diagnóstico</span>
+          <h2 id="diagnostic-title">Qual parte da sua aquisição merece atenção primeiro?</h2>
+          <p>Selecione as frentes que você gostaria de investigar. A soma mostra o valor percebido de um diagnóstico completo. A conversa inicial, nesta etapa, é gratuita.</p>
+        </div>
+        <div class="diagnostic-wrap">
+          <div class="diagnostic-table-wrap">
+            <table class="diagnostic-table" aria-label="Frentes de diagnóstico e valor percebido">
+              <thead><tr><th>Frente</th><th>O que eu observo</th><th>Valor percebido</th></tr></thead>
+              <tbody>
+                <tr data-diagnostic-row data-price="2000"><td><label><input type="checkbox" checked /> Diagnóstico comercial</label></td><td><span class="signal">Atendimento, qualificação e passagem para vendas</span></td><td>R$ 2.000</td></tr>
+                <tr data-diagnostic-row data-price="1500"><td><label><input type="checkbox" checked /> Diagnóstico de landing page</label></td><td><span class="signal">Mensagem, fricção, oferta e conversão</span></td><td>R$ 1.500</td></tr>
+                <tr data-diagnostic-row data-price="2000"><td><label><input type="checkbox" checked /> Diagnóstico de oferta</label></td><td><span class="signal">Proposta, percepção de valor e aderência ao público</span></td><td>R$ 2.000</td></tr>
+                <tr data-diagnostic-row data-price="1500"><td><label><input type="checkbox" checked /> Diagnóstico de tracking</label></td><td><span class="signal">Eventos, UTMs, origem e confiança nos dados</span></td><td>R$ 1.500</td></tr>
+              </tbody>
+              <tfoot><tr><td colspan="2">Total estimado do diagnóstico completo</td><td id="diagnostic-total">R$ 7.000</td></tr></tfoot>
+            </table>
+          </div>
+          <aside class="diagnostic-offer" aria-label="Oferta do pré-diagnóstico">
+            <span class="eyebrow">Sua próxima decisão</span>
+            <h3>Você não precisa decidir tudo agora.</h3>
+            <p>Primeiro, eu entendo o seu contexto. Se houver aderência, a reunião mostra qual frente deve vir antes das outras.</p>
+            <div class="offer-total"><small>Valor percebido das frentes selecionadas</small><strong id="diagnostic-total-side">R$ 7.000</strong></div>
+            <div class="offer-free"><span>Conversa inicial</span><strong>R$ 0</strong></div>
+            <a class="btn btn-primary" href="#formulario" data-cta="diagnostic-offer">Quero fazer o pré-diagnóstico</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section form-section" id="formulario" aria-labelledby="form-title">
+      <div class="container">
+        <div class="form-card">
+          <div class="form-copy">
+            <span class="eyebrow">Sem apresentação genérica</span>
+            <h2 id="form-title">Me conte onde a operação está travando.</h2>
+            <p>Depois de enviar o contexto, o próximo passo é agendar uma conversa. A ideia é chegar na reunião sabendo o suficiente para discutir o problema real.</p>
+          </div>
+          <form class="form" id="diagnostic-form">
+            <div class="field"><label for="name">Como podemos te chamar?</label><input id="name" name="name" autocomplete="name" required /></div>
+            <div class="field"><label for="company">Empresa</label><input id="company" name="company" autocomplete="organization" required /></div>
+            <div class="field"><label for="email">E-mail de trabalho</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+            <div class="field"><label for="role">Qual é o seu papel?</label><select id="role" name="role" required><option value="">Selecione uma opção</option><option>Fundador ou sócio</option><option>Diretor ou gestor</option><option>Marketing</option><option>Comercial</option><option>Outro</option></select></div>
+            <div class="field"><label for="challenge">Qual é o principal problema hoje?</label><textarea id="challenge" name="challenge" placeholder="Ex.: invisto em mídia, mas não consigo ligar os leads às vendas." required></textarea></div>
+            <div class="form-submit"><button class="btn btn-primary" type="submit">Enviar contexto e continuar <span aria-hidden="true">↗</span></button><p class="form-privacy">Seus dados serão usados apenas para este contato.</p></div>
+            <div class="form-message" id="form-message" role="status" aria-live="polite">
+              <strong>Contexto recebido nesta demonstração.</strong><br />
+              O próximo passo é conectar aqui o seu link de agendamento. Quando ele estiver definido, a pessoa será direcionada automaticamente para a agenda.
+              <br /><a class="schedule-link" href="#diagnostico">Revisar o diagnóstico</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-intro"><span class="eyebrow">Ainda em dúvida?</span><h2 id="faq-title">Perguntas que costumam aparecer antes da conversa.</h2></div>
+        <div class="faq-list">
+          <details><summary>Você faz apenas gestão de tráfego?</summary><p>Não necessariamente. Tráfego é uma das frentes. Dependendo do diagnóstico, o gargalo pode estar na oferta, na landing page, no tracking ou no processo comercial.</p></details>
+          <details><summary>Você atende qualquer tipo de empresa?</summary><p>Minha experiência passa por mercados diferentes, mas o melhor encaixe é com empresas que já têm uma oferta real, capacidade de atendimento e disposição para olhar aquisição como um sistema.</p></details>
+          <details><summary>O pré-diagnóstico gratuito é uma auditoria completa?</summary><p>Não. É uma conversa inicial para entender contexto, objetivo e possível restrição dominante. Um diagnóstico completo exige escopo, acesso a dados e tempo dedicado.</p></details>
+          <details><summary>Preciso já investir em anúncios?</summary><p>Não obrigatoriamente, mas é importante ter clareza sobre o estágio da operação. A conversa serve justamente para entender se mídia é a prioridade agora.</p></details>
+          <details><summary>Você promete um número de vendas?</summary><p>Não. Resultado depende de várias partes da operação. O compromisso é trabalhar com hipótese, mensuração e responsabilidade sobre o que está sob controle.</p></details>
+          <details><summary>Como funciona depois da primeira conversa?</summary><p>Se houver aderência, definimos a frente prioritária, o escopo e os próximos passos. Se não houver, você ainda sai com uma leitura mais clara do problema.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Vitor Barbosa</strong> · aquisição orientada por dados</p>
+      <p>Atualizado em setembro de 2026</p>
+      <p><a href="#top">Voltar ao início ↑</a></p>
+    </div>
+  </footer>
+
+  <div class="mobile-cta"><a class="btn btn-primary" href="#diagnostico" data-cta="sticky-mobile">Fazer pré-diagnóstico gratuito</a></div>
+
+  <script>
+    (function () {
+      const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+      const rows = Array.from(document.querySelectorAll('[data-diagnostic-row]'));
+      const totalElements = [document.getElementById('diagnostic-total'), document.getElementById('diagnostic-total-side')];
+      const form = document.getElementById('diagnostic-form');
+      const message = document.getElementById('form-message');
+
+      function track(eventName, data) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: eventName, ...data });
+        if (typeof window.gtag === 'function') window.gtag('event', eventName, data || {});
+        if (typeof window.fbq === 'function') window.fbq('trackCustom', eventName, data || {});
+      }
+
+      function updateDiagnosticTotal() {
+        const total = rows.reduce(function (sum, row) {
+          const checkbox = row.querySelector('input[type="checkbox"]');
+          return checkbox.checked ? sum + Number(row.dataset.price || 0) : sum;
+        }, 0);
+        totalElements.forEach(function (element) { element.textContent = money.format(total); });
+        track('diagnostic_selection_changed', { diagnostic_value: total });
+      }
+
+      rows.forEach(function (row) {
+        row.querySelector('input[type="checkbox"]').addEventListener('change', updateDiagnosticTotal);
+      });
+      updateDiagnosticTotal();
+
+      document.querySelectorAll('[data-cta]').forEach(function (link) {
+        link.addEventListener('click', function () { track('cta_click', { cta: link.dataset.cta }); });
+      });
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const selected = rows.filter(function (row) { return row.querySelector('input').checked; }).map(function (row) { return row.querySelector('td').textContent.trim(); });
+        const total = rows.reduce(function (sum, row) { return row.querySelector('input').checked ? sum + Number(row.dataset.price || 0) : sum; }, 0);
+        track('generate_lead', { diagnostic_value: total, diagnostic_fronts: selected.join(', ') });
+        message.classList.add('is-visible');
+        message.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
+      const utms = {};
+      utmKeys.forEach(function (key) { if (params.get(key)) utms[key] = params.get(key); });
+      if (Object.keys(utms).length) sessionStorage.setItem('vitor_lp_utms', JSON.stringify(utms));
+    }());
+  </script>
+</body>
+</html>

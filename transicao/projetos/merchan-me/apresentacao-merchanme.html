@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MerchanMe — Entrega 3 | Plano de Mídia & Vendas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .presentation {
+            width: 100%;
+            background: #000;
+        }
+
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 80px;
+            position: relative;
+            overflow: hidden;
+            page-break-after: always;
+        }
+
+        /* Background patterns */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(220, 53, 69, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .slide > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide.title-slide {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+        }
+
+        .slide.content-slide {
+            background: #000;
+            border-top: 4px solid #dc3545;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 0 4px 20px rgba(220, 53, 69, 0.3);
+        }
+
+        h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            color: #fff;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #dc3545;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #dc3545;
+            margin-bottom: 60px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .meta {
+            font-size: 1rem;
+            color: #888;
+            margin-top: 40px;
+            text-align: right;
+            position: absolute;
+            bottom: 30px;
+            right: 80px;
+        }
+
+        .content {
+            max-width: 1000px;
+            width: 100%;
+            text-align: left;
+        }
+
+        .content-section {
+            margin-bottom: 30px;
+        }
+
+        .highlight {
+            color: #dc3545;
+            font-weight: 700;
+        }
+
+        .metric {
+            display: inline-block;
+            background: rgba(220, 53, 69, 0.1);
+            border-left: 4px solid #dc3545;
+            padding: 15px 20px;
+            margin: 10px 0;
+            font-size: 1.1rem;
+            border-radius: 4px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .box {
+            background: rgba(220, 53, 69, 0.05);
+            border: 2px solid #dc3545;
+            padding: 25px;
+            border-radius: 4px;
+        }
+
+        .box h4 {
+            color: #dc3545;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .box p {
+            color: #ddd;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        ul, li {
+            list-style: none;
+        }
+
+        li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+            font-size: 1.05rem;
+            color: #ddd;
+            line-height: 1.6;
+        }
+
+        li::before {
+            content: '●';
+            position: absolute;
+            left: 0;
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .big-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #dc3545;
+            line-height: 1;
+        }
+
+        .pipeline {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 40px 0;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .pipeline-item {
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .pipeline-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #dc3545;
+            margin-bottom: 10px;
+        }
+
+        .pipeline-label {
+            font-size: 0.9rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pipeline-item:not(:last-child)::after {
+            content: '→';
+            font-size: 2rem;
+            color: #dc3545;
+            margin-left: 20px;
+        }
+
+        .timeline {
+            margin-top: 30px;
+            border-left: 3px solid #dc3545;
+            padding-left: 30px;
+        }
+
+        .timeline-item {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: #dc3545;
+            border-radius: 50%;
+            border: 2px solid #000;
+        }
+
+        .timeline-date {
+            color: #dc3545;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .timeline-content {
+            color: #ddd;
+            margin-top: 5px;
+            line-height: 1.5;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+            padding: 12px;
+            text-align: left;
+            font-weight: 700;
+            border-bottom: 2px solid #dc3545;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #333;
+            color: #ddd;
+        }
+
+        tr:hover {
+            background: rgba(220, 53, 69, 0.05);
+        }
+
+        .footer-logo {
+            position: absolute;
+            bottom: 30px;
+            right: 80px;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: #dc3545;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 30px;
+            left: 80px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+            .slide {
+                page-break-after: always;
+                background: #fff;
+                color: #000;
+            }
+        }
+
+        .personas-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .persona-card {
+            background: rgba(220, 53, 69, 0.08);
+            border-left: 4px solid #dc3545;
+            padding: 20px;
+            border-radius: 4px;
+        }
+
+        .persona-card h4 {
+            color: #dc3545;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .insight-box {
+            background: rgba(220, 53, 69, 0.15);
+            border-left: 4px solid #dc3545;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 4px;
+        }
+
+        .insight-label {
+            color: #dc3545;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .insight-text {
+            color: #ddd;
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- SLIDE 1: CAPA -->
+        <div class="slide title-slide">
+            <h1>MERCHANME</h1>
+            <p class="subtitle">Plano de Mídia & Diagnóstico de Vendas</p>
+
+            <div style="margin-top: 60px; text-align: center;">
+                <p style="font-size: 1.2rem; color: #888; margin-bottom: 40px;">
+                    Entrega 3 — Estruturação Comercial & Tráfego Pago
+                </p>
+                <p style="font-size: 1rem; color: #dc3545; font-weight: 700;">
+                    V4 COMPANY
+                </p>
+            </div>
+
+            <div class="meta">
+                <p>24 de junho de 2026</p>
+                <p style="margin-top: 5px; font-size: 0.9rem;">Vitor Barbosa + Bianca Iachak</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: ESTRUTURA ATUAL x PROPOSTA -->
+        <div class="slide content-slide">
+            <div class="content">
+                <h2>Estrutura Atual vs Proposta</h2>
+
+                <div class="grid-2">
+                    <div class="box">
+                        <h4>❌ Hoje (V0)</h4>
+                        <ul style="margin-top: 15px;">
+                            <li>Zero campanhas pagas</li>
+                            <li>Zero tracking</li>
+                            <li>Pipeline = networking</li>
+                            <li>Aquisição artesanal</li>
+                            <li>Anderson 100% do fecho</li>
+                        </ul>
+                    </div>
+                    <div class="box">
+                        <h4>✅ Amanhã (V1)</h4>
+                        <ul style="margin-top: 15px;">
+                            <li>3 canais estruturados</li>
+                            <li>Tracking 100%</li>
+                            <li>Pipeline estruturado + tráfego</li>
+                            <li>Aquisição previsível</li>
+                            <li>Descentralização iniciada</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">02</div>
+            <div class="footer-logo">V4 COMPANY</div>
+        </div>
+
+        <!-- SLIDE 3: PLANO DE MÍDIA - DISTRIBUIÇÃO -->
+        <div class="slide content-slide">
+            <div class="content">
+                <h2>Plano de Mídia Inicial</h2>
+                <p style="font-size: 1.3rem; color: #dc3545; margin: 30px 0; font-weight: 700;">
+                    Fase 1: 30 dias construção de dados | Budget: R$ 1.900
+                </p>
+
+                <div style="margin-top: 40px;">
+                    <div class="box">
+                        <h4>LinkedIn Ads — 70% (R$ 1.330)</h4>
+                        <p>Thought Leader Ads + Document Ads com Anderson. Validar CFO / Head de Trade / Diretor Comercial.</p>
+                    </div>
+                    <div class="box" style="margin-top: 20px;">
+                        <h4>Google Search — 20% (R$ 380)</h4>
+                        <p>Keywords de intenção alta: "auditoria gôndola", "shelf audit", "monitoramento PDV".</p>
+                    </div>
+                    <div class="box" style="margin-top: 20px;">
+                        <h4>Meta Remarketing — 10% (R$ 190)</h4>
+                        <p>Nutrir leads que visitaram LP mas não converteram. Pixel + eventos.</p>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <p class="insight-label">Critério de Escala</p>
+                    <p class="insight-text">Só após 30 dias com ROAS > 1.5 validado em Excel</p>
+                </div>
+            </div>
+            <div class="slide-number">03</div>
+            <div class="footer-logo">V4 COMPANY</div>
+        </div>
+
+        <!-- SLIDE 4: FUNIL DE CONVERSÃO -->
+        <div class="slide content-slide">
+            <div class="content">
+                <h2>Funil de Conversão</h2>
+
+                <div class="pipeline">
+                    <div class="pipeline-item">
+                        <div class="pipeline-number">50K</div>
+                        <div class="pipeline-label">Impressões</div>
+                    </div>
+                    <div class="pipeline-item">
+                        <div class="pipeline-number">40</div>
+                        <div class="pipeline-label">Leads</div>
+                    </div>
+                    <div class="pipeline-item">
+                        <div class="pipeline-number">30</div>
+                        <div class="pipeline-label">MQL</div>
+                    </div>
+                    <div class="pipeline-item">
+                        <div class="pipeline-number">5</div>
+                        <div class="pipeline-label">POCs</div>
+                    </div>
+                    <div class="pipeline-item">
+                        <div class="pipeline-number">4</div>
+                        <div class="pipeline-label">Contratos</div>
+                    </div>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Etapa</th>
+                            <th>Volume</th>
+                            <th>Taxa</th>
+                            <th>Owner</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Atração → Engajamento</td>
+                            <td>50K → 40 leads</td>
+                            <td>5% (LP)</td>
+                            <td>Vitor (tráfego)</td>
+                        </tr>
+                        <tr>
+                            <td>Qualificação</td>
+                            <td>40 → 30 MQL</td>
+                            <td>75%</td>
+                            <td>Vitor + Bianca</td>
+                        </tr>
+                        <tr>
+                            <td>Diagnosis</td>
+                            <td>30 → 15 SQL</td>
+                            <td>50%</td>
+                            <td>Anderson (call)</td>
+                        </tr>
+                        <tr>
+                            <td>POC Assinado</td>
+                            <td>15 → 5 POC</td>
+                            <td>30-40%</td>
+                            <td>Anderson (closer)</td>
+                        </tr>
+                        <tr>
+                            <td>Contrato</td>
+                            <td>5 → 4 Contrato</td>
+                            <td>80%</td>
+                            <td>Rodrigo (pós-venda)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="insight-box">
+                    <p class="insight-label">Receita Esperada</p>
+                    <p class="insight-text"><span class="highlight">R$ 240K</span> em 30 dias (4 contratos × R$ 60K/cada)</p>
+                </div>
+            </div>
+            <div class="slide-number">04</div>
+            <div class="footer-logo">V4 COMPANY</div>
+        </div>
+
+        <!-- SLIDE 5: PERSONAS & NARRATIVAS -->
+        <div class="slide content-slide">
+            <div class="content">
+                <h2>Segmentação por Persona</h2>
+
+                <div class="personas-grid">
+                    <div class="persona-card">
+                        <h4>CFO / Finance Director</h4>
+                        <p><span class="highlight">Dor:</span> Invisto em trade spend sem saber se virou execução real nas lojas</p>
+                        <p style="margin-top: 10px;"><span class="highlight">Promessa:</span> Comprove implementação. Pague só pelas lojas que executaram.</p>
+                        <p style="margin-top: 10px; color: #dc3545; font-weight: 700;">"Você não precisa confiar. Você precisa comprovar."</p>
+                    </div>
+                    <div class="persona-card">
+                        <h4>Head de Trade Marketing</h4>
+                        <p><span class="highlight">Dor:</span> Sem visibilidade de share de gôndola, MPDVs e campanhas em PDVs pequenos</p>
+                        <p style="margin-top: 10px;"><span class="highlight">Promessa:</span> Auditoria de execução, share de gôndolas por loja</p>
+                        <p style="margin-top: 10px; color: #dc3545; font-weight: 700;">"Loja perfeita auditada, não só planejada."</p>
+                    </div>
+                    <div class="persona-card">
+                        <h4>Diretor Comercial</h4>
+                        <p><span class="highlight">Dor:</span> Dependente de relacionamento para fechar projetos</p>
+                        <p style="margin-top: 10px;"><span class="highlight">Promessa:</span> Sistema com inteligência + provas de ROI</p>
+                        <p style="margin-top: 10px; color: #dc3545; font-weight: 700;">"Pipeline estruturado, não artesanal."</p>
+                    </div>
+                    <div class="persona-card">
+                        <h4>Revenue Manager</h4>
+                        <p><span class="highlight">Dor:</span> Sem dados de gôndola para otimizar preços</p>
+                        <p style="margin-top: 10px;"><span class="highlight">Promessa:</span> Preço + ruptura + share em tempo real</p>
+                        <p style="margin-top: 10px; color: #dc3545; font-weight: 700;">"Preço inteligente baseado em dados."</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">05</div>
+            <div class="footer-logo">V4 COMPANY</div>
+        </div>
+
+        <!-- SLIDE 6: LINKEDIN STRATEGY -->
+        <div class="slide content-slide">
+            <div class="content">
+                <h2>LinkedIn Ads Strategy</h2>
+
+                <div style="margin-top: 30px;">
+                    <div class="box">
+                        <h4>Teste 1: Thought Leader Ad (Anderson como Rosto)</h4>
+                        <ul style="margin-top: 15px;">
+                            <li>Audiência: CFO + Head de Trade + Diretor (3 adsets)</li>
+                            <li>Headline: "A gôndola está executando. O que você não está vendo?"</li>
+                            <li>Imagem: Anderson (foto profissional, rosto real)</li>
+                            <li>CTA: "Baixar audit gratuito de 20 lojas"</li>
+                            <li>Budget: R$ 1.000/semana</li>
+                        </ul>
+                    </div>
+                    <div class="box" style="margin-top: 20px;">
+                        <h4>Teste 2: Document Ad (Carrossel Educativo)</h4>
+                        <ul style="margin-top: 15px;">
+                            <li>Slide 1: "A ruptura custa 10% da sua receita"</li>
+                            <li>Slide 2: "MerchanMe auditou 50K lojas — padrão identificado"</li>
+                            <li>Slide 3: "CFO autoriza 20 lojas teste. ROI em 30 dias"</li>
+                            <li>CTA: "Agendar diagnóstico"</li>
+                            <li>Budget: R$ 330/semana</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <p class="insight-label">Diferencial</p>
+                    <p class="insight-text">Approach educativa (não interrupção). Rodrigo já testou manual — agora testamos PAID educativo</p>
+                </div>
+            </div>
+            <div class="slide-number">06</div>
+            <div class="footer-logo">V4 COMPANY</div>
+        </div>
+
+        <!-- SLIDE 7: GOOGLE SEARCH -->
+        <div class="slide content-slide">
+            <div class="content">
+                <h2>Google Search Keywords</h2>
+
+                <div class="box">
+                    <h4>Tier 1 — Intenção Alta (Prioridade)</h4>
+                    <table style="margin-top: 15px;">
+                        <tr>
+                            <td style="border: none;"><span class="highlight">"auditoria de gôndola"</span></td>
+                            <td style="border: none;">~1.200 buscas/mês | CPC R$ 8–12</td>
+                        </tr>
+                        <tr>
+                            <td style="border: none;"><span class="highlight">"shelf audit Brasil"</span></td>
+                            <td style="border: none;">~300 buscas/mês | CPC R$ 10–15</td>
+                        </tr>
+                        <tr>
+                            <td style="border: none;"><span class="highlight">"monitoramento PDV"</span></td>
+                            <td style="border: none;">~600 buscas/mês | CPC R$ 6–10</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="box" style="margin-top: 20px;">
+                    <h4>Setup</h4>
+                    <ul style="margin-top: 15px;">
+                        <li>Bid Strategy: Target CPA R$ 45</li>
+                        <li>Daily Budget: R$ 50–70/dia (R$ 380 total)</li>
+                        <li>Landing Page: NÃO home — página dedicada "20 lojas teste"</li>
+                        <li>Ad Copy: 2–3 variações focadas em ROI/diagnóstico</li>
+                    </ul>
+                </div>
+
+                <div class="insight-box">
+                    <p class="insight-label">Meta</p>
+                    <p class="insight-text">CTR > 5% (validando demanda ativa) | CPL < R$ 90</p>
+                </div>
+            </div>
+            <div class="slide-number">07</div>
+            <div class="footer-logo">V4 COMPANY</div>
+        </div>
+
+        <!-- SLIDE 8: CONCORRENTES -->
+        <div class="slide content-slide">
+            <div class="content">
+                <h2>Análise de Concorrência</h2>
+                <p style="font-size: 1.2rem; color: #dc3545; margin: 20px 0; font-weight: 700;">30 Players Mapeados | 4 Arenas</p>
+
+                <div style="margin-top: 30px;">
+                    <div class="box">
+                        <h4>Tier 1 — Auditoria com Tech (Diretos)</h4>
+                        <p>VIDI, Teleporting, Price Survey, Mission Brasil, Involves, uMov.me</p>
+                        <p style="margin-top: 10px; color: #dc3545;"><strong>Gap vs MerchanMe:</strong> Menos capilaridade em pequenos PDVs, analytics rasa</p>
+                    </div>
+                    <div class="box" style="margin-top: 15px;">
+                        <h4>Tier 2 — Agências de Trade (Operação Pura)</h4>
+                        <p>Ever Trade, ProTrade, SOS PDV, Executa Trade, PDV América, PromoTemp</p>
+                        <p style="margin-top: 10px; color: #dc3545;"><strong>Gap vs MerchanMe:</strong> Sem analytics, sem dados inteligência</p>
+                    </div>
+                    <div class="box" style="margin-top: 15px;">
+                        <h4>Tier 3 — Cliente Oculto (Atendimento)</h4>
+                        <p>SAX, OnYou, Mistério, Mr Shopper, ICX</p>
+                        <p style="margin-top: 10px; color: #dc3545;"><strong>Gap vs MerchanMe:</strong> Medem atendimento, não produto/gôndola</p>
+                    </div>
+                    <div class="box" style="margin-top: 15px;">
+                        <h4>Tier 4 — Dados & Pricing (Substitutos)</h4>
+                        <p>Nielsen, Kantar, Ipsos, Zukkin, InfoPrice</p>
+                        <p style="margin-top: 10px; color: #dc3545;"><strong>Gap vs MerchanMe:</strong> Lentos, caros, sem execução campo</p>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <p class="insight-label">Diferencial MerchanMe</p>
+                    <p class="insight-text">ÚNICA que integra: Tech + Operação + Dados + Inteligência em tempo real</p>
+                </div>
+            </div>
+            <div class="slide-number">08</div>
+            <div class="footer-logo">V4 COMPANY</div>
+        </div>
+
+        <!-- SLIDE 9: FUNIL DE VENDAS -->
+        <div class="slide content-slide">
+            <div class="content">
+                <h2>Diagnóstico de Vendas</h2>
+                <p style="font-size: 1.2rem; color: #dc3545; margin: 20px 0; font-weight: 700;">De Artesanal a Estruturado</p>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <p class="timeline-date">Etapa 1: ATRAÇÃO</p>
+                        <p class="timeline-content">Campanhas LinkedIn + Google (tráfego)</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p class="timeline-date">Etapa 2: ENGAJAMENTO</p>
+                        <p class="timeline-content">Landing Page + Formulário (ICP validado)</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p class="timeline-date">Etapa 3: QUALIFICAÇÃO</p>
+                        <p class="timeline-content">MQL se 3/3: Cargo ✓ Empresa size ✓ Volume lojas ✓</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p class="timeline-date">Etapa 4: DIAGNÓSTICO</p>
+                        <p class="timeline-content">Anderson faz call consultiva (30 min) → Proposta POC</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p class="timeline-date">Etapa 5: POC ⭐</p>
+                        <p class="timeline-content">20 lojas teste / 4 semanas → Prova ROI → Contrato</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p class="timeline-date">Etapa 6: EXPANSÃO</p>
+                        <p class="timeline-content">+ marcas mesmo PDV / + PDVs → LTV 3x ticket inicial</p>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <p class="insight-label">Insight</p>
+                    <p class="insight-text">POC é o mecanismo principal de conversão. 30 dias com dados reais = credibilidade para expandir.</p>
+                </div>
+            </div>
+            <div class="slide-number">09</div>
+            <div class="footer-logo">V4 COMPANY</div>
+        </div>
+
+        <!-- SLIDE 10: SLA -->
+        <div class="slide content-slide">
+            <div class="content">
+                <h2>Service Level Agreement (SLA)</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Etapa</th>
+                            <th>Prazo</th>
+                            <th>Ação</th>
+                            <th>Owner</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Lead Recebido</td>
+                            <td>2 horas</td>
+                            <td>Contato WhatsApp/Ligação</td>
+                            <td>SDR / Anderson</td>
+                        </tr>
+                        <tr>
+                            <td>Lead → MQL</td>
+                            <td>1 dia útil</td>
+                            <td>Resposta qualificação</td>
+                            <td>SDR</td>
+                        </tr>
+                        <tr>
+                            <td>MQL → SQL</td>
+                            <td>3 dias</td>
+                            <td>Discovery call 30min</td>
+                            <td>Anderson</td>
+                        </tr>
+                        <tr>
+                            <td>SQL → POC</td>
+                            <td>2 dias</td>
+                            <td>Proposta enviada</td>
+                            <td>Anderson</td>
+                        </tr>
+                        <tr>
+                            <td>POC → Contrato</td>
+                            <td>30 dias</td>
+                            <td>Após resultado validado</td>
+                            <td>Anderson + Rodrigo</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="insight-box">
+                    <p class="insight-label">Regra de Ouro</p>
+                    <p class="insight-text">Sem SLA = artesanal. Com SLA = escalável e previsível.</p>
+                </div>
+            </div>
+            <div class="slide-number">10</div>
+            <div class="footer-logo">V4 COMPANY</div>
+        </div>
+
+        <!-- SLIDE 11: DESCENTRALIZAÇÃO -->
+        <div class="slide content-slide">
+            <div class="content">
+                <h2>Descentralização de Anderson</h2>
+
+                <div class="box">
+                    <h4>Problema Hoje</h4>
+                    <p>Anderson é 95% de conversão mas cria gargalo. Projeto JBS consumindo atenção. Pipeline não escala.</p>
+                </div>
+
+                <div class="box" style="margin-top: 20px;">
+                    <h4>Solução (4 passos)</h4>
+                    <ul style="margin-top: 15px;">
+                        <li><strong>1. Documentação:</strong> Anderson documenta know-how em playbook (2h)</li>
+                        <li><strong>2. Playbook Consultivo:</strong> 5 perguntas que identificam fit real</li>
+                        <li><strong>3. Treinamento SDR:</strong> SDR aprende, Anderson supervisiona, depois opera sozinho</li>
+                        <li><strong>4. Sistema CRM:</strong> Pipedrive rastreia deals, SLA automático</li>
+                    </ul>
+                </div>
+
+                <div class="box" style="margin-top: 20px;">
+                    <h4>Resultado</h4>
+                    <p>Anderson em grandes contas (LTV R$ 180K+) | SDR qualifica 80% dos MQLs | Pipeline 3x volume, mesma conversão</p>
+                </div>
+
+                <div class="insight-box">
+                    <p class="insight-label">Meta Fase 1</p>
+                    <p class="insight-text">20% do pipeline via closer diferente de Anderson até fim de agosto</p>
+                </div>
+            </div>
+            <div class="slide-number">11</div>
+            <div class="footer-logo">V4 COMPANY</div>
+        </div>
+
+        <!-- SLIDE 12: CRONOGRAMA -->
+        <div class="slide content-slide">
+            <div class="content">
+                <h2>Cronograma Apertado</h2>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <p class="timeline-date">Semana 0 (07–14 JUL)</p>
+                        <p class="timeline-content">Tracking 100% | Campanhas estruturadas | Aprovação Anderson</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p class="timeline-date">Semana 1 (14–21 JUL)</p>
+                        <p class="timeline-content">NO AR ✅ (LinkedIn + Google) | Primeiros dados | Ajuste bids</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p class="timeline-date">Semana 2 (21–28 JUL)</p>
+                        <p class="timeline-content">Acompanhamento diário | Primeiros POCs? | Review com Samuel</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p class="timeline-date">Semana 3–4 (28 JUL–04 AGO)</p>
+                        <p class="timeline-content">Executar plano | Documentar aprendizados | Proposta escala</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p class="timeline-date">DECISÃO: 04/08</p>
+                        <p class="timeline-content">30 dias dados reais = Go (ROAS > 1.5) ou Kill</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">12</div>
+            <div class="footer-logo">V4 COMPANY</div>
+        </div>
+
+        <!-- SLIDE 13: PRÉ-REQUISITOS -->
+        <div class="slide content-slide">
+            <div class="content">
+                <h2>Pré-requisitos Técnicos</h2>
+                <p style="font-size: 1.2rem; color: #dc3545; margin: 20px 0; font-weight: 700;">NÃO NEGOCIÁVEL — Até 14/07</p>
+
+                <div style="margin-top: 30px;">
+                    <div class="metric">☐ Meta Pixel instalado e testado</div>
+                    <div class="metric">☐ LinkedIn Insight Tag ativo</div>
+                    <div class="metric">☐ GA4 com 3 eventos (PageView, Lead, Purchase)</div>
+                    <div class="metric">☐ GTM container com tags (Meta, GA4, LinkedIn)</div>
+                    <div class="metric">☐ UTMs padronizados em todas URLs</div>
+                    <div class="metric">☐ Landing Page otimizada (LCP < 2.5s mobile)</div>
+                    <div class="metric">☐ Formulário de qualificação funcionando</div>
+                    <div class="metric">☐ Google Search account verificado</div>
+                </div>
+
+                <div class="insight-box">
+                    <p class="insight-label">Criticidade 🔴</p>
+                    <p class="insight-text">Sem pixel = sem remarketing = sem otimização. Sem UTMs = não sabemos qual teste funcionou.</p>
+                </div>
+            </div>
+            <div class="slide-number">13</div>
+            <div class="footer-logo">V4 COMPANY</div>
+        </div>
+
+        <!-- SLIDE 14: RESPONSABILIDADES -->
+        <div class="slide content-slide">
+            <div class="content">
+                <h2>Quem Faz o Quê</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Responsável</th>
+                            <th>Ação</th>
+                            <th>Prazo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Anderson</strong></td>
+                            <td>Documentar know-how | Fazer diagnosis calls | Autorizar case MSD</td>
+                            <td>Semana 0</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Rodrigo</strong></td>
+                            <td>Setup CRM | Buscar contatos ICP | SLA compliance</td>
+                            <td>Semana 1</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Samuel</strong></td>
+                            <td>Conduzir entrevistas ICP | Briefing criativo | Governance</td>
+                            <td>Semana 0–2</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Vitor</strong></td>
+                            <td>Tracking 100% | Campanhas | Dashboard | Relatório FCA</td>
+                            <td>Contínuo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bianca</strong></td>
+                            <td>LP + Formulário | Copy por persona | Entrevistas ICP</td>
+                            <td>Semana 0–1</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="slide-number">14</div>
+            <div class="footer-logo">V4 COMPANY</div>
+        </div>
+
+        <!-- SLIDE 15: RESUMO EXECUTIVO -->
+        <div class="slide content-slide">
+            <div class="content">
+                <h2>Resumo Executivo</h2>
+
+                <div class="grid-2">
+                    <div>
+                        <h3 style="color: #dc3545; font-size: 1.5rem;">Métricas</h3>
+                        <div class="metric" style="margin-top: 15px;">
+                            <p><span class="highlight">Budget:</span> R$ 1.900</p>
+                        </div>
+                        <div class="metric">
+                            <p><span class="highlight">Período:</span> 30 dias</p>
+                        </div>
+                        <div class="metric">
+                            <p><span class="highlight">Leads Meta:</span> 30–40</p>
+                        </div>
+                        <div class="metric">
+                            <p><span class="highlight">POCs Meta:</span> 5</p>
+                        </div>
+                        <div class="metric">
+                            <p><span class="highlight">Receita:</span> R$ 240K</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="color: #dc3545; font-size: 1.5rem;">Diferenciais</h3>
+                        <ul style="margin-top: 15px;">
+                            <li><strong>Thought Leader Ads</strong> com Anderson</li>
+                            <li><strong>Google Search</strong> captura demanda ativa</li>
+                            <li><strong>CAPI + Purchase</strong> event inteligente</li>
+                            <li><strong>Personas diferenciadas</strong> (não broadcast)</li>
+                            <li><strong>30 dias aprendizado</strong> antes de escalar</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="insight-box">
+                    <p class="insight-label">Próxima Reunião</p>
+                    <p class="insight-text">Seg 07/07/2026 — 14h | Apresentação com Anderson + Rodrigo + Samuel | Validação go-live 14/07</p>
+                </div>
+            </div>
+            <div class="slide-number">15</div>
+            <div class="footer-logo">V4 COMPANY</div>
+        </div>
+
+        <!-- SLIDE 16: OBRIGADO -->
+        <div class="slide title-slide">
+            <h1 style="font-size: 3rem;">Pronto para</h1>
+            <h1 style="color: #dc3545; margin-top: 10px;">Estruturar</h1>
+
+            <p style="font-size: 2rem; margin-top: 60px; font-weight: 700;">
+                Segundinha (07/07) <span style="color: #dc3545;">14h–16h</span>
+            </p>
+
+            <div style="margin-top: 80px; text-align: center;">
+                <p style="font-size: 1.3rem; color: #dc3545; font-weight: 700; margin-bottom: 40px;">
+                    V4 COMPANY
+                </p>
+                <p style="font-size: 1rem; color: #888;">
+                    Vitor Barbosa + Bianca Iachak
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Navegação via setas do teclado
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function showSlide(n) {
+            slides[currentSlide].style.display = 'none';
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].style.display = 'flex';
+        }
+
+        // Mostrar primeiro slide
+        showSlide(0);
+
+        // Navegação
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') showSlide(currentSlide + 1);
+            if (e.key === 'ArrowLeft') showSlide(currentSlide - 1);
+        });
+    </script>
+</body>
+</html>

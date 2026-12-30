@@ -1,0 +1,29 @@
+ERRO search_theme: HTTP 400: {
+  "error": {
+    "code": 400,
+    "message": "Request contains an invalid argument.",
+    "status": "INVALID_ARGUMENT",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.ads.googleads.v21.errors.GoogleAdsFailure",
+        "errors": [
+          {
+            "errorCode": {
+              "queryError": "OPERATOR_FIELD_MISMATCH"
+            },
+            "message": "IS NOT NULL is not a valid operator to use with 'asset_group_signal.search_theme' in WHERE clause. Val
+ERRO audience_only: HTTP 400: {
+  "error": {
+    "code": 400,
+    "message": "Request contains an invalid argument.",
+    "status": "INVALID_ARGUMENT",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.ads.googleads.v21.errors.GoogleAdsFailure",
+        "errors": [
+          {
+            "errorCode": {
+              "queryError": "OPERATOR_FIELD_MISMATCH"
+            },
+            "message": "IS NOT NULL is not a valid operator to use with 'asset_group_signal.audience' in WHERE clause. Valid o
+ok headlines: 34

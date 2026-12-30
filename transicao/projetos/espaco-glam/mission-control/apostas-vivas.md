@@ -1,0 +1,9 @@
+# Apostas Vivas
+
+| Aposta (o que cremos) | Por que apostamos | Como mata (sinal + prazo) | Plano B se morrer |
+|---|---|---|---|
+| A autoridade pessoal da Fran e o conteúdo de bastidores conseguem gerar desejo para clientes premium | Instagram orgânico, indicação e atendimento presencial já sustentam o negócio há anos | Se, após 30–60 dias de conteúdo e mídia, não houver aumento de visitas qualificadas, conversas ou agendamentos [INFERIDO - confirmar com account] | Reforçar prova social, criativos de ocasião e busca local |
+| A loja física deve ser o principal destino da aquisição local | Fran converte melhor presencialmente e aumenta o valor da venda com consultoria e conjuntos | Se leads locais não comparecerem ou o ticket incremental não cobrir mídia em 60 dias [INFERIDO - confirmar com account] | Testar WhatsApp com triagem e agendamento, mantendo volume limitado |
+| A base “Garotas GL” e os depoimentos podem aumentar confiança e recorrência | Existe comunidade fiel, eventos e relatos espontâneos de transformação | Se a ativação não gerar respostas, indicações ou reativação em 60–90 dias [INFERIDO - confirmar com account] | CRM segmentado por estilo, ocasião e última compra |
+| Google local + Meta de descoberta conseguem encontrar clientes qualificadas em POA e região | Google captura intenção e Meta amplia desejo, com papéis diferentes | Se não houver sinais de qualidade após 30–60 dias de teste com rastreamento correto [INFERIDO - confirmar com account] | Concentrar verba em uma praça e uma oferta de visita/consultoria |
+| A consultoria de estilo pode aumentar o valor por cliente e abrir uma nova receita | Fran já entrega consultoria naturalmente e há demanda relatada por esse conhecimento | Se não houver capacidade, preço ou adesão para testar uma primeira oferta em 90 dias [INFERIDO - confirmar com account] | Usar a consultoria como benefício da compra e conteúdo de autoridade |

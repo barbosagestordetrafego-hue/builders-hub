@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proposta Estrategica | Fernando Maradona</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ================================================
+       DESIGN TOKENS — 3 camadas (futurista premium)
+       ================================================ */
+    :root {
+      /* Primitivos */
+      --green-300: #6EE7B7;
+      --green-400: #4ADE80;
+      --green-500: #00FF88;
+      --green-600: #00CC6A;
+      --blue-300:  #93C5FD;
+      --blue-400:  #60A5FA;
+      --blue-500:  #3B82F6;
+      --amber-400: #FBBF24;
+      --amber-500: #F59E0B;
+      --purple-400:#A78BFA;
+      --red-400:   #F87171;
+      --white:     #FFFFFF;
+      --gray-100:  #F3F4F6;
+      --gray-400:  #9CA3AF;
+      --gray-500:  #6B7280;
+
+      /* Semanticos */
+      --brand:         var(--green-500);
+      --brand-dim:     rgba(0,255,136,.07);
+      --brand-border:  rgba(0,255,136,.22);
+      --brand-glow:    rgba(0,255,136,.32);
+      --bg:            #070810;
+      --bg-2:          #0B0D1A;
+      --bg-card:       rgba(12,14,24,.85);
+      --bg-glass:      rgba(255,255,255,.03);
+      --border:        rgba(255,255,255,.07);
+      --border-bright: rgba(255,255,255,.12);
+      --muted:         #8B9094;
+
+      /* Componentes */
+      --r-xs:  6px;
+      --r-sm:  8px;
+      --r-md:  12px;
+      --r-lg:  16px;
+      --r-xl:  24px;
+      --r-2xl: 32px;
+      --ease:        cubic-bezier(0.25, 1, 0.5, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur:   0.28s;
+    }
+
+    /* === RESET === */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y mandatory;
+      font-size: 16px;
+      text-size-adjust: 100%;
+      -webkit-text-size-adjust: 100%;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      width: 100%;
+      max-width: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Noise texture — camada de profundidade */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.032;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* === SLIDES === */
+    .slide {
+      min-height: 100vh;
+      min-height: 100svh;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(2.5rem, 5vw, 5rem) clamp(1.5rem, 8vw, 10rem);
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      max-width: 100vw;
+    }
+    .slide > *:not(.slide-glow):not(.hero-glow) { position: relative; z-index: 1; }
+
+    /* Separador superior */
+    .slide::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--brand-border), transparent);
+      opacity: .4;
+    }
+
+    .slide-n {
+      position: absolute;
+      top: 2rem;
+      right: clamp(1.5rem, 5vw, 4rem);
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--brand);
+      opacity: .32;
+      display: none;
+    }
+
+    /* Glow decorativo de fundo por slide */
+    .slide-glow,
+    .hero-glow {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* === TIPOGRAFIA === */
+    .eyebrow {
+      font-size: .63rem;
+      font-weight: 800;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 22px; height: 2px;
+      background: var(--brand);
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: 0;
+      margin-bottom: 1.25rem;
+      overflow-wrap: break-word;
+    }
+    h2 {
+      font-size: clamp(1.5rem, 3.2vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: 0;
+      margin-bottom: 1rem;
+      overflow-wrap: break-word;
+    }
+    h3 {
+      font-size: clamp(.97rem, 1.5vw, 1.12rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: .4rem;
+    }
+    .sub {
+      font-size: clamp(.88rem, 1.3vw, 1rem);
+      color: var(--muted);
+      max-width: 640px;
+      line-height: 1.72;
+      overflow-wrap: break-word;
+    }
+
+    /* Texto padrão da marca */
+    .hi { color: var(--brand); }
+
+    /* Texto com gradiente — hero headline e destaque premium */
+    .hi-grad {
+      background: linear-gradient(120deg, var(--green-500) 0%, var(--green-300) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .mobile-br { display: none; }
+
+    /* === TAGS === */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: .22rem .65rem;
+      border-radius: 99px;
+      font-size: .61rem;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .tag-g { background: rgba(0,255,136,.09);   color: var(--green-400); border: 1px solid rgba(0,255,136,.16); }
+    .tag-b { background: rgba(96,165,250,.09);  color: var(--blue-400);  border: 1px solid rgba(96,165,250,.16); }
+    .tag-a { background: rgba(251,191,36,.09);  color: var(--amber-400); border: 1px solid rgba(251,191,36,.16); }
+    .tag-p { background: rgba(167,139,250,.09); color: var(--purple-400);border: 1px solid rgba(167,139,250,.16); }
+
+    /* === GRIDS === */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 1.1rem;  margin-top: 1.5rem; }
+
+    /* === CARD GLASSMORPHISM === */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 1.4rem;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: border-color var(--dur) var(--ease),
+                  box-shadow   var(--dur) var(--ease),
+                  transform    var(--dur) var(--ease);
+    }
+    .card:hover {
+      border-color: var(--brand-border);
+      box-shadow: 0 0 0 1px var(--brand-border),
+                  0 16px 48px rgba(0,0,0,.3),
+                  0 0 32px rgba(0,255,136,.04);
+      transform: translateY(-2px);
+    }
+    .card-a {
+      border-color: var(--brand-border);
+      background: linear-gradient(135deg, var(--bg-card), rgba(0,255,136,.025));
+    }
+    .card-t { font-size: .83rem; color: var(--muted); line-height: 1.65; }
+
+    .panel-soft {
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.015)),
+        rgba(11,13,23,.82);
+      border: 1px solid var(--border-bright);
+      border-radius: var(--r-lg);
+      padding: 1.2rem;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .28rem .72rem;
+      border: 1px solid rgba(0,255,136,.16);
+      background: rgba(0,255,136,.055);
+      border-radius: 99px;
+      color: var(--brand);
+      font-size: .58rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      margin-bottom: .9rem;
+    }
+
+    /* === HERO SPLIT === */
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 3.5rem;
+      align-items: center;
+    }
+    .hero-split > *,
+    .grid-2 > *,
+    .grid-3 > *,
+    .product-map > *,
+    .strategy-callout > *,
+    .phase-grid > *,
+    .comparison-strip > * {
+      min-width: 0;
+    }
+
+    /* Glow orb atras da foto */
+    .hero-glow {
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      right: calc(clamp(1.5rem, 8vw, 10rem) - 110px);
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,255,136,.09) 0%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero-photo {
+      width: 252px;
+      height: 252px;
+      border-radius: var(--r-xl);
+      border: 1.5px solid rgba(0,255,136,.28);
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+      box-shadow:
+        0 0 0 6px rgba(0,255,136,.045),
+        0 0 0 1px rgba(0,255,136,.1),
+        0 28px 72px rgba(0,0,0,.55);
+    }
+    .hero-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 55%, rgba(7,8,16,.45) 100%);
+      pointer-events: none;
+    }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    @media (max-width: 768px) {
+      .hero-split { grid-template-columns: 1fr; }
+      .hero-photo  { width: 140px; height: 140px; margin: 0 auto 1.5rem; order: -1; }
+      .hero-glow   { display: none; }
+    }
+
+    /* === FINDING ITEMS === */
+    .finding {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: .95rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .finding:last-child { border-bottom: none; }
+    .finding-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--brand);
+      flex-shrink: 0;
+      margin-top: .48rem;
+      box-shadow: 0 0 10px rgba(0,255,136,.45);
+    }
+    .finding-text { font-size: .9rem; font-weight: 600; line-height: 1.5; }
+    .finding-sub  { font-size: .76rem; color: var(--muted); margin-top: .15rem; }
+    .finding > div,
+    .scope > div,
+    .modal-row > div {
+      min-width: 0;
+    }
+    .finding-text,
+    .finding-sub,
+    .scope-h,
+    .scope-d,
+    .modal-row .label,
+    .modal-row .desc {
+      overflow-wrap: break-word;
+    }
+
+    /* === SCOPE ITEMS === */
+    .scope {
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+      padding: .55rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+    }
+    .scope:last-child { border-bottom: none; }
+    .scope-i {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: currentColor;
+      font-size: 0;
+      opacity: .75;
+      margin-top: .42rem;
+    }
+    .scope-h { font-weight: 700; font-size: .84rem; }
+    .scope-d { font-size: .72rem; color: var(--muted); margin-top: .1rem; line-height: 1.5; }
+
+    /* === STEPS === */
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.1rem;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .step:last-child { border-bottom: none; }
+    .step-n {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: rgba(0,255,136,.08);
+      border: 1px solid rgba(0,255,136,.22);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: .78rem;
+      color: var(--brand);
+      flex-shrink: 0;
+    }
+    .step-c h3 { margin-bottom: .25rem; }
+    .step-c p  { font-size: .82rem; color: var(--muted); }
+
+    /* === QUOTE === */
+    .quote {
+      border-left: 2px solid var(--brand);
+      padding: 1rem 1.3rem;
+      margin: 1.25rem 0;
+      background: rgba(0,255,136,.03);
+      border-radius: 0 var(--r-md) var(--r-md) 0;
+      font-size: .9rem;
+      color: var(--gray-100);
+      font-style: italic;
+    }
+
+    /* === METRICS === */
+    .metric { text-align: center; padding: 1rem; }
+    .metric-v {
+      font-size: clamp(1.6rem, 3vw, 2.5rem);
+      font-weight: 900;
+      color: var(--brand);
+      line-height: 1;
+      margin-bottom: .3rem;
+      letter-spacing: -.04em;
+    }
+    .metric-l { font-size: .74rem; color: var(--muted); font-weight: 500; letter-spacing: .05em; }
+
+    /* === BUTTON === */
+    .cta-block { text-align: center; max-width: 680px; margin: 0 auto; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .98rem 2.6rem;
+      border-radius: var(--r-xl);
+      font-weight: 700;
+      font-size: .96rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all var(--dur) var(--ease);
+    }
+    .btn-p {
+      background: var(--brand);
+      color: var(--bg);
+    }
+    .btn-p:hover {
+      background: var(--green-400);
+      box-shadow: 0 0 40px rgba(0,255,136,.3), 0 8px 28px rgba(0,0,0,.3);
+      transform: translateY(-2px);
+    }
+
+    /* === NAV DOTS === */
+    .nav-dots {
+      position: fixed;
+      right: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: .55rem;
+      z-index: 100;
+    }
+    .nav-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.1);
+      transition: all .3s var(--ease);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    .nav-dot.on {
+      background: var(--brand);
+      box-shadow: 0 0 10px rgba(0,255,136,.5);
+      transform: scale(1.55);
+    }
+    .nav-dot:hover { background: rgba(0,255,136,.4); }
+
+    /* === FOOTER === */
+    .footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: .67rem;
+      color: var(--gray-500);
+      border-top: 1px solid var(--border);
+      letter-spacing: .07em;
+    }
+
+    /* ===== BOWTIE ===== */
+    .bowtie-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 1.25rem;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    .bowtie-svg  { width: 100%; max-width: 880px; display: block; margin: 0 auto; }
+
+    .bt-poly { transition: filter .22s ease; cursor: pointer; }
+    .bt-poly-left:hover  { filter: brightness(1.65) saturate(1.1); }
+    .bt-poly-right:hover { filter: brightness(1.8)  saturate(1.15); }
+    #bt-commit { cursor: default; }
+
+    @keyframes pulse-commit {
+      0%,100% { filter: drop-shadow(0 0 6px rgba(0,255,136,.55)); }
+      50%      { filter: drop-shadow(0 0 18px rgba(0,255,136,.9)); }
+    }
+    #bt-commit { animation: pulse-commit 3s ease-in-out infinite; }
+    #bt-commit:hover { animation: none; }
+
+    .bt-active-hint {
+      text-align: center;
+      font-size: .63rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.18);
+      margin-top: .5rem;
+      max-width: 880px;
+      margin-left: auto;
+      margin-right: auto;
+      transition: color .2s;
+      height: 1.2rem;
+    }
+    .bt-active-hint.lit { color: var(--brand); }
+
+    .bowtie-legend {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: .75rem;
+      margin-top: .75rem;
+      max-width: 880px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .bt-leg {
+      padding: .7rem 1rem;
+      border-radius: var(--r-md);
+      font-size: .76rem;
+      backdrop-filter: blur(10px);
+    }
+    .bt-leg-left   { background: rgba(0,255,136,.04); border: 1px solid rgba(0,255,136,.12); }
+    .bt-leg-center {
+      background: rgba(0,255,136,.07);
+      border: 1px solid rgba(0,255,136,.25);
+      text-align: center;
+      display: flex; align-items: center; justify-content: center; flex-direction: column; gap: .15rem;
+    }
+    .bt-leg-right { background: rgba(96,165,250,.04); border: 1px dashed rgba(96,165,250,.22); text-align: right; }
+    .bt-leg-label { font-size: .55rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; margin-bottom: .3rem; }
+    .bt-leg-items { color: var(--muted); line-height: 1.8; font-size: .73rem; }
+    .bt-opp-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .18rem .65rem;
+      border-radius: 99px;
+      font-size: .56rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+      background: rgba(96,165,250,.1); color: var(--blue-400);
+      border: 1px solid rgba(96,165,250,.2);
+      margin-top: .35rem;
+    }
+    .bowtie-strategy {
+      max-width: 880px;
+      margin: .7rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .65rem;
+    }
+    .bowtie-step {
+      border-radius: var(--r-md);
+      border: 1px solid rgba(96,165,250,.14);
+      background: rgba(96,165,250,.035);
+      padding: .72rem .82rem;
+    }
+    .bowtie-step-k {
+      font-size: .5rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--blue-400);
+      margin-bottom: .28rem;
+    }
+    .bowtie-step h4 {
+      font-size: .8rem;
+      line-height: 1.2;
+      margin-bottom: .2rem;
+    }
+    .bowtie-step p {
+      font-size: .65rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* TOOLTIP */
+    .bt-tooltip {
+      position: fixed;
+      background: rgba(7,9,18,.97);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: var(--r-md);
+      padding: .8rem 1.1rem;
+      z-index: 300;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .16s ease, transform .16s ease;
+      max-width: 220px;
+      box-shadow: 0 16px 48px rgba(0,0,0,.6);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .bt-tooltip.show { opacity: 1; transform: translateY(0); }
+    .tt-label {
+      font-size: .57rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase;
+      margin-bottom: .5rem; padding-bottom: .4rem;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .tt-item {
+      font-size: .75rem; color: var(--gray-100); padding: .18rem 0;
+      display: flex; align-items: center; gap: .4rem; line-height: 1.4;
+    }
+    .tt-dot { width: 4px; height: 4px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ===== PRODUTOS ===== */
+    .produto-card {
+      cursor: pointer;
+      border-radius: var(--r-md);
+      padding: 1.85rem;
+      transition: all var(--dur) var(--ease);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+    }
+    /* Reflexo interno */
+    .produto-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,.04), transparent 45%);
+      pointer-events: none;
+      border-radius: inherit;
+    }
+    .produto-card-g {
+      background: rgba(11,13,23,.88);
+      border: 1px solid rgba(0,255,136,.24);
+    }
+    .produto-card-g:hover {
+      border-color: rgba(0,255,136,.5);
+      box-shadow: 0 18px 48px rgba(0,0,0,.34);
+      transform: translateY(-4px);
+    }
+    .produto-card-b {
+      background: rgba(11,13,23,.88);
+      border: 1px solid rgba(96,165,250,.24);
+    }
+    .produto-card-b:hover {
+      border-color: rgba(96,165,250,.5);
+      box-shadow: 0 18px 48px rgba(0,0,0,.34);
+      transform: translateY(-4px);
+    }
+    .produto-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      height: 26px;
+      border-radius: 99px;
+      border: 1px solid rgba(255,255,255,.12);
+      color: var(--muted);
+      font-size: .58rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .produto-stage  { font-size: .56rem; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; color: var(--muted); margin-bottom: .5rem; }
+    .produto-link   {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-size: .75rem; font-weight: 700; margin-top: 1.15rem;
+      transition: gap .2s;
+    }
+    .produto-card:hover .produto-link { gap: .75rem; }
+    .sub-produto {
+      display: flex; align-items: center; gap: .65rem;
+      padding: .6rem .75rem;
+      border-radius: var(--r-sm);
+      margin-top: .5rem;
+      font-size: .78rem; font-weight: 600;
+    }
+    .sub-produto > span:first-child {
+      font-size: .56rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      min-width: 34px;
+    }
+    .sub-produto-g { background: rgba(0,255,136,.06);  border: 1px solid rgba(0,255,136,.14); }
+    .sub-produto-b { background: rgba(96,165,250,.06); border: 1px solid rgba(96,165,250,.14); }
+    .sub-produto-a { background: rgba(251,191,36,.06); border: 1px solid rgba(251,191,36,.14); }
+    .sub-preco {
+      font-size: .64rem; font-weight: 700;
+      padding: .1rem .48rem;
+      border-radius: 99px;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+    .sub-preco-a { background: rgba(251,191,36,.15); color: var(--amber-400); }
+    .sub-preco-b { background: rgba(96,165,250,.12); color: var(--blue-400); }
+
+    .product-map {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .85rem;
+      margin-top: 1rem;
+    }
+    .product-node {
+      min-height: 118px;
+      border-radius: var(--r-lg);
+      padding: 1rem;
+      border: 1px solid rgba(255,255,255,.09);
+      background: rgba(255,255,255,.025);
+      position: relative;
+    }
+    .product-node::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: -.65rem;
+      width: .45rem;
+      height: 1px;
+      background: rgba(255,255,255,.24);
+    }
+    .product-node:last-child::after { display: none; }
+    .product-node-k {
+      font-size: .52rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .45rem;
+    }
+    .product-node h4 {
+      font-size: .95rem;
+      line-height: 1.22;
+      margin-bottom: .35rem;
+    }
+    .product-node p {
+      font-size: .7rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .strategy-callout {
+      margin-top: 1.2rem;
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: .9rem;
+      align-items: stretch;
+    }
+    .strategy-number {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-radius: var(--r-lg);
+      border: 1px solid rgba(0,255,136,.2);
+      background: linear-gradient(145deg, rgba(0,255,136,.09), rgba(0,255,136,.025));
+      padding: 1rem;
+    }
+    .strategy-number strong {
+      font-size: clamp(1.65rem, 3vw, 2.4rem);
+      line-height: 1;
+      color: var(--brand);
+      letter-spacing: -.04em;
+    }
+    .strategy-number span {
+      font-size: .7rem;
+      color: var(--muted);
+      margin-top: .35rem;
+      line-height: 1.45;
+    }
+    .strategy-list {
+      border-radius: var(--r-lg);
+      border: 1px solid rgba(96,165,250,.16);
+      background: rgba(96,165,250,.035);
+      padding: .9rem 1rem;
+    }
+    .strategy-list div {
+      display: flex;
+      gap: .55rem;
+      padding: .42rem 0;
+      font-size: .76rem;
+      color: var(--gray-100);
+      border-bottom: 1px solid rgba(255,255,255,.045);
+    }
+    .strategy-list div:last-child { border-bottom: 0; }
+    .strategy-list b { color: var(--blue-400); font-weight: 800; }
+
+    /* ===== ESCOPO CATEGORIAS ===== */
+    .cat-block  { margin-bottom: 1.1rem; }
+    .cat-title  {
+      font-size: .57rem; font-weight: 800; letter-spacing: .19em; text-transform: uppercase;
+      margin-bottom: .5rem;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .cat-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ===== MODELO ===== */
+    .modelo-card {
+      border-radius: var(--r-xl);
+      padding: 2.25rem;
+      background: linear-gradient(145deg, rgba(11,13,23,.9), rgba(0,255,136,.04));
+      border: 1px solid var(--brand-border);
+      text-align: center;
+      backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+    }
+    /* Glow orb interno */
+    .modelo-card::before {
+      content: '';
+      position: absolute;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, rgba(0,255,136,.12) 0%, transparent 70%);
+      top: -50px; left: 50%; transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .modelo-pill {
+      display: inline-block;
+      padding: .28rem .85rem;
+      border-radius: 99px;
+      font-size: .57rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
+      background: rgba(0,255,136,.1); color: var(--brand);
+      border: 1px solid rgba(0,255,136,.22);
+      margin-bottom: .8rem;
+    }
+    /* Porcentagem com gradiente */
+    .modelo-percent {
+      font-size: 5.5rem;
+      font-weight: 900;
+      letter-spacing: -.06em;
+      line-height: 1;
+      margin-bottom: .2rem;
+      background: linear-gradient(135deg, var(--green-500) 0%, var(--green-300) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .modelo-sub { font-size: .77rem; color: var(--muted); max-width: 360px; margin: 0 auto .9rem; }
+    .modelo-item {
+      display: flex; align-items: center; gap: .55rem;
+      font-size: .82rem; padding: .38rem 0;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+    }
+    .modelo-item:last-child { border-bottom: none; }
+    .modelo-item::before { content: '✓'; color: var(--brand); font-weight: 800; flex-shrink: 0; }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(7,8,16,.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      z-index: 200;
+      display: none; align-items: center; justify-content: center;
+      padding: 1.5rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: rgba(11,13,22,.97);
+      border: 1px solid var(--brand-border);
+      border-radius: var(--r-xl);
+      padding: 2.1rem 2.3rem;
+      max-width: 680px; width: 100%;
+      max-height: 90vh; overflow-y: auto;
+      position: relative;
+      animation: modalIn .3s var(--ease);
+      backdrop-filter: blur(24px);
+    }
+    @keyframes modalIn {
+      from { opacity:0; transform: translateY(22px) scale(.97); }
+      to   { opacity:1; transform: translateY(0)    scale(1); }
+    }
+    .modal-close {
+      position: absolute; top:1.1rem; right:1.1rem;
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width:32px; height:32px;
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; font-size:.88rem; color:var(--muted);
+      transition: all .2s; flex-shrink:0;
+    }
+    .modal-close:hover { background: rgba(255,255,255,.14); color:var(--white); }
+    .modal-pill {
+      display:inline-flex; align-items:center; gap:.4rem;
+      padding:.25rem .85rem; border-radius:99px;
+      font-size:.6rem; font-weight:700; letter-spacing:.13em; text-transform:uppercase;
+      margin-bottom:.9rem;
+    }
+    .modal-desc { font-size:.88rem; color:var(--muted); line-height:1.75; }
+    .modal-section { margin-top:1.4rem; padding-top:1.4rem; border-top:1px solid var(--border); }
+    .modal-sec-title { font-size:.63rem; text-transform:uppercase; letter-spacing:.17em; color:var(--gray-500); margin-bottom:.8rem; font-weight:700; }
+    .modal-row { display:flex; align-items:flex-start; gap:.8rem; padding:.55rem 0; }
+    .modal-row:not(:last-child){ border-bottom:1px solid rgba(255,255,255,.04); }
+    .modal-row .icon  {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: .56rem;
+      font-weight: 800;
+      letter-spacing: 0;
+      margin-top: .05rem;
+    }
+    .modal-row .label { font-weight:700; font-size:.86rem; }
+    .modal-row .desc  { font-size:.77rem; color:var(--muted); margin-top:.15rem; line-height:1.6; }
+    .modal-insight {
+      margin-top:1.25rem; padding:.95rem 1.15rem;
+      border-radius:var(--r-md);
+      font-size:.82rem; line-height:1.7; color:var(--gray-100);
+    }
+    .mi-g { background:rgba(0,255,136,.04);  border:1px solid rgba(0,255,136,.12); }
+    .mi-b { background:rgba(96,165,250,.04); border:1px solid rgba(96,165,250,.12); }
+
+    /* ===== ANIMATE IN ===== */
+    .rv {
+      opacity: 1;
+      transform: none;
+      transition: opacity .58s var(--ease), transform .58s var(--ease);
+    }
+    .rv.vis { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: .1s; }
+    .d2 { transition-delay: .2s; }
+    .d3 { transition-delay: .32s; }
+    .d4 { transition-delay: .44s; }
+
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.75rem;
+    }
+    .phase-panel {
+      position: relative;
+      background: rgba(11,13,23,.84);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 1.25rem;
+      backdrop-filter: blur(14px);
+    }
+    .phase-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--phase-color, var(--brand));
+    }
+    .phase-label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: .22rem .55rem;
+      border: 1px solid color-mix(in srgb, var(--phase-color, var(--brand)) 35%, transparent);
+      border-radius: 99px;
+      color: var(--phase-color, var(--brand));
+      background: color-mix(in srgb, var(--phase-color, var(--brand)) 10%, transparent);
+      font-size: .52rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      margin-bottom: .8rem;
+    }
+    .phase-panel h3 {
+      font-size: 1rem;
+      margin-bottom: .7rem;
+    }
+    .phase-list {
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    .phase-list div {
+      position: relative;
+      padding: .46rem 0 .46rem 1rem;
+      border-bottom: 1px solid rgba(255,255,255,.045);
+      color: var(--muted);
+      font-size: .76rem;
+      line-height: 1.45;
+    }
+    .phase-list div::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: .95rem;
+      width: 5px;
+      height: 5px;
+      border-radius: 2px;
+      background: var(--phase-color, var(--brand));
+      opacity: .72;
+    }
+    .phase-time {
+      margin-top: .85rem;
+      color: var(--phase-color, var(--brand));
+      font-size: .58rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      opacity: .78;
+    }
+    .comparison-strip {
+      display: grid;
+      grid-template-columns: 1fr 42px 1fr;
+      gap: .85rem;
+      align-items: stretch;
+      margin-top: 1.35rem;
+      max-width: 760px;
+    }
+    .comparison-box {
+      border-radius: var(--r-md);
+      padding: 1rem 1.1rem;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.025);
+    }
+    .comparison-k {
+      font-size: .52rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .35rem;
+    }
+    .comparison-title {
+      font-size: .86rem;
+      font-weight: 800;
+      margin-bottom: .18rem;
+    }
+    .comparison-text {
+      font-size: .72rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .comparison-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    /* ===== MEDIA ===== */
+    #s4 {
+      padding-top: 2.2rem;
+      padding-bottom: 1.6rem;
+      justify-content: flex-start;
+    }
+    #s4 h2 { font-size: clamp(1.35rem, 2.6vw, 2.05rem); margin-bottom: .65rem; }
+    #s4 .sub { font-size: .84rem; }
+    #s4 .produto-card { padding: 1.25rem; }
+    #s4 .produto-icon { font-size: .58rem; margin-bottom: .65rem; }
+    #s4 .quote { margin-bottom: 0; }
+    /* Bowtie slide — compacto pra caber em 100vh */
+    #s2 {
+      padding-top: 1.6rem;
+      padding-bottom: 1.25rem;
+      justify-content: flex-start;
+    }
+    #s2 h2 { font-size: clamp(1.22rem, 2.25vw, 1.75rem); margin-bottom: .45rem; }
+    #s2 .sub { font-size: .8rem; line-height: 1.55; margin-bottom: 0; max-width: 760px; }
+    #s2 .rv:first-of-type { margin-bottom: 0; }
+    #s2 .bowtie-wrap { margin-top: .55rem; }
+    #s2 .bowtie-svg { max-height: 140px; }
+    #s2 .bt-active-hint { margin-top: .25rem; }
+    #s2 .bowtie-legend { margin-top: .42rem; }
+    #s2 .bt-leg { padding: .44rem .68rem; font-size: .7rem; }
+    #s2 .bowtie-step { padding: .62rem .72rem; }
+
+    @media (min-width: 1180px) {
+      .slide { padding-left: clamp(6rem, 9vw, 10rem); padding-right: clamp(6rem, 9vw, 10rem); }
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .phase-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      #s5 .grid-2 { gap: 2rem; max-width: 980px; }
+      #s6 .comparison-strip { margin-left: auto; margin-right: auto; }
+    }
+
+    @media (max-width: 900px) {
+      html { scroll-snap-type: none; }
+      .slide {
+        min-height: auto;
+        padding: 4.25rem 1.5rem 3rem;
+        justify-content: flex-start;
+        overflow: visible;
+        width: 100vw;
+        max-width: 100vw;
+      }
+      .slide > *:not(.slide-glow):not(.hero-glow) {
+        max-width: calc(100vw - 3rem);
+      }
+      .slide-n {
+        top: 1.25rem;
+        right: 1.5rem;
+        font-size: .56rem;
+      }
+      .nav-dots { display:none; }
+      .hero-split {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        width: 100%;
+        max-width: calc(100vw - 3rem);
+      }
+      .hero-split > div:first-child,
+      .hero-split h1,
+      .hero-split .sub {
+        width: 100%;
+        max-width: calc(100vw - 3rem);
+      }
+      .hero-split h1 span[style] {
+        display: block;
+        max-width: 100%;
+        line-height: 1.25;
+      }
+      .hero-photo  {
+        display: none;
+      }
+      .hero-glow, .slide-glow { display: none; }
+      h1 { font-size: clamp(2rem, 9vw, 2.7rem); line-height: 1.08; }
+      h2 { font-size: clamp(1.55rem, 7vw, 2.15rem); line-height: 1.14; }
+      h3 { font-size: 1rem; }
+      .sub { font-size: .9rem; line-height: 1.62; max-width: 100%; }
+      .eyebrow {
+        font-size: .58rem;
+        letter-spacing: .18em;
+        margin-bottom: .85rem;
+      }
+      .tag {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+        gap: .9rem;
+        width: 100%;
+        max-width: calc(100vw - 3rem);
+      }
+      .card, .produto-card, .phase-panel, .comparison-box, .strategy-list, .strategy-number {
+        border-radius: var(--r-md);
+      }
+      .finding {
+        gap: .75rem;
+        padding: .78rem 0;
+        width: 100%;
+        max-width: calc(100vw - 3rem);
+      }
+      .finding-text { font-size: .88rem; }
+      .finding-sub { font-size: .74rem; line-height: 1.5; }
+      .quote {
+        padding: .85rem 1rem;
+        font-size: .82rem;
+        line-height: 1.55;
+        width: 100%;
+        max-width: calc(100vw - 3rem);
+      }
+      .bowtie-legend,
+      .bowtie-strategy,
+      .product-map,
+      .strategy-callout,
+      .comparison-strip {
+        grid-template-columns: 1fr;
+      }
+      .bowtie-svg {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+      }
+      .bt-active-hint {
+        text-align: left;
+        height: auto;
+        min-height: 1.2rem;
+      }
+      .bt-leg,
+      .bt-leg-right {
+        text-align: left;
+      }
+      .product-node {
+        min-height:auto;
+        padding: .85rem;
+      }
+      .product-node::after { display:none; }
+      .produto-card { padding: 1rem; }
+      .sub-produto {
+        display: grid;
+        grid-template-columns: 34px 1fr;
+        align-items: start;
+        gap: .35rem .55rem;
+      }
+      .sub-preco {
+        grid-column: 2;
+        justify-self: start;
+        margin-left: 0;
+      }
+      .strategy-number strong { font-size: 1.8rem; }
+      .phase-grid {
+        grid-template-columns: 1fr;
+        gap: .85rem;
+      }
+      .comparison-arrow {
+        min-height: 14px;
+        transform: rotate(90deg);
+      }
+      .modal-overlay {
+        align-items: flex-end;
+        padding: .75rem;
+      }
+      .modal-box {
+        width: 100%;
+        max-height: 86svh;
+        padding: 1.35rem 1rem 1.15rem;
+        border-radius: var(--r-lg) var(--r-lg) var(--r-md) var(--r-md);
+      }
+      .modal-close {
+        top: .8rem;
+        right: .8rem;
+        width: 36px;
+        height: 36px;
+      }
+      .modal-pill {
+        max-width: calc(100% - 48px);
+        white-space: normal;
+        line-height: 1.35;
+      }
+      .modal-desc { font-size: .82rem; line-height: 1.6; }
+      .modal-row { gap: .65rem; }
+      .footer {
+        padding: 1.2rem 1rem;
+        font-size: .58rem;
+        line-height: 1.6;
+      }
+      #s2, #s4 {
+        padding-top: 4.25rem;
+        padding-bottom: 3rem;
+      }
+      #s2 h2, #s4 h2 { font-size: clamp(1.45rem, 7vw, 2.1rem); }
+      #s2 .sub, #s4 .sub { font-size: .88rem; line-height: 1.58; }
+      #s2 .bowtie-wrap { margin-top: 1rem; }
+      #s2 .bowtie-svg { max-height: none; }
+      #s2 .bt-leg { padding: .7rem .85rem; font-size: .76rem; }
+      #s2 .bowtie-step { padding: .78rem .85rem; }
+      #s4 .produto-card { padding: 1rem; }
+      .mobile-br { display: block; }
+    }
+
+    @media (max-width: 420px) {
+      .slide {
+        padding-left: 1rem;
+        padding-right: 1rem;
+        width: min(100%, 390px);
+        max-width: min(100%, 390px);
+      }
+      .slide > *:not(.slide-glow):not(.hero-glow),
+      .hero-split,
+      .hero-split > div:first-child,
+      .hero-split h1,
+      .hero-split .sub,
+      .grid-2,
+      .grid-3,
+      .finding,
+      .quote {
+        max-width: 100%;
+      }
+      .slide-n { right: 1rem; }
+      h1 { font-size: clamp(1.72rem, 9.4vw, 2.15rem); }
+      h2 { font-size: clamp(1.38rem, 8vw, 1.9rem); }
+      .tag {
+        font-size: .5rem;
+        padding: .2rem .5rem;
+        letter-spacing: .06em;
+      }
+      .bowtie-svg { min-width: 0; }
+      .bowtie-step p,
+      .product-node p,
+      .comparison-text {
+        font-size: .68rem;
+      }
+      .strategy-list div {
+        display: block;
+        font-size: .74rem;
+      }
+      .phase-panel { padding: 1rem; }
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      html { scroll-behavior:auto; scroll-snap-type:none; }
+      .rv { opacity:1; transform:none; transition:none; }
+      #bt-commit { animation:none; }
+      body::after { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav-dots">
+    <button class="nav-dot on" data-s="0" aria-label="Slide 1"></button>
+    <button class="nav-dot"    data-s="1" aria-label="Slide 2"></button>
+    <button class="nav-dot"    data-s="2" aria-label="Slide 3"></button>
+    <button class="nav-dot"    data-s="3" aria-label="Slide 4"></button>
+    <button class="nav-dot"    data-s="4" aria-label="Slide 5"></button>
+    <button class="nav-dot"    data-s="5" aria-label="Slide 6"></button>
+    <button class="nav-dot"    data-s="6" aria-label="Slide 7"></button>
+  </nav>
+
+  <!-- ===== 01 CAPA ===== -->
+  <section class="slide" id="s0">
+    <div class="hero-glow"></div>
+    <div class="hero-split rv">
+      <div>
+        <div class="eyebrow">Proposta Estrategica</div>
+        <h1>
+          De autoridade a<br>
+          <span class="hi-grad">maquina de<br class="mobile-br">receita</span><br>
+          <span style="font-size:.41em;font-weight:500;color:var(--muted);letter-spacing:.015em;-webkit-text-fill-color:var(--muted)">O plano completo para Fernando Maradona</span>
+        </h1>
+        <p class="sub" style="margin-top:.3rem">
+          Baseado no diagnostico da primeira conversa — aqui esta o caminho claro para o proximo nivel.
+        </p>
+        <div style="margin-top:1.5rem;display:flex;gap:.6rem;flex-wrap:wrap">
+          <span class="tag tag-g">IFBB Pro 212</span>
+          <span class="tag tag-g">Mr. Olympia 2011/2012</span>
+          <span class="tag tag-b">Metodologia MX10</span>
+          <span class="tag tag-p">508K seguidores</span>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="maradona.jpg" alt="Fernando Maradona" width="342" height="410" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 02 DIAGNOSTICO ===== -->
+  <section class="slide" id="s1">
+    <!-- Glow sutil canto superior direito -->
+    <div class="slide-glow" style="width:340px;height:340px;top:-80px;right:-60px;background:radial-gradient(circle,rgba(0,255,136,.055) 0%,transparent 70%)"></div>
+    <div class="rv">
+      <div class="eyebrow">Diagnostico</div>
+      <h2>O que ficou claro <span class="hi">na primeira conversa</span></h2>
+      <p class="sub">Cinco pontos que definem onde esta o gargalo — e onde esta a oportunidade.</p>
+    </div>
+    <div style="margin-top:1.75rem;max-width:700px">
+      <div class="finding rv d1">
+        <div class="finding-dot"></div>
+        <div>
+          <div class="finding-text">Receita 100% atrelada a sua presenca fisica</div>
+          <div class="finding-sub">CT, consultorias e eventos dependem de voce. Se para, para o caixa.</div>
+        </div>
+      </div>
+      <div class="finding rv d1">
+        <div class="finding-dot"></div>
+        <div>
+          <div class="finding-text">508K de audiencia sem produto de entrada escalavel</div>
+          <div class="finding-sub">Audiencia enorme que nao tem como te "comprar" de forma acessivel e continua.</div>
+        </div>
+      </div>
+      <div class="finding rv d2">
+        <div class="finding-dot"></div>
+        <div>
+          <div class="finding-text">Dois publicos claros com necessidades diferentes</div>
+          <div class="finding-sub">Personais que querem metodologia + clientes finais que querem treinar com a tecnica. Cada um precisa de um produto proprio.</div>
+        </div>
+      </div>
+      <div class="finding rv d2">
+        <div class="finding-dot"></div>
+        <div>
+          <div class="finding-text">Nenhum produto digital recorrente no ar</div>
+          <div class="finding-sub">A metodologia MX10 nao esta empacotada pra escalar. O conhecimento fica preso na sua agenda.</div>
+        </div>
+      </div>
+      <div class="finding rv d3">
+        <div class="finding-dot"></div>
+        <div>
+          <div class="finding-text">Zero reativacao da base de contatos existente</div>
+          <div class="finding-sub">Centenas de pessoas que passaram por eventos e consultorias nunca receberam um contato estruturado de novo.</div>
+        </div>
+      </div>
+    </div>
+    <div class="quote rv d4" style="margin-top:1.5rem">
+      O problema nao e falta de audiencia. E falta de estrutura pra monetizar o que voce ja tem.
+    </div>
+  </section>
+
+  <!-- ===== 03 BOWTIE FUNNEL ===== -->
+  <section class="slide" id="s2">
+    <div class="slide-glow" style="width:500px;height:300px;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(0,255,136,.045) 0%,transparent 70%)"></div>
+    <div class="rv">
+      <div class="eyebrow">Bowtie Funnel</div>
+      <h2>O lado direito transforma autoridade em <span class="hi">receita recorrente</span></h2>
+      <p class="sub">Hoje a audiencia conhece e confia. O que falta e uma jornada clara para entrar, permanecer e expandir dentro do metodo Maradona.</p>
+    </div>
+
+    <div class="bowtie-wrap rv d1">
+      <svg class="bowtie-svg" viewBox="0 0 880 216" xmlns="http://www.w3.org/2000/svg">
+        <!-- LEFT — AQUISICAO -->
+        <polygon id="bt-awareness" class="bt-poly bt-poly-left"
+          points="0,0 125,30 125,178 0,208"
+          fill="rgba(0,255,136,0.16)" stroke="rgba(0,255,136,0.22)" stroke-width="1.5" pointer-events="all"/>
+        <polygon id="bt-education" class="bt-poly bt-poly-left"
+          points="125,30 250,57 250,151 125,178"
+          fill="rgba(0,255,136,0.25)" stroke="rgba(0,255,136,0.30)" stroke-width="1.5" pointer-events="all"/>
+        <polygon id="bt-selection" class="bt-poly bt-poly-left"
+          points="250,57 375,82 375,126 250,151"
+          fill="rgba(0,255,136,0.37)" stroke="rgba(0,255,136,0.40)" stroke-width="1.5" pointer-events="all"/>
+        <!-- CENTER — CONVERSAO -->
+        <polygon id="bt-commit"
+          points="375,82 505,82 505,126 375,126"
+          fill="rgba(0,255,136,0.93)" stroke="rgba(0,255,136,0.5)" stroke-width="1" pointer-events="none"/>
+        <!-- RIGHT — EXPANSAO -->
+        <polygon id="bt-onboarding" class="bt-poly bt-poly-right"
+          points="505,82 630,57 630,151 505,126"
+          fill="rgba(96,165,250,0.15)" stroke="rgba(96,165,250,0.40)" stroke-width="1.5" stroke-dasharray="6,3" pointer-events="all"/>
+        <polygon id="bt-adoption" class="bt-poly bt-poly-right"
+          points="630,57 755,30 755,178 630,151"
+          fill="rgba(96,165,250,0.24)" stroke="rgba(96,165,250,0.42)" stroke-width="1.5" stroke-dasharray="6,3" pointer-events="all"/>
+        <polygon id="bt-expansion" class="bt-poly bt-poly-right"
+          points="755,30 880,0 880,208 755,178"
+          fill="rgba(96,165,250,0.34)" stroke="rgba(96,165,250,0.48)" stroke-width="1.5" stroke-dasharray="6,3" pointer-events="all"/>
+        <!-- LABELS -->
+        <text x="62"  y="104" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="rgba(255,255,255,0.62)" text-anchor="middle" dominant-baseline="middle" pointer-events="none">Awareness</text>
+        <text x="187" y="104" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="rgba(255,255,255,0.70)" text-anchor="middle" dominant-baseline="middle" pointer-events="none">Education</text>
+        <text x="312" y="104" font-family="Inter,sans-serif" font-size="11"   font-weight="700" fill="rgba(255,255,255,0.80)" text-anchor="middle" dominant-baseline="middle" pointer-events="none">Selection</text>
+        <text x="440" y="99"  font-family="Inter,sans-serif" font-size="10.5" font-weight="800" fill="#070810" text-anchor="middle" pointer-events="none">Mutual</text>
+        <text x="440" y="113" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" fill="#070810" text-anchor="middle" pointer-events="none">Commit</text>
+        <text x="567" y="104" font-family="Inter,sans-serif" font-size="10"   font-weight="700" fill="rgba(96,165,250,0.78)" text-anchor="middle" dominant-baseline="middle" pointer-events="none">Onboarding</text>
+        <text x="692" y="104" font-family="Inter,sans-serif" font-size="11"   font-weight="700" fill="rgba(96,165,250,0.85)" text-anchor="middle" dominant-baseline="middle" pointer-events="none">Adoption</text>
+        <text x="817" y="104" font-family="Inter,sans-serif" font-size="11"   font-weight="700" fill="rgba(96,165,250,0.90)" text-anchor="middle" dominant-baseline="middle" pointer-events="none">Expansion</text>
+        <!-- GROUP LINES -->
+        <line x1="1"   y1="210" x2="374" y2="210" stroke="rgba(0,255,136,0.18)"   stroke-width="1" pointer-events="none"/>
+        <text x="187" y="214" font-family="Inter,sans-serif" font-size="8.5" font-weight="700" fill="rgba(0,255,136,0.45)" text-anchor="middle" dominant-baseline="hanging" letter-spacing="1.5" pointer-events="none">AQUISICAO — VOCE JA TEM</text>
+        <line x1="506" y1="210" x2="879" y2="210" stroke="rgba(96,165,250,0.25)" stroke-width="1" stroke-dasharray="4,3" pointer-events="none"/>
+        <text x="692" y="214" font-family="Inter,sans-serif" font-size="8.5" font-weight="700" fill="rgba(96,165,250,0.6)"  text-anchor="middle" dominant-baseline="hanging" letter-spacing="1.5" pointer-events="none">EXPANSAO — OPORTUNIDADE</text>
+      </svg>
+      <div class="bt-active-hint" id="bt-hint">Passe o mouse ou toque sobre cada etapa</div>
+    </div>
+
+    <div class="bowtie-legend rv d2">
+      <div class="bt-leg bt-leg-left">
+        <div class="bt-leg-label" style="color:var(--green-400)">O que ja existe</div>
+        <div class="bt-leg-items">Trafego organico via Instagram<br>Eventos e workshops presenciais<br>Consultorias e CT direto</div>
+      </div>
+      <div class="bt-leg bt-leg-center">
+        <div class="bt-leg-label" style="color:var(--brand)">Conversao</div>
+        <div style="font-size:.71rem;color:var(--muted)">Primeiro compromisso:<br>seguidor vira cliente</div>
+      </div>
+      <div class="bt-leg bt-leg-right">
+        <div class="bt-leg-label" style="color:var(--blue-400)">O que vamos construir</div>
+        <div class="bt-leg-items">Onboarding: Sala Privada<br>Adoption: Plataforma de Treino<br>Expansion: Formacao MX10</div>
+        <div class="bt-opp-badge">Potencial: R$50k&ndash;200k/mes</div>
+      </div>
+    </div>
+
+    <div class="bowtie-strategy rv d3">
+      <div class="bowtie-step">
+        <div class="bowtie-step-k">Onboarding</div>
+        <h4>Ativar a audiencia</h4>
+        <p>Sala Privada como primeira compra: baixa friccao, proximidade e caixa recorrente inicial.</p>
+      </div>
+      <div class="bowtie-step">
+        <div class="bowtie-step-k">Adoption</div>
+        <h4>Sustentar uso e LTV</h4>
+        <p>Plataforma de Treino transforma interesse em rotina, resultado e assinatura mensal.</p>
+      </div>
+      <div class="bowtie-step">
+        <div class="bowtie-step-k">Expansion</div>
+        <h4>Escalar por profissionais</h4>
+        <p>Formacao MX10 vende ticket alto e transforma personais em distribuidores da metodologia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLTIP (fora do SVG) -->
+  <div class="bt-tooltip" id="bt-tooltip"></div>
+
+  <!-- ===== 04 TOPO DO FUNIL ===== -->
+  <section class="slide" id="s3">
+    <div class="rv">
+      <div class="eyebrow">Awareness &rarr; Education &rarr; Selection</div>
+      <h2>Como vamos <span class="hi">gerar e converter audiencia</span></h2>
+      <p class="sub">O lado esquerdo do bowtie — transformar os 508K em maquina de leads qualificados.</p>
+    </div>
+    <div class="grid-3 rv d1" style="margin-top:1.75rem">
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--brand);border-radius:0 0 var(--r-lg) var(--r-lg);padding:1.2rem;backdrop-filter:blur(12px)">
+        <div style="font-size:.58rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--green-400);margin-bottom:.65rem">Awareness</div>
+        <h3 style="margin-bottom:.65rem">Voce existe pra quem nao te conhece</h3>
+        <div class="scope"><span class="scope-i">&#x25AA;</span><div><div class="scope-h">Trafego pago Meta + Google</div></div></div>
+        <div class="scope"><span class="scope-i">&#x25AA;</span><div><div class="scope-h">Criativos de alcance e descoberta</div></div></div>
+        <div class="scope"><span class="scope-i">&#x25AA;</span><div><div class="scope-h">Trafego para eventos presenciais</div></div></div>
+        <div class="scope"><span class="scope-i">&#x25AA;</span><div><div class="scope-h">Campanha de reativacao de base</div></div></div>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--brand);border-radius:0 0 var(--r-lg) var(--r-lg);padding:1.2rem;backdrop-filter:blur(12px)">
+        <div style="font-size:.58rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--green-400);margin-bottom:.65rem">Education</div>
+        <h3 style="margin-bottom:.65rem">Quem te conhece passa a te querer</h3>
+        <div class="scope"><span class="scope-i">&#x25AA;</span><div><div class="scope-h">Calendario editorial completo</div></div></div>
+        <div class="scope"><span class="scope-i">&#x25AA;</span><div><div class="scope-h">Roteiros de Reels, Stories e Feed</div></div></div>
+        <div class="scope"><span class="scope-i">&#x25AA;</span><div><div class="scope-h">Edicao de video profissional</div></div></div>
+        <div class="scope"><span class="scope-i">&#x25AA;</span><div><div class="scope-h">Conteudo para eventos presenciais</div></div></div>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--border);border-top:3px solid var(--blue-400);border-radius:0 0 var(--r-lg) var(--r-lg);padding:1.2rem;backdrop-filter:blur(12px)">
+        <div style="font-size:.58rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--blue-400);margin-bottom:.65rem">Selection</div>
+        <h3 style="margin-bottom:.65rem">Quem quer comprar encontra o caminho</h3>
+        <div class="scope"><span class="scope-i">&#x25AA;</span><div><div class="scope-h">Montagem de landing pages (LP)</div></div></div>
+        <div class="scope"><span class="scope-i">&#x25AA;</span><div><div class="scope-h">Paginas de venda estruturadas</div></div></div>
+        <div class="scope"><span class="scope-i">&#x25AA;</span><div><div class="scope-h">Ofertas claras por produto</div></div></div>
+        <div class="scope"><span class="scope-i">&#x25AA;</span><div><div class="scope-h">Tracking e CRM completo</div></div></div>
+      </div>
+    </div>
+    <div class="quote rv d2" style="margin-top:1.5rem">
+      Sem topo estruturado, o lado direito nao escala. Com trafego, conteudo e LP rodando, a expansao vem naturalmente.
+    </div>
+  </section>
+
+  <!-- ===== 05 OS 2 PRODUTOS ===== -->
+  <section class="slide" id="s4">
+    <div class="slide-glow" style="width:500px;height:500px;bottom:-100px;left:-100px;background:radial-gradient(circle,rgba(0,255,136,.04) 0%,transparent 70%)"></div>
+    <div class="rv">
+      <div class="eyebrow">Os Produtos</div>
+      <h2>Dois publicos. <span class="hi">Tres ofertas.</span> Um ecossistema.</h2>
+      <p class="sub">A estrategia certa nao e vender tudo para todo mundo. E dar um proximo passo claro para cada perfil, em cada etapa do bowtie.</p>
+    </div>
+
+    <div class="product-map rv d1">
+      <div class="product-node">
+        <div class="product-node-k">Onboarding</div>
+        <h4>Sala Privada</h4>
+        <p>Porta de entrada de baixa friccao para transformar seguidor em cliente recorrente.</p>
+      </div>
+      <div class="product-node">
+        <div class="product-node-k">Adoption</div>
+        <h4>Plataforma de Treino</h4>
+        <p>Produto principal de rotina: entrega continua, menor dependencia de agenda e mais LTV.</p>
+      </div>
+      <div class="product-node">
+        <div class="product-node-k">Expansion</div>
+        <h4>Formacao MX10</h4>
+        <p>Ticket alto para personais: certificacao, comunidade e distribuicao da metodologia.</p>
+      </div>
+    </div>
+
+    <div class="grid-2 rv d2" style="margin-top:1.35rem">
+
+      <!-- PRODUTO 1 — PERSONAIS -->
+      <div class="produto-card produto-card-g" onclick="openModal('modal-personais')" role="button" tabindex="0">
+        <div class="produto-stage">Expansion — Ticket Alto</div>
+        <span class="tag tag-g" style="margin-bottom:.9rem;display:inline-block">Publico 01</span>
+        <span class="produto-icon">B2B</span>
+        <h3 style="font-size:1.25rem;margin-bottom:.5rem">Personal Trainers</h3>
+        <p class="card-t">Aqui fica a oferta de maior ticket: formacao, certificacao e comunidade profissional. Nao e produto de entrada — e expansao de marca e receita.</p>
+        <div class="sub-produto sub-produto-g" style="margin-top:.85rem">
+          <span>01</span>
+          <span>Formacao + Certificacao MX10</span>
+          <span class="sub-preco" style="background:rgba(0,255,136,.12);color:var(--green-400)">R$1.5k&ndash;4k</span>
+        </div>
+        <div class="sub-produto sub-produto-g">
+          <span>02</span>
+          <span>Comunidade de profissionais</span>
+          <span class="sub-preco" style="background:rgba(0,255,136,.08);color:var(--green-400)">Turmas</span>
+        </div>
+        <div class="produto-link" style="color:var(--green-400)">Ver como funciona <span>&#x2192;</span></div>
+      </div>
+
+      <!-- PRODUTO 2 — CLIENTE FINAL -->
+      <div class="produto-card produto-card-b" onclick="openModal('modal-cliente')" role="button" tabindex="0">
+        <div class="produto-stage">Onboarding + Adoption — Recorrencia</div>
+        <span class="tag tag-b" style="margin-bottom:.9rem;display:inline-block">Publico 02</span>
+        <span class="produto-icon">B2C</span>
+        <h3 style="font-size:1.25rem;margin-bottom:.5rem">Cliente Final</h3>
+        <p class="card-t">Aqui ficam as ofertas de recorrencia: uma entrada com contato e comunidade, depois uma plataforma que sustenta uso continuo, resultado e LTV.</p>
+        <div class="sub-produto sub-produto-a">
+          <span>01</span>
+          <span>Sala Privada — entrada com proximidade</span>
+          <span class="sub-preco sub-preco-a">R$100/mes</span>
+        </div>
+        <div class="sub-produto sub-produto-b">
+          <span>02</span>
+          <span>Plataforma de Treino — produto principal</span>
+          <span class="sub-preco sub-preco-b">Mensal</span>
+        </div>
+        <div class="produto-link" style="color:var(--blue-400)">Ver como funciona <span>&#x2192;</span></div>
+      </div>
+
+    </div>
+
+    <div class="strategy-callout rv d3">
+      <div class="strategy-number">
+        <strong>1 funil</strong>
+        <span>com tres motores de receita: entrada, recorrencia e expansao.</span>
+      </div>
+      <div class="strategy-list">
+        <div><b>Onboarding</b> Sala Privada reduz barreira e cria proximidade.</div>
+        <div><b>Adoption</b> Plataforma transforma interesse em rotina e assinatura.</div>
+        <div><b>Expansion</b> Formacao MX10 vende ticket alto para profissionais.</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== 06 ESCOPO COMPLETO ===== -->
+  <section class="slide" id="s5">
+    <div class="rv">
+      <div class="eyebrow">Responsabilidades</div>
+      <h2>Tudo que fica <span class="hi">com a gente</span></h2>
+      <p class="sub">A parte estrategica digital inteira. Voce foca em gravar, participar e aprovar.</p>
+    </div>
+
+    <div class="grid-2 rv d1" style="margin-top:1.5rem">
+      <!-- COL 1 -->
+      <div>
+        <div class="cat-block">
+          <div class="cat-title" style="color:var(--brand)"><span class="cat-dot" style="background:var(--brand)"></span>Trafego &amp; Performance</div>
+          <div class="scope" style="color:var(--brand)"><span class="scope-i"></span><div><div class="scope-h">Trafego pago Meta + Google</div><div class="scope-d">Gestao completa de campanhas, verba e otimizacao continua</div></div></div>
+          <div class="scope" style="color:var(--brand)"><span class="scope-i"></span><div><div class="scope-h">Montagem de landing pages (LP)</div><div class="scope-d">Construcao e otimizacao de todas as paginas de captura</div></div></div>
+          <div class="scope" style="color:var(--brand)"><span class="scope-i"></span><div><div class="scope-h">Paginas de venda estruturadas</div><div class="scope-d">P. de vendas de todos os produtos — copy, design e tracking</div></div></div>
+          <div class="scope" style="color:var(--brand)"><span class="scope-i"></span><div><div class="scope-h">Trafego para eventos presenciais</div><div class="scope-d">Campanhas especificas para cada evento que for participar</div></div></div>
+        </div>
+        <div class="cat-block">
+          <div class="cat-title" style="color:var(--blue-400)"><span class="cat-dot" style="background:var(--blue-400)"></span>Produto &amp; Estrutura</div>
+          <div class="scope" style="color:var(--blue-400)"><span class="scope-i"></span><div><div class="scope-h">Estruturacao de produto</div><div class="scope-d">Do zero: formato, entrega, posicionamento, funil de cada produto</div></div></div>
+          <div class="scope" style="color:var(--blue-400)"><span class="scope-i"></span><div><div class="scope-h">Precificacao de produto</div><div class="scope-d">Estrategia de precos, bundles e upgrades entre produtos</div></div></div>
+          <div class="scope" style="color:var(--blue-400)"><span class="scope-i"></span><div><div class="scope-h">Estruturacao de aplicativo</div><div class="scope-d">Se necessario: app ou area de membros configurada e integrada</div></div></div>
+        </div>
+      </div>
+
+      <!-- COL 2 -->
+      <div>
+        <div class="cat-block">
+          <div class="cat-title" style="color:var(--amber-400)"><span class="cat-dot" style="background:var(--amber-400)"></span>Conteudo &amp; Criativo</div>
+          <div class="scope" style="color:var(--amber-400)"><span class="scope-i"></span><div><div class="scope-h">Estruturacao de todos os conteudos</div><div class="scope-d">Calendario editorial completo — tudo que vai ser postado, aprovado antes</div></div></div>
+          <div class="scope" style="color:var(--amber-400)"><span class="scope-i"></span><div><div class="scope-h">Criativos (artes, fotos, layouts)</div><div class="scope-d">Todos os criativos de anuncios e conteudo organico</div></div></div>
+          <div class="scope" style="color:var(--amber-400)"><span class="scope-i"></span><div><div class="scope-h">Edicao de video profissional</div><div class="scope-d">Edicao de todos os videos — Reels, Stories, VSLs e conteudo de produto</div></div></div>
+          <div class="scope" style="color:var(--amber-400)"><span class="scope-i"></span><div><div class="scope-h">Conteudo para eventos presenciais</div><div class="scope-d">Material de divulgacao, pre e pos-evento</div></div></div>
+        </div>
+        <div class="cat-block">
+          <div class="cat-title" style="color:var(--purple-400)"><span class="cat-dot" style="background:var(--purple-400)"></span>Gestao &amp; Retencao</div>
+          <div class="scope" style="color:var(--purple-400)"><span class="scope-i"></span><div><div class="scope-h">Administracao de todos os clientes</div><div class="scope-d">Gestao da base, segmentacao e comunicacao com cada perfil</div></div></div>
+          <div class="scope" style="color:var(--purple-400)"><span class="scope-i"></span><div><div class="scope-h">Controle de LTV dos clientes</div><div class="scope-d">Metricas de valor por cliente, churn e oportunidades de upsell</div></div></div>
+          <div class="scope" style="color:var(--purple-400)"><span class="scope-i"></span><div><div class="scope-h">Estrategias de retencao</div><div class="scope-d">Fluxos, campanhas e acoes pra manter assinante ativo e engajado</div></div></div>
+          <div class="scope" style="color:var(--purple-400)"><span class="scope-i"></span><div><div class="scope-h">Check-ins quinzenais</div><div class="scope-d">Numeros, ajustes e planejamento a cada 15 dias</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 07 METODOLOGIA — BALDE FURADO ===== -->
+  <section class="slide" id="s6">
+    <div class="slide-glow" style="width:400px;height:400px;top:50%;right:-60px;transform:translateY(-50%);background:radial-gradient(circle,rgba(96,165,250,.04) 0%,transparent 70%)"></div>
+    <div class="rv">
+      <div class="eyebrow">Nossa Metodologia</div>
+      <h2>Antes de acelerar, <span class="hi">a jornada precisa estar pronta.</span></h2>
+      <p class="sub">Jogar trafego sem estrutura e jogar agua em balde furado. A gente tampona o balde antes de ligar a torneira.</p>
+    </div>
+
+    <div class="phase-grid">
+      <div class="phase-panel rv d1" style="--phase-color:var(--brand)">
+        <div class="phase-label">Fase 01</div>
+        <h3>Organizar a Vitrine</h3>
+        <div class="phase-list">
+          <div>Auditoria completa dos canais atuais</div>
+          <div>Conteudos e calendario editorial</div>
+          <div>Mapeamento da jornada do cliente</div>
+          <div>Bio, destaques e primeiras impressoes</div>
+        </div>
+        <div class="phase-time">Semana 1</div>
+      </div>
+
+      <div class="phase-panel rv d2" style="--phase-color:var(--amber-400)">
+        <div class="phase-label">Fase 02</div>
+        <h3>Definir a Estrutura</h3>
+        <div class="phase-list">
+          <div>Diagnostico dos pontos de vazamento</div>
+          <div>Estruturacao e precificacao dos produtos</div>
+          <div>Landing pages e funis por oferta</div>
+          <div>Rastreamento e CRM configurados</div>
+        </div>
+        <div class="phase-time">Semana 2</div>
+      </div>
+
+      <div class="phase-panel rv d3" style="--phase-color:var(--blue-400)">
+        <div class="phase-label">Fase 03</div>
+        <h3>Ativar Crescimento</h3>
+        <div class="phase-list">
+          <div>Campanhas Meta + Google no ar</div>
+          <div>Reativacao da base de contatos</div>
+          <div>Produtos ativos e convertendo</div>
+          <div>Otimizacao quinzenal com base em dados</div>
+        </div>
+        <div class="phase-time">Semana 3-4 em diante</div>
+      </div>
+    </div>
+
+    <div class="comparison-strip rv d4">
+      <div class="comparison-box" style="border-color:rgba(239,68,68,.18)">
+        <div class="comparison-k">Cenario atual</div>
+        <div class="comparison-title" style="color:#f87171">Trafego sem estrutura</div>
+        <div class="comparison-text">A audiencia chega, mas nao encontra uma jornada clara para comprar, continuar e evoluir.</div>
+      </div>
+      <div class="comparison-arrow">→</div>
+      <div class="comparison-box" style="border-color:rgba(0,255,136,.18)">
+        <div class="comparison-k">Cenario proposto</div>
+        <div class="comparison-title" style="color:var(--brand)">Base estruturada + distribuicao</div>
+        <div class="comparison-text">Cada ponto de contato leva para uma oferta, uma etapa do bowtie e uma metrica de crescimento.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">Documento confidencial &nbsp;&middot;&nbsp; Preparado exclusivamente para Fernando Maradona &nbsp;&middot;&nbsp; Agosto 2026.</footer>
+
+  <!-- ===== MODAIS ===== -->
+
+  <!-- MODAL PERSONAIS -->
+  <div class="modal-overlay" id="modal-personais" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modal-personais')">x</button>
+      <div class="modal-pill" style="background:rgba(0,255,136,.1);color:var(--green-400)">Produto 01 — Expansion</div>
+      <h2 style="font-size:1.5rem;letter-spacing:-.025em;margin-bottom:.5rem">Para Personal Trainers</h2>
+      <p class="modal-desc">A metodologia MX10 licenciada pra profissionais que querem sair da academia com um metodo proprio. Ticket alto, turmas periodicas, certificacao.</p>
+
+      <div class="modal-section">
+        <div class="modal-sec-title">Como funciona</div>
+        <div class="modal-row"><span class="icon">1</span><div><div class="label">Programa de Formacao em Modulos</div><div class="desc">Conteudo gravado + sessoes ao vivo. Voce ensina o metodo, eles aplicam com os proprios clientes.</div></div></div>
+        <div class="modal-row"><span class="icon">2</span><div><div class="label">Certificacao MX10</div><div class="desc">Profissionais certificados viram embaixadores da sua marca. Seu nome se expande por quem voce forma.</div></div></div>
+        <div class="modal-row"><span class="icon">3</span><div><div class="label">Comunidade de Profissionais</div><div class="desc">Grupo exclusivo pra troca de casos e resultados. Voce aparece pontualmente — o valor esta na rede.</div></div></div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-sec-title">Projecao de receita</div>
+        <div class="modal-row"><span class="icon">1</span><div><div class="label">Ticket R$1.500 – R$4.000 por aluno</div><div class="desc">Turmas de 20 a 50 alunos. Uma edicao pode gerar de R$30k a R$200k.</div></div></div>
+        <div class="modal-row"><span class="icon">2</span><div><div class="label">2 a 4 Turmas por Ano</div><div class="desc">Cada abertura e um evento comercial com urgencia real. Receita concentrada e previsivel.</div></div></div>
+      </div>
+
+      <div class="modal-insight mi-g">
+        Voce ja e referencia pra profissionais da area. O mercado de personais e enorme — e eles precisam de um metodo pra se diferenciar. Maior ticket e maior impacto de marca do ecossistema.
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CLIENTE FINAL -->
+  <div class="modal-overlay" id="modal-cliente" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modal-cliente')">x</button>
+      <div class="modal-pill" style="background:rgba(96,165,250,.1);color:var(--blue-400)">Produto 02 — Onboarding + Adoption</div>
+      <h2 style="font-size:1.5rem;letter-spacing:-.025em;margin-bottom:.5rem">Para Quem Quer Treinar com a Tecnica</h2>
+      <p class="modal-desc">Dois produtos complementares para o mesmo cliente final. Entrando pela Sala Privada, ele naturalmente migra para a Plataforma.</p>
+
+      <div class="modal-section">
+        <div class="modal-sec-title" style="color:var(--amber-400)">Sala Privada — R$100/mes (Onboarding)</div>
+        <div class="modal-row"><span class="icon">1</span><div><div class="label">Reunioes ao Vivo Quinzenais</div><div class="desc">Lives em sala privada — responde perguntas, comenta treinos, analisa casos ao vivo.</div></div></div>
+        <div class="modal-row"><span class="icon">2</span><div><div class="label">Comunidade Exclusiva</div><div class="desc">Grupo privado com contato direto. Quem nao renova, sai — a exclusividade sustenta o valor.</div></div></div>
+        <div class="modal-row"><span class="icon">3</span><div><div class="label">200 membros = R$20k/mes &nbsp;|&nbsp; 500 = R$50k/mes</div><div class="desc">Recorrente, previsivel, sem aumentar carga de trabalho.</div></div></div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-sec-title" style="color:var(--blue-400)">Plataforma de Treino — Assinatura mensal (Adoption)</div>
+        <div class="modal-row"><span class="icon">1</span><div><div class="label">Treinos em Video por Objetivo</div><div class="desc">Hipertrofia, definicao, iniciante, avancado. Gravado uma vez, entregue pra todos os assinantes.</div></div></div>
+        <div class="modal-row"><span class="icon">2</span><div><div class="label">Atualizacao Continua</div><div class="desc">Novos conteudos periodicos mantem o assinante ativo e reduzem o cancelamento.</div></div></div>
+        <div class="modal-row"><span class="icon">3</span><div><div class="label">500 assinantes = R$25k–48k/mes</div><div class="desc">Sem teto de clientes. Quanto mais o digital cresce, mais entra automaticamente.</div></div></div>
+      </div>
+
+      <div class="modal-insight mi-b">
+        A jornada natural: cliente entra pela Sala Privada (menor barreira), engaja, e migra pra Plataforma (produto principal). Dois produtos, uma jornada, LTV crescente.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ===== REVEAL ON SCROLL ===== */
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+    }
+
+    /* ===== NAV DOTS ===== */
+    const slides = document.querySelectorAll('.slide');
+    const dots   = document.querySelectorAll('.nav-dot');
+    if ('IntersectionObserver' in window) {
+      const slideObs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const i = Array.from(slides).indexOf(e.target);
+            dots.forEach((d, j) => d.classList.toggle('on', j === i));
+          }
+        });
+      }, { threshold: 0.45 });
+      slides.forEach(s => slideObs.observe(s));
+    }
+    dots.forEach(d => {
+      d.addEventListener('click', () =>
+        slides[parseInt(d.dataset.s)].scrollIntoView({ behavior: 'smooth' })
+      );
+    });
+
+    /* ===== BOWTIE TOOLTIP ===== */
+    const btInfo = {
+      'bt-awareness': {
+        color: '#00FF88',
+        label: 'Awareness — Descoberta',
+        items: ['Trafego pago Meta + Google', 'Criativos de alcance', 'Trafego para eventos presenciais']
+      },
+      'bt-education': {
+        color: '#4ADE80',
+        label: 'Education — Educacao',
+        items: ['Calendario editorial completo', 'Roteiros de Reels e Stories', 'Edicao de video profissional']
+      },
+      'bt-selection': {
+        color: '#86EFAC',
+        label: 'Selection — Decisao',
+        items: ['Landing pages (LP)', 'Paginas de venda', 'Ofertas estruturadas por produto']
+      },
+      'bt-onboarding': {
+        color: '#93C5FD',
+        label: 'Onboarding — Entrada',
+        items: ['Sala Privada como primeira compra', 'Baixa friccao para ativar seguidores', 'Proximidade sem lotar a agenda']
+      },
+      'bt-adoption': {
+        color: '#60A5FA',
+        label: 'Adoption — Recorrencia',
+        items: ['Plataforma de Treino MX10', 'Rotina, resultado e assinatura', 'Retencao e aumento de LTV']
+      },
+      'bt-expansion': {
+        color: '#38BDF8',
+        label: 'Expansion — Ticket Alto',
+        items: ['Formacao de Personais MX10', 'Certificacao e comunidade profissional', 'Personais viram distribuidores da marca']
+      }
+    };
+
+    const tooltip = document.getElementById('bt-tooltip');
+    const hint    = document.getElementById('bt-hint');
+
+    function renderTooltip(id) {
+      const d = btInfo[id];
+      if (!d) return null;
+      tooltip.innerHTML =
+        `<div class="tt-label" style="color:${d.color}">${d.label}</div>` +
+        d.items.map(i =>
+          `<div class="tt-item"><span class="tt-dot" style="background:${d.color}"></span>${i}</div>`
+        ).join('');
+      hint.textContent = d.label;
+      hint.classList.add('lit');
+      return d;
+    }
+
+    function positionTooltip(x, y) {
+      const pad = 12;
+      const box = tooltip.getBoundingClientRect();
+      const left = Math.min(Math.max(x + 14, pad), window.innerWidth - box.width - pad);
+      const top = Math.min(Math.max(y - 14, pad), window.innerHeight - box.height - pad);
+      tooltip.style.left = left + 'px';
+      tooltip.style.top = top + 'px';
+    }
+
+    function hideTooltip() {
+      tooltip.classList.remove('show');
+      hint.textContent = 'Passe o mouse ou toque sobre cada etapa';
+      hint.classList.remove('lit');
+    }
+
+    document.querySelectorAll('.bt-poly').forEach(el => {
+      el.addEventListener('mouseenter', function () {
+        if (!renderTooltip(this.id)) return;
+        tooltip.classList.add('show');
+      });
+      el.addEventListener('mousemove', function (e) {
+        positionTooltip(e.clientX, e.clientY);
+      });
+      el.addEventListener('mouseleave', function () {
+        hideTooltip();
+      });
+      el.addEventListener('click', function (e) {
+        if (!renderTooltip(this.id)) return;
+        tooltip.classList.add('show');
+        positionTooltip(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
+      });
+    });
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.bt-poly')) hideTooltip();
+    });
+
+    /* ===== MODAIS ===== */
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.modal-overlay').forEach(m => {
+      m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape')
+        document.querySelectorAll('.modal-overlay.open').forEach(m => closeModal(m.id));
+    });
+    document.querySelectorAll('.produto-card').forEach(c => {
+      c.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); }
+      });
+    });
+  </script>
+
+</body>
+</html>

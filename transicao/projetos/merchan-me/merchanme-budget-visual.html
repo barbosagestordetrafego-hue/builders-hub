@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MerchanMe - Alocação de Budget</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        thead {
+            background: #2c3e50;
+            color: white;
+        }
+
+        th {
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 14px 16px;
+            font-size: 13px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        /* LinkedIn Ads */
+        .linkedin-header {
+            background: #0A66C2;
+            color: white;
+            font-weight: 600;
+        }
+
+        .linkedin-subheader {
+            background: #0D78D4;
+            color: white;
+            font-weight: 600;
+        }
+
+        .linkedin-row {
+            background: #f0f5ff;
+        }
+
+        .linkedin-row:hover {
+            background: #e6f0ff;
+        }
+
+        /* Google Ads */
+        .google-header {
+            background: #EA8335;
+            color: white;
+            font-weight: 600;
+        }
+
+        .google-subheader {
+            background: #F5A85C;
+            color: white;
+            font-weight: 600;
+        }
+
+        .google-row {
+            background: #fff8f0;
+        }
+
+        .google-row:hover {
+            background: #ffe6d5;
+        }
+
+        /* Meta Ads */
+        .meta-header {
+            background: #1877F2;
+            color: white;
+            font-weight: 600;
+        }
+
+        .meta-subheader {
+            background: #4B96FF;
+            color: white;
+            font-weight: 600;
+        }
+
+        .meta-row {
+            background: #f0f5ff;
+        }
+
+        .meta-row:hover {
+            background: #e6f0ff;
+        }
+
+        /* Total Row */
+        .total-row {
+            background: #2c3e50;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* Right-align numbers */
+        .number {
+            text-align: right;
+            font-weight: 500;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Metrics Section */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .metric-card {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 6px;
+            transition: transform 0.2s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .metric-card h3 {
+            font-size: 12px;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-card .value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 4px;
+        }
+
+        .metric-card p {
+            font-size: 12px;
+            color: #95a5a6;
+        }
+
+        /* Legend */
+        .legend {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legend-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+        }
+
+        .legend-linkedin { background: #0A66C2; }
+        .legend-google { background: #EA8335; }
+        .legend-meta { background: #1877F2; }
+
+        .notes {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 16px;
+            margin-top: 30px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #856404;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            color: #7f8c8d;
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+            }
+
+            th, td {
+                padding: 10px 8px;
+                font-size: 11px;
+            }
+
+            .header h1 {
+                font-size: 20px;
+            }
+
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 MerchanMe — Plano de Mídia</h1>
+            <p>Alocação de Budget R$ 2.000 | Fase 1: 30 dias (Julho 2026)</p>
+        </div>
+
+        <div class="content">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 20%;">Canal</th>
+                            <th style="width: 25%;">Campanhas</th>
+                            <th style="width: 12%;">% Budget</th>
+                            <th style="width: 18%;">R$ Budget</th>
+                            <th style="width: 15%;">Budget/dia</th>
+                            <th style="width: 20%;">Objetivo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- LINKEDIN SECTION -->
+                        <tr class="linkedin-header">
+                            <td colspan="6">
+                                <strong>LinkedIn Ads</strong>
+                            </td>
+                        </tr>
+
+                        <tr class="linkedin-subheader">
+                            <td></td>
+                            <td><strong>Subtotal (Atração/Qualificação)</strong></td>
+                            <td class="number"><strong>70%</strong></td>
+                            <td class="number"><strong>R$ 1.400,00</strong></td>
+                            <td class="number"><strong>R$ 46,67</strong></td>
+                            <td>Alcançar decisores (CFO/Trade/Diretor)</td>
+                        </tr>
+
+                        <tr class="linkedin-row">
+                            <td></td>
+                            <td>Thought Leader Ad (CFO)</td>
+                            <td class="number">25%</td>
+                            <td class="number">R$ 500,00</td>
+                            <td class="number">R$ 16,67</td>
+                            <td>Anderson como rosto — "A gôndola está executando"</td>
+                        </tr>
+
+                        <tr class="linkedin-row">
+                            <td></td>
+                            <td>Document Ads (Head de Trade)</td>
+                            <td class="number">20%</td>
+                            <td class="number">R$ 400,00</td>
+                            <td class="number">R$ 13,33</td>
+                            <td>Carrossel educativo — "Ruptura custa 10% receita"</td>
+                        </tr>
+
+                        <tr class="linkedin-row">
+                            <td></td>
+                            <td>Case MSD Video (Diretor)</td>
+                            <td class="number">25%</td>
+                            <td class="number">R$ 500,00</td>
+                            <td class="number">R$ 16,67</td>
+                            <td>Case prova social — "Vejo como"</td>
+                        </tr>
+
+                        <!-- GOOGLE SECTION -->
+                        <tr class="google-header">
+                            <td colspan="6">
+                                <strong>Google Ads</strong>
+                            </td>
+                        </tr>
+
+                        <tr class="google-subheader">
+                            <td></td>
+                            <td><strong>Subtotal (Intenção/Busca)</strong></td>
+                            <td class="number"><strong>20%</strong></td>
+                            <td class="number"><strong>R$ 400,00</strong></td>
+                            <td class="number"><strong>R$ 13,33</strong></td>
+                            <td>Capturar demanda ativa por auditoria</td>
+                        </tr>
+
+                        <tr class="google-row">
+                            <td></td>
+                            <td>Tier 1 Keywords (Alta intenção)</td>
+                            <td class="number">60%</td>
+                            <td class="number">R$ 240,00</td>
+                            <td class="number">R$ 8,00</td>
+                            <td>"auditoria gôndola", "shelf audit", "monitoramento PDV"</td>
+                        </tr>
+
+                        <tr class="google-row">
+                            <td></td>
+                            <td>Tier 2 Keywords (Média intenção)</td>
+                            <td class="number">30%</td>
+                            <td class="number">R$ 120,00</td>
+                            <td class="number">R$ 4,00</td>
+                            <td>"execução PDV pet", "dados venda varejo"</td>
+                        </tr>
+
+                        <tr class="google-row">
+                            <td></td>
+                            <td>PMAX (Discovery)</td>
+                            <td class="number">10%</td>
+                            <td class="number">R$ 40,00</td>
+                            <td class="number">R$ 1,33</td>
+                            <td>Testar termos relacionados</td>
+                        </tr>
+
+                        <!-- META SECTION -->
+                        <tr class="meta-header">
+                            <td colspan="6">
+                                <strong>Meta Ads</strong>
+                            </td>
+                        </tr>
+
+                        <tr class="meta-subheader">
+                            <td></td>
+                            <td><strong>Subtotal (Awareness/Remarketing)</strong></td>
+                            <td class="number"><strong>10%</strong></td>
+                            <td class="number"><strong>R$ 200,00</strong></td>
+                            <td class="number"><strong>R$ 6,67</strong></td>
+                            <td>Nutrir + retargetar visitantes LP</td>
+                        </tr>
+
+                        <tr class="meta-row">
+                            <td></td>
+                            <td>Awareness & Autoridade (Vídeos)</td>
+                            <td class="number">50%</td>
+                            <td class="number">R$ 100,00</td>
+                            <td class="number">R$ 3,33</td>
+                            <td>"Ruptura = oportunidade" — educational</td>
+                        </tr>
+
+                        <tr class="meta-row">
+                            <td></td>
+                            <td>Remarketing (Fundo Funil/LPs)</td>
+                            <td class="number">50%</td>
+                            <td class="number">R$ 100,00</td>
+                            <td class="number">R$ 3,33</td>
+                            <td>LP visitors + leads sem POC assinado</td>
+                        </tr>
+
+                        <!-- TOTAL -->
+                        <tr class="total-row">
+                            <td colspan="2"><strong>Total</strong></td>
+                            <td class="number"><strong>100%</strong></td>
+                            <td class="number"><strong>R$ 2.000,00</strong></td>
+                            <td class="number"><strong>R$ 66,67</strong></td>
+                            <td><strong>30 dias construção de dados</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- METRICS CARDS -->
+            <h2 style="margin: 40px 0 20px; color: #2c3e50; font-size: 20px;">📊 Métricas Esperadas (30 dias)</h2>
+
+            <div class="metrics">
+                <div class="metric-card" style="border-left-color: #0A66C2;">
+                    <h3>LinkedIn Ads</h3>
+                    <div class="value">15–18</div>
+                    <p>MQLs esperados | CPL < R$ 90</p>
+                </div>
+
+                <div class="metric-card" style="border-left-color: #EA8335;">
+                    <h3>Google Search</h3>
+                    <div class="value">12–15</div>
+                    <p>MQLs esperados | CPL < R$ 35</p>
+                </div>
+
+                <div class="metric-card" style="border-left-color: #1877F2;">
+                    <h3>Meta Remarketing</h3>
+                    <div class="value">5–7</div>
+                    <p>MQLs esperados | CPL < R$ 40</p>
+                </div>
+
+                <div class="metric-card" style="border-left-color: #27ae60;">
+                    <h3>Total Esperado</h3>
+                    <div class="value">30–40</div>
+                    <p>MQLs | 5 POCs assinados</p>
+                </div>
+            </div>
+
+            <!-- LEGEND -->
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-box legend-linkedin"></div>
+                    <span><strong>LinkedIn:</strong> Atração de decisores</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box legend-google"></div>
+                    <span><strong>Google:</strong> Demanda ativa</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box legend-meta"></div>
+                    <span><strong>Meta:</strong> Remarketing + Nurturing</span>
+                </div>
+            </div>
+
+            <!-- NOTES -->
+            <div class="notes">
+                <strong>⚠️ Pré-requisitos (Até 14/07):</strong><br>
+                Pixel Meta + LinkedIn Tag + GA4 + GTM + UTMs + Landing Page otimizada (LCP < 2.5s) + Formulário de qualificação<br><br>
+                <strong>📅 Timeline:</strong> Campanhas no ar 21/07 | Primeiros dados 24/07 | Decisão final 04/08 (30 dias)
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>MerchanMe — Plano de Mídia Fase 1 | Vitor Barbosa (GT) + Bianca Iachak (Account) | Junho 2026</p>
+        </div>
+    </div>
+</body>
+</html>

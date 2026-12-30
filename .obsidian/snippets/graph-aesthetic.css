@@ -1,0 +1,63 @@
+/* Builders Hub — preset visual para o gráfico global do Obsidian */
+
+.graph-view {
+  --graph-line: rgba(148, 163, 184, 0.18);
+  --graph-node: #cbd5e1;
+  --graph-node-focused: #f0abfc;
+  --graph-node-unresolved: #64748b;
+  --graph-text: #cbd5e1;
+}
+
+/* Fundo ligeiramente mais profundo para separar a rede da interface. */
+.graph-view .view-content {
+  background: radial-gradient(circle at 50% 44%, rgba(51, 65, 85, 0.14), transparent 62%);
+}
+
+/* A rede fica mais leve visualmente sem remover conexões. */
+.graph-view.color-line {
+  color: rgba(148, 163, 184, 0.18);
+}
+
+.graph-view.color-arrow {
+  color: rgba(148, 163, 184, 0.24);
+}
+
+.graph-view.color-fill {
+  color: #cbd5e1;
+}
+
+.graph-view.color-fill-focused {
+  color: #f0abfc;
+}
+
+.graph-view.color-fill-tag {
+  color: #5eead4;
+}
+
+.graph-view.color-fill-attachment {
+  color: #fbbf24;
+}
+
+.graph-view.color-fill-unresolved {
+  color: #64748b;
+}
+
+.graph-view.color-text,
+.graph-view.color-text-title {
+  color: #e2e8f0;
+}
+
+/* Controles discretos, alinhados ao fundo escuro. */
+.graph-view .graph-controls {
+  opacity: 0.72;
+  transition: opacity 160ms ease;
+}
+
+.graph-view .graph-controls:hover,
+.graph-view .graph-controls:focus-within {
+  opacity: 1;
+}
+
+.graph-view .graph-controls .setting-item {
+  border-color: rgba(148, 163, 184, 0.12);
+}

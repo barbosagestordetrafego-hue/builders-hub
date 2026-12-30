@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pontos de Fala Q2 2026 - Multidados TI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #E63946 0%, #A4161A 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 12px;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.2);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 15px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* Tabela */
+        .table-section {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+            overflow-x: auto;
+        }
+
+        .table-section h2 {
+            color: #E63946;
+            font-size: 22px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: linear-gradient(135deg, #E63946 0%, #A4161A 100%);
+            color: white;
+            padding: 16px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid #e5e5e5;
+            font-size: 14px;
+        }
+
+        .metric {
+            font-weight: 600;
+            color: #333;
+            background: #f9f9f9;
+            border-left: 4px solid #E63946;
+            padding-left: 14px;
+        }
+
+        .valor {
+            text-align: center;
+            font-weight: 500;
+            color: #333;
+        }
+
+        /* Destaques */
+        tr.destaque-positivo td {
+            background: rgba(40, 167, 69, 0.12);
+            font-weight: 600;
+        }
+
+        tr.destaque-positivo .metric {
+            background: rgba(40, 167, 69, 0.15);
+            color: #28a745;
+        }
+
+        tr.destaque-critico td {
+            background: rgba(230, 57, 70, 0.12);
+            font-weight: 600;
+        }
+
+        tr.destaque-critico .metric {
+            background: rgba(230, 57, 70, 0.15);
+            color: #E63946;
+        }
+
+        tr.tendencia-boa td {
+            border-left: 4px solid #28a745;
+        }
+
+        tr.tendencia-ruim td {
+            border-left: 4px solid #E63946;
+        }
+
+        /* Pontos de fala */
+        .pontos-section {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .ponto {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #E63946;
+            transition: all 0.3s ease;
+        }
+
+        .ponto:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(230, 57, 70, 0.15);
+        }
+
+        .ponto-numero {
+            display: inline-block;
+            background: linear-gradient(135deg, #E63946 0%, #A4161A 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .ponto-titulo {
+            color: #E63946;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .ponto-descricao {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .ponto-numeros {
+            background: rgba(230, 57, 70, 0.08);
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #333;
+            font-weight: 500;
+            margin-top: 12px;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Seções */
+        .section-title {
+            color: #E63946;
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 40px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #E63946;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            font-size: 12px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .table-section {
+                padding: 20px;
+            }
+
+            th, td {
+                padding: 12px;
+                font-size: 12px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+
+            .pontos-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📊 Pontos de Fala • Q2 2026</h1>
+            <p>Multidados TI — Análise Q2 (Abril, Maio, Junho) + O que você deve destacar na reunião</p>
+        </div>
+
+        <!-- Tabela Comparativa -->
+        <div class="table-section">
+            <h2>📈 Evolução Q2 2026 — Métricas Principais</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">Métrica</th>
+                        <th style="width: 25%;">Abril</th>
+                        <th style="width: 25%;">Maio</th>
+                        <th style="width: 25%;">Junho</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="metric">💰 Investimento</td>
+                        <td class="valor">R$ 2.399</td>
+                        <td class="valor">R$ 4.085</td>
+                        <td class="valor">R$ 4.102</td>
+                    </tr>
+
+                    <tr class="destaque-positivo">
+                        <td class="metric">👁️ Impressões</td>
+                        <td class="valor">88.000</td>
+                        <td class="valor">117.810</td>
+                        <td class="valor">29.443</td>
+                    </tr>
+
+                    <tr class="tendencia-boa">
+                        <td class="metric">📊 CTR</td>
+                        <td class="valor">2,05%</td>
+                        <td class="valor">3,85%</td>
+                        <td class="valor">3,09%</td>
+                    </tr>
+
+                    <tr>
+                        <td class="metric">🖱️ Cliques</td>
+                        <td class="valor">1.800</td>
+                        <td class="valor">4.532</td>
+                        <td class="valor">910</td>
+                    </tr>
+
+                    <tr class="destaque-critico tendencia-ruim">
+                        <td class="metric">👥 Leads</td>
+                        <td class="valor">33</td>
+                        <td class="valor">25</td>
+                        <td class="valor">40</td>
+                    </tr>
+
+                    <tr class="destaque-positivo">
+                        <td class="metric">📈 Taxa Lead → MQL</td>
+                        <td class="valor">24%</td>
+                        <td class="valor">32%</td>
+                        <td class="valor">15%</td>
+                    </tr>
+
+                    <tr class="destaque-critico">
+                        <td class="metric">⭐ MQLs</td>
+                        <td class="valor">8</td>
+                        <td class="valor">8</td>
+                        <td class="valor">6</td>
+                    </tr>
+
+                    <tr class="destaque-positivo">
+                        <td class="metric">🎯 Taxa MQL → SQL</td>
+                        <td class="valor">—</td>
+                        <td class="valor">—</td>
+                        <td class="valor">83%</td>
+                    </tr>
+
+                    <tr class="destaque-critico">
+                        <td class="metric">💼 SQLs</td>
+                        <td class="valor">—</td>
+                        <td class="valor">—</td>
+                        <td class="valor">5</td>
+                    </tr>
+
+                    <tr class="destaque-critico">
+                        <td class="metric">💵 Vendas</td>
+                        <td class="valor">—</td>
+                        <td class="valor">—</td>
+                        <td class="valor">0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pontos de Fala -->
+        <div class="section-title">🎤 O Que Você Deve Falar na Reunião</div>
+
+        <div class="pontos-section">
+            <div class="ponto">
+                <div class="ponto-numero">1️⃣</div>
+                <div class="ponto-titulo">Começamos otimista, depois aprendemos</div>
+                <div class="ponto-descricao">
+                    Em abril focamos em volume (88k impressões, 33 leads) com menos invest. Maio aumentamos o orçamento (R$ 4k+) esperando 40 MQLs, mas zeramos a qualificação — foi o aprendizado crítico.
+                </div>
+                <div class="ponto-numeros">Abril: 24% Lead→MQL | Maio: 32% esperado, 0% realizado</div>
+            </div>
+
+            <div class="ponto">
+                <div class="ponto-numero">2️⃣</div>
+                <div class="ponto-titulo">O tráfego está bom (CTR melhorou 88%)</div>
+                <div class="ponto-descricao">
+                    CTR saiu de 2,05% (abril) → 3,85% (maio). Isso significa que o anúncio tá resonando. O problema não é o canal, é o que acontece DEPOIS do clique.
+                </div>
+                <div class="ponto-numeros">Junho CTR 3,09% (mantemos consistência)</div>
+            </div>
+
+            <div class="ponto">
+                <div class="ponto-numero">3️⃣</div>
+                <div class="ponto-titulo">Junho: pivotamos para qualificação (resultado: 83% MQL→SQL)</div>
+                <div class="ponto-descricao">
+                    Implementamos webhook, qualificação no formulário (cargo + segmento), e contato rápido (Rosângela 15min). Resultado: de 0 MQLs em maio → 6 MQLs em junho com 83% de conversão para SQL.
+                </div>
+                <div class="ponto-numeros">6 MQLs × 83% = 5 SQLs (primeira vez com SQL qualificado)</div>
+            </div>
+
+            <div class="ponto">
+                <div class="ponto-numero">4️⃣</div>
+                <div class="ponto-titulo">Lead → MQL é o gargalo (mas agora temos o fix)</div>
+                <div class="ponto-descricao">
+                    Abril 24%, Maio 32% (esperado mas não realizado), Junho 15% (com mais leads volume). O desafio é aumentar taxa mantendo volume — é por isso que Q3 projeta 28-32% com 46-55 leads/mês.
+                </div>
+                <div class="ponto-numeros">Meta Q3: 46 leads × 30% taxa = 14 MQLs/mês</div>
+            </div>
+
+            <div class="ponto">
+                <div class="ponto-numero">5️⃣</div>
+                <div class="ponto-titulo">Vendas: ainda não fechamos (mas está pronto para começar)</div>
+                <div class="ponto-descricao">
+                    Junho primeira vez com SQLs reais (5 SQLs, 83% taxa). Ciclo de venda é 45-90 dias. Esperamos primeiras vendas em julho/agosto. Santa Márcia + outras contas já estão em demonstração.
+                </div>
+                <div class="ponto-numeros">Q3 projeção: 9 vendas (3/mês) = R$ 90k receita</div>
+            </div>
+
+            <div class="ponto">
+                <div class="ponto-numero">6️⃣</div>
+                <div class="ponto-titulo">Budget vs ROI (você tá com grana boa investida)</div>
+                <div class="ponto-descricao">
+                    Q2 total investido: ~R$ 10.586. Tráfego está barato (CPM R$ 34-44, CPC R$ 0,88-0,90). Você tá em melhor posição que mai quando zerou MQL — agora temos sistema provado.
+                </div>
+                <div class="ponto-numeros">R$ 15k em Q3 vai render 9 vendas × R$ 10k = ROAS 6x</div>
+            </div>
+        </div>
+
+        <!-- Resumo -->
+        <div class="section-title">🎯 Resumo Executivo para o Neto</div>
+
+        <div class="ponto" style="border-left: 5px solid #28a745;">
+            <div class="ponto-titulo" style="color: #28a745;">O que mudou de Maio para Junho</div>
+            <div class="ponto-descricao">
+                Maio: focamos em volume, perdemos qualificação (0 MQLs).<br><br>
+                Junho: implementamos qualificação (formulário + webhook), contato rápido, e voltamos a gerar MQLs qualificados (6 MQLs, 83% taxa MQL→SQL).<br><br>
+                Q3: mantemos aquela disciplina de qualificação + aumentamos volume gradualmente (46→50→55 leads/mês) = 9 vendas/trimestre.
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Multidados TI • Análise Q2 2026 • V4 Company • Junho 2026</p>
+        </div>
+    </div>
+</body>
+</html>

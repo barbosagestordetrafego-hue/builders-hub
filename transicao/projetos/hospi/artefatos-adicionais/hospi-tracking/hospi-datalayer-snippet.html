@@ -1,0 +1,182 @@
+<script>
+window.dataLayer = window.dataLayer || [];
+
+(function () {
+  var CLIENT_ID = "hospi";
+  var SESSION_KEY = "hospi_session_id";
+  var ATTR_KEY = "hospi_attribution";
+  var startTime = Date.now();
+  var maxScroll = 0;
+  var firedScroll = {};
+
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0;
+      var v = c === "x" ? r : (r & 0x3 | 0x8);
+      return v.toString(16);
+    });
+  }
+
+  function getSessionId() {
+    var id = sessionStorage.getItem(SESSION_KEY);
+    if (!id) {
+      id = uuid();
+      sessionStorage.setItem(SESSION_KEY, id);
+    }
+    return id;
+  }
+
+  function param(name) {
+    return new URLSearchParams(window.location.search).get(name) || "";
+  }
+
+  function loadAttribution() {
+    var previous = {};
+    try { previous = JSON.parse(localStorage.getItem(ATTR_KEY) || "{}"); } catch (e) {}
+    var current = {
+      utm_source: param("utm_source") || previous.utm_source || "",
+      utm_medium: param("utm_medium") || previous.utm_medium || "",
+      utm_campaign: param("utm_campaign") || previous.utm_campaign || "",
+      utm_content: param("utm_content") || previous.utm_content || "",
+      utm_term: param("utm_term") || previous.utm_term || "",
+      gclid: param("gclid") || previous.gclid || "",
+      gbraid: param("gbraid") || previous.gbraid || "",
+      wbraid: param("wbraid") || previous.wbraid || "",
+      fbclid: param("fbclid") || previous.fbclid || "",
+      landing_page: previous.landing_page || window.location.href,
+      referrer: previous.referrer || document.referrer || ""
+    };
+    localStorage.setItem(ATTR_KEY, JSON.stringify(current));
+    return current;
+  }
+
+  function positionLabel(el) {
+    var rect = el.getBoundingClientRect();
+    var y = rect.top + window.scrollY;
+    if (y < window.innerHeight) return "above_fold";
+    if (y < window.innerHeight * 2.5) return "mid_page";
+    return "below_fold";
+  }
+
+  function textOf(el) {
+    return (el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 120);
+  }
+
+  function detectArea(el) {
+    if (el.classList.contains("hsp-nav-cta")) return "nav";
+    if (el.classList.contains("hsp-whatsapp-fab")) return "floating_button";
+    if (el.classList.contains("hsp-service-btn")) return "service_card";
+    if (el.closest("footer")) return "footer";
+    if (el.closest("#inicio")) return "hero";
+    if (el.closest("#localizacao")) return "location";
+    return "page";
+  }
+
+  function serviceName(el) {
+    var card = el.closest(".hsp-service-card, [class*='service']");
+    if (!card) return "";
+    var heading = card.querySelector("h2,h3,h4,strong,.hsp-service-title");
+    return heading ? textOf(heading) : "";
+  }
+
+  var sessionId = getSessionId();
+  var attribution = loadAttribution();
+
+  function basePayload() {
+    return Object.assign({
+      client_id: CLIENT_ID,
+      session_id: sessionId,
+      event_timestamp: new Date().toISOString(),
+      page_location: window.location.href,
+      page_hostname: window.location.hostname,
+      page_path: window.location.pathname,
+      page_title: document.title,
+      time_on_page: Date.now() - startTime,
+      scroll_depth: maxScroll
+    }, attribution);
+  }
+
+  window.dataLayer.push(Object.assign(basePayload(), {
+    event: "hospi_page_view",
+    event_category: "page",
+    event_action: "view"
+  }));
+
+  window.addEventListener("scroll", function () {
+    var scrollable = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+    maxScroll = Math.max(maxScroll, Math.round((window.scrollY / scrollable) * 100));
+    [25, 50, 75, 90].forEach(function (depth) {
+      if (maxScroll >= depth && !firedScroll[depth]) {
+        firedScroll[depth] = true;
+        window.dataLayer.push(Object.assign(basePayload(), {
+          event: "hospi_scroll_depth",
+          event_category: "engagement",
+          event_action: "scroll",
+          event_label: depth + "_percent",
+          event_value: depth,
+          scroll_depth: depth
+        }));
+      }
+    });
+  }, { passive: true });
+
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest("a");
+    if (!link) return;
+
+    var href = link.getAttribute("href") || "";
+    var payload = Object.assign(basePayload(), {
+      cta_text: textOf(link),
+      cta_href_type: href.indexOf("wa.me") > -1 ? "whatsapp" : href.charAt(0) === "#" ? "anchor" : "external",
+      cta_area: detectArea(link),
+      cta_position: positionLabel(link)
+    });
+
+    if (href.indexOf("wa.me/8681807779") > -1) {
+      window.dataLayer.push(Object.assign({}, payload, {
+        event: "hospi_whatsapp_click",
+        event_category: "conversion",
+        event_action: "whatsapp_click",
+        event_value: 1,
+        conversion_type: "whatsapp"
+      }));
+      window.dataLayer.push(Object.assign({}, payload, {
+        event: "generate_lead_hospi",
+        event_category: "conversion",
+        event_action: "generate_lead",
+        event_value: 1,
+        conversion_type: "whatsapp"
+      }));
+      if (link.classList.contains("hsp-service-btn")) {
+        window.dataLayer.push(Object.assign({}, payload, {
+          event: "hospi_service_click",
+          event_category: "service",
+          event_action: "service_whatsapp_click",
+          service_name: serviceName(link)
+        }));
+      }
+      return;
+    }
+
+    if (href.indexOf("google.com/maps") > -1) {
+      window.dataLayer.push(Object.assign({}, payload, {
+        event: "hospi_map_click",
+        event_category: "location",
+        event_action: "map_click"
+      }));
+      return;
+    }
+
+    if (href.charAt(0) === "#") {
+      window.dataLayer.push(Object.assign({}, payload, {
+        event: "hospi_section_nav_click",
+        event_category: "navigation",
+        event_action: "section_click",
+        section_target: href
+      }));
+    }
+  }, true);
+})();
+</script>
+

@@ -1,0 +1,8 @@
+camada,prioridade,cep_prefixo,uso_recomendado,observacao
+1,nucleo,04840,subir primeiro,Menor desperdicio esperado dentro do KMZ
+1,nucleo,04841,subir primeiro,Menor desperdicio esperado dentro do KMZ
+1,nucleo,04849,subir primeiro,Menor desperdicio esperado dentro do KMZ
+1,nucleo,04852,subir primeiro,Menor desperdicio esperado dentro do KMZ
+1,nucleo,04855,subir primeiro,Menor desperdicio esperado dentro do KMZ
+2,extensao-sul,04872,testar separado,Aparece no prolongamento sul do poligono
+3,borda-sao-bernardo,09835,validar antes de escalar,Borda sudeste em Sao Bernardo do Campo/Taquacetuba

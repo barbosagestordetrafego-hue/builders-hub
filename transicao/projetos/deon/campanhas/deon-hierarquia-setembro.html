@@ -1,0 +1,299 @@
+<div id="deonCampaignMap" aria-label="Mapa visual da hierarquia de campanhas da Deon para setembro">
+  <meta charset="utf-8">
+  <style>
+    #deonCampaignMap {
+      --ink: #172033;
+      --muted: #5f6b7a;
+      --line: #d6dde8;
+      --surface: #f7f9fc;
+      --white: #ffffff;
+      --blue: #1d4ed8;
+      --blue-soft: #eaf1ff;
+      --orange: #ea7a23;
+      --orange-soft: #fff1e5;
+      --green: #16815b;
+      --green-soft: #e8f7f0;
+      --red: #b42318;
+      --red-soft: #fff0ef;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.35;
+      width: 100%;
+    }
+
+    #deonCampaignMap * { box-sizing: border-box; }
+
+    #deonCampaignMap .map-title {
+      margin: 0 0 16px;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    #deonCampaignMap .map-subtitle {
+      margin: -8px 0 18px;
+      color: var(--muted);
+    }
+
+    #deonCampaignMap .goal {
+      border: 2px solid var(--green);
+      background: var(--green-soft);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    #deonCampaignMap .goal strong,
+    #deonCampaignMap .platform-title,
+    #deonCampaignMap .campaign-title { font-weight: 500; }
+
+    #deonCampaignMap .goal strong { display: block; font-size: 17px; }
+    #deonCampaignMap .goal span { color: #17664c; }
+
+    #deonCampaignMap .down { color: var(--muted); text-align: center; font-size: 20px; padding: 5px 0; }
+
+    #deonCampaignMap .platforms {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    #deonCampaignMap .platform {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    #deonCampaignMap .platform-head {
+      padding: 13px 15px;
+      color: var(--white);
+      background: var(--blue);
+    }
+
+    #deonCampaignMap .platform.google .platform-head { background: var(--orange); }
+    #deonCampaignMap .platform-title { display: block; font-size: 17px; }
+    #deonCampaignMap .platform-budget { display: block; margin-top: 2px; opacity: .9; font-size: 12px; }
+    #deonCampaignMap .campaigns { display: grid; gap: 10px; padding: 12px; }
+
+    #deonCampaignMap .campaign {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--white);
+      padding: 11px;
+    }
+
+    #deonCampaignMap .campaign-title { font-size: 15px; }
+    #deonCampaignMap .campaign-purpose { margin-top: 3px; color: var(--muted); font-size: 12px; }
+
+    #deonCampaignMap .children {
+      display: grid;
+      gap: 6px;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid #edf0f4;
+    }
+
+    #deonCampaignMap .child {
+      padding: 7px 8px;
+      border-left: 3px solid var(--blue);
+      background: var(--blue-soft);
+      border-radius: 5px;
+      font-size: 12px;
+    }
+
+    #deonCampaignMap .google .child { border-left-color: var(--orange); background: var(--orange-soft); }
+    #deonCampaignMap .child b { font-weight: 500; }
+
+    #deonCampaignMap .creative-map {
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--white);
+    }
+
+    #deonCampaignMap .section-label {
+      display: block;
+      margin-bottom: 9px;
+      font-weight: 500;
+    }
+
+    #deonCampaignMap .buckets {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    #deonCampaignMap .bucket {
+      border: 1px solid #e5eaf1;
+      border-radius: 8px;
+      padding: 9px;
+      background: var(--surface);
+      font-size: 12px;
+    }
+
+    #deonCampaignMap .bucket strong { display: block; font-weight: 500; }
+    #deonCampaignMap .bucket span { color: var(--muted); }
+
+    #deonCampaignMap .separate {
+      margin-top: 16px;
+      border: 1px solid var(--red);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    #deonCampaignMap .separate strong { display: block; font-weight: 500; }
+    #deonCampaignMap .separate span { display: block; margin-top: 3px; color: #7a271a; font-size: 12px; }
+
+    #deonCampaignMap .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 16px;
+      align-items: center;
+    }
+
+    #deonCampaignMap .flow-step {
+      padding: 10px 7px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    #deonCampaignMap .flow-arrow { color: var(--muted); text-align: center; }
+    #deonCampaignMap .gate {
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-left: 4px solid var(--orange);
+      background: var(--orange-soft);
+      color: #7a3b11;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 620px) {
+      #deonCampaignMap .platforms,
+      #deonCampaignMap .buckets { grid-template-columns: 1fr; }
+      #deonCampaignMap .flow { grid-template-columns: 1fr; }
+      #deonCampaignMap .flow-arrow { transform: rotate(90deg); }
+    }
+  </style>
+
+  <h2 class="map-title">Deon · Hierarquia de campanhas | Setembro</h2>
+  <p class="map-subtitle">A lógica é: uma meta, duas plataformas, ofertas agrupadas e uma conversão rastreável.</p>
+
+  <div class="goal">
+    <strong>OBJETIVO DO PROJETO</strong>
+    <span>Gerar receita com a promoção de aniversário · 01 a 25/09</span>
+  </div>
+
+  <div class="down">↓</div>
+
+  <div class="platforms">
+    <section class="platform meta" aria-label="Estrutura de Meta Ads">
+      <div class="platform-head">
+        <span class="platform-title">META ADS</span>
+        <span class="platform-budget">Referência atual: R$ 2.000/mês</span>
+      </div>
+      <div class="campaigns">
+        <article class="campaign">
+          <div class="campaign-title">M01 · Ofertas-herói</div>
+          <div class="campaign-purpose">Conversão / WhatsApp ou site</div>
+          <div class="children">
+            <div class="child"><b>Conjuntos:</b> pisos, tintas, banheiro e ferramentas</div>
+            <div class="child"><b>Criativos:</b> carrossel de ofertas + cards com preço</div>
+            <div class="child"><b>CTA:</b> consultar estoque / pedir orçamento</div>
+          </div>
+        </article>
+        <article class="campaign">
+          <div class="campaign-title">M02 · Aniversário</div>
+          <div class="campaign-purpose">Alcance / consideração</div>
+          <div class="children">
+            <div class="child"><b>Público:</b> descoberta e engajamento</div>
+            <div class="child"><b>Criativos:</b> capa, categorias e condições da oferta</div>
+            <div class="child"><b>Função:</b> alimentar públicos quentes</div>
+          </div>
+        </article>
+        <article class="campaign">
+          <div class="campaign-title">M03 · Remarketing</div>
+          <div class="campaign-purpose">7 / 14 / 30 dias</div>
+          <div class="children">
+            <div class="child"><b>Público:</b> visitantes, engajados e cliques no WhatsApp</div>
+            <div class="child"><b>Criativos:</b> categoria/produto visto + urgência</div>
+            <div class="child"><b>Exclusão:</b> compradores e leads já atendidos</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="platform google" aria-label="Estrutura de Google Ads">
+      <div class="platform-head">
+        <span class="platform-title">GOOGLE ADS</span>
+        <span class="platform-budget">Referência atual: R$ 2.000/mês</span>
+      </div>
+      <div class="campaigns">
+        <article class="campaign">
+          <div class="campaign-title">G01 · Marca</div>
+          <div class="campaign-purpose">Capturar quem já procura Deon</div>
+          <div class="children">
+            <div class="child"><b>Grupo:</b> Deon + variações da marca</div>
+            <div class="child"><b>Destino:</b> site ou página de ofertas</div>
+            <div class="child"><b>Leitura:</b> demanda existente, separado da promoção</div>
+          </div>
+        </article>
+        <article class="campaign">
+          <div class="campaign-title">G02 · Ofertas Search</div>
+          <div class="campaign-purpose">Busca de alta intenção</div>
+          <div class="children">
+            <div class="child"><b>Grupos:</b> pisos · tintas · banheiro · ferramentas</div>
+            <div class="child"><b>Keywords:</b> intenção de compra, frase + exata</div>
+            <div class="child"><b>Anúncios:</b> oferta, preço, condição e CTA coerentes</div>
+          </div>
+        </article>
+        <article class="campaign">
+          <div class="campaign-title">G03 · Escala futura</div>
+          <div class="campaign-purpose">Só depois de tracking e catálogo confiáveis</div>
+          <div class="children">
+            <div class="child"><b>Não iniciar agora:</b> Display avulso / PMax sem base validada</div>
+            <div class="child"><b>Próximo passo:</b> usar dados de vendas e produtos vencedores</div>
+            <div class="child"><b>Controle:</b> acompanhar conversão por categoria</div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <div class="creative-map">
+    <span class="section-label">87 cards → 6 blocos de comunicação</span>
+    <div class="buckets">
+      <div class="bucket"><strong>Pisos</strong><span>base, 2, 10–14</span></div>
+      <div class="bucket"><strong>Tintas</strong><span>3, 4, 32–38, 52–56, 66, 84–86</span></div>
+      <div class="bucket"><strong>Banheiro</strong><span>5, 6, 15–22, 25, 57–58</span></div>
+      <div class="bucket"><strong>Ferramentas</strong><span>8, 9, 28, 30, 59–60, 69, 73–77</span></div>
+      <div class="bucket"><strong>Infraestrutura</strong><span>7, 23, 41–50, 51, 54–55, 61–64, 67–72</span></div>
+      <div class="bucket"><strong>Casa e lazer</strong><span>18, 27, 29, 31, 39, 45, 78–83</span></div>
+    </div>
+  </div>
+
+  <div class="separate">
+    <strong>FORA DA ÁRVORE PRINCIPAL · GND / PERMUTA</strong>
+    <span>Carro e imóvel por materiais têm objetivo, mensagem, evento, verba e relatório próprios.</span>
+  </div>
+
+  <div class="flow" aria-label="Fluxo de conversão">
+    <div class="flow-step">Card / anúncio</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">Site ou WhatsApp</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step">MegaZap → venda</div>
+  </div>
+
+  <div class="gate"><b>Gate antes de escalar:</b> validar `whatsapp_click`, UTMs, IDs de clique e duplicidade entre tags antigas e novas. Depois, conciliar venda real na Planilha de Vendas.</div>
+</div>

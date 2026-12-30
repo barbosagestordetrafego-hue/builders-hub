@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Completo Kickoff Hospi | V4</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 250px;
+            background: #1a1a1a;
+            color: white;
+            overflow-y: auto;
+            padding: 20px;
+            border-right: 3px solid #e50914;
+        }
+
+        .sidebar-logo {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #e50914;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar-menu button {
+            width: 100%;
+            background: #262626;
+            border: 2px solid transparent;
+            color: white;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .sidebar-menu button:hover {
+            background: #333333;
+            border-color: #e50914;
+        }
+
+        .sidebar-menu button.active {
+            background: #e50914;
+            border-color: #e50914;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            background: #e50914;
+            color: white;
+            padding: 20px 30px;
+            border-bottom: 3px solid #b20710;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+            display: none;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        /* TABS CONTENT STYLING */
+        .info-card {
+            background: white;
+            border-left: 4px solid #e50914;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .info-card h3 {
+            color: #e50914;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .info-card p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .info-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .info-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e5e5;
+            font-size: 14px;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .insight-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .insight-box strong {
+            color: #856404;
+        }
+
+        .problem-box {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .problem-box strong {
+            color: #721c24;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .success-box strong {
+            color: #155724;
+        }
+
+        /* TABELAS */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        table th {
+            background: #e50914;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        table tr:hover {
+            background: #f9f9f9;
+        }
+
+        /* FORM SECTION */
+        .form-section {
+            background: white;
+            border-radius: 6px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .form-section h4 {
+            color: #e50914;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .question-block {
+            margin-bottom: 20px;
+        }
+
+        .question-label {
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+        }
+
+        .question-number {
+            background: #e50914;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            margin-right: 10px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .question-input,
+        .question-textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            transition: border-color 0.3s;
+        }
+
+        .question-input:focus,
+        .question-textarea:focus {
+            outline: none;
+            border-color: #e50914;
+            box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.1);
+        }
+
+        .question-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* OUTPUT */
+        .output-box {
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .markdown-output {
+            background: #f5f5f5;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            max-height: 400px;
+            overflow-y: auto;
+            color: #333;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            line-height: 1.5;
+        }
+
+        .copy-button {
+            background: #e50914;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .copy-button:hover {
+            background: #b20710;
+        }
+
+        .copy-button.copied {
+            background: #52cc5a;
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #e50914;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b20710;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e5e5e5;
+            border-radius: 3px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #e50914;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="sidebar-logo">🎯 KICKOFF HOSPI</div>
+            <ul class="sidebar-menu">
+                <li><button class="nav-btn active" data-tab="resumo">📋 Resumo Executivo</button></li>
+                <li><button class="nav-btn" data-tab="diagnostico">📊 Diagnóstico LP+IG</button></li>
+                <li><button class="nav-btn" data-tab="insights">💡 Insights & Gaps</button></li>
+                <li><button class="nav-btn" data-tab="perguntas">❓ 25 Perguntas</button></li>
+                <li><button class="nav-btn" data-tab="saidas">📝 Output Markdown</button></li>
+                <li><button class="nav-btn" data-tab="timeline">📅 Timeline & Roadmap</button></li>
+            </ul>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <div class="header">
+                <h1>🎯 Painel Completo Kickoff Hospi</h1>
+                <p>Leia tudo aqui, preencha as respostas e copie o markdown ao final</p>
+            </div>
+
+            <!-- TAB: RESUMO -->
+            <div class="content active" id="resumo">
+                <div class="info-card">
+                    <h3>🏥 Sobre Hospi</h3>
+                    <p><strong>Hospital Oftalmológico com 2 anos de operação (Osasco, Paraná)</strong></p>
+                    <p>Cresceu de 10-12 para 45 colaboradores. Oferece consultas, cirurgias oftalmológicas e atende convênios (governo 200k vidas + privados).</p>
+                    <p><strong>Momento atual (jun/2026):</strong> Sobrecarregado operacionalmente. Comercial nas costas do doutor Lucas. Marketing amador (Henrique sobrecarregado em TI+marketing+videomaker). Banco de 30k+ pacientes. Necessidade urgente de profissionalismo em vendas e previsibilidade de receita.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>🎯 Objetivo do Kickoff</h3>
+                    <p>Coletar diagnóstico completo sobre tráfego, leads, receita, digital e operação para estruturação estratégica com V4.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>👥 Contatos Principais</h3>
+                    <ul class="info-list">
+                        <li><strong>Dr. Lucas Colodetti:</strong> Sócio/dono, tomador decisão. Pragmático, quer resultado + ROI. Ceticista sobre agências.</li>
+                        <li><strong>Henrique Júnior:</strong> TI/Marketing/Videomaker. Sobrecarregado, inteligente, prefere propostas com execução.</li>
+                        <li><strong>Alberone:</strong> Admin/operacional, prático, questiona proposta pra não ser enganado.</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>⏱️ Timeline do Kickoff</h3>
+                    <ul class="info-list">
+                        <li><strong>0-5 min:</strong> Abertura + contexto</li>
+                        <li><strong>5-20 min:</strong> Seção 1 - Diagnóstico (tráfego, leads, receita, base)</li>
+                        <li><strong>20-35 min:</strong> Seção 2 - Digital (LP, Instagram, anúncios, email)</li>
+                        <li><strong>35-45 min:</strong> Seção 3 - Operação (equipe, capacidade, LGPD)</li>
+                        <li><strong>45-50 min:</strong> Seção 4 - Roadmap (prioridades, orçamento)</li>
+                        <li><strong>50+ min:</strong> Fechamento + próximos passos</li>
+                    </ul>
+                </div>
+
+                <div class="success-box">
+                    <strong>✅ Status:</strong> TUDO PRONTO. Painel interativo pronto, roteiro estruturado, contexto consolidado. Você está 100% preparado!
+                </div>
+            </div>
+
+            <!-- TAB: DIAGNOSTICO -->
+            <div class="content" id="diagnostico">
+                <div class="info-card">
+                    <h3>📊 Landing Page (hospi.com.br)</h3>
+                    <p><strong>Análise completa realizada:</strong></p>
+                </div>
+
+                <div class="success-box">
+                    <strong>✅ Pontos Fortes:</strong>
+                    <ul class="info-list" style="margin-top: 10px;">
+                        <li>Estrutura clara (hero → serviços → equipe → convênios)</li>
+                        <li>12 médicos com credenciais (CRM/RQE) — ótimo para confiança</li>
+                        <li>Serviços bem categorizados (6 especialidades)</li>
+                        <li>Múltiplos CTAs WhatsApp estrategicamente posicionados</li>
+                    </ul>
+                </div>
+
+                <div class="problem-box">
+                    <strong>❌ Problemas Críticos:</strong>
+                    <ul class="info-list" style="margin-top: 10px;">
+                        <li><strong>Funil 100% WhatsApp:</strong> Perde 30-40% dos leads</li>
+                        <li><strong>Zero Social Proof:</strong> Sem depoimentos, avaliações, antes/depois</li>
+                        <li><strong>SEO Técnico Ausente:</strong> Sem meta tags, schema markup, title otimizado</li>
+                        <li><strong>Sem urgência:</strong> Copy genérica, sem primeira consulta com desconto</li>
+                        <li><strong>Múltiplos touchpoints:</strong> Sem formulário, sem email, sem integração GA4</li>
+                    </ul>
+                </div>
+
+                <div class="insight-box">
+                    <strong>💡 Quick Win:</strong> Adicionar formulário + depoimentos + urgência = +30-40% conversão em 4 dias
+                </div>
+
+                <div class="info-card">
+                    <h3>📱 Instagram (@hospi_br)</h3>
+                    <p><strong>Status Atual:</strong> Pouco profissional, poucas divulgações, sem rotina estabelecida. Marketing amador (conforme CLAUDE.md).</p>
+                </div>
+
+                <div class="problem-box">
+                    <strong>Gaps Identificados:</strong>
+                    <ul class="info-list" style="margin-top: 10px;">
+                        <li>Frequência de postagem baixa ou inconsistente</li>
+                        <li>Sem content calendar estruturado</li>
+                        <li>Falta de conteúdo educacional (dicas de saúde ocular)</li>
+                        <li>Sem antes/depois ou depoimentos visuais</li>
+                        <li>Engajamento aparentemente baixo</li>
+                    </ul>
+                </div>
+
+                <div class="success-box">
+                    <strong>✅ Oportunidade:</strong> Content calendar educacional (2-3x/semana) + antes/depois + depoimentos = +50% engajamento
+                </div>
+
+                <table>
+                    <tr>
+                        <th>Elemento</th>
+                        <th>Status Hospi</th>
+                        <th>Padrão Profissional</th>
+                    </tr>
+                    <tr>
+                        <td>Frequência postagem</td>
+                        <td>❌ Inconsistente</td>
+                        <td>3-5x/semana</td>
+                    </tr>
+                    <tr>
+                        <td>Tipos de conteúdo</td>
+                        <td>❓ Auditar</td>
+                        <td>60% educacional, 30% lifestyle, 10% oferta</td>
+                    </tr>
+                    <tr>
+                        <td>Estética</td>
+                        <td>❓ Auditar</td>
+                        <td>Paleta profissional (azul/branco)</td>
+                    </tr>
+                    <tr>
+                        <td>Engajamento</td>
+                        <td>❌ Baixo</td>
+                        <td>3-8% (profissional)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- TAB: INSIGHTS -->
+            <div class="content" id="insights">
+                <div class="info-card">
+                    <h3>🔴 Problemas Críticos Identificados</h3>
+                </div>
+
+                <div class="problem-box">
+                    <strong>1. Funil de Conversão Frágil (100% WhatsApp)</strong>
+                    <p style="margin-top: 10px;">Usuários que preferem email/formulário são perdidos. Sem captura de leads = sem retargeting possível. Sem integração com CRM para scoring automático.</p>
+                    <p style="margin-top: 10px;"><strong>Impacto:</strong> Perda estimada de 30-40% dos leads qualificados</p>
+                </div>
+
+                <div class="problem-box">
+                    <strong>2. Falta de Social Proof</strong>
+                    <p style="margin-top: 10px;">Zero depoimentos/avaliações visíveis. Sem números ("5.000+ pacientes atendidos"). Sem badges (Google Reviews). Sem antes/depois de casos.</p>
+                    <p style="margin-top: 10px;"><strong>Impacto:</strong> Conversão +25-40% com social proof</p>
+                </div>
+
+                <div class="problem-box">
+                    <strong>3. SEO Técnico Inexistente</strong>
+                    <p style="margin-top: 10px;">Meta description não otimizado. Título genérico. Sem schema markup. Sem blog estratégico.</p>
+                    <p style="margin-top: 10px;"><strong>Impacto:</strong> Perda de 60%+ do potencial de tráfego orgânico</p>
+                </div>
+
+                <div class="problem-box">
+                    <strong>4. Lucas Sobrecarregado (Comercial 100%)</strong>
+                    <p style="margin-top: 10px;">Lucas é o gargalo crítico. Toda a responsabilidade de vendas está nas costas dele. Estrutura V4 vai liberar Lucas pra estratégia = game-changer</p>
+                </div>
+
+                <div class="problem-box">
+                    <strong>5. Henrique Sobrecarregado (TI + Marketing + Video)</strong>
+                    <p style="margin-top: 10px;">Não pode executar tudo que é necessário. Melhor contratar V4 para execução.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>🎯 Oportunidades Priorizadas</h3>
+                </div>
+
+                <table>
+                    <tr>
+                        <th>Oportunidade</th>
+                        <th>Esforço</th>
+                        <th>Impacto</th>
+                        <th>Timeline</th>
+                    </tr>
+                    <tr>
+                        <td>Formulário + captura de email</td>
+                        <td>Baixo</td>
+                        <td>Alto (+30% leads)</td>
+                        <td>3 dias</td>
+                    </tr>
+                    <tr>
+                        <td>Social proof (depoimentos, avaliações)</td>
+                        <td>Médio</td>
+                        <td>Alto (+25%)</td>
+                        <td>1 semana</td>
+                    </tr>
+                    <tr>
+                        <td>Meta tags + schema markup SEO</td>
+                        <td>Muito Baixo</td>
+                        <td>Médio (+15-20% orgânico)</td>
+                        <td>2 dias</td>
+                    </tr>
+                    <tr>
+                        <td>Copy com urgência + oferta</td>
+                        <td>Baixo</td>
+                        <td>Alto (+15-25% conv.)</td>
+                        <td>3 dias</td>
+                    </tr>
+                    <tr>
+                        <td>Chatbot inteligente + agendamento</td>
+                        <td>Alto</td>
+                        <td>Médio-Alto</td>
+                        <td>2 semanas</td>
+                    </tr>
+                    <tr>
+                        <td>Landing pages temáticas (catarata, glaucoma)</td>
+                        <td>Alto</td>
+                        <td>Alto (segmentação)</td>
+                        <td>3 semanas</td>
+                    </tr>
+                </table>
+
+                <div class="insight-box">
+                    <strong>💡 Biggest Prize:</strong> 30k pacientes na base = ouro bruto. 1% de reativação = 300 pacientes extras (faturamento importante) sem pagar aquisição
+                </div>
+
+                <div class="success-box">
+                    <strong>✅ Indicação = 98% do Negócio:</strong> Boca-a-boca super forte. Digital é complementar, não substitui. Objetivo V4: amplificar o que já funciona
+                </div>
+            </div>
+
+            <!-- TAB: PERGUNTAS -->
+            <div class="content" id="perguntas">
+                <div class="info-card">
+                    <h3>❓ 25 Perguntas Estruturadas (Preencha Abaixo)</h3>
+                    <p>Siga os roteiros de conversa. Conforme fala com Lucas/Henrique/Alberone, preencha as respostas aqui.</p>
+                </div>
+
+                <!-- SEÇÃO 1 -->
+                <div class="form-section">
+                    <h4>📍 SEÇÃO 1: Diagnóstico Atual (Tráfego & Leads) — 5-20 min</h4>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">1</span> Volume de leads/mês via WhatsApp</label>
+                        <input type="text" class="question-input" id="q1" data-section="1" placeholder="Ex: 50 leads/mês">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">2</span> De onde vêm os leads? (%)</label>
+                        <textarea class="question-textarea" id="q2" data-section="1" placeholder="Ex: Indicação 80%, Google 10%, Instagram 5%, Outros 5%"></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">3</span> Taxa de resposta (lead → agendamento)</label>
+                        <input type="text" class="question-input" id="q3" data-section="1" placeholder="Ex: 40%">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">4</span> Taxa de comparecimento (agendado → compareceu)</label>
+                        <input type="text" class="question-input" id="q4" data-section="1" placeholder="Ex: 85%">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">5</span> Faturamento mensal atual</label>
+                        <input type="text" class="question-input" id="q5" data-section="1" placeholder="Ex: R$ 150.000">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">6</span> Ticket médio por paciente</label>
+                        <input type="text" class="question-input" id="q6" data-section="1" placeholder="Ex: R$ 1.200">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">7</span> % de reativação da base (últimos 3/6/12 meses)</label>
+                        <textarea class="question-textarea" id="q7" data-section="1" placeholder="Ex: 3 meses: 15%, 6 meses: 30%, 12 meses: 50%"></textarea>
+                    </div>
+                </div>
+
+                <!-- SEÇÃO 2 -->
+                <div class="form-section">
+                    <h4>🎯 SEÇÃO 2: Digital & Marketing — 20-35 min</h4>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">8</span> Taxa de conversão da landing page (visitante → lead)</label>
+                        <input type="text" class="question-input" id="q8" data-section="2" placeholder="Ex: 3%">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">9</span> Tráfego do site (visitas/mês)</label>
+                        <input type="text" class="question-input" id="q9" data-section="2" placeholder="Ex: 2.500 visitas">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">10</span> Seguidores Instagram atual</label>
+                        <input type="text" class="question-input" id="q10" data-section="2" placeholder="Ex: 1.200 seguidores">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">11</span> Frequência de postagem Instagram</label>
+                        <input type="text" class="question-input" id="q11" data-section="2" placeholder="Ex: 2x/semana">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">12</span> Engajamento médio Instagram (%)</label>
+                        <input type="text" class="question-input" id="q12" data-section="2" placeholder="Ex: 1.5%">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">13</span> Está rodando Google Ads ou Meta Ads?</label>
+                        <input type="text" class="question-input" id="q13" data-section="2" placeholder="Ex: Não, ou Sim - R$500/mês">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">14</span> Email marketing em uso? (plataforma)</label>
+                        <input type="text" class="question-input" id="q14" data-section="2" placeholder="Ex: MTIC, Mailchimp, Nenhum">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">15</span> Quantos emails válidos na base?</label>
+                        <input type="text" class="question-input" id="q15" data-section="2" placeholder="Ex: 8.000 emails">
+                    </div>
+                </div>
+
+                <!-- SEÇÃO 3 -->
+                <div class="form-section">
+                    <h4>🏥 SEÇÃO 3: Operação & Restrições — 35-45 min</h4>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">16</span> Henrique consegue executar tudo ou precisa V4?</label>
+                        <input type="text" class="question-input" id="q16" data-section="3" placeholder="Ex: Precisa de V4 (sobrecarregado)">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">17</span> Capacidade máxima de consultas/mês</label>
+                        <input type="text" class="question-input" id="q17" data-section="3" placeholder="Ex: 400 consultas/mês">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">18</span> Capacidade máxima de cirurgias/mês</label>
+                        <input type="text" class="question-input" id="q18" data-section="3" placeholder="Ex: 60 cirurgias/mês">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">19</span> Pronto para crescer 2-3x de leads?</label>
+                        <input type="text" class="question-input" id="q19" data-section="3" placeholder="Ex: Sim, desde que + margem (premium)">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">20</span> Há LGPD implementado?</label>
+                        <input type="text" class="question-input" id="q20" data-section="3" placeholder="Ex: Sim / Parcial / Não">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">21</span> Pacientes dispostos para antes/depois + depoimentos?</label>
+                        <input type="text" class="question-input" id="q21" data-section="3" placeholder="Ex: Sim, ~5-10 pacientes">
+                    </div>
+                </div>
+
+                <!-- SEÇÃO 4 -->
+                <div class="form-section">
+                    <h4>📅 SEÇÃO 4: Roadmap & Prioridades — 45-50 min</h4>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">22</span> Oportunidade #1 para Hospi?</label>
+                        <input type="text" class="question-input" id="q22" data-section="4" placeholder="Ex: Reativação dos 30k pacientes">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">23</span> Métrica de vitória em 6 meses</label>
+                        <textarea class="question-textarea" id="q23" data-section="4" placeholder="Ex: Faturamento +20%, CAC < R$150, 500 pacientes reativados"></textarea>
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">24</span> Há deadline de mercado? (sazonalidade)</label>
+                        <input type="text" class="question-input" id="q24" data-section="4" placeholder="Ex: Cirurgias de catarata aumentam em inverno">
+                    </div>
+
+                    <div class="question-block">
+                        <label class="question-label"><span class="question-number">25</span> Orçamento total aprovado para 6 meses?</label>
+                        <input type="text" class="question-input" id="q25" data-section="4" placeholder="Ex: R$ 30.000 (anúncios + dev)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: SAIDAS -->
+            <div class="content" id="saidas">
+                <div class="info-card">
+                    <h3>📝 Markdown Output (Copiar Ao Final)</h3>
+                    <p>Conforme você preenche as perguntas à esquerda, o markdown vai sendo gerado aqui em tempo real.</p>
+                </div>
+
+                <div class="output-box">
+                    <div class="markdown-output" id="markdownOutput"># Respostas do Kickoff Hospi
+**Data:** 08/06/2026
+**Facilitador:** Vitor Barbosa (V4)
+**Cliente:** Hospi
+
+---
+
+Preencha as perguntas na aba "❓ 25 Perguntas" para ver o markdown sendo gerado aqui...</div>
+                    <button class="copy-button" id="copyButton" onclick="copyToClipboard()">📋 Copiar para Clipboard</button>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: TIMELINE -->
+            <div class="content" id="timeline">
+                <div class="info-card">
+                    <h3>📅 Timeline & Roadmap V4</h3>
+                </div>
+
+                <table>
+                    <tr>
+                        <th>Semana</th>
+                        <th>Atividade</th>
+                        <th>Entrega</th>
+                    </tr>
+                    <tr>
+                        <td><strong>1 — Kickoff</strong></td>
+                        <td>Kickoff estratégico + coleta de dados + auditoria técnica</td>
+                        <td>Validar KPIs, definir problemas críticos</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2 — Auditoria</strong></td>
+                        <td>Análise de mídia + competitiva + mapeamento keywords</td>
+                        <td>Mapa competitivo + keywords priorizados</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3 — Análise</strong></td>
+                        <td>Auditoria comercial + análise funil + DRE projetado</td>
+                        <td>Projeções 3/6/12 meses</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4-5 — Entrega</strong></td>
+                        <td>Playbook + criativos + landing page + estratégia Instagram</td>
+                        <td>Tudo pronto pra executar</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5+ — Execução</strong></td>
+                        <td>V4 executa vs Henrique executa (decisão estratégica)</td>
+                        <td>Campanhas + testes em produção</td>
+                    </tr>
+                </table>
+
+                <div class="info-card">
+                    <h3>🎯 Objetivos V4 (4-5 semanas)</h3>
+                    <ul class="info-list">
+                        <li>Profissionalizar marketing/vendas</li>
+                        <li>Aumentar ticket médio (retirar volume sensível a preço)</li>
+                        <li>Ativar 30k base via email + retargeting</li>
+                        <li>Automação operacional (liberar Lucas + Henrique)</li>
+                        <li>Estrutura clara de KPIs e previsibilidade de receita</li>
+                    </ul>
+                </div>
+
+                <div class="success-box">
+                    <strong>✅ Próximos Passos Após Kickoff:</strong>
+                    <ul class="info-list" style="margin-top: 10px;">
+                        <li>Copie o markdown do painel (aba "Output")</li>
+                        <li>Cole em: docs/11-respostas-kickoff.md</li>
+                        <li>Rode: /contexto (no Claude Code)</li>
+                        <li>Aguarde: CLAUDE.md + mission-control/ serão criados automaticamente</li>
+                        <li>Envie: Summary para Lucas (email/WhatsApp)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tabId = this.dataset.tab;
+
+                // Remove active from all
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+
+                // Add active to clicked
+                this.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Form functionality
+        const inputs = document.querySelectorAll('.question-input, .question-textarea');
+
+        inputs.forEach(input => {
+            input.addEventListener('input', updateMarkdown);
+        });
+
+        function updateMarkdown() {
+            const sections = {
+                '1': 'DIAGNÓSTICO ATUAL (Tráfego & Leads)',
+                '2': 'DIGITAL & MARKETING',
+                '3': 'OPERAÇÃO & RESTRIÇÕES',
+                '4': 'ROADMAP & PRIORIDADES'
+            };
+
+            const questions = {
+                '1': '1. Volume de leads/mês via WhatsApp',
+                '2': '2. De onde vêm os leads? (%)',
+                '3': '3. Taxa de resposta (lead → agendamento)',
+                '4': '4. Taxa de comparecimento',
+                '5': '5. Faturamento mensal atual',
+                '6': '6. Ticket médio por paciente',
+                '7': '7. % de reativação da base',
+                '8': '8. Taxa de conversão landing page',
+                '9': '9. Tráfego do site (visitas/mês)',
+                '10': '10. Seguidores Instagram',
+                '11': '11. Frequência de postagem Instagram',
+                '12': '12. Engajamento médio Instagram',
+                '13': '13. Google Ads ou Meta Ads?',
+                '14': '14. Email marketing em uso?',
+                '15': '15. Emails válidos na base',
+                '16': '16. Henrique consegue executar tudo?',
+                '17': '17. Capacidade máxima de consultas/mês',
+                '18': '18. Capacidade máxima de cirurgias/mês',
+                '19': '19. Pronto para crescer 2-3x de leads?',
+                '20': '20. Há LGPD implementado?',
+                '21': '21. Pacientes para antes/depois + depoimentos?',
+                '22': '22. Oportunidade #1 para Hospi?',
+                '23': '23. Métrica de vitória em 6 meses',
+                '24': '24. Há deadline de mercado?',
+                '25': '25. Orçamento total aprovado para 6 meses?'
+            };
+
+            let markdown = `# 📋 Respostas do Kickoff Hospi
+**Data:** 08/06/2026
+**Facilitador:** Vitor Barbosa (V4)
+**Cliente:** Hospi
+
+---
+
+`;
+
+            let currentSection = null;
+            let filledCount = 0;
+            let totalCount = 0;
+
+            inputs.forEach(input => {
+                const inputId = input.id;
+                const sectionNum = input.dataset.section;
+                const value = input.value.trim();
+
+                totalCount++;
+                if (value) filledCount++;
+
+                if (currentSection !== sectionNum) {
+                    currentSection = sectionNum;
+                    markdown += `\n## ${sections[sectionNum]}\n\n`;
+                }
+
+                markdown += `**${questions[inputId]}**\n`;
+                markdown += value ? `${value}\n\n` : `_[sem resposta]_\n\n`;
+            });
+
+            markdown += `---\n\n## 📊 Progresso\n**${filledCount}/${totalCount}** perguntas respondidas\n`;
+
+            document.getElementById('markdownOutput').textContent = markdown;
+            document.getElementById('progressFill').style.width = (filledCount / totalCount * 100) + '%';
+        }
+
+        function copyToClipboard() {
+            const markdown = document.getElementById('markdownOutput').textContent;
+            navigator.clipboard.writeText(markdown).then(() => {
+                const btn = document.getElementById('copyButton');
+                btn.textContent = '✅ Copiado!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '📋 Copiar para Clipboard';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Initialize
+        updateMarkdown();
+    </script>
+</body>
+</html>

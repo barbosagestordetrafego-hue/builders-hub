@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 '/Users/vitorbarbosa/Documents/builders-hub-main/.codex/hooks/log-skill-usage.py'"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node '/Users/vitorbarbosa/Documents/builders-hub-main/.codex/hooks/enforce-git-push-authority.cjs'",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node '/Users/vitorbarbosa/Documents/builders-hub-main/.codex/hooks/synapse-engine.cjs'",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

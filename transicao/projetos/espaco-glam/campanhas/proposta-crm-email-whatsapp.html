@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRM + E-mail + Tracking — Espaco Glam</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --vermelho: #E02020;
+    --vermelho-escuro: #B01818;
+    --preto: #0D0D0D;
+    --preto-card: #161616;
+    --preto-borda: #222222;
+    --branco: #FFFFFF;
+    --cinza: #888888;
+    --cinza-claro: #BBBBBB;
+  }
+
+  html, body {
+    font-family: 'Inter', sans-serif;
+    background: var(--preto);
+    color: var(--branco);
+    min-height: 100vh;
+  }
+
+  /* ── SLIDE COVER ────────────────────────────── */
+  .slide {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 100px;
+    position: relative;
+    border-bottom: 1px solid var(--preto-borda);
+  }
+
+  .slide-cover {
+    background: var(--preto);
+    justify-content: space-between;
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: auto;
+  }
+
+  .v4-logo {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--vermelho);
+  }
+
+  .slide-num {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--cinza);
+    letter-spacing: 2px;
+  }
+
+  .cover-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 0;
+  }
+
+  .cover-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--vermelho);
+    margin-bottom: 32px;
+  }
+
+  .cover-h1 {
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 900;
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    color: var(--branco);
+    margin-bottom: 32px;
+  }
+
+  .cover-h1 span {
+    color: var(--vermelho);
+    display: block;
+  }
+
+  .cover-desc {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--cinza-claro);
+    max-width: 520px;
+    line-height: 1.65;
+  }
+
+  .cover-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 48px;
+    border-top: 1px solid var(--preto-borda);
+  }
+
+  .cover-cliente {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cinza);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .cover-data {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--cinza);
+  }
+
+  /* ── LINHA VERMELHA LATERAL ─────────────────── */
+  .slide-lateral {
+    position: absolute;
+    left: 0;
+    top: 10%;
+    height: 80%;
+    width: 3px;
+    background: var(--vermelho);
+  }
+
+  /* ── SLIDE GENERICO ─────────────────────────── */
+  .slide-header {
+    margin-bottom: 60px;
+  }
+
+  .slide-header .tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--vermelho);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .slide-header h2 {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    line-height: 1.05;
+  }
+
+  .slide-header p {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--cinza-claro);
+    margin-top: 16px;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  /* ── PROBLEMA ────────────────────────────────── */
+  .problema-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 8px;
+  }
+
+  .problema-item {
+    background: var(--preto-card);
+    padding: 40px 36px;
+    border-top: 3px solid var(--preto-borda);
+    transition: border-color 0.2s;
+  }
+
+  .problema-item:hover { border-top-color: var(--vermelho); }
+
+  .problema-item .icone {
+    font-size: 28px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .problema-item h3 {
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    color: var(--branco);
+  }
+
+  .problema-item p {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--cinza);
+    line-height: 1.65;
+  }
+
+  .problema-item .alerta {
+    margin-top: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--vermelho);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── SOLUCAO PILARES ─────────────────────────── */
+  .pilares {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .pilar {
+    background: var(--preto-card);
+    padding: 48px 40px;
+    border-top: 3px solid var(--vermelho);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pilar .num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--vermelho);
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .pilar h3 {
+    font-size: 22px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: var(--branco);
+  }
+
+  .pilar p {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--cinza);
+    line-height: 1.65;
+    margin-bottom: 28px;
+    flex: 1;
+  }
+
+  .pilar ul {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid var(--preto-borda);
+    padding-top: 20px;
+  }
+
+  .pilar ul li {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--cinza-claro);
+    padding: 7px 0;
+    border-bottom: 1px solid var(--preto-borda);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .pilar ul li:last-child { border-bottom: none; }
+
+  .pilar ul li::before {
+    content: '—';
+    color: var(--vermelho);
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+
+  /* ── NA PRATICA ──────────────────────────────── */
+  .pratica-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .pratica-card {
+    background: var(--preto-card);
+    padding: 40px;
+  }
+
+  .pratica-card .gatilho {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--vermelho);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .pratica-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.3px;
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+
+  .pratica-card .msg {
+    background: rgba(255,255,255,0.04);
+    border-left: 3px solid var(--vermelho);
+    padding: 16px 20px;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--cinza-claro);
+    line-height: 1.6;
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+
+  .pratica-card .resultado {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--cinza);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .pratica-card .resultado strong {
+    color: var(--branco);
+    font-weight: 600;
+  }
+
+  /* ── TRACKING ────────────────────────────────── */
+  .tracking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .tracking-esquerda h2 {
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+
+  .tracking-esquerda p {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--cinza-claro);
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .tracking-etapas { list-style: none; }
+
+  .tracking-etapas li {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--preto-borda);
+  }
+
+  .tracking-etapas li:first-child { padding-top: 0; }
+  .tracking-etapas li:last-child { border-bottom: none; }
+
+  .etapa-n {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--vermelho);
+    letter-spacing: 2px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    width: 24px;
+  }
+
+  .etapa-texto h4 {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .etapa-texto p {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--cinza);
+    line-height: 1.55;
+  }
+
+  .tracking-direita {
+    background: var(--preto-card);
+    padding: 48px 40px;
+    border-top: 3px solid var(--vermelho);
+  }
+
+  .tracking-direita h3 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--vermelho);
+    margin-bottom: 32px;
+  }
+
+  .metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--preto-borda);
+  }
+
+  .metric-row:last-child { border-bottom: none; }
+
+  .metric-row .label {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--cinza-claro);
+  }
+
+  .metric-row .valor {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--branco);
+    text-align: right;
+  }
+
+  .metric-row .valor.red { color: var(--vermelho); }
+
+  /* ── IMPLEMENTACAO ───────────────────────────── */
+  .impl-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2px;
+  }
+
+  .impl-esquerda {
+    background: var(--preto-card);
+    padding: 60px 52px;
+  }
+
+  .impl-esquerda h2 {
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+
+  .impl-esquerda .sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--cinza-claro);
+    margin-bottom: 48px;
+    line-height: 1.6;
+  }
+
+  .steps { list-style: none; }
+
+  .steps li {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--preto-borda);
+  }
+
+  .steps li:last-child { border-bottom: none; }
+
+  .step-n {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--vermelho);
+    flex-shrink: 0;
+    letter-spacing: 2px;
+    width: 24px;
+    margin-top: 2px;
+  }
+
+  .step-corpo h4 {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .step-corpo p {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--cinza);
+    line-height: 1.55;
+  }
+
+  .impl-direita {
+    background: var(--vermelho);
+    padding: 60px 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .impl-direita .tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 32px;
+    display: block;
+  }
+
+  .impl-direita h3 {
+    font-size: 28px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    color: var(--branco);
+  }
+
+  .impl-direita p {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.65;
+    margin-bottom: 40px;
+  }
+
+  .checks { list-style: none; }
+
+  .checks li {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--branco);
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .checks li:last-child { border-bottom: none; }
+
+  .checks li::before {
+    content: '✓';
+    font-weight: 700;
+    flex-shrink: 0;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* ── FECHAMENTO ──────────────────────────────── */
+  .slide-fechamento {
+    background: var(--preto);
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 100px;
+    border-bottom: none;
+  }
+
+  .slide-fechamento .tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--vermelho);
+    margin-bottom: 32px;
+  }
+
+  .slide-fechamento h2 {
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    line-height: 0.95;
+    margin-bottom: 32px;
+  }
+
+  .slide-fechamento p {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--cinza-claro);
+    max-width: 540px;
+    line-height: 1.65;
+    margin-bottom: 56px;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--vermelho);
+    color: var(--branco);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 18px 56px;
+    border-radius: 2px;
+    cursor: default;
+  }
+
+  .rodape {
+    padding: 24px 100px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--preto-borda);
+  }
+
+  .rodape span {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--cinza);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── DIVISOR ─────────────────────────────────── */
+  .divisor {
+    height: 1px;
+    background: var(--preto-borda);
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .slide { padding: 60px 40px; }
+    .problema-list,
+    .pilares,
+    .pratica-grid,
+    .impl-grid,
+    .tracking-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── COVER ──────────────────────────────────── -->
+<div class="slide slide-cover" style="display:flex; flex-direction:column;">
+  <div class="topbar">
+    <span class="v4-logo">V4 Company</span>
+    <span class="slide-num">01 — 06</span>
+  </div>
+  <div class="cover-content">
+    <span class="cover-tag">Proposta de servico adicional</span>
+    <h1 class="cover-h1">CRM +<br>E-mail<br><span>Marketing</span></h1>
+    <p class="cover-desc">Um sistema de relacionamento que mantem cada cliente viva dentro da Espaco Glam — automaticamente, sem depender da Fran estar disponivel.</p>
+  </div>
+  <div class="cover-bottom">
+    <span class="cover-cliente">Espaco Glam</span>
+    <span class="cover-data">Agosto 2026</span>
+  </div>
+</div>
+
+<div class="divisor"></div>
+
+<!-- ── PROBLEMA ───────────────────────────────── -->
+<div class="slide" style="padding-bottom: 0;">
+  <div class="slide-lateral"></div>
+  <div class="slide-header">
+    <span class="tag">02 — O problema hoje</span>
+    <h2>Clientes que somem<br>em silencio</h2>
+    <p>O atendimento da Fran e o melhor ativo da loja. O problema: ele funciona so quando ela esta presente.</p>
+  </div>
+
+  <div class="problema-list">
+    <div class="problema-item">
+      <span class="icone">&#128241;</span>
+      <h3>Sem follow-up</h3>
+      <p>A cliente comprou, adorou, prometeu voltar. Nenhuma mensagem saiu. 60 dias depois, ela esta comprando em outro lugar.</p>
+      <p class="alerta">Venda perdida sem rastreio</p>
+    </div>
+    <div class="problema-item">
+      <span class="icone">&#127881;</span>
+      <h3>Aniversario sem contato</h3>
+      <p>A Fran conhece cada cliente. Mas lembrar de 80+ datas ao mesmo tempo, enquanto atende a loja, e impossivel.</p>
+      <p class="alerta">Momento mais pessoal do ano ignorado</p>
+    </div>
+    <div class="problema-item">
+      <span class="icone">&#128203;</span>
+      <h3>Base invisivel</h3>
+      <p>Quem sao as 20 melhores clientes? Qual o LTV de cada uma? Quando foi a ultima compra? So a Fran sabe — e nao e escalavel.</p>
+      <p class="alerta">Sem dado nao ha estrategia</p>
+    </div>
+  </div>
+</div>
+
+<div class="divisor"></div>
+
+<!-- ── SOLUCAO PILARES ────────────────────────── -->
+<div class="slide" style="padding-bottom: 0;">
+  <div class="slide-lateral"></div>
+  <div class="slide-header">
+    <span class="tag">03 — A solucao</span>
+    <h2>Tres frentes.<br>Um sistema.</h2>
+    <p>Cada peca tem funcao especifica. Juntas, formam o relacionamento automatizado da Espaco Glam.</p>
+  </div>
+
+  <div class="pilares">
+    <div class="pilar">
+      <span class="num">01 — CRM</span>
+      <h3>Memoria<br>da marca</h3>
+      <p>Centraliza o historico de cada cliente: o que comprou, quando, qual estilo, medidas, aniversario, LTV.</p>
+      <ul>
+        <li>Historico completo por cliente</li>
+        <li>Segmentacao por perfil e frequencia</li>
+        <li>Alerta de clientes silenciosas</li>
+        <li>Visibilidade da curva A da base</li>
+        <li>LTV e ticket medio por cliente</li>
+      </ul>
+    </div>
+    <div class="pilar">
+      <span class="num">02 — E-mail Marketing</span>
+      <h3>Comunicacao<br>editorial</h3>
+      <p>Uma newsletter curada, nao um e-mail de loja. A Espaco Glam fala como uma revista de moda — lancamentos, bastidores, ocasioes.</p>
+      <ul>
+        <li>Newsletter mensal de colecao nova</li>
+        <li>E-mail de aniversario personalizado</li>
+        <li>Curadoria por ocasiao (evento, viagem)</li>
+        <li>Reativacao de clientes sumidas</li>
+        <li>Antecipacao de novidades para VIPs</li>
+      </ul>
+    </div>
+    <div class="pilar">
+      <span class="num">03 — WhatsApp Inteligente</span>
+      <h3>Atendimento<br>automatizado</h3>
+      <p>Mensagem certa, momento certo, tom da Fran. O cliente recebe atencao consultiva sem ela precisar estar disponivel.</p>
+      <ul>
+        <li>Notificacao de peca nova por perfil</li>
+        <li>Pos-compra automatico (3 dias)</li>
+        <li>Reativacao apos X dias sem contato</li>
+        <li>Confirmacao de agendamento</li>
+        <li>Pesquisa de satisfacao automatica</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="divisor"></div>
+
+<!-- ── NA PRATICA ─────────────────────────────── -->
+<div class="slide" style="padding-bottom: 0;">
+  <div class="slide-lateral"></div>
+  <div class="slide-header">
+    <span class="tag">04 — Na pratica</span>
+    <h2>O que sai automaticamente<br>sem a Fran lembrar</h2>
+    <p>Cenarios reais, com o tom da Espaco Glam.</p>
+  </div>
+
+  <div class="pratica-grid">
+    <div class="pratica-card">
+      <span class="gatilho">Gatilho — chegada de nova peca</span>
+      <h3>Peca certa, cliente certa</h3>
+      <div class="msg">"Oi, Renata! Chegou hoje um casaco que me lembrou muito de voce — bege estruturado, exatamente o seu estilo. Quero te mostrar antes de qualquer pessoa. Quando pode passar aqui?"</div>
+      <p class="resultado"><strong>Enviado automaticamente</strong> ao cadastrar a peca com o perfil da cliente</p>
+    </div>
+    <div class="pratica-card">
+      <span class="gatilho">Gatilho — 3 dias antes do aniversario</span>
+      <h3>O contato mais pessoal do ano</h3>
+      <div class="msg">"Marcia, no seu aniversario quero te presentear com uma curadoria exclusiva. Separei tres pecas que combinam com o seu estilo e com o que voce tem de evento. So pra voce."</div>
+      <p class="resultado"><strong>Taxa de abertura acima de 60%</strong> — porque chega quando ninguem espera</p>
+    </div>
+    <div class="pratica-card">
+      <span class="gatilho">Gatilho — 45 dias sem compra</span>
+      <h3>Reativacao sem parecer venda</h3>
+      <div class="msg">"Oi, Claudia! Faz um tempinho que a gente nao se ve por aqui. Chegaram novidades lindas essa semana — acho que voce vai adorar. Quando quiser tomar um cafe e ver as pecas, e so me chamar."</div>
+      <p class="resultado"><strong>Sem esse sistema,</strong> a Claudia simplesmente sumia da base</p>
+    </div>
+    <div class="pratica-card">
+      <span class="gatilho">Gatilho — compra finalizada</span>
+      <h3>Pos-venda que fideliza</h3>
+      <div class="msg">"Oi, Fernanda! Imagino que voce ja recebeu sua encomenda. Adoraria saber o que achou — e se quiser me mandar uma foto usando, fico muito feliz! Beijo, Fran."</div>
+      <p class="resultado"><strong>Abre a proxima venda</strong> e gera depoimento organico</p>
+    </div>
+  </div>
+</div>
+
+<div class="divisor"></div>
+
+<!-- ── TRACKING ────────────────────────────────── -->
+<div class="slide">
+  <div class="slide-lateral"></div>
+  <div class="tracking-grid">
+    <div class="tracking-esquerda">
+      <span class="tag" style="font-size:11px; font-weight:700; letter-spacing:5px; text-transform:uppercase; color:var(--vermelho); margin-bottom:16px; display:block;">05 — Tracking do projeto</span>
+      <h2>O que a gente<br>acompanha<br>todo mes</h2>
+      <p>Nao e so disparar mensagem. A gente mede o que funciona, o que precisa ajustar e o que a base esta respondendo — e traz isso pra Fran em cada check-in.</p>
+
+      <ul class="tracking-etapas">
+        <li>
+          <span class="etapa-n">01</span>
+          <div class="etapa-texto">
+            <h4>Taxa de abertura de e-mail</h4>
+            <p>Qual assunto funcionou. Qual horario converte mais. Quem abriu mas nao clicou.</p>
+          </div>
+        </li>
+        <li>
+          <span class="etapa-n">02</span>
+          <div class="etapa-texto">
+            <h4>Taxa de resposta no WhatsApp</h4>
+            <p>Quantas clientes responderam, quantas compraram apos o disparo, qual fluxo gerou mais retorno.</p>
+          </div>
+        </li>
+        <li>
+          <span class="etapa-n">03</span>
+          <div class="etapa-texto">
+            <h4>Reativacao de base</h4>
+            <p>Quantas clientes sumidas voltaram. Qual foi o ticket da reativacao. Tempo medio entre sumico e retorno.</p>
+          </div>
+        </li>
+        <li>
+          <span class="etapa-n">04</span>
+          <div class="etapa-texto">
+            <h4>LTV por cliente</h4>
+            <p>Quem esta comprando mais. Qual perfil tem maior recorrencia. Onde a Fran deve concentrar atencao premium.</p>
+          </div>
+        </li>
+        <li>
+          <span class="etapa-n">05</span>
+          <div class="etapa-texto">
+            <h4>Crescimento da base ativa</h4>
+            <p>Quantas clientes novas foram cadastradas. Quantas estao ativas. Qual porcentagem esta no fluxo de nurturing.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="tracking-direita">
+      <h3>Painel de metricas mensais</h3>
+      <div class="metric-row">
+        <span class="label">Clientes ativas no CRM</span>
+        <span class="valor red">Mensal</span>
+      </div>
+      <div class="metric-row">
+        <span class="label">E-mails enviados</span>
+        <span class="valor red">Mensal</span>
+      </div>
+      <div class="metric-row">
+        <span class="label">Taxa de abertura media</span>
+        <span class="valor">Meta: acima de 40%</span>
+      </div>
+      <div class="metric-row">
+        <span class="label">Clientes reativadas</span>
+        <span class="valor red">Mensal</span>
+      </div>
+      <div class="metric-row">
+        <span class="label">Vendas via WhatsApp</span>
+        <span class="valor red">Mensal</span>
+      </div>
+      <div class="metric-row">
+        <span class="label">LTV medio da base</span>
+        <span class="valor red">Trimestral</span>
+      </div>
+      <div class="metric-row">
+        <span class="label">Aniversarios impactados</span>
+        <span class="valor red">Mensal</span>
+      </div>
+      <div class="metric-row">
+        <span class="label">Taxa de resposta WhatsApp</span>
+        <span class="valor">Meta: acima de 30%</span>
+      </div>
+      <div class="metric-row" style="border-bottom:none;">
+        <span class="label">Relatorio entregue</span>
+        <span class="valor">Todo check-in</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divisor"></div>
+
+<!-- ── IMPLEMENTACAO ──────────────────────────── -->
+<div class="slide" style="padding: 0; overflow: hidden;">
+  <div class="impl-grid">
+    <div class="impl-esquerda">
+      <h2>A equipe<br>implementa tudo</h2>
+      <p class="sub">A Fran aprova os textos. O resto e com a gente.</p>
+
+      <ul class="steps">
+        <li>
+          <span class="step-n">01</span>
+          <div class="step-corpo">
+            <h4>Setup da plataforma</h4>
+            <p>Escolha, contratacao e configuracao completa. A Fran nao precisa fazer nada nessa etapa.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-n">02</span>
+          <div class="step-corpo">
+            <h4>Migracao da base</h4>
+            <p>Importamos todos os contatos existentes — WhatsApp, planilha, caderno — e estruturamos os perfis.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-n">03</span>
+          <div class="step-corpo">
+            <h4>Criacao dos fluxos e textos</h4>
+            <p>Escrevemos todas as mensagens e e-mails com o tom da Fran. Ela le, ajusta e aprova.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-n">04</span>
+          <div class="step-corpo">
+            <h4>Treinamento de 30 minutos</h4>
+            <p>Mostramos o painel de forma simplificada. Cadastrar uma cliente nova e mais facil do que anotar num caderno.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-n">05</span>
+          <div class="step-corpo">
+            <h4>Acompanhamento mensal</h4>
+            <p>Revisamos resultados em cada check-in e ajustamos os fluxos conforme a base cresce.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="impl-direita">
+      <div>
+        <span class="tag">O combinado</span>
+        <h3>Nenhuma tecnologia nova pra Fran aprender</h3>
+        <p>O sistema funciona em segundo plano. A Fran continua fazendo o que faz de melhor — atender.</p>
+      </div>
+      <ul class="checks">
+        <li>Implementacao completa pela equipe</li>
+        <li>Textos escritos com o tom da Fran</li>
+        <li>Aprovacao simples antes de qualquer disparo</li>
+        <li>Suporte continuo no grupo do WhatsApp</li>
+        <li>Relatorio mensal de resultados</li>
+        <li>Menos de 10 minutos por semana da Fran</li>
+        <li>Sem plataforma complicada pra aprender</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="divisor"></div>
+
+<!-- ── FECHAMENTO ─────────────────────────────── -->
+<div class="slide slide-fechamento">
+  <span class="tag">06 — Proximo passo</span>
+  <h2>Seu atendimento<br>trabalhando<br>24 horas</h2>
+  <p>O sistema que faz a Espaco Glam lembrar de cada cliente — e cada cliente lembrar da Espaco Glam.</p>
+  <div class="btn">Comecar agora</div>
+</div>
+
+<div class="rodape">
+  <span>V4 Company — ROI Wolves</span>
+  <span>Espaco Glam — Confidencial</span>
+  <span>Agosto 2026</span>
+</div>
+
+</body>
+</html>

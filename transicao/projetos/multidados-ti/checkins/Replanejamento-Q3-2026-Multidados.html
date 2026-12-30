@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Replanejamento de Quarter | Multidados Q3 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#e50914;
+  --red-2:#b20710;
+  --red-3:#80050b;
+  --red-4:#400306;
+  --white:#ffffff;
+  --light:#e5e5e5;
+  --gray:#cccccc;
+  --gray-2:#b3b3b3;
+  --dark-1:#333333;
+  --dark-2:#262626;
+  --dark-3:#1a1a1a;
+  --black:#000000;
+  --green:#52cc5a;
+  --yellow:#ffc02a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Montserrat", Arial, sans-serif;
+  background:var(--black);
+  color:var(--white);
+  line-height:1.45;
+}
+.section{
+  min-height:100vh;
+  padding:76px 7vw;
+  display:flex;
+  align-items:center;
+  border-bottom:1px solid var(--dark-2);
+  position:relative;
+  overflow:hidden;
+}
+.container{width:100%;max-width:1240px;margin:0 auto;position:relative;z-index:2}
+.bg-black{background:var(--black);color:var(--white)}
+.bg-red{background:var(--red);color:var(--white)}
+.bg-light{background:var(--light);color:var(--black)}
+.bg-dark{background:var(--dark-3);color:var(--white)}
+.hero{
+  background:
+    linear-gradient(90deg, var(--red) 0 32%, var(--black) 32% 100%);
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  left:32%;
+  top:0;
+  bottom:0;
+  width:12px;
+  background:var(--white);
+}
+.hero::after{
+  content:"Q3";
+  position:absolute;
+  right:4vw;
+  bottom:-2vw;
+  font-family:"Bebas Neue","Montserrat",sans-serif;
+  font-size:34vw;
+  line-height:.8;
+  color:rgba(255,255,255,.055);
+  letter-spacing:-.02em;
+}
+.kicker{
+  display:inline-block;
+  font-size:18px;
+  line-height:20px;
+  font-weight:300;
+  letter-spacing:.04em;
+  margin-bottom:18px;
+  color:var(--red);
+}
+.bg-red .kicker,.hero .kicker{color:var(--white)}
+.eyebrow{
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--red);
+  margin-bottom:20px;
+}
+.bg-red .eyebrow{color:var(--white)}
+h1{
+  font-family:"Bebas Neue","Montserrat",Arial,sans-serif;
+  font-size:clamp(86px,14vw,190px);
+  font-weight:400;
+  line-height:.82;
+  letter-spacing:.01em;
+  text-transform:uppercase;
+  max-width:950px;
+}
+h2{
+  font-family:"Bebas Neue","Montserrat",Arial,sans-serif;
+  font-size:clamp(72px,9vw,132px);
+  font-weight:400;
+  line-height:.88;
+  letter-spacing:.01em;
+  text-transform:uppercase;
+  margin-bottom:28px;
+}
+h3{
+  font-size:22px;
+  line-height:29px;
+  font-weight:400;
+  margin-bottom:10px;
+}
+h4{
+  font-size:18px;
+  line-height:20px;
+  font-weight:300;
+}
+p{
+  font-size:18px;
+  line-height:29px;
+  color:var(--gray);
+  max-width:920px;
+}
+.bg-light p{color:var(--dark-2)}
+.bg-red p{color:var(--white)}
+.accent{color:var(--red)}
+.bg-red .accent{color:var(--black)}
+.hero-title{
+  display:grid;
+  grid-template-columns:32% 68%;
+  min-height:70vh;
+  align-items:center;
+}
+.hero-left{
+  padding-right:28px;
+}
+.hero-left .vertical{
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  font-weight:900;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  font-size:13px;
+}
+.hero-right{padding-left:62px}
+.hero-right p{
+  font-size:22px;
+  line-height:29px;
+  color:var(--white);
+  max-width:760px;
+  margin-top:20px;
+}
+.v4-bar{
+  height:14px;
+  width:180px;
+  background:var(--red);
+  margin:26px 0;
+}
+.bg-red .v4-bar{background:var(--black)}
+.grid{display:grid;gap:0;margin-top:36px;border:2px solid var(--red)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--black);
+  border-right:1px solid var(--red);
+  border-bottom:1px solid var(--red);
+  padding:28px;
+  min-height:185px;
+}
+.bg-light .card{background:var(--white)}
+.card:nth-child(3n){border-right:0}
+.grid-2 .card:nth-child(2n){border-right:0}
+.grid-4 .card:nth-child(4n){border-right:0}
+.card-label{
+  color:var(--red);
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+.card p{font-size:16px;line-height:24px}
+.card.red-card{background:var(--red);color:var(--white)}
+.card.red-card .card-label,.card.red-card p{color:var(--white)}
+.metrics{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border:2px solid var(--black);
+  margin-top:38px;
+}
+.metric{
+  background:var(--red);
+  color:var(--white);
+  border-right:2px solid var(--black);
+  border-bottom:2px solid var(--black);
+  padding:24px;
+  min-height:122px;
+}
+.metric:nth-child(4n){border-right:0}
+.metric span{
+  display:block;
+  font-size:13px;
+  line-height:20px;
+  font-weight:300;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  margin-bottom:8px;
+}
+.metric strong{
+  display:block;
+  font-family:"Bebas Neue","Montserrat",Arial,sans-serif;
+  font-size:58px;
+  line-height:.9;
+  font-weight:400;
+}
+.table-wrap{
+  overflow:auto;
+  margin-top:30px;
+  border:2px solid var(--red);
+  background:var(--white);
+}
+table{
+  width:100%;
+  min-width:1040px;
+  border-collapse:collapse;
+  color:var(--black);
+  background:var(--white);
+}
+th{
+  background:var(--red);
+  color:var(--white);
+  padding:12px 10px;
+  border:1px solid var(--white);
+  font-size:13px;
+  font-weight:900;
+  text-transform:uppercase;
+  text-align:center;
+}
+td{
+  padding:10px 12px;
+  border:1px solid #bfbfbf;
+  font-size:14px;
+  text-align:center;
+}
+td:first-child{
+  background:var(--red);
+  color:var(--white);
+  font-weight:900;
+  text-align:left;
+}
+td.total{background:var(--light);font-weight:900}
+td.note{background:#fff7d7;text-align:left;font-size:13px}
+.objective{
+  margin-top:36px;
+  border:2px solid var(--red);
+  display:grid;
+  grid-template-columns:24px 1fr;
+}
+.objective::before{
+  content:"";
+  background:var(--red);
+}
+.objective p{
+  padding:28px;
+  font-size:22px;
+  line-height:33px;
+  color:var(--white);
+}
+.okr-list{
+  display:grid;
+  gap:18px;
+  margin-top:34px;
+}
+.okr{
+  display:grid;
+  grid-template-columns:96px 1.25fr 1fr;
+  border:2px solid var(--red);
+  background:var(--black);
+}
+.okr-num{
+  background:var(--red);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:"Bebas Neue","Montserrat",Arial,sans-serif;
+  font-size:64px;
+  line-height:1;
+}
+.okr-body,.okr-why{padding:22px}
+.okr-body p,.okr-why p{font-size:15px;line-height:23px}
+.okr-why{border-left:2px solid var(--red);background:var(--dark-3)}
+.benchmark{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border:2px solid var(--red);
+  margin-top:34px;
+}
+.benchmark-item{
+  background:var(--black);
+  color:var(--white);
+  border-right:1px solid var(--red);
+  padding:28px;
+  min-height:220px;
+}
+.benchmark-item:last-child{border-right:0}
+.benchmark-item strong{
+  display:block;
+  font-family:"Bebas Neue","Montserrat",Arial,sans-serif;
+  font-size:82px;
+  line-height:.85;
+  color:var(--red);
+  font-weight:400;
+  margin-bottom:12px;
+}
+.benchmark-item p{font-size:15px;line-height:24px}
+.flow{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  border:2px solid var(--red);
+  margin-top:34px;
+}
+.flow-step{
+  min-height:170px;
+  padding:22px;
+  background:var(--black);
+  color:var(--white);
+  border-right:1px solid var(--red);
+}
+.flow-step:last-child{border-right:0}
+.flow-step strong{
+  display:block;
+  color:var(--red);
+  font-size:13px;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  margin-bottom:12px;
+}
+.flow-step p{font-size:15px;line-height:23px}
+.raci td,.raci th{text-align:left}
+.footer{
+  min-height:70vh;
+  background:var(--red);
+  color:var(--white);
+}
+.footer p{color:var(--white)}
+@media(max-width:980px){
+  .section{min-height:auto;padding:60px 6vw}
+  .hero{background:var(--black)}
+  .hero::before{display:none}
+  .hero-title{grid-template-columns:1fr}
+  .hero-left{display:none}
+  .hero-right{padding-left:0}
+  h1{font-size:92px}
+  h2{font-size:74px}
+  .grid-2,.grid-3,.grid-4,.metrics,.benchmark,.flow{grid-template-columns:1fr}
+  .card,.metric,.benchmark-item,.flow-step{border-right:0}
+  .okr{grid-template-columns:1fr}
+  .okr-why{border-left:0;border-top:2px solid var(--red)}
+}
+</style>
+</head>
+
+<body>
+
+<section class="section hero">
+  <div class="container">
+    <div class="hero-title">
+      <div class="hero-left"><div class="vertical">Planejamento V4</div></div>
+      <div class="hero-right">
+        <div class="kicker">Replanejamento de Quarter</div>
+        <h1>Multidados<br>Q3 2026</h1>
+        <div class="v4-bar"></div>
+        <p>Da geração de demanda para a geração de oportunidades qualificadas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-black">
+  <div class="container">
+    <div class="eyebrow">Direção executiva</div>
+    <h2>O Q3 tem uma restrição central: <span>MQL.</span></h2>
+    <p>O desafio não é apenas gerar contatos. O desafio é gerar oportunidades aderentes ao PIC, com dor clara, potencial comercial e capacidade de avançar no funil.</p>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="card-label">Foco</div>
+        <h3>Qualidade da demanda</h3>
+        <p>A métrica-chave do quarter é a taxa Lead → MQL.</p>
+      </div>
+      <div class="card">
+        <div class="card-label">Hipótese</div>
+        <h3>Comunicação por dor</h3>
+        <p>A Multidados deve vender restrições resolvidas, não funcionalidades.</p>
+      </div>
+      <div class="card red-card">
+        <div class="card-label">Estratégia</div>
+        <h3>CRM como entrada</h3>
+        <p>Cobrança, Multi Services e IA entram na expansão orientada por LTV.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-red">
+  <div class="container">
+    <div class="eyebrow">Projeção do Quarter</div>
+    <h2>Metas Q3</h2>
+    <p>Projeção construída com investimento constante de R$ 5.000 por mês e validação de eficiência via campanhas, comunicação e landing pages.</p>
+    <div class="metrics">
+      <div class="metric"><span>Investimento</span><strong>R$15k</strong></div>
+      <div class="metric"><span>Impressões</span><strong>187.676</strong></div>
+      <div class="metric"><span>Cliques</span><strong>5.936</strong></div>
+      <div class="metric"><span>Leads</span><strong>180</strong></div>
+      <div class="metric"><span>MQLs</span><strong>34</strong></div>
+      <div class="metric"><span>SQLs</span><strong>27</strong></div>
+      <div class="metric"><span>Vendas</span><strong>3</strong></div>
+      <div class="metric"><span>Receita</span><strong>R$19,5k</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-light">
+  <div class="container">
+    <div class="eyebrow">Projeção detalhada</div>
+    <h2>Projeção Q3 conforme cenário desenhado</h2>
+    <p>Os números abaixo seguem a projeção enviada para Julho, Agosto e Setembro. O racional foi incluído para sustentar cada meta.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Indicador</th><th>Julho</th><th>Agosto</th><th>Setembro</th><th>Total Q3</th><th>Racional</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Investimento</td><td>R$ 5.000</td><td>R$ 5.000</td><td>R$ 5.000</td><td class="total">R$ 15.000</td><td class="note">Verba mensal constante para comparar ganho de eficiência.</td></tr>
+          <tr><td>Impressões</td><td>62.500</td><td>60.241</td><td>64.935</td><td class="total">187.676</td><td class="note">Alcance estimado do mix Google, Meta e remarketing.</td></tr>
+          <tr><td>CPM</td><td>R$ 80,00</td><td>R$ 83,00</td><td>R$ 77,00</td><td class="total">R$ 79,92</td><td class="note">Média projetada de custo por mil impressões.</td></tr>
+          <tr><td>CTR</td><td>3,20%</td><td>3,30%</td><td>3,00%</td><td class="total">3,16%</td><td class="note">Taxa prevista de cliques sobre impressões.</td></tr>
+          <tr><td>Cliques</td><td>2.000</td><td>1.988</td><td>1.948</td><td class="total">5.936</td><td class="note">Volume projetado a partir de impressões e CTR.</td></tr>
+          <tr><td>CPC</td><td>R$ 2,50</td><td>R$ 2,52</td><td>R$ 2,57</td><td class="total">R$ 2,53</td><td class="note">Custo médio projetado por clique.</td></tr>
+          <tr><td>Taxa Cliques → Leads</td><td>3,00%</td><td>3,20%</td><td>2,90%</td><td class="total">3,03%</td><td class="note">Conversão esperada das landing pages.</td></tr>
+          <tr><td>Leads</td><td>60</td><td>64</td><td>56</td><td class="total">180</td><td class="note">Meta baseada em CPL médio de R$ 83,33.</td></tr>
+          <tr><td>Custo por Lead</td><td>R$ 83,33</td><td>R$ 78,13</td><td>R$ 89,29</td><td class="total">R$ 83,33</td><td class="note">Investimento dividido por leads gerados.</td></tr>
+          <tr><td>Taxa Leads → MQLs</td><td>17%</td><td>20%</td><td>20%</td><td class="total">19%</td><td class="note">Principal hipótese do quarter: melhorar qualificação.</td></tr>
+          <tr><td>MQLs</td><td>10</td><td>13</td><td>11</td><td class="total">34</td><td class="note">Meta-chave do Q3.</td></tr>
+          <tr><td>Custo por MQL</td><td>R$ 500,00</td><td>R$ 384,62</td><td>R$ 454,55</td><td class="total">R$ 441,18</td><td class="note">Investimento dividido por MQLs.</td></tr>
+          <tr><td>Taxa MQLs → SQLs</td><td>77%</td><td>80%</td><td>82%</td><td class="total">79%</td><td class="note">Conversão esperada com melhor alinhamento comercial.</td></tr>
+          <tr><td>SQLs</td><td>8</td><td>10</td><td>9</td><td class="total">27</td><td class="note">Meta de oportunidades comerciais.</td></tr>
+          <tr><td>Custo por SQL</td><td>R$ 625,00</td><td>R$ 500,00</td><td>R$ 555,56</td><td class="total">R$ 555,56</td><td class="note">Investimento dividido por SQLs.</td></tr>
+          <tr><td>Taxa SQLs → Vendas</td><td>12%</td><td>14%</td><td>12%</td><td class="total">11%</td><td class="note">Fechamento projetado do funil comercial, considerando ciclo de venda de 45-90 dias.</td></tr>
+          <tr><td>Vendas</td><td>1</td><td>1</td><td>1</td><td class="total">3</td><td class="note">Resultado esperado do quarter.</td></tr>
+          <tr><td>CAC</td><td>R$ 5.000,00</td><td>R$ 5.000,00</td><td>R$ 5.000,00</td><td class="total">R$ 5.000,00</td><td class="note">Investimento dividido por vendas.</td></tr>
+          <tr><td>Receita</td><td>R$ 6.500</td><td>R$ 6.500</td><td>R$ 6.500</td><td class="total">R$ 19.500</td><td class="note">Ticket médio de R$ 6.500 por venda.</td></tr>
+          <tr><td>ROAS</td><td>1,3</td><td>1,3</td><td>1,3</td><td class="total">1,3</td><td class="note">Receita dividida pelo investimento.</td></tr>
+          <tr><td>Ticket médio</td><td>R$ 6.500</td><td>R$ 6.500</td><td>R$ 6.500</td><td class="total">R$ 6.500</td><td class="note">Premissa comercial da projeção.</td></tr>
+          <tr><td>Taxa de conversão</td><td>1,67%</td><td>1,56%</td><td>1,79%</td><td class="total">1,67%</td><td class="note">Vendas sobre leads.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-black">
+  <div class="container">
+    <div class="eyebrow">Objetivo SMART</div>
+    <h2>O objetivo do Q3 é validar qualidade.</h2>
+    <div class="objective">
+      <p>Até o final de setembro de 2026, consolidar a nova estratégia de aquisição da Multidados, alcançando 180 Leads, 34 MQLs, 27 SQLs e 3 vendas, com investimento total de R$ 15.000 e receita projetada de R$ 19.500, por meio de uma comunicação orientada por dor, CRM como produto de entrada, teste A/B de landing page e campanhas estruturadas por intenção de busca e maturidade do público.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-black">
+  <div class="container">
+    <div class="eyebrow">OKRs do Q3</div>
+    <h2>OKRs conectadas à projeção</h2>
+
+    <div class="okr-list">
+      <div class="okr"><div class="okr-num">01</div><div class="okr-body"><h3>Lançar a nova comunicação da Multidados</h3><p>Deixar de comunicar apenas software e passar a comunicar restrições comerciais resolvidas.</p></div><div class="okr-why"><p><strong>Por quê?</strong> A melhoria na comunicação é a principal hipótese para elevar a taxa Lead → MQL para 19% no quarter.</p></div></div>
+      <div class="okr"><div class="okr-num">02</div><div class="okr-body"><h3>Gerar 180 Leads</h3><p>60 em julho, 64 em agosto e 56 em setembro.</p></div><div class="okr-why"><p><strong>Por quê?</strong> O número deriva de R$ 15.000 de investimento e CPL médio projetado de R$ 83,33.</p></div></div>
+      <div class="okr"><div class="okr-num">03</div><div class="okr-body"><h3>Converter 34 Leads em MQLs</h3><p>10 em julho, 13 em agosto e 11 em setembro.</p></div><div class="okr-why"><p><strong>Por quê?</strong> Este é o KR mais crítico, pois valida se a estratégia está atraindo leads mais aderentes ao PIC.</p></div></div>
+      <div class="okr"><div class="okr-num">04</div><div class="okr-body"><h3>Converter 27 MQLs em SQLs</h3><p>8 em julho, 10 em agosto e 9 em setembro.</p></div><div class="okr-why"><p><strong>Por quê?</strong> A meta parte de uma conversão média MQL → SQL de 79%.</p></div></div>
+      <div class="okr"><div class="okr-num">05</div><div class="okr-body"><h3>Conquistar 3 vendas</h3><p>1 em julho, 1 em agosto e 1 em setembro, gerando R$ 19.500 de receita.</p></div><div class="okr-why"><p><strong>Por quê?</strong> Cálculo baseado em 27 SQLs, taxa SQL → venda de 11% (ciclo de venda de 45-90 dias) e ticket médio de R$ 6.500.</p></div></div>
+      <div class="okr"><div class="okr-num">06</div><div class="okr-body"><h3>Validar CRM como produto de entrada</h3><p>Estruturar o CRM Pré e Pós Venda como porta de aquisição e os demais módulos como expansão.</p></div><div class="okr-why"><p><strong>Por quê?</strong> O benchmark mostra maior intenção ativa para CRM; cobrança, Multi Services e IA tendem a performar melhor como expansão/LTV.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-light">
+  <div class="container">
+    <div class="eyebrow">Benchmark de demanda digital</div>
+    <h2>O mercado procura CRM. A expansão precisa ser construída.</h2>
+    <p>O benchmark valida que CRM possui intenção ativa no segmento, enquanto pós-venda e cobrança ainda aparecem como oportunidades de educação e diferenciação.</p>
+
+    <div class="benchmark">
+      <div class="benchmark-item"><strong>70</strong><h3>CRM incorporadora</h3><p>Volume mensal identificado, com CPC de US$ 39,77. Alto custo indica intenção e disputa por usuários próximos da compra.</p></div>
+      <div class="benchmark-item"><strong>50</strong><h3>CRM construtora</h3><p>Volume mensal identificado, com CPC de US$ 26,69. Deve alimentar campanha de Google Search.</p></div>
+      <div class="benchmark-item"><strong>0</strong><h3>Pós-venda incorporadora</h3><p>Baixo volume indica oportunidade de criação de categoria via conteúdo, Meta, SEO e expansão.</p></div>
+      <div class="benchmark-item"><strong>0</strong><h3>Cobrança imobiliária</h3><p>O mercado ainda não reconhece o tema como categoria forte de busca.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-black">
+  <div class="container">
+    <div class="eyebrow">Visão da comunicação</div>
+    <h2>Antes produto. Agora restrição.</h2>
+    <div class="table-wrap">
+      <table class="compact-table">
+        <thead><tr><th>Antes</th><th>Agora</th><th>Exemplo de mensagem</th></tr></thead>
+        <tbody>
+          <tr><td>Conheça nosso CRM</td><td>Perda de oportunidades</td><td>Quantos leads sua construtora perde por falta de acompanhamento?</td></tr>
+          <tr><td>Temos módulo de cobrança</td><td>Previsibilidade financeira</td><td>Sua cobrança ainda depende de controle manual?</td></tr>
+          <tr><td>Temos IA</td><td>Produtividade e decisão</td><td>Sua equipe perde tempo procurando informações que poderiam estar organizadas?</td></tr>
+          <tr><td>Solicite uma demonstração</td><td>Diagnóstico consultivo</td><td>Descubra onde sua operação comercial está travando.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-black">
+  <div class="container">
+    <div class="eyebrow">Estrutura de campanhas</div>
+    <h2>Google, Meta e Remarketing com papéis diferentes.</h2>
+    <div class="grid grid-3">
+      <div class="card"><div class="card-label">Google Search</div><h3>Capturar intenção</h3><p>CRM para construtora, CRM para incorporadora, CRM imobiliário e campanha de concorrente.</p></div>
+      <div class="card red-card"><div class="card-label">Meta Ads</div><h3>Criar consciência da dor</h3><p>Criativos focados em perda de leads, falta de previsibilidade, gargalos e diagnóstico comercial.</p></div>
+      <div class="card"><div class="card-label">Remarketing</div><h3>Avançar decisão</h3><p>Prova social, logos, cases, diferenciais e convite para demonstração consultiva.</p></div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="compact-table">
+        <thead><tr><th>Campanha</th><th>Objetivo</th><th>Destino</th><th>KPI</th></tr></thead>
+        <tbody>
+          <tr><td>Google CRM alta intenção</td><td>Capturar quem já procura solução</td><td>LP CRM</td><td>MQL / SQL</td></tr>
+          <tr><td>Google Concorrente</td><td>Capturar comparação com players do mercado</td><td>LP comparativa</td><td>SQL</td></tr>
+          <tr><td>Meta Dor Comercial</td><td>Gerar identificação com problema</td><td>LP Diagnóstico</td><td>Lead → MQL</td></tr>
+          <tr><td>Remarketing</td><td>Reforçar prova e reduzir fricção</td><td>LP Demo</td><td>SQL / Venda</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-light">
+  <div class="container">
+    <div class="eyebrow">Teste A/B de Landing Page</div>
+    <h2>A LP vencedora será a que gerar mais MQLs.</h2>
+    <div class="grid grid-2">
+      <div class="card"><div class="card-label">LP A | Produto</div><h3>CRM para construtoras e incorporadoras</h3><p>Foco em usuário de alta intenção, vindo principalmente de Google Search. CTA para demonstração.</p></div>
+      <div class="card"><div class="card-label">LP B | Diagnóstico</div><h3>Descubra onde sua operação perde oportunidades</h3><p>Foco em usuário em fase de descoberta, vindo de Meta e campanhas por dor. CTA para diagnóstico.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-black">
+  <div class="container">
+    <div class="eyebrow">PIC orientado por LTV</div>
+    <h2>O lead ideal é quem pode expandir.</h2>
+    <p><strong class="accent">O foco deste momento não é a venda isolada — é o LTV de 12 meses do cliente.</strong> Cada conta fechada no Q3 deve ser lida pela régua de expansão: CRM como entrada e cobrança, Multi Services e IA como receita incremental ao longo do primeiro ano.</p>
+    <div class="grid grid-3">
+      <div class="card"><div class="card-label">Segmento</div><h3>Construtoras e incorporadoras</h3><p>Empresas com operação comercial estruturada e necessidade de controle da jornada.</p></div>
+      <div class="card"><div class="card-label">Decisor</div><h3>Diretor Comercial, CEO e gestor</h3><p>Responsáveis por previsibilidade, produtividade, vendas e qualidade do funil.</p></div>
+      <div class="card red-card"><div class="card-label">Potencial</div><h3>Múltiplos gargalos</h3><p>Quanto maior a complexidade da operação, maior o potencial de expansão.</p></div>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step"><strong>Entrada</strong><h3>CRM</h3><p>Organização comercial.</p></div>
+      <div class="flow-step"><strong>First Value</strong><h3>Funil visível</h3><p>Cliente enxerga gargalos.</p></div>
+      <div class="flow-step"><strong>Expansão 1</strong><h3>Cobrança</h3><p>Previsibilidade financeira.</p></div>
+      <div class="flow-step"><strong>Expansão 2</strong><h3>Multi Services</h3><p>Padronização operacional.</p></div>
+      <div class="flow-step"><strong>Expansão 3</strong><h3>IA</h3><p>Escala e decisão.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-light">
+  <div class="container">
+    <div class="eyebrow">RACI</div>
+    <h2>Responsabilidades para execução.</h2>
+    <div class="table-wrap">
+      <table class="raci">
+        <thead><tr><th>Frente</th><th>Responsável</th><th>Aprovador</th><th>Consultado</th><th>Informado</th></tr></thead>
+        <tbody>
+          <tr><td>Projeção e OKRs</td><td>V4</td><td>Multidados</td><td>Comercial</td><td>Diretoria</td></tr>
+          <tr><td>Nova comunicação</td><td>V4</td><td>Multidados</td><td>Comercial / Produto</td><td>Diretoria</td></tr>
+          <tr><td>Google Ads</td><td>V4</td><td>Multidados</td><td>Comercial</td><td>Diretoria</td></tr>
+          <tr><td>Meta e Remarketing</td><td>V4</td><td>Multidados</td><td>Comercial</td><td>Diretoria</td></tr>
+          <tr><td>Teste A/B LP</td><td>V4</td><td>Multidados</td><td>Produto / Comercial</td><td>Diretoria</td></tr>
+          <tr><td>Critérios de MQL</td><td>Multidados + V4</td><td>Multidados</td><td>Comercial</td><td>Diretoria</td></tr>
+          <tr><td>Feedback de qualidade</td><td>Comercial</td><td>Multidados</td><td>V4</td><td>Diretoria</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section footer">
+  <div class="container">
+    <div class="kicker">Fechamento</div>
+    <h2>O Q3 não será só execução.</h2>
+    <p>Será um quarter de validação estratégica: mensagem, canal, landing page, qualidade de lead e potencial de LTV.</p>
+  </div>
+</section>
+
+</body>
+</html>

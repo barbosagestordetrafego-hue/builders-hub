@@ -1,0 +1,37 @@
+ERRO pmax_search_insight: HTTP 400: {
+  "error": {
+    "code": 400,
+    "message": "Request contains an invalid argument.",
+    "status": "INVALID_ARGUMENT",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.ads.googleads.v21.errors.GoogleAdsFailure",
+        "errors": [
+          {
+            "errorCode
+ok asset_groups: 4
+ok audience_signal: 94
+ERRO listing_group: HTTP 400: {
+  "error": {
+    "code": 400,
+    "message": "Request contains an invalid argument.",
+    "status": "INVALID_ARGUMENT",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.ads.googleads.v21.errors.GoogleAdsFailure",
+        "errors": [
+          {
+            "errorCode
+ok pmax_placements: 0
+ERRO pmax_geo: HTTP 400: {
+  "error": {
+    "code": 400,
+    "message": "Request contains an invalid argument.",
+    "status": "INVALID_ARGUMENT",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.ads.googleads.v21.errors.GoogleAdsFailure",
+        "errors": [
+          {
+            "errorCode
+ok pmax_network: 2

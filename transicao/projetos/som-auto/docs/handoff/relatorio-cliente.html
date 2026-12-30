@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Som Auto — Panorama e próximos passos</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    :root { --ink:#0A0A0A; --muted:#5F6368; --line:#E5E7EB; --soft:#F7F7F5; --red:#CC2200; --green:#15803D; --amber:#B45309; }
+    * { box-sizing: border-box; }
+    html { background:#ECECEA; }
+    body { margin:0; color:var(--ink); background:#fff; font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-size:10pt; line-height:1.5; }
+    .page { width:210mm; min-height:297mm; margin:0 auto; padding:18mm 18mm 16mm; background:#fff; }
+    .cover { min-height:245mm; display:flex; flex-direction:column; justify-content:space-between; padding-top:18mm; }
+    .eyebrow { color:var(--red); font-size:9pt; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    h1 { font-size:42pt; line-height:1.02; letter-spacing:-.055em; max-width:155mm; margin:16mm 0 6mm; }
+    h2 { font-size:22pt; line-height:1.1; letter-spacing:-.035em; margin:0 0 8mm; }
+    h3 { font-size:12pt; margin:0 0 3mm; }
+    p { margin:0 0 4mm; }
+    .lead { color:#303238; font-size:13pt; max-width:145mm; }
+    .meta { border-top:2px solid var(--ink); padding-top:5mm; display:grid; grid-template-columns:repeat(3,1fr); gap:8mm; }
+    .meta span, .label { display:block; color:var(--muted); font-size:8pt; text-transform:uppercase; letter-spacing:.09em; font-weight:700; }
+    .meta strong { display:block; margin-top:1mm; font-size:11pt; }
+    .section { page-break-before:always; padding-top:3mm; }
+    .section:first-of-type { page-break-before:auto; }
+    .section-kicker { color:var(--red); font-weight:800; font-size:8pt; letter-spacing:.13em; text-transform:uppercase; margin-bottom:3mm; }
+    .cards { display:grid; grid-template-columns:repeat(5,1fr); gap:3mm; margin:0 0 8mm; }
+    .kpi { border:1px solid var(--line); background:var(--soft); min-height:25mm; padding:4mm; }
+    .kpi b { display:block; font-size:16pt; line-height:1.1; margin:2mm 0; }
+    .kpi small { color:var(--muted); font-size:7.5pt; }
+    .quote { border-left:4px solid var(--red); background:#FFF5F2; padding:5mm 6mm; font-size:12pt; font-weight:600; margin-top:5mm; }
+    .note { color:var(--muted); font-size:8.5pt; }
+    table { width:100%; border-collapse:collapse; margin:4mm 0 3mm; font-size:8.5pt; }
+    th { background:#171717; color:#fff; font-weight:700; text-align:left; padding:3mm 2.5mm; }
+    td { border-bottom:1px solid var(--line); padding:3mm 2.5mm; vertical-align:top; }
+    tfoot td { background:#F1F1EF; font-weight:700; border-top:2px solid #222; }
+    .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:5mm; }
+    .panel { border:1px solid var(--line); padding:5mm; background:#fff; }
+    .panel.soft { background:var(--soft); }
+    .panel.red { border-top:4px solid var(--red); }
+    .panel.green { border-top:4px solid var(--green); }
+    ul, ol { margin:2mm 0 0 5mm; padding:0; }
+    li { margin:2.5mm 0; }
+    .tag { display:inline-block; padding:1mm 2mm; border-radius:999px; background:#E9F7EE; color:var(--green); font-size:7.5pt; font-weight:700; }
+    .footer { border-top:1px solid var(--line); margin-top:10mm; padding-top:4mm; color:var(--muted); font-size:8pt; display:flex; justify-content:space-between; }
+    .hint { position:fixed; z-index:10; right:18px; bottom:18px; background:#171717; color:#fff; padding:10px 14px; border-radius:8px; font-size:12px; box-shadow:0 8px 30px #0003; }
+    @media screen { .page { box-shadow:0 0 24px #0002; margin-top:18px; margin-bottom:18px; } }
+    @media print {
+      @page { margin:0; size:A4; }
+      html { background:#fff; }
+      body { font-size:9pt; }
+      .page { width:auto; min-height:0; margin:0; padding:16mm 16mm 14mm; box-shadow:none; }
+      .cover { min-height:260mm; }
+      .hint { display:none !important; }
+      .section { page-break-before:always; }
+      .section:first-of-type { page-break-before:auto; }
+      table, .panel, .kpi { break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hint" id="hint">⌘P → Salvar como PDF</div>
+  <main class="page">
+    <section class="cover">
+      <div>
+        <div class="eyebrow">Panorama de operação · 02/09/2026</div>
+        <h1>Som Auto</h1>
+        <p class="lead">Um ponto de partida compartilhado para alinhar presença, oportunidades e mensuração comercial.</p>
+      </div>
+      <div class="meta">
+        <div><span>Squad</span><strong>ROI Wolves</strong></div>
+        <div><span>Account</span><strong>Bianca Iachak / Vitor Barbosa</strong></div>
+        <div><span>Período</span><strong>Panorama inicial</strong></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-kicker">01 · Resumo executivo</div>
+      <h2>O que estamos construindo juntos</h2>
+      <div class="cards">
+        <div class="kpi"><span class="label">Faturamento</span><b>A confirmar</b><small>vamos conectar ao funil</small></div>
+        <div class="kpi"><span class="label">Investimento jul.</span><b>R$ 445</b><small>mídia registrada</small></div>
+        <div class="kpi"><span class="label">ROAS</span><b>A confirmar</b><small>depende de vendas atribuídas</small></div>
+        <div class="kpi"><span class="label">Transações</span><b>A confirmar</b><small>vamos consolidar no CRM</small></div>
+        <div class="kpi"><span class="label">Conversão</span><b>A confirmar</b><small>do contato até a venda</small></div>
+      </div>
+      <div class="grid2">
+        <div class="panel soft">
+          <h3>Direção que vamos seguir</h3>
+          <p>Vamos conectar comunicação, mídia, conteúdo, atendimento e mensuração para que cada oportunidade tenha origem, responsável e próximo passo claros.</p>
+        </div>
+        <div class="panel red">
+          <h3>O que merece nossa atenção</h3>
+          <p>Também vamos confirmar investimento, metas, oferta prioritária, rotina de atendimento e status da landing page para dimensionar o próximo ciclo com segurança.</p>
+        </div>
+      </div>
+      <div class="quote">“Eu não quero aquele volume de pessoas entrando, mas quero uma pessoa que entra e vai pagar bem pelo meu serviço.”</div>
+      <p class="note">Fonte: check-ins de 25/06/2026 e 30/07/2026. Os indicadores de receita dependem da validação conjunta de CRM/Tintim.</p>
+      <div class="footer"><span>Som Auto · Panorama inicial</span><span>02</span></div>
+    </section>
+
+    <section class="section">
+      <div class="section-kicker">02 · Evolução mês a mês</div>
+      <h2>O que os dados disponíveis mostram</h2>
+      <table>
+        <thead><tr><th>Período</th><th>Investimento</th><th>Alcance</th><th>Cliques</th><th>CTR</th><th>Contatos</th><th>Qualificados</th><th>PPF</th></tr></thead>
+        <tbody>
+          <tr><td>Junho / topo</td><td>—</td><td>—</td><td>—</td><td>2,3%</td><td>—</td><td>—</td><td>—</td></tr>
+          <tr><td>Julho</td><td>R$ 445</td><td>45.961</td><td>881</td><td>1,9%</td><td>13</td><td>4</td><td>3</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total disponível</td><td>R$ 445*</td><td>45.961*</td><td>881*</td><td>—</td><td>13*</td><td>4*</td><td>3*</td></tr></tfoot>
+      </table>
+      <p class="note">* Total disponível nos registros localizados; junho tem métricas de uma campanha de topo e não permite somar todos os campos. Ainda vamos consolidar faturamento, vendas, ROAS, CAC e conversão comercial.</p>
+      <div class="panel soft" style="margin-top:7mm;">
+        <h3>Leitura inicial</h3>
+        <p>Em julho, o CTR registrado foi de 1,9% e houve 881 cliques. Os 13 contatos incluem uma parcela associada a uma campanha de contratação de aplicador de PPF; por isso, vamos separar demanda comercial de recrutamento na próxima leitura.</p>
+      </div>
+      <div class="footer"><span>Som Auto · Evolução</span><span>03</span></div>
+    </section>
+
+    <section class="section">
+      <div class="section-kicker">03 · Performance por canal</div>
+      <h2>Onde estamos medindo</h2>
+      <div class="grid2">
+        <div class="panel green">
+          <h3>Meta / Instagram <span class="tag">dados localizados</span></h3>
+          <ul><li>45.961 pessoas alcançadas em julho.</li><li>881 cliques e CTR de 1,9%.</li><li>13 contatos via WhatsApp, 4 qualificados e 3 interessados em PPF.</li><li>Conteúdos de processo, como Jetta, X7 e trabalhos em andamento, foram destacados nas conversas.</li></ul>
+        </div>
+        <div class="panel">
+          <h3>Google Ads <span class="tag" style="background:#FFF4E5;color:#B45309;">a confirmar</span></h3>
+          <p>Vamos confirmar a conta, campanhas ativas, investimento, conversões e participação do Google na geração de oportunidades.</p>
+        </div>
+      </div>
+      <div class="panel soft" style="margin-top:6mm;">
+        <h3>Criativos que vamos aprofundar</h3>
+        <p>Vamos explorar vídeos e imagens que mostrem o carro chegando, o processo, a mão de obra e a transformação. Esse caminho aproxima o público do trabalho e ajuda a explicar por que qualidade de aplicação importa tanto quanto o material.</p>
+      </div>
+      <p class="note">Fonte: check-ins de 25/06/2026 e 30/07/2026. Não localizamos um relatório consolidado de Google Ads ou ranking histórico completo de criativos.</p>
+      <div class="footer"><span>Som Auto · Canais</span><span>04</span></div>
+    </section>
+
+    <section class="section">
+      <div class="section-kicker">04 · O que funcionou</div>
+      <h2>Aprendizados para levar ao próximo ciclo</h2>
+      <div class="grid2">
+        <div class="panel green"><h3>Aprendizados observados</h3><ul><li>Conteúdos com processo e participação real geram mais curiosidade do que posts apenas escritos.</li><li>O público precisa enxergar experiência, acabamento e critério técnico.</li><li>Uma oferta de entrada pode abrir a conversa antes de apresentar serviços mais completos.</li><li>O Tintim pode ajudar a conectar origem do contato e aprendizado de campanha.</li></ul></div>
+        <div class="panel"><h3>Hipóteses que vamos validar</h3><ul><li>PPF frontal/parcial como porta de entrada.</li><li>Conteúdo de bastidor como série recorrente.</li><li>Rotina mensal de aprovação para manter presença.</li><li>CRM como fonte única para qualidade e receita.</li></ul></div>
+      </div>
+      <table>
+        <thead><tr><th>Aposta</th><th>Status</th><th>Próximo sinal</th></tr></thead>
+        <tbody><tr><td>Conteúdos de processo recuperam presença</td><td>Em validação</td><td>Alcance, retenção, visitas ao perfil e contatos</td></tr><tr><td>PPF frontal/parcial melhora entrada comercial</td><td>Em validação</td><td>Contatos qualificados, orçamento e margem</td></tr><tr><td>CRM + Tintim esclarecem o funil</td><td>Prioridade</td><td>Origem, responsável, etapa e desfecho</td></tr></tbody>
+      </table>
+      <div class="footer"><span>Som Auto · Aprendizados</span><span>05</span></div>
+    </section>
+
+    <section class="section">
+      <div class="section-kicker">05 · Recomendações</div>
+      <h2>Seis decisões para continuidade</h2>
+      <ol>
+        <li><strong>Definir a meta do projeto:</strong> faturamento, vendas, orçamentos e quantidade de contatos qualificados.</li>
+        <li><strong>Confirmar o investimento vigente:</strong> alinhar o valor atual antes de projetar volume.</li>
+        <li><strong>Organizar a mensuração:</strong> validar Meta, Google, LP, Tintim, Kommo e eventos de conversão.</li>
+        <li><strong>Escolher a oferta prioritária:</strong> comparar PPF frontal, full PPF, película e outros serviços por margem, capacidade e demanda.</li>
+        <li><strong>Definir o fluxo comercial:</strong> um dono por lead, prazo de primeira resposta, etapas de CRM e rotina de follow-up.</li>
+        <li><strong>Programar conteúdo com antecedência:</strong> criar uma série mensal de bastidores, processo, autoridade e provas reais.</li>
+      </ol>
+      <div class="grid2" style="margin-top:8mm;">
+        <div class="panel red"><h3>Próximo encontro</h3><p>Vamos sair com escopo, meta, budget, oferta, responsáveis e calendário inicial registrados.</p></div>
+        <div class="panel soft"><h3>Compromisso de trabalho</h3><p>Vamos usar os mesmos números e a mesma fonte de verdade para acompanhar qualidade, atendimento e receita.</p></div>
+      </div>
+      <div class="footer"><span>Som Auto · Recomendações</span><span>06</span></div>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var hint = document.getElementById('hint');
+      window.setTimeout(function () { if (hint) hint.style.display = 'none'; }, 5000);
+    }());
+  </script>
+</body>
+</html>

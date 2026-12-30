@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano Tatico — Espaco Glam</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --r: #E02020;
+    --b: #0D0D0D;
+    --card: #141414;
+    --borda: #1F1F1F;
+    --w: #FFFFFF;
+    --g: #666666;
+    --gl: #999999;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--b);
+    color: var(--w);
+  }
+
+  /* ── SLIDE BASE ─────────────────────── */
+  .slide {
+    min-height: 100vh;
+    padding: 64px 96px;
+    border-bottom: 1px solid var(--borda);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .barra { position: absolute; left: 0; top: 12%; height: 76%; width: 3px; background: var(--r); }
+
+  /* ── TOPBAR ─────────────────────────── */
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 64px;
+  }
+
+  .top .marca { font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--r); }
+  .top .num   { font-size: 11px; font-weight: 400; letter-spacing: 2px; color: var(--g); }
+
+  /* ── TITULO GRANDE ──────────────────── */
+  .titulo {
+    font-size: clamp(40px, 6vw, 80px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    line-height: 0.95;
+  }
+
+  .titulo .r { color: var(--r); }
+
+  .subtitulo {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--gl);
+    margin-top: 20px;
+    max-width: 560px;
+    line-height: 1.6;
+  }
+
+  .tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--r);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  /* ── GRID 2 COLS ────────────────────── */
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 48px; }
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 48px; }
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 48px; }
+
+  /* ── CARD PADRAO ────────────────────── */
+  .card {
+    background: var(--card);
+    padding: 40px 36px;
+    border-top: 3px solid var(--borda);
+  }
+
+  .card.destaque { border-top-color: var(--r); }
+
+  .card .c-num {
+    font-size: 10px; font-weight: 700; letter-spacing: 4px;
+    color: var(--r); margin-bottom: 20px; display: block; text-transform: uppercase;
+  }
+
+  .card h3 {
+    font-size: 18px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: -0.3px; line-height: 1.1; margin-bottom: 12px;
+  }
+
+  .card p {
+    font-size: 13px; font-weight: 300; color: var(--g); line-height: 1.65;
+  }
+
+  .card ul {
+    list-style: none; padding: 0; margin-top: 20px;
+    border-top: 1px solid var(--borda); padding-top: 16px;
+  }
+
+  .card ul li {
+    font-size: 13px; font-weight: 400; color: var(--gl);
+    padding: 6px 0; border-bottom: 1px solid var(--borda);
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+
+  .card ul li:last-child { border-bottom: none; }
+
+  .card ul li::before { content: '—'; color: var(--r); font-weight: 700; flex-shrink: 0; }
+
+  /* ── OBJETIVO ───────────────────────── */
+  .obj-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    gap: 2px;
+    margin-top: 48px;
+  }
+
+  .obj-left {
+    background: var(--card);
+    padding: 56px 52px;
+  }
+
+  .obj-left .num-grande {
+    font-size: clamp(72px, 10vw, 120px);
+    font-weight: 900;
+    color: var(--r);
+    line-height: 1;
+    letter-spacing: -4px;
+  }
+
+  .obj-left .num-label {
+    font-size: 14px; font-weight: 300; color: var(--gl); margin-top: 8px;
+  }
+
+  .obj-left .divisor { height: 1px; background: var(--borda); margin: 32px 0; }
+
+  .obj-left .descricao {
+    font-size: 15px; font-weight: 300; color: var(--gl); line-height: 1.65;
+  }
+
+  .obj-right { display: flex; flex-direction: column; gap: 2px; }
+
+  .obj-kpi {
+    background: var(--card);
+    padding: 32px 36px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .obj-kpi .kpi-val {
+    font-size: 32px; font-weight: 900; color: var(--w);
+    letter-spacing: -1px; line-height: 1;
+  }
+
+  .obj-kpi .kpi-label {
+    font-size: 11px; font-weight: 400; color: var(--g);
+    text-transform: uppercase; letter-spacing: 2px; margin-top: 6px;
+  }
+
+  /* ── FRENTES OVERVIEW ───────────────── */
+  .frente-card {
+    background: var(--card);
+    padding: 40px 36px;
+    border-top: 3px solid var(--borda);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    cursor: default;
+    transition: border-top-color 0.2s;
+  }
+
+  .frente-card:hover { border-top-color: var(--r); }
+
+  .frente-card .f-num {
+    font-size: 10px; font-weight: 700; letter-spacing: 4px;
+    color: var(--r); text-transform: uppercase;
+  }
+
+  .frente-card h3 {
+    font-size: 20px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: -0.5px; line-height: 1.1;
+  }
+
+  .frente-card p {
+    font-size: 13px; font-weight: 300; color: var(--g); line-height: 1.6; flex: 1;
+  }
+
+  .frente-card .frente-meta {
+    font-size: 11px; font-weight: 600; color: var(--r);
+    text-transform: uppercase; letter-spacing: 2px;
+    border-top: 1px solid var(--borda); padding-top: 16px;
+  }
+
+  /* ── CRONOGRAMA ─────────────────────── */
+  .crono { margin-top: 48px; }
+
+  .crono-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 32px;
+    align-items: start;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--borda);
+  }
+
+  .crono-item:last-child { border-bottom: none; }
+
+  .crono-semana {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    color: var(--r); text-transform: uppercase; padding-top: 3px;
+  }
+
+  .crono-corpo h3 {
+    font-size: 16px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: -0.3px; margin-bottom: 8px;
+  }
+
+  .crono-corpo p {
+    font-size: 13px; font-weight: 300; color: var(--g); line-height: 1.6;
+  }
+
+  .crono-corpo .entregavel {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 600; color: var(--w);
+    background: var(--r); padding: 4px 12px; border-radius: 2px;
+    text-transform: uppercase; letter-spacing: 1px; margin-top: 12px;
+  }
+
+  /* ── METRICAS ───────────────────────── */
+  .metrica-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--borda);
+  }
+
+  .metrica-row:last-child { border-bottom: none; }
+
+  .metrica-row .m-label { font-size: 14px; font-weight: 400; color: var(--gl); }
+  .metrica-row .m-meta  { font-size: 14px; font-weight: 700; color: var(--w); }
+  .metrica-row .m-freq  { font-size: 11px; font-weight: 600; color: var(--r); letter-spacing: 2px; text-transform: uppercase; }
+
+  /* ── SPLIT CARD ─────────────────────── */
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 48px;
+  }
+
+  .split-left { background: var(--card); padding: 52px 48px; }
+  .split-right { background: var(--r); padding: 52px 48px; }
+
+  .split-right h3 { font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: -0.5px; margin-bottom: 12px; }
+  .split-right p  { font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.75); line-height: 1.65; margin-bottom: 32px; }
+
+  .split-right ul { list-style: none; }
+  .split-right ul li {
+    font-size: 14px; font-weight: 500; color: var(--w);
+    padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.15);
+    display: flex; gap: 12px; align-items: center;
+  }
+  .split-right ul li:last-child { border-bottom: none; }
+  .split-right ul li::before { content: '✓'; color: rgba(255,255,255,0.6); flex-shrink: 0; }
+
+  /* ── FECHAMENTO ─────────────────────── */
+  .fechamento {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 96px;
+    border-bottom: none;
+  }
+
+  .fechamento h2 {
+    font-size: clamp(40px, 7vw, 80px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    line-height: 0.95;
+    margin-bottom: 28px;
+  }
+
+  .fechamento p {
+    font-size: 16px; font-weight: 300; color: var(--gl);
+    max-width: 480px; line-height: 1.65; margin-bottom: 48px;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--r);
+    color: var(--w);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 4px; text-transform: uppercase;
+    padding: 16px 52px; border-radius: 2px;
+  }
+
+  /* ── RODAPE ─────────────────────────── */
+  .rodape {
+    padding: 20px 96px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--borda);
+  }
+
+  .rodape span { font-size: 11px; font-weight: 400; color: var(--g); letter-spacing: 2px; text-transform: uppercase; }
+
+  @media (max-width: 900px) {
+    .slide { padding: 48px 32px; }
+    .g2, .g3, .g4, .obj-grid, .split { grid-template-columns: 1fr; }
+    .crono-item { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ 01 COVER ══════════════════════════════ -->
+<div class="slide" style="justify-content: space-between; padding-top: 56px; padding-bottom: 56px;">
+  <div class="top">
+    <span class="marca">V4 Company</span>
+    <span class="num">01 — 08</span>
+  </div>
+
+  <div>
+    <span class="tag">Plano Tatico — Marketing e Vendas</span>
+    <h1 class="titulo">Espaco<br><span class="r">Glam.</span></h1>
+    <p class="subtitulo">Estrutura completa de crescimento: marca, trafego pago, relacionamento e vendas — do zero ao resultado.</p>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid var(--borda); padding-top: 32px;">
+    <span style="font-size: 12px; color: var(--g); letter-spacing: 2px; text-transform: uppercase;">Fran Camargo</span>
+    <span style="font-size: 12px; color: var(--g);">Agosto — Setembro 2026</span>
+  </div>
+</div>
+
+<!-- ══ 02 OBJETIVO ═══════════════════════════ -->
+<div class="slide">
+  <div class="barra"></div>
+  <span class="tag">02 — Objetivo</span>
+  <h2 class="titulo">Onde<br>queremos<br><span class="r">chegar.</span></h2>
+
+  <div class="obj-grid">
+    <div class="obj-left">
+      <div class="num-grande">R$150k</div>
+      <div class="num-label">faturamento mensal — meta principal</div>
+      <div class="divisor"></div>
+      <p class="descricao">Hoje a Espaco Glam fatura entre R$100k–120k/mes, 100% via organico e indicacao. A meta e crescer 25–30% com estrutura — sem perder o posicionamento premium e sem sobrecarregar a Fran.</p>
+    </div>
+
+    <div class="obj-right">
+      <div class="obj-kpi">
+        <div class="kpi-val">+R$30k</div>
+        <div class="kpi-label">receita adicional / mes</div>
+      </div>
+      <div class="obj-kpi">
+        <div class="kpi-val">R$1.000</div>
+        <div class="kpi-label">ticket medio por atendimento</div>
+      </div>
+      <div class="obj-kpi">
+        <div class="kpi-val">30–40%</div>
+        <div class="kpi-label">margem de contribuicao por peca</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 03 AS FRENTES ══════════════════════════ -->
+<div class="slide">
+  <div class="barra"></div>
+  <span class="tag">03 — As frentes de ataque</span>
+  <h2 class="titulo">4 frentes.<br><span class="r">1 resultado.</span></h2>
+  <p class="subtitulo">Cada frente tem um papel especifico. Nenhuma funciona isolada — juntas formam o sistema de crescimento da Espaco Glam.</p>
+
+  <div class="g4">
+    <div class="frente-card destaque">
+      <span class="f-num">01</span>
+      <h3>Marca e<br>Conteudo</h3>
+      <p>Posicionamento visual, Instagram organico e autoridade da Fran. A base que faz o trafego pago converter.</p>
+      <span class="frente-meta">Autoridade e desejo</span>
+    </div>
+    <div class="frente-card">
+      <span class="f-num">02</span>
+      <h3>Meta<br>Ads</h3>
+      <p>Campanhas de topo e meio de funil no Instagram e Facebook. Novos publicos que ainda nao conhecem a Espaco Glam.</p>
+      <span class="frente-meta">Aquisicao de clientes</span>
+    </div>
+    <div class="frente-card">
+      <span class="f-num">03</span>
+      <h3>Google<br>Ads + GMN</h3>
+      <p>Busca ativa de mulheres procurando moda premium em Porto Alegre. Google Meu Negocio para trafego de loja fisica.</p>
+      <span class="frente-meta">Intencao de compra</span>
+    </div>
+    <div class="frente-card">
+      <span class="f-num">04</span>
+      <h3>CRM + E-mail<br>+ WhatsApp</h3>
+      <p>Sistema de relacionamento que mantem a base de clientes ativa, reativa quem sumiu e aumenta a recorrencia de compra.</p>
+      <span class="frente-meta">Retencao e LTV</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 04 MARCA E CONTEUDO ════════════════════ -->
+<div class="slide">
+  <div class="barra"></div>
+  <span class="tag">04 — Frente 01 | Marca e Conteudo</span>
+  <h2 class="titulo">A marca que<br><span class="r">vende antes</span><br>do anuncio.</h2>
+  <p class="subtitulo">O Instagram da Fran ja tem publico. O trabalho e transformar esse alcance em desejo — e desejo em visitas a loja.</p>
+
+  <div class="g3" style="margin-top: 40px;">
+    <div class="card destaque">
+      <span class="c-num">Identidade Visual</span>
+      <h3>Feed e Stories<br>com padrao</h3>
+      <p>Templates, paleta e linguagem visual unificados. O Instagram vai comunicar o mesmo luxo que a loja fisica entrega.</p>
+      <ul>
+        <li>Paleta rosa, preto e perolado</li>
+        <li>Templates de produto, bastidor e lifestyle</li>
+        <li>Linguagem sem cliche de loja de massa</li>
+      </ul>
+    </div>
+    <div class="card destaque">
+      <span class="c-num">Conteudo Organico</span>
+      <h3>Autoridade<br>da Fran</h3>
+      <p>A Fran e o diferencial. O conteudo mostra o bastidor, o processo de curadoria e o atendimento consultivo — nao so a peca.</p>
+      <ul>
+        <li>3 a 4 posts semanais</li>
+        <li>Stories diarios de produto e bastidor</li>
+        <li>Reels curtos com dicas de estilo</li>
+      </ul>
+    </div>
+    <div class="card destaque">
+      <span class="c-num">Comunidade</span>
+      <h3>Garotas GL<br>em escala</h3>
+      <p>O grupo das Garotas GL e o ativo mais subestimado. A estrategia e ampliar esse senso de pertencimento para toda a base.</p>
+      <ul>
+        <li>Antecipacao de novidades para VIPs</li>
+        <li>Conteudo exclusivo de bastidor</li>
+        <li>Eventos e encontros da comunidade</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 05 TRAFEGO PAGO ════════════════════════ -->
+<div class="slide">
+  <div class="barra"></div>
+  <span class="tag">05 — Frentes 02 e 03 | Trafego Pago</span>
+  <h2 class="titulo">Encontrar as<br><span class="r">clientes certas.</span></h2>
+  <p class="subtitulo">Investimento inicial de R$1.500–2.000/mes. A partir do mes 2 ou 3, quando a base organica estiver consolidada.</p>
+
+  <div class="g2" style="margin-top: 40px;">
+    <div class="card destaque">
+      <span class="c-num">02 — Meta Ads</span>
+      <h3>Instagram e Facebook</h3>
+      <p>Campanhas de branding e desejo — nao de preco. O objetivo e fazer mulheres de alto poder aquisitivo em Porto Alegre conhecerem a Espaco Glam antes de precisar comprar.</p>
+      <ul>
+        <li>Publico: mulheres 35–60 anos, renda alta, POA e regiao</li>
+        <li>Criativos: curadoria, bastidor, depoimentos</li>
+        <li>Objetivo: reconhecimento + visita a loja</li>
+        <li>Retargeting de visitantes do Instagram</li>
+        <li>Lookalike da base de clientes existente</li>
+      </ul>
+    </div>
+    <div class="card destaque">
+      <span class="c-num">03 — Google Ads + GMN</span>
+      <h3>Busca ativa e presenca local</h3>
+      <p>Mulheres procurando "loja de moda feminina premium porto alegre", "consultoria de estilo" ou "boutique POA" precisam encontrar a Espaco Glam primeiro.</p>
+      <ul>
+        <li>Palavras-chave de intencao de compra local</li>
+        <li>Google Meu Negocio atualizado com fotos e horarios</li>
+        <li>Campanhas de pesquisa com copies consultivas</li>
+        <li>Extensoes de chamada e localizacao</li>
+        <li>Avaliações e resposta ativa aos comentarios</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 06 CRM ══════════════════════════════════ -->
+<div class="slide">
+  <div class="barra"></div>
+  <span class="tag">06 — Frente 04 | CRM + E-mail + WhatsApp</span>
+  <h2 class="titulo">Cada cliente<br><span class="r">lembrada.</span><br>Sempre.</h2>
+  <p class="subtitulo">As Garotas GL sao 28 clientes que recebem atencao especial. Com o CRM, toda a base recebe isso — sem a Fran precisar lembrar de ninguem.</p>
+
+  <div class="g3" style="margin-top: 40px;">
+    <div class="card destaque">
+      <span class="c-num">CRM</span>
+      <h3>Memoria<br>da marca</h3>
+      <p>Historico completo de cada cliente: o que comprou, estilo, medidas, aniversario, LTV. A curva A da base visivel em segundos.</p>
+      <ul>
+        <li>Historico de compras por cliente</li>
+        <li>Alerta de clientes sumidas (45+ dias)</li>
+        <li>LTV e recorrencia mensurados</li>
+      </ul>
+    </div>
+    <div class="card destaque">
+      <span class="c-num">E-mail Marketing</span>
+      <h3>Newsletter<br>editorial</h3>
+      <p>Nao e e-mail promocional — e uma comunicacao de marca. Lancamentos, bastidores e curadoria por ocasiao.</p>
+      <ul>
+        <li>Newsletter mensal de colecao</li>
+        <li>E-mail de aniversario personalizado</li>
+        <li>Reativacao de clientes sumidas</li>
+      </ul>
+    </div>
+    <div class="card destaque">
+      <span class="c-num">WhatsApp Inteligente</span>
+      <h3>Atendimento<br>automatizado</h3>
+      <p>Peca nova que combina com o perfil da cliente, pos-compra, reativacao — tudo com o tom da Fran, sem ela precisar digitar.</p>
+      <ul>
+        <li>Notificacao de peca nova por perfil</li>
+        <li>Pos-compra automatico (3 dias)</li>
+        <li>Reativacao apos 45 dias sem compra</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top: 2px; background: var(--card); padding: 28px 36px; border-top: 3px solid var(--r); display: flex; align-items: center; gap: 24px;">
+    <span style="font-size: 11px; font-weight: 700; letter-spacing: 3px; color: var(--r); text-transform: uppercase; flex-shrink: 0;">Implementacao</span>
+    <span style="font-size: 14px; font-weight: 300; color: var(--gl);">Setup, migracao da base, fluxos, textos e treinamento ficam com a equipe. A Fran aprova os textos e usa menos de 10 minutos por semana.</span>
+  </div>
+</div>
+
+<!-- ══ 07 CRONOGRAMA ══════════════════════════ -->
+<div class="slide">
+  <div class="barra"></div>
+  <span class="tag">07 — Cronograma</span>
+  <h2 class="titulo">O que acontece<br><span class="r">em cada semana.</span></h2>
+
+  <div class="crono">
+    <div class="crono-item">
+      <span class="crono-semana">Semana 1<br>Diagnostico</span>
+      <div class="crono-corpo">
+        <h3>Base e posicionamento</h3>
+        <p>Auditoria do Instagram, definicao de personas, PUV finalizada, acesso as plataformas. Tudo que a gente precisa antes de comecar a executar.</p>
+        <span class="entregavel">Entrega: PUV aprovada + auditoria do Instagram</span>
+      </div>
+    </div>
+    <div class="crono-item">
+      <span class="crono-semana">Semana 2<br>Estrutura</span>
+      <div class="crono-corpo">
+        <h3>Criativos, publicos e campanhas</h3>
+        <p>Primeiros criativos produzidos, publicos configurados no Meta Ads, Google Meu Negocio otimizado, inicio do planejamento de conteudo.</p>
+        <span class="entregavel">Entrega: 3 criativos + estrutura de campanhas prontos</span>
+      </div>
+    </div>
+    <div class="crono-item">
+      <span class="crono-semana">Semana 3<br>Comercial</span>
+      <div class="crono-corpo">
+        <h3>DRE projetado + playbook</h3>
+        <p>DRE com projecao de receita e margem. Playbook do atendimento comercial para eventual contratacao futura. Inicio do setup do CRM.</p>
+        <span class="entregavel">Entrega: DRE projetado + playbook do comercial</span>
+      </div>
+    </div>
+    <div class="crono-item">
+      <span class="crono-semana">Semana 4<br>Lancamento</span>
+      <div class="crono-corpo">
+        <h3>LP, campanhas no ar e CRM ativo</h3>
+        <p>Landing page publicada, primeiras campanhas rodando, CRM com base migrada e fluxos ativos. Primeira revisao de resultados.</p>
+        <span class="entregavel">Entrega: tudo no ar + primeiro relatorio</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 08 METRICAS ════════════════════════════ -->
+<div class="slide">
+  <div class="barra"></div>
+  <span class="tag">08 — O que a gente mede</span>
+  <h2 class="titulo">Resultado<br><span class="r">tem numero.</span></h2>
+  <p class="subtitulo">Todo check-in a gente apresenta esses numeros para a Fran — sem suposicao, sem achismo.</p>
+
+  <div class="split">
+    <div class="split-left">
+      <div class="metrica-row">
+        <span class="m-label">Faturamento mensal</span>
+        <div style="text-align:right"><div class="m-meta">Meta: R$150k</div><div class="m-freq">Mensal</div></div>
+      </div>
+      <div class="metrica-row">
+        <span class="m-label">Novos clientes (trafego pago)</span>
+        <div style="text-align:right"><div class="m-meta">A definir</div><div class="m-freq">Mensal</div></div>
+      </div>
+      <div class="metrica-row">
+        <span class="m-label">Ticket medio por atendimento</span>
+        <div style="text-align:right"><div class="m-meta">Meta: R$1.000+</div><div class="m-freq">Mensal</div></div>
+      </div>
+      <div class="metrica-row">
+        <span class="m-label">CPL (custo por lead)</span>
+        <div style="text-align:right"><div class="m-meta">A calibrar</div><div class="m-freq">Mensal</div></div>
+      </div>
+      <div class="metrica-row">
+        <span class="m-label">Seguidores Instagram</span>
+        <div style="text-align:right"><div class="m-meta">Meta: +100k</div><div class="m-freq">Mensal</div></div>
+      </div>
+      <div class="metrica-row">
+        <span class="m-label">Taxa de abertura e-mail</span>
+        <div style="text-align:right"><div class="m-meta">Meta: 40%+</div><div class="m-freq">Mensal</div></div>
+      </div>
+      <div class="metrica-row">
+        <span class="m-label">Clientes reativadas (CRM)</span>
+        <div style="text-align:right"><div class="m-meta">Rastreado</div><div class="m-freq">Mensal</div></div>
+      </div>
+      <div class="metrica-row" style="border-bottom:none">
+        <span class="m-label">LTV medio da base</span>
+        <div style="text-align:right"><div class="m-meta">Rastreado</div><div class="m-freq">Trimestral</div></div>
+      </div>
+    </div>
+
+    <div class="split-right">
+      <h3>O que nao muda</h3>
+      <p>A Fran nao quer volume — quer as clientes certas. Todas as metricas respeitam o posicionamento premium da loja.</p>
+      <ul class="checks">
+        <li>Sem promocao ou desconto agressivo</li>
+        <li>Publico qualificado — nao qualquer um</li>
+        <li>Tom consultivo em tudo que sai</li>
+        <li>Relatorio entregue em todo check-in</li>
+        <li>Ajustes em tempo real quando necessario</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FECHAMENTO ════════════════════════════ -->
+<div class="slide fechamento">
+  <span class="tag">Proximo passo</span>
+  <h2 class="titulo">Vamos<br><span class="r">comecar.</span></h2>
+  <p>Tudo planejado. Equipe alocada. So precisamos do seu sinal verde para colocar a Espaco Glam no ar.</p>
+  <div class="btn">Aprovado — comecar semana 1</div>
+</div>
+
+<div class="rodape">
+  <span>V4 Company — ROI Wolves</span>
+  <span>Espaco Glam — Confidencial</span>
+  <span>Agosto 2026</span>
+</div>
+
+</body>
+</html>

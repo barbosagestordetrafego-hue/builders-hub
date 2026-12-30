@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Programa de Indicações Multidados TI - Ganhe R$ 1.000 indicando empresas para nossa solução">
+    <meta name="theme-color" content="#1e3a8a">
+    <title>Programa de Indicações | Multidados TI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --secondary: #0f172a;
+            --accent: #fbbf24;
+            --text-dark: #1e293b;
+            --text-light: #f8fafc;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --border: #e2e8f0;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: var(--bg-light);
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            color: var(--text-light);
+            padding: clamp(3rem, 10vw, 8rem) 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 6vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            color: rgba(248, 250, 252, 0.9);
+            font-weight: 500;
+        }
+
+        .hero-highlight {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--secondary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--secondary);
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid var(--accent);
+            cursor: pointer;
+            margin-top: 2rem;
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--accent);
+        }
+
+        .cta-button-secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .cta-button-secondary:hover {
+            background: var(--accent);
+            color: var(--secondary);
+        }
+
+        /* ========== COMO FUNCIONA ========== */
+        .section {
+            padding: clamp(3rem, 8vw, 6rem) 1.5rem;
+        }
+
+        .section-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .step {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .step:hover {
+            border-color: var(--primary-light);
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .step p {
+            color: var(--text-dark);
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+
+        /* ========== BENEFÍCIOS ========== */
+        .benefits {
+            background: var(--primary);
+            color: var(--text-light);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .benefit-icon {
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            color: var(--secondary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .benefit-content h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .benefit-content p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        /* ========== DEPOIMENTOS ========== */
+        .testimonials {
+            background: var(--bg-white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .stars {
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            opacity: 0.9;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .testimonial-role {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            opacity: 0.7;
+        }
+
+        /* ========== FAQ ========== */
+        .faq-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-white);
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            color: var(--primary);
+            transition: all 0.3s ease;
+            background: var(--bg-white);
+        }
+
+        .faq-question:hover {
+            background: var(--bg-light);
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 1.5rem;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            border-top: 2px solid var(--border);
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* ========== FORMULÁRIO ========== */
+        .form-section {
+            background: var(--primary);
+            color: var(--text-light);
+        }
+
+        .form-wrapper {
+            background: var(--bg-white);
+            color: var(--text-dark);
+            padding: 2.5rem;
+            border-radius: 12px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-submit {
+            width: 100%;
+            background: var(--accent);
+            color: var(--secondary);
+            padding: 1rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(251, 191, 36, 0.2);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: var(--secondary);
+            color: var(--text-light);
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-contact {
+            margin-bottom: 2rem;
+        }
+
+        .footer-contact a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-contact a:hover {
+            opacity: 0.8;
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: var(--border);
+            opacity: 0.3;
+            margin: 2rem 0;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        /* ========== STICKY CTA (Mobile) ========== */
+        @media (max-width: 768px) {
+            .sticky-cta {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: var(--accent);
+                color: var(--secondary);
+                padding: 1rem;
+                text-align: center;
+                z-index: 1000;
+                box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .sticky-cta a {
+                color: var(--secondary);
+                text-decoration: none;
+                font-weight: 700;
+            }
+
+            body {
+                padding-bottom: 70px;
+            }
+        }
+
+        /* ========== RESPONSIVO ========== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+                margin-bottom: 2rem;
+            }
+
+            .steps {
+                gap: 1.5rem;
+            }
+
+            .benefits-grid {
+                gap: 1.5rem;
+            }
+
+            .form-wrapper {
+                padding: 1.5rem;
+            }
+
+            .footer-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Ganhe R$ 1.000 a cada indicação bem-sucedida</h1>
+            <p class="hero-subtitle">Compartilhe boas conexões e tenha retorno financeiro garantido</p>
+            <div class="hero-highlight">Sem limite de indicações</div>
+            <a href="#form" class="cta-button">Indicar Agora</a>
+        </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="section">
+        <div class="section-content">
+            <h2 class="section-title">Como Funciona</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Indique uma Empresa</h3>
+                    <p>Preencha nosso formulário com os dados da empresa que você quer indicar. Simples e rápido.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Aguarde Aprovação</h3>
+                    <p>Validamos se a empresa é elegível e entra em contato para apresentar a solução.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Receba R$ 1.000</h3>
+                    <p>Quando a empresa assina contrato e faz o primeiro pagamento, você recebe em até 30 dias.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULÁRIO -->
+    <section class="section form-section" id="form">
+        <div class="section-content">
+            <div class="form-wrapper">
+                <h2 class="form-title">Indicar uma Empresa</h2>
+                <form id="indicacao-form">
+                    <div style="margin-bottom: 2rem;">
+                        <h3 style="font-size: 1.1rem; margin-bottom: 1rem; color: var(--primary);">Seus Dados</h3>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="seu-nome">Seu Nome *</label>
+                        <input type="text" id="seu-nome" name="seu_nome" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="seu-email">Email *</label>
+                        <input type="email" id="seu-email" name="seu_email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="seu-telefone">Telefone *</label>
+                        <input type="tel" id="seu-telefone" name="seu_telefone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sua-empresa">Sua Empresa</label>
+                        <input type="text" id="sua-empresa" name="sua_empresa">
+                    </div>
+
+                    <div style="margin-bottom: 2rem; margin-top: 2rem;">
+                        <h3 style="font-size: 1.1rem; margin-bottom: 1rem; color: var(--primary);">Dados da Empresa</h3>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="empresa-nome">Nome da Empresa *</label>
+                        <input type="text" id="empresa-nome" name="empresa_nome" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="empresa-contato">Contato na Empresa *</label>
+                        <input type="text" id="empresa-contato" name="empresa_contato" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="empresa-cargo">Cargo *</label>
+                        <input type="text" id="empresa-cargo" name="empresa_cargo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="empresa-telefone">Telefone da Empresa *</label>
+                        <input type="tel" id="empresa-telefone" name="empresa_telefone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="empresa-email">Email da Empresa *</label>
+                        <input type="email" id="empresa-email" name="empresa_email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="empresa-oportunidade">Descreva a Oportunidade</label>
+                        <textarea id="empresa-oportunidade" name="empresa_oportunidade" placeholder="Conte um pouco sobre a empresa e por que você acha que seria uma boa oportunidade para Multidados TI..."></textarea>
+                    </div>
+
+                    <button type="submit" class="form-submit">Enviar Indicação</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFÍCIOS -->
+    <section class="section benefits">
+        <div class="section-content">
+            <h2 class="section-title" style="color: var(--text-light);">Por que indicar para Multidados TI?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">💰</div>
+                    <div class="benefit-content">
+                        <h4>Ganhe Sempre</h4>
+                        <p>R$ 1.000 por indicação aprovada e que gerar contrato</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">✅</div>
+                    <div class="benefit-content">
+                        <h4>Sem Limite</h4>
+                        <p>Indique quantas empresas quiser. Não há limite de ganhos.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">⚡</div>
+                    <div class="benefit-content">
+                        <h4>Rápido</h4>
+                        <p>Aprovação em até 2 dias úteis após submissão</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🔒</div>
+                    <div class="benefit-content">
+                        <h4>Seguro</h4>
+                        <p>Pagamento garantido após primeiro pagamento do cliente</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🤝</div>
+                    <div class="benefit-content">
+                        <h4>Boas Conexões</h4>
+                        <p>Você compartilha com confiança uma solução que agrega valor</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">📈</div>
+                    <div class="benefit-content">
+                        <h4>Passivo</h4>
+                        <p>Indicação única gera retorno contínuo com clientes satisfeitos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="section testimonials">
+        <div class="section-content">
+            <h2 class="section-title">Quem já está ganhando</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Indiquei 3 empresas em 2 meses e já recebi R$ 3.000. Muito fácil e rápido o processo."</p>
+                    <p class="testimonial-author">Fernando Costa</p>
+                    <p class="testimonial-role">Consultor de TI</p>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Excelente oportunidade de renda extra. Recomendo a qualquer um que tenha bom network."</p>
+                    <p class="testimonial-author">Mariana Silva</p>
+                    <p class="testimonial-role">Gerente de Projetos</p>
+                </div>
+                <div class="testimonial">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Processo transparente, sem pegadinhas. Paguei certinho quando as condições foram atingidas."</p>
+                    <p class="testimonial-author">Roberto Alves</p>
+                    <p class="testimonial-role">Especialista em Infraestrutura</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+        <div class="section-content">
+            <h2 class="section-title">Perguntas Frequentes</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Quais empresas posso indicar?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Você pode indicar qualquer empresa que não seja cliente Multidados TI e que não tenha oportunidade em aberto em nosso pipeline. Recomendamos empresas que trabalhem com TI, infraestrutura ou gestão de dados.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Como recebo o pagamento?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        O pagamento é feito via transferência bancária em até 30 dias após o cliente realizar o primeiro pagamento. Você receberá as instruções por email.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Há limite de indicações?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Não! Você pode indicar quantas empresas quiser. Quanto mais indicações bem-sucedidas, maior seu ganho. Não há limite de faturamento.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>E se a empresa já for cliente?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Empresas que já são clientes Multidados TI ou que possuem oportunidade em aberto não são elegíveis para o programa. Validamos tudo antes de confirmar a indicação.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Posso indicar uma empresa que trabalha em outro estado?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Sim! Indicamos empresas em todo o Brasil. Não há restrição geográfica. A Multidados TI trabalha com clientes em diferentes regiões.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Como entro em contato se tiver dúvidas?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Entre em contato conosco por email: comercial@multidadosti.com.br ou por telefone: (11) 2579-8789. Estamos prontos para esclarecer qualquer dúvida.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <h3 style="font-size: 1.3rem; margin-bottom: 1rem;">Multidados TI</h3>
+            <div class="footer-contact">
+                <p>📧 <a href="mailto:comercial@multidadosti.com.br">comercial@multidadosti.com.br</a></p>
+                <p>📱 <a href="tel:+551125798789">(11) 2579-8789</a></p>
+            </div>
+            <div class="footer-divider"></div>
+            <div class="footer-links">
+                <a href="#como-funciona">Como Funciona</a>
+                <a href="#form">Indicar Agora</a>
+                <a href="#">Regulamento</a>
+                <a href="#">Política de Privacidade</a>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Multidados TI. Todos os direitos reservados.</p>
+                <p style="margin-top: 0.5rem; opacity: 0.6;">Programa de Indicações - Ganhe com suas conexões</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- STICKY CTA MOBILE -->
+    <div class="sticky-cta" style="display: none;">
+        <a href="#form">Indicar Agora →</a>
+    </div>
+
+    <script>
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            item.querySelector('.faq-question').addEventListener('click', () => {
+                item.classList.toggle('active');
+            });
+        });
+
+        // Mobile Sticky CTA
+        const stickyCta = document.querySelector('.sticky-cta');
+        const formSection = document.getElementById('form');
+
+        window.addEventListener('scroll', () => {
+            const formRect = formSection.getBoundingClientRect();
+            if (formRect.top > window.innerHeight) {
+                stickyCta.style.display = 'block';
+            } else {
+                stickyCta.style.display = 'none';
+            }
+        });
+
+        // Form Submission (placeholder - integrar com sua plataforma)
+        document.getElementById('indicacao-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Indicação enviada com sucesso! Você será contatado em breve.');
+            // Aqui você adiciona a integração com sua plataforma (Hotmart, Kiwify, etc)
+        });
+    </script>
+</body>
+</html>

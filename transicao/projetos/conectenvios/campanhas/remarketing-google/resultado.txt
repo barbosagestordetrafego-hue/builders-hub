@@ -1,0 +1,19 @@
+user_list_resource_name=customers/8633709621/userLists/9442891499
+budget_resource_name=customers/8633709621/campaignBudgets/15772047102
+campaign_resource_name=customers/8633709621/campaigns/24111938332
+ad_group_resource_name=customers/8633709621/adGroups/196751555457
+
+STATUS (05/08/2026):
+- Lista Customer Match criada, VAZIA -- falta upload manual via upload-manual-google-ads.csv
+- Campanha [Display][Sistema] Remarketing - Inativos criada, status PAUSED, orcamento R$10/dia
+- Ad group "Remarketing - Inativos Sistema" criado, status PAUSED
+- Segmentacao por audiencia (Customer Match) BLOQUEADA via API: erro CANNOT_TARGET_CUSTOMER_MATCH_USER_LIST
+  "Targeting is not allowed for Customer Match lists as per Customer Match policy"
+  -> precisa resolver na interface (provavelmente aceitar termos do Customer Match ou aguardar elegibilidade da conta)
+- Anuncio (Responsive Display Ad) ainda NAO criado -- falta imagem (1.91:1) + imagem quadrada (1:1); copy sera escrito
+marketing_image_resource_name=customers/8633709621/assets/403894572188
+square_image_resource_name=customers/8633709621/assets/403894811447
+ad_resource_name=customers/8633709621/adGroupAds/196751555457~819939043628
+pmax_business_name_asset=customers/8633709621/assets/106218746886
+pmax_logo_asset=customers/8633709621/assets/404083006203
+pmax_campaign_resource_name=customers/8633709621/campaigns/24107273165

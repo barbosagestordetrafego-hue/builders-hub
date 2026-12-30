@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Som Auto | Resumo de stakeholder</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    :root { --ink:#111; --muted:#626262; --line:#e4e4e1; --soft:#f6f6f2; --brand:#cc2200; --green:#15803d; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#eee; font:10pt/1.5 Inter,system-ui,sans-serif; }
+    .page { width:210mm; min-height:297mm; margin:18px auto; padding:17mm; background:#fff; box-shadow:0 8px 35px #0002; }
+    .hero { padding:25mm 10mm 12mm; color:#fff; background:linear-gradient(135deg,#191919,#47180f); border-radius:18px; }
+    .eyebrow { color:#ffb09b; font-size:8pt; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    h1 { margin:12mm 0 5mm; font-size:39pt; line-height:1; letter-spacing:-.06em; }
+    h2 { margin:11mm 0 5mm; font-size:18pt; letter-spacing:-.04em; }
+    h3 { margin:0 0 2mm; font-size:11pt; }
+    p { margin:0 0 4mm; }
+    .muted { color:var(--muted); }
+    .cards { display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; }
+    .card { padding:4mm; border:1px solid var(--line); background:var(--soft); }
+    .card span { display:block; color:var(--muted); font-size:7pt; font-weight:700; text-transform:uppercase; }
+    .card strong { display:block; margin-top:2mm; font-size:15pt; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:5mm; }
+    .panel { padding:5mm; border:1px solid var(--line); break-inside:avoid; }
+    .panel.brand { border-top:4px solid var(--brand); }
+    .panel.soft { background:var(--soft); }
+    li { margin:2mm 0; }
+    .quote { margin:6mm 0; padding:5mm 6mm; border-left:4px solid var(--brand); background:#fff5f2; font-weight:600; }
+    .footer { display:flex; justify-content:space-between; margin-top:10mm; padding-top:4mm; border-top:1px solid var(--line); color:var(--muted); font-size:7.5pt; }
+    @media print { @page { margin:0; size:A4; } body { background:#fff; } .page { width:auto; min-height:0; margin:0; box-shadow:none; } }
+    @media (max-width:720px) { body { background:#fff; } .page { width:auto; margin:0; padding:20px; box-shadow:none; } .cards, .grid { grid-template-columns:1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">Resumo para stakeholder · 04/09/2026</div>
+      <h1>Som Auto</h1>
+      <p>Projeto encerrado - saída efetivada.</p>
+    </section>
+    <h2>Resumo executivo</h2>
+    <p>A Som Auto atua com proteção e acabamento automotivo premium em Cuiabá. Consolidamos o histórico disponível de mídia, conteúdo, criativos, operação comercial e landing page.</p>
+    <div class="cards">
+      <div class="card"><span>Investimento jul.</span><strong>R$ 445</strong></div>
+      <div class="card"><span>Alcance</span><strong>45.961</strong></div>
+      <div class="card"><span>Contatos</span><strong>13</strong></div>
+      <div class="card"><span>Qualificados</span><strong>4</strong></div>
+    </div>
+    <div class="quote">“Eu não quero vender por preço. Eu quero que mostre o nosso diferencial.”</div>
+    <h2>O que ficou preservado</h2>
+    <div class="grid">
+      <div class="panel soft"><h3>Histórico</h3><ul><li>Escopo operacional disponível.</li><li>Planejamento de conteúdo.</li><li>Guia comercial e aprendizados de follow-up.</li><li>Handoff de landing page.</li></ul></div>
+      <div class="panel brand"><h3>Aprendizados</h3><ul><li>Processo e bastidores comunicam valor.</li><li>Experiência e mão de obra devem aparecer.</li><li>PPF frontal/parcial é hipótese de entrada.</li><li>CRM e Tintim são essenciais para atribuição.</li></ul></div>
+    </div>
+    <h2>Registros finais</h2>
+    <div class="panel">
+      <ol><li>Registrar data efetiva e último dia de operação.</li><li>Registrar motivo formal e responsável pelo aceite.</li><li>Confirmar entregas finais e canal de envio.</li><li>Registrar responsáveis por acessos e ativos.</li><li>Confirmar status final de Meta, Google, Kommo, Tintim, LP e tracking.</li></ol>
+    </div>
+    <h2>Conclusão</h2>
+    <p>O projeto está encerrado. O pacote organiza os dados disponíveis sem atribuir receita que não foi comprovada; nenhum acesso ou campanha foi removido como parte deste registro.</p>
+    <div class="footer"><span>Som Auto · Resumo de stakeholder</span><span>ROI Wolves</span></div>
+  </main>
+</body>
+</html>

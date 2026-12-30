@@ -1,0 +1,855 @@
+{
+  "version": "73a439a6-9820-45a5-9109-873b6d1a9b14",
+  "assignments": [
+    {
+      "id": "f1",
+      "name": "Nome",
+      "value": "={{ $json.body.nome }}",
+      "type": "string"
+    },
+    {
+      "id": "f2",
+      "name": "Email",
+      "value": "={{ $json.body.email }}",
+      "type": "string"
+    },
+    {
+      "id": "f3",
+      "name": "Telefone",
+      "value": "={{ $json.body.telefone }}",
+      "type": "string"
+    },
+    {
+      "id": "f3b",
+      "name": "TelefoneFormatado",
+      "value": "={{ $json.body[\"Telefone / WhatsApp\"] || $json.body.Telefone_WhatsApp || '' }}\n",
+      "type": "string"
+    },
+    {
+      "id": "f4",
+      "name": "Empresa",
+      "value": "={{ $json.body[\"Nome da empresa\"] || $json.body.Nome_da_empresa || '' }}\n",
+      "type": "string"
+    },
+    {
+      "id": "f5",
+      "name": "Licencas_Usuarios",
+      "value": "={{ $json.body.Numero_de_Funcionarios || $json.body.Quantas_Licencas_Usuarios || '' }}",
+      "type": "string"
+    },
+    {
+      "id": "f12",
+      "name": "Cargo",
+      "value": "={{ $json.body.cargo }}",
+      "type": "string"
+    },
+    {
+      "id": "f13",
+      "name": "Segmento",
+      "value": "={{ $json.body.segmento }}",
+      "type": "string"
+    },
+    {
+      "id": "f14",
+      "name": "EhDecisor",
+      "value": "={{ (['ceo', 'proprietario', 'proprietário', 'diretor'].some(v => ($json.body.Cargo || '').toLowerCase().includes(v))) ? 'sim' : 'nao' }}",
+      "type": "string"
+    },
+    {
+      "id": "f6",
+      "name": "UTM_Source",
+      "value": "={{ $json.body.utm_source }}",
+      "type": "string"
+    },
+    {
+      "id": "f7",
+      "name": "UTM_Campaign",
+      "value": "={{ $json.body.utm_campaign }}",
+      "type": "string"
+    },
+    {
+      "id": "f8",
+      "name": "UTM_Medium",
+      "value": "={{ $json.body.utm_medium }}",
+      "type": "string"
+    },
+    {
+      "id": "f9",
+      "name": "UTM_Term",
+      "value": "={{ $json.body.utm_term }}",
+      "type": "string"
+    },
+    {
+      "id": "f10",
+      "name": "UTM_Content",
+      "value": "={{ $json.body.utm_content }}",
+      "type": "string"
+    },
+    {
+      "id": "f11",
+      "name": "StatusLead",
+      "value": "={{ (() => { const seg = ($json.body.Segmento_da_empresa || '').toLowerCase().trim(); const func = ($json.body.Numero_de_Funcionarios || $json.body.Quantas_Licencas_Usuarios || '').toLowerCase(); if (seg === 'outro') return 'desqualificado'; if (func.includes('0 a') || func.includes('starter') || func.includes('até 2') || func.includes('1 a 2') || func.includes('1-2') || func.includes('2 us') || func.includes('1 a 5') || func.includes('1-5')) return 'desqualificado'; if (func.includes('equipe') || func.includes('até 5') || func.includes('5 us') || func.includes('3 a 5') || func.includes('6 a 10')) return 'borderline'; return 'qualificado'; })() }}",
+      "type": "string"
+    },
+    {
+      "id": "f15",
+      "name": "GA_Client_ID",
+      "value": "={{ $json.body.GA_Client_ID || $json.body.ga_client_id || $json.body.ga_cliente_id || $json.body.GA_Cliente_ID || '' }}",
+      "type": "string"
+    },
+    {
+      "id": "f16",
+      "name": "Data",
+      "value": "={{ $now.setZone('America/Sao_Paulo').toFormat('dd/MM/yyyy HH:mm:ss') }}",
+      "type": "string"
+    }
+  ],
+  "sheetColumns": {
+    "mappingMode": "defineBelow",
+    "value": {
+      "Nome": "={{ $json.Nome }}",
+      "Email": "={{ $json.Email }}",
+      "Telefone": "={{ $json.Telefone }}",
+      "Quantas_Licencas_Usuarios": "={{ $json.Licencas_Usuarios }}",
+      "Cargo": "={{ $json.Cargo }}",
+      "Segmento": "={{ $json.Segmento }}",
+      "Utm_Source": "={{ $json.UTM_Source }}",
+      "UTM_Campaign": "={{ $json.UTM_Campaign }}",
+      "UTM_Term": "={{ $json.UTM_Term }}",
+      "Data": "={{ $json.Data }}"
+    },
+    "matchingColumns": [
+      "Email"
+    ],
+    "schema": [
+      {
+        "id": "Nome",
+        "displayName": "Nome",
+        "required": false,
+        "defaultMatch": false,
+        "display": true,
+        "type": "string",
+        "canBeUsedToMatch": true
+      },
+      {
+        "id": "Email",
+        "displayName": "Email",
+        "required": false,
+        "defaultMatch": false,
+        "display": true,
+        "type": "string",
+        "canBeUsedToMatch": true,
+        "removed": false
+      },
+      {
+        "id": "Telefone",
+        "displayName": "Telefone",
+        "required": false,
+        "defaultMatch": false,
+        "display": true,
+        "type": "string",
+        "canBeUsedToMatch": true
+      },
+      {
+        "id": "Quantas_Licencas_Usuarios",
+        "displayName": "Quantas_Licencas_Usuarios",
+        "required": false,
+        "defaultMatch": false,
+        "display": true,
+        "type": "string",
+        "canBeUsedToMatch": true
+      },
+      {
+        "id": "Cargo",
+        "displayName": "Cargo",
+        "required": false,
+        "defaultMatch": false,
+        "display": true,
+        "type": "string",
+        "canBeUsedToMatch": true
+      },
+      {
+        "id": "Segmento",
+        "displayName": "Segmento",
+        "required": false,
+        "defaultMatch": false,
+        "display": true,
+        "type": "string",
+        "canBeUsedToMatch": true
+      },
+      {
+        "id": "Utm_Source",
+        "displayName": "Utm_Source",
+        "required": false,
+        "defaultMatch": false,
+        "display": true,
+        "type": "string",
+        "canBeUsedToMatch": true
+      },
+      {
+        "id": "UTM_Campaign",
+        "displayName": "UTM_Campaign",
+        "required": false,
+        "defaultMatch": false,
+        "display": true,
+        "type": "string",
+        "canBeUsedToMatch": true
+      },
+      {
+        "id": "UTM_Id",
+        "displayName": "UTM_Id",
+        "required": false,
+        "defaultMatch": false,
+        "display": true,
+        "type": "string",
+        "canBeUsedToMatch": true,
+        "removed": true
+      },
+      {
+        "id": "UTM_Term",
+        "displayName": "UTM_Term",
+        "required": false,
+        "defaultMatch": false,
+        "display": true,
+        "type": "string",
+        "canBeUsedToMatch": true
+      },
+      {
+        "id": "Data",
+        "displayName": "Data",
+        "required": false,
+        "defaultMatch": false,
+        "display": true,
+        "type": "string",
+        "canBeUsedToMatch": true
+      }
+    ],
+    "attemptToConvertTypes": false,
+    "convertFieldsToString": false
+  },
+  "tests": [
+    {
+      "label": "cargo novo reconhece direção",
+      "field": "EhDecisor",
+      "body": {
+        "cargo": "Direção / Sócio"
+      },
+      "want": "sim"
+    },
+    {
+      "label": "telefone novo normalizado",
+      "field": "TelefoneFormatado",
+      "body": {
+        "telefone": "(11) 99999-9999"
+      },
+      "want": "5511999999999"
+    },
+    {
+      "label": "empresa ausente sem whitespace",
+      "field": "Empresa",
+      "body": {},
+      "want": ""
+    },
+    {
+      "label": "lead bruto não é MQL",
+      "field": "StatusLead",
+      "body": {
+        "cargo": "Direção / Sócio",
+        "segmento": "Construção / Imobiliário",
+        "funcionarios": "21 a 50",
+        "email": "contato@example.org"
+      },
+      "want": "pendente_validacao"
+    },
+    {
+      "label": "QA não qualifica",
+      "field": "StatusLead",
+      "body": {
+        "utm_source": "qa",
+        "email": "qa+tracking@example.org"
+      },
+      "want": "teste"
+    },
+    {
+      "label": "ausência de dados não qualifica",
+      "field": "StatusLead",
+      "body": {},
+      "want": "pendente_validacao"
+    },
+    {
+      "label": "funcionários ficam em campo próprio",
+      "field": "Funcionarios",
+      "body": {
+        "funcionarios": "21 a 50"
+      },
+      "want": "21 a 50"
+    },
+    {
+      "label": "licenças não recebem funcionários",
+      "field": "Licencas_Usuarios",
+      "body": {
+        "Numero_de_Funcionarios": "21 a 50"
+      },
+      "want": ""
+    },
+    {
+      "label": "licenças antigas preservadas",
+      "field": "Licencas_Usuarios",
+      "body": {
+        "Quantas_Licencas_Usuarios": "Starter — até 2 usuários"
+      },
+      "want": "Starter — até 2 usuários"
+    }
+  ],
+  "changes": [
+    {
+      "type": "updateNode",
+      "nodeId": "mapear-campos",
+      "updates": {
+        "parameters.assignments.assignments": [
+          {
+            "id": "f1",
+            "name": "Nome",
+            "value": "={{ $json.body.nome }}",
+            "type": "string"
+          },
+          {
+            "id": "f2",
+            "name": "Email",
+            "value": "={{ $json.body.email }}",
+            "type": "string"
+          },
+          {
+            "id": "f3",
+            "name": "Telefone",
+            "value": "={{ $json.body.telefone }}",
+            "type": "string"
+          },
+          {
+            "id": "f3b",
+            "name": "TelefoneFormatado",
+            "value": "={{ (() => { const p = String($json.body.telefone || $json.body['Telefone / WhatsApp'] || $json.body.Telefone_WhatsApp || '').replace(/\\D/g, ''); return p.length === 10 || p.length === 11 ? '55' + p : p; })() }}",
+            "type": "string"
+          },
+          {
+            "id": "f4",
+            "name": "Empresa",
+            "value": "={{ String($json.body.empresa || $json.body['Nome da empresa'] || $json.body.Nome_da_empresa || '').trim() }}",
+            "type": "string"
+          },
+          {
+            "id": "f5",
+            "name": "Licencas_Usuarios",
+            "value": "={{ $json.body.Quantas_Licencas_Usuarios || '' }}",
+            "type": "string"
+          },
+          {
+            "id": "f12",
+            "name": "Cargo",
+            "value": "={{ $json.body.cargo || $json.body.Cargo || '' }}",
+            "type": "string"
+          },
+          {
+            "id": "f13",
+            "name": "Segmento",
+            "value": "={{ $json.body.segmento || $json.body.Segmento_da_empresa || '' }}",
+            "type": "string"
+          },
+          {
+            "id": "f14",
+            "name": "EhDecisor",
+            "value": "={{ /ceo|propriet[aá]ri|diretor|dire[cç][aã]o|s[oó]cio/i.test(String($json.body.cargo || $json.body.Cargo || '')) ? 'sim' : 'nao' }}",
+            "type": "string"
+          },
+          {
+            "id": "f6",
+            "name": "UTM_Source",
+            "value": "={{ $json.body.utm_source }}",
+            "type": "string"
+          },
+          {
+            "id": "f7",
+            "name": "UTM_Campaign",
+            "value": "={{ $json.body.utm_campaign }}",
+            "type": "string"
+          },
+          {
+            "id": "f8",
+            "name": "UTM_Medium",
+            "value": "={{ $json.body.utm_medium }}",
+            "type": "string"
+          },
+          {
+            "id": "f9",
+            "name": "UTM_Term",
+            "value": "={{ $json.body.utm_term }}",
+            "type": "string"
+          },
+          {
+            "id": "f10",
+            "name": "UTM_Content",
+            "value": "={{ $json.body.utm_content }}",
+            "type": "string"
+          },
+          {
+            "id": "f11",
+            "name": "StatusLead",
+            "value": "={{ (() => { const b=$json.body || {}; const email=String(b.email || '').trim().toLowerCase(); const source=String(b.utm_source || '').trim().toLowerCase(); return (source==='qa' || source.startsWith('teste') || email.endsWith('@v4company.com') || /^qa\\+tracking/.test(email)) ? 'teste' : 'pendente_validacao'; })() }}",
+            "type": "string"
+          },
+          {
+            "id": "f15",
+            "name": "GA_Client_ID",
+            "value": "={{ $json.body.GA_Client_ID || $json.body.ga_client_id || $json.body.ga_cliente_id || $json.body.GA_Cliente_ID || '' }}",
+            "type": "string"
+          },
+          {
+            "id": "f16",
+            "name": "Data",
+            "value": "={{ $now.setZone('America/Sao_Paulo').toFormat('dd/MM/yyyy HH:mm:ss') }}",
+            "type": "string"
+          },
+          {
+            "id": "audit-Funcionarios",
+            "name": "Funcionarios",
+            "value": "={{ $json.body.funcionarios || $json.body.Numero_de_Funcionarios || '' }}",
+            "type": "string"
+          },
+          {
+            "id": "audit-GA_Session_ID",
+            "name": "GA_Session_ID",
+            "value": "={{ $json.body.ga_session_id || '' }}",
+            "type": "string"
+          },
+          {
+            "id": "audit-GCLID",
+            "name": "GCLID",
+            "value": "={{ $json.body.gclid || '' }}",
+            "type": "string"
+          },
+          {
+            "id": "audit-FBCLID",
+            "name": "FBCLID",
+            "value": "={{ $json.body.fbclid || '' }}",
+            "type": "string"
+          },
+          {
+            "id": "audit-GBRAID",
+            "name": "GBRAID",
+            "value": "={{ $json.body.gbraid || '' }}",
+            "type": "string"
+          },
+          {
+            "id": "audit-WBRAID",
+            "name": "WBRAID",
+            "value": "={{ $json.body.wbraid || '' }}",
+            "type": "string"
+          },
+          {
+            "id": "audit-FBC",
+            "name": "FBC",
+            "value": "={{ $json.body.fbc || $json.body._fbc || '' }}",
+            "type": "string"
+          },
+          {
+            "id": "audit-FBP",
+            "name": "FBP",
+            "value": "={{ $json.body.fbp || $json.body._fbp || '' }}",
+            "type": "string"
+          },
+          {
+            "id": "audit-OPPREF",
+            "name": "OPPREF",
+            "value": "={{ $json.body.oppref || '' }}",
+            "type": "string"
+          },
+          {
+            "id": "audit-Landing_Page",
+            "name": "Landing_Page",
+            "value": "={{ $json.body.pagina_url || $json.body.landing_page || '' }}",
+            "type": "string"
+          },
+          {
+            "id": "audit-Referrer",
+            "name": "Referrer",
+            "value": "={{ $json.body.referencia || $json.body.referrer || '' }}",
+            "type": "string"
+          },
+          {
+            "id": "audit-Consentimento",
+            "name": "Consentimento",
+            "value": "={{ String($json.body.consentimento ?? '') }}",
+            "type": "string"
+          },
+          {
+            "id": "audit-Submission_ID",
+            "name": "Submission_ID",
+            "value": "={{ 'mdti_' + $execution.id }}",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "type": "updateNode",
+      "nodeId": "google-sheets-backup",
+      "updates": {
+        "parameters.columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nome": "={{ $json.Nome }}",
+            "Email": "={{ $json.Email }}",
+            "Telefone": "={{ $json.Telefone }}",
+            "Quantas_Licencas_Usuarios": "={{ $json.Licencas_Usuarios }}",
+            "Cargo": "={{ $json.Cargo }}",
+            "Segmento": "={{ $json.Segmento }}",
+            "Utm_Source": "={{ $json.UTM_Source }}",
+            "UTM_Campaign": "={{ $json.UTM_Campaign }}",
+            "UTM_Term": "={{ $json.UTM_Term }}",
+            "Data": "={{ $json.Data }}",
+            "Funcionarios": "={{ $json.Funcionarios }}",
+            "Status_Triagem": "={{ $json.StatusLead }}",
+            "EhDecisor": "={{ $json.EhDecisor }}",
+            "UTM_Medium": "={{ $json.UTM_Medium }}",
+            "UTM_Content": "={{ $json.UTM_Content }}",
+            "GCLID": "={{ $json.GCLID }}",
+            "FBCLID": "={{ $json.FBCLID }}",
+            "GA_Client_ID": "={{ $json.GA_Client_ID }}",
+            "GA_Session_ID": "={{ $json.GA_Session_ID }}",
+            "GBRAID": "={{ $json.GBRAID }}",
+            "WBRAID": "={{ $json.WBRAID }}",
+            "FBC": "={{ $json.FBC }}",
+            "FBP": "={{ $json.FBP }}",
+            "OPPREF": "={{ $json.OPPREF }}",
+            "Landing_Page": "={{ $json.Landing_Page }}",
+            "Referrer": "={{ $json.Referrer }}",
+            "Consentimento": "={{ $json.Consentimento }}",
+            "Submission_ID": "={{ $json.Submission_ID }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "Nome",
+              "displayName": "Nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Telefone",
+              "displayName": "Telefone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quantas_Licencas_Usuarios",
+              "displayName": "Quantas_Licencas_Usuarios",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Cargo",
+              "displayName": "Cargo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Segmento",
+              "displayName": "Segmento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Utm_Source",
+              "displayName": "Utm_Source",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "UTM_Campaign",
+              "displayName": "UTM_Campaign",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "UTM_Id",
+              "displayName": "UTM_Id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "UTM_Term",
+              "displayName": "UTM_Term",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Data",
+              "displayName": "Data",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Funcionarios",
+              "displayName": "Funcionarios",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status_Triagem",
+              "displayName": "Status_Triagem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "EhDecisor",
+              "displayName": "EhDecisor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "UTM_Medium",
+              "displayName": "UTM_Medium",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "UTM_Content",
+              "displayName": "UTM_Content",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "GCLID",
+              "displayName": "GCLID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "FBCLID",
+              "displayName": "FBCLID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "GA_Client_ID",
+              "displayName": "GA_Client_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "GA_Session_ID",
+              "displayName": "GA_Session_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "GBRAID",
+              "displayName": "GBRAID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "WBRAID",
+              "displayName": "WBRAID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "FBC",
+              "displayName": "FBC",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "FBP",
+              "displayName": "FBP",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "OPPREF",
+              "displayName": "OPPREF",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Landing_Page",
+              "displayName": "Landing_Page",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Referrer",
+              "displayName": "Referrer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Consentimento",
+              "displayName": "Consentimento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Submission_ID",
+              "displayName": "Submission_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      }
+    },
+    {
+      "type": "patchNodeField",
+      "nodeId": "gchat-notif",
+      "fieldPath": "parameters.jsonBody",
+      "patches": [
+        {
+          "find": "'✅ *Novo Lead Qualificado — Multidados TI*'",
+          "replace": "($json.StatusLead === 'teste' ? '🧪 *TESTE — não contabilizar*' : '🟡 *Novo lead — validação comercial pendente*')"
+        },
+        {
+          "find": "($json.Licencas_Usuarios || '-')",
+          "replace": "($json.Funcionarios || '-')"
+        },
+        {
+          "find": "https://wa.me/55",
+          "replace": "https://wa.me/"
+        }
+      ]
+    },
+    {
+      "type": "patchNodeField",
+      "nodeName": "Preparar Dados Evento",
+      "fieldPath": "parameters.jsCode",
+      "patches": [
+        {
+          "find": "const gclid = (body.deal && (body.deal.gclid_last || body.deal.gclid_first)) || '';",
+          "replace": "const gclid = (body.deal && (body.deal.gclid_last || body.deal.gclid_first)) || customField(body.contact, 'gclid') || customField(body.deal, 'gclid') || '';"
+        }
+      ]
+    },
+    {
+      "type": "patchNodeField",
+      "nodeName": "Meta CAPI — Etapa Deal",
+      "fieldPath": "parameters.jsonBody",
+      "patches": [
+        {
+          "find": "event_name: $json.metaEventName,",
+          "replace": "event_name: $json.metaEventName,\n    event_id: $json.transactionId,"
+        }
+      ]
+    },
+    {
+      "type": "patchNodeField",
+      "nodeId": "http-leadlinks",
+      "fieldPath": "parameters.jsonBody",
+      "patches": [
+        {
+          "find": "ga_client_id: $json.GA_Client_ID || '',",
+          "replace": "ga_client_id: $json.GA_Client_ID || '',\n      ga_session_id: $json.GA_Session_ID || '',\n      funcionarios: $json.Funcionarios || '',\n      cargo: $json.Cargo || '',\n      segmento: $json.Segmento || '',\n      status_triagem: $json.StatusLead || 'pendente_validacao',\n      submission_id: $json.Submission_ID || '',\n      consentimento: $json.Consentimento || '',\n      gbraid: $json.GBRAID || '',\n      wbraid: $json.WBRAID || '',\n      fbc: $json.FBC || '',\n      fbp: $json.FBP || '',\n      oppref: $json.OPPREF || '',"
+        }
+      ]
+    }
+  ]
+}

@@ -31,6 +31,7 @@ O pré-voo encontrou o CLI `gbrain` instalado, mas o processo `gbrain serve` man
 - Executado full sync filtrado: 73 arquivos de código avaliados, 16 páginas importadas, 57 inalteradas e 0 erros; 47 arquivos legados/fora do escopo foram excluídos.
 - Ativado `gbrain-everything` e executado `dream`: backlinks e extrações concluídos; `extract_atoms` ficou disponível, mas não encontrou transcripts/páginas processáveis; `resolve_symbol_edges` caminhou 2.000 chunks e resolveu 0 edges.
 - Embeddings seguem pendentes porque o brain foi inicializado com `--no-embedding` e nenhum provider está configurado; arquivos Bash usam fallback textual.
+- Executado `gbrain reindex-code --force --yes`: 73 páginas avaliadas, 16 reindexadas e 57 falhas. O bloqueio imediato é a ausência de `ZEROENTROPY_API_KEY` para o modelo legado `zembed-1`; também apareceram falhas de read-back/`putPage: RETURNING produced no row`, indicando que parte das páginas escritas não foi indexada no DB.
 
 ## Arquivos e links relacionados
 

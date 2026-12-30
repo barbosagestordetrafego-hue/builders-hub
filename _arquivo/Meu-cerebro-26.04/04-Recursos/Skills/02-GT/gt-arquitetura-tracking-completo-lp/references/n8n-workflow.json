@@ -1,0 +1,431 @@
+{
+  "name": "gt-arquitetura-tracking-completo-lp - Lead Validation & CRM Sync",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "lead-validation",
+        "responseMode": "responseNode",
+        "options": {
+          "authentication": "basicAuth",
+          "basicAuth": {
+            "username": "{{$env.n8n_webhook_user}}",
+            "password": "{{$env.n8n_webhook_pass}}"
+          }
+        }
+      },
+      "id": "webhook-input",
+      "name": "Webhook - Receber Lead",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT * FROM leads WHERE email = '{{$node[\"webhook-input\"].json.leadEmail}}'",
+        "options": {}
+      },
+      "id": "check-duplicate-email",
+      "name": "Check Duplicate - Email",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 1,
+      "position": [
+        450,
+        200
+      ],
+      "credentials": {
+        "postgres": "postgres_credentials"
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT * FROM leads WHERE phone = '{{$node[\"webhook-input\"].json.leadPhone}}'",
+        "options": {}
+      },
+      "id": "check-duplicate-phone",
+      "name": "Check Duplicate - Phone",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 1,
+      "position": [
+        450,
+        400
+      ],
+      "credentials": {
+        "postgres": "postgres_credentials"
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "key": "{{$node[\"check-duplicate-email\"].json.length}}",
+              "condition": "greaterThan",
+              "value": 0
+            }
+          ]
+        }
+      },
+      "id": "if-duplicate-found",
+      "name": "IF - Duplicado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        650,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://{{$env.KOMMO_API_URL}}/leads",
+        "authentication": "oAuth2",
+        "options": {
+          "headers": {
+            "Content-Type": "application/json"
+          }
+        }
+      },
+      "id": "kommo-create-lead",
+      "name": "Kommo API - Create Lead",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        850,
+        150
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://{{$env.PIPEDRIVE_API_URL}}/persons",
+        "authentication": "headerBearerToken",
+        "options": {
+          "headers": {
+            "Authorization": "Bearer {{$env.PIPEDRIVE_TOKEN}}"
+          }
+        }
+      },
+      "id": "pipedrive-create-lead",
+      "name": "Pipedrive API - Create Person",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        850,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/v3/objects/contacts",
+        "authentication": "headerBearerToken",
+        "options": {
+          "headers": {
+            "Authorization": "Bearer {{$env.HUBSPOT_API_KEY}}"
+          }
+        }
+      },
+      "id": "hubspot-create-contact",
+      "name": "HubSpot API - Create Contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        850,
+        450
+      ]
+    },
+    {
+      "parameters": {
+        "spreadsheetId": "{{$env.SHEETS_ID}}",
+        "range": "Leads!A:H",
+        "operation": "append",
+        "options": {}
+      },
+      "id": "sheets-log-lead",
+      "name": "Google Sheets - Log Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        1050,
+        300
+      ],
+      "credentials": {
+        "googleSheetsOAuth2": "google_sheets_credentials"
+      }
+    },
+    {
+      "parameters": {
+        "properties": {
+          "properties": [
+            {
+              "name": "leadId",
+              "value": "={{$node[\"webhook-input\"].json.leadId}}"
+            },
+            {
+              "name": "leadEmail",
+              "value": "={{$node[\"webhook-input\"].json.leadEmail}}"
+            },
+            {
+              "name": "leadPhone",
+              "value": "={{$node[\"webhook-input\"].json.leadPhone}}"
+            },
+            {
+              "name": "engagementScore",
+              "value": "={{$node[\"webhook-input\"].json.engagementScore}}"
+            },
+            {
+              "name": "heatScore",
+              "value": "={{$node[\"webhook-input\"].json.heatScore}}"
+            },
+            {
+              "name": "isDuplicate",
+              "value": "={{$node[\"if-duplicate-found\"].json.isDuplicate}}"
+            },
+            {
+              "name": "crmSyncStatus",
+              "value": "={{$node[\"kommo-create-lead\"].json.crmStatus}}"
+            },
+            {
+              "name": "timestamp",
+              "value": "={{new Date().toISOString()}}"
+            }
+          ]
+        }
+      },
+      "id": "build-lead-object",
+      "name": "Build Lead Object",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        650,
+        450
+      ]
+    },
+    {
+      "parameters": {
+        "email": "{{$env.ALERT_EMAIL}}",
+        "subject": "⚠️ Lead Validation Alert - {{$node[\"webhook-input\"].json.leadEmail}}",
+        "text": "Lead Status: Duplicate or Error\nEmail: {{$node[\"webhook-input\"].json.leadEmail}}\nPhone: {{$node[\"webhook-input\"].json.leadPhone}}\nTime: {{new Date().toISOString()}}"
+      },
+      "id": "send-alert-email",
+      "name": "Send Alert Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [
+        850,
+        600
+      ],
+      "credentials": {
+        "smtp": "smtp_credentials"
+      }
+    },
+    {
+      "parameters": {
+        "functionCode": "// Validar Email\nconst emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\nconst email = $input.all()[0].json.leadEmail;\n\nif (!emailRegex.test(email)) {\n  return [{json: {valid: false, reason: 'invalid_email'}}];\n}\n\n// Validar Telefone\nconst phone = $input.all()[0].json.leadPhone.replace(/\\D/g, '');\nif (phone.length < 10 || phone.length > 11) {\n  return [{json: {valid: false, reason: 'invalid_phone'}}];\n}\n\n// Detectar Fake Lead\nconst isFake = email.includes('test@') || email.includes('admin@') || phone.includes('11999999999');\nif (isFake) {\n  return [{json: {valid: false, reason: 'fake_lead'}}];\n}\n\nreturn [{json: {valid: true}}];"
+      },
+      "id": "validate-lead",
+      "name": "Code - Validate Lead Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        450,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "key": "{{$node[\"validate-lead\"].json.valid}}",
+              "condition": "equals",
+              "value": true
+            }
+          ]
+        }
+      },
+      "id": "if-valid-lead",
+      "name": "IF - Valid Lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        650,
+        550
+      ]
+    },
+    {
+      "parameters": {
+        "statusCode": 200,
+        "responseBody": "{\"status\": \"received\", \"leadId\": \"{{$node[\"webhook-input\"].json.leadId}}\", \"message\": \"Lead received and processing\"}"
+      },
+      "id": "response-success",
+      "name": "Response - Success",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        1250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "statusCode": 400,
+        "responseBody": "{\"status\": \"error\", \"leadId\": \"{{$node[\"webhook-input\"].json.leadId}}\", \"message\": \"{{$node[\"validate-lead\"].json.reason}}\"}"
+      },
+      "id": "response-error",
+      "name": "Response - Error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        1250,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "insert",
+        "table": "leads",
+        "columns": "leadId,email,phone,engagementScore,heatScore,isDuplicate,crmType,crmSyncStatus,createdAt",
+        "values": "={{$node[\"webhook-input\"].json.leadId}},{{$node[\"webhook-input\"].json.leadEmail}},{{$node[\"webhook-input\"].json.leadPhone}},{{$node[\"webhook-input\"].json.engagementScore}},{{$node[\"webhook-input\"].json.heatScore}},false,kommo,pending,{{new Date().toISOString()}}"
+      },
+      "id": "db-insert-lead",
+      "name": "DB - Insert Lead",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 1,
+      "position": [
+        1050,
+        150
+      ],
+      "credentials": {
+        "postgres": "postgres_credentials"
+      }
+    }
+  ],
+  "connections": {
+    "webhook-input": {
+      "main": [
+        [
+          {
+            "node": "validate-lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "validate-lead": {
+      "main": [
+        [
+          {
+            "node": "if-valid-lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if-valid-lead": {
+      "main": [
+        [
+          {
+            "node": "check-duplicate-email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "response-error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "check-duplicate-email": {
+      "main": [
+        [
+          {
+            "node": "check-duplicate-phone",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "check-duplicate-phone": {
+      "main": [
+        [
+          {
+            "node": "if-duplicate-found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if-duplicate-found": {
+      "main": [
+        [
+          {
+            "node": "kommo-create-lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "send-alert-email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "kommo-create-lead": {
+      "main": [
+        [
+          {
+            "node": "db-insert-lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "db-insert-lead": {
+      "main": [
+        [
+          {
+            "node": "sheets-log-lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "sheets-log-lead": {
+      "main": [
+        [
+          {
+            "node": "response-success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "saveExecutionProgress": false
+  },
+  "versionId": "1"
+}

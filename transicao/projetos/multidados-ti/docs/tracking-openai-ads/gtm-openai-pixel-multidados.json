@@ -1,0 +1,145 @@
+{
+  "exportFormatVersion": 2,
+  "exportTime": "2026-08-10 00:00:00",
+  "containerVersion": {
+    "path": "accounts/0/containers/0/versions/0",
+    "accountId": "0",
+    "containerId": "0",
+    "containerVersionId": "0",
+    "name": "[OPENAI] ChatGPT Ads Pixel - Multidados TI",
+    "description": "Pixel de medicao do ChatGPT Ads (OpenAI): init + page_viewed em todas as paginas e lead_created no envio do formulario da LP. Importar em modo MERGE no GTM-TSQJZG66.",
+    "container": {
+      "accountId": "0",
+      "containerId": "0",
+      "name": "lp.multidadosti.com.br",
+      "publicId": "GTM-TSQJZG66",
+      "usageContext": [
+        "WEB"
+      ],
+      "fingerprint": "0"
+    },
+    "tag": [
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "tagId": "900",
+        "name": "[OPENAI] Pixel Base - init + page_viewed",
+        "type": "html",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "html",
+            "value": "<script>\n(function (w, d, s, u) {\n  if (w.oaiq) return;\n  var q = function () { q.q.push(arguments); };\n  q.q = [];\n  w.oaiq = q;\n  var js = d.createElement(s);\n  js.async = true;\n  js.src = u;\n  var f = d.getElementsByTagName(s)[0];\n  f.parentNode.insertBefore(js, f);\n})(window, document, \"script\", \"https://bzrcdn.openai.com/sdk/oaiq.min.js\");\n\n/* Troque pelo Pixel ID da aba Conversions do ChatGPT Ads Manager */\noaiq(\"init\", { pixelId: \"LSCoA4ojyd6mg3ZKks3LYM\" });\n\noaiq(\"measure\", \"page_viewed\", {\n  type: \"contents\",\n  contents: [{\n    id: document.location.pathname,\n    name: document.title,\n    content_type: \"page\"\n  }]\n});\n</script>"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "supportDocumentWrite",
+            "value": "false"
+          }
+        ],
+        "fingerprint": "0",
+        "firingTriggerId": [
+          "2147479553"
+        ],
+        "tagFiringOption": "ONCE_PER_EVENT",
+        "monitoringMetadata": {
+          "type": "MAP"
+        },
+        "consentSettings": {
+          "consentStatus": "NOT_SET"
+        }
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "tagId": "901",
+        "name": "[OPENAI] Conversao - lead_created",
+        "type": "html",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "html",
+            "value": "<script>\n(function () {\n  /* event_id unico por conversao — usado para deduplicar com a Conversions API */\n  var eid;\n  try {\n    eid = (window.crypto && window.crypto.randomUUID)\n      ? window.crypto.randomUUID()\n      : 'mdti-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);\n  } catch (e) {\n    eid = 'mdti-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10);\n  }\n\n  window.dataLayer = window.dataLayer || [];\n  window.dataLayer.push({ event: 'openai_lead_sent', openai_event_id: eid });\n\n  oaiq(\"measure\", \"lead_created\", { type: \"customer_action\" }, { event_id: eid });\n})();\n</script>"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "supportDocumentWrite",
+            "value": "false"
+          }
+        ],
+        "fingerprint": "0",
+        "firingTriggerId": [
+          "901"
+        ],
+        "tagFiringOption": "ONCE_PER_EVENT",
+        "monitoringMetadata": {
+          "type": "MAP"
+        },
+        "consentSettings": {
+          "consentStatus": "NOT_SET"
+        },
+        "setupTag": [
+          {
+            "tagName": "[OPENAI] Pixel Base - init + page_viewed",
+            "stopOnSetupFailure": false
+          }
+        ]
+      }
+    ],
+    "trigger": [
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "triggerId": "901",
+        "name": "[OPENAI] CE - mdti_form_submit",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{_event}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "mdti_form_submit"
+              }
+            ]
+          }
+        ],
+        "fingerprint": "0"
+      }
+    ],
+    "variable": [
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "900",
+        "name": "DLV - openai_event_id",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "openai_event_id"
+          }
+        ],
+        "fingerprint": "0"
+      }
+    ],
+    "fingerprint": "0"
+  }
+}

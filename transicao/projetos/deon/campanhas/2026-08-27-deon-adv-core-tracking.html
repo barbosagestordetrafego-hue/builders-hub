@@ -1,0 +1,453 @@
+<!--
+  Tag: [DEON ADV] Core - Tracking Site
+  Tipo: HTML personalizado
+  Disparo: Todas as paginas
+  Container: GTM-KNBSHZLV
+-->
+<script>
+(function deonAdvancedTracking() {
+  window.dataLayer = window.dataLayer || [];
+
+  var CLIENT_PREFIX = "deon_adv";
+  var TRACKING_KEY = CLIENT_PREFIX + "_tracking_id";
+  var SESSION_KEY = CLIENT_PREFIX + "_session_id";
+  var ATTR_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  var CLICK_PARAMS = ["gclid", "gbraid", "wbraid", "fbclid"];
+  var observedSections = {};
+  var firedScroll = { 50: false, 90: false };
+  var startTime = Date.now();
+
+  var productRoutes = {
+    "/materiais-pvc": "pvc",
+    "/material-pisos": "pisos",
+    "/material-tintas": "tintas",
+    "/material-ferramentas": "ferramentas",
+    "/material-eletrico": "material_eletrico",
+    "/material-louca-sanitaria": "loucas_sanitarias",
+    "/material-tubos": "tubos",
+    "/material-conexoes": "conexoes",
+    "/material-portas-janelas": "portas_janelas",
+    "/materiais-metais-sanitarios": "metais_sanitarios",
+    "/materiais-itens-casa": "itens_de_casa",
+    "/material-bruto": "material_bruto"
+  };
+
+  function nowIso() {
+    return new Date().toISOString();
+  }
+
+  function token(prefix) {
+    var time = Date.now().toString(36).toUpperCase();
+    var rand = Math.random().toString(36).slice(2, 8).toUpperCase();
+    return prefix + "-" + time + "-" + rand;
+  }
+
+  function getOrCreateLocal(key, prefix) {
+    try {
+      var value = localStorage.getItem(key);
+      if (!value) {
+        value = token(prefix);
+        localStorage.setItem(key, value);
+      }
+      return value;
+    } catch (error) {
+      return token(prefix);
+    }
+  }
+
+  function getOrCreateSession(key, prefix) {
+    try {
+      var value = sessionStorage.getItem(key);
+      if (!value) {
+        value = token(prefix);
+        sessionStorage.setItem(key, value);
+      }
+      return value;
+    } catch (error) {
+      return token(prefix);
+    }
+  }
+
+  function getParam(name) {
+    return new URLSearchParams(window.location.search).get(name) || "";
+  }
+
+  function saveIfPresent(key, value, overwrite) {
+    if (!value) return;
+    try {
+      if (overwrite || !localStorage.getItem(key)) {
+        localStorage.setItem(key, value);
+      }
+    } catch (error) {}
+  }
+
+  function readLocal(key) {
+    try {
+      return localStorage.getItem(key) || "";
+    } catch (error) {
+      return "";
+    }
+  }
+
+  function getCookie(name) {
+    var escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    var match = document.cookie.match(new RegExp("(?:^|; )" + escaped + "=([^;]*)"));
+    return match ? decodeURIComponent(match[1]) : "";
+  }
+
+  function getGaClientId() {
+    var ga = getCookie("_ga");
+    var parts = ga ? ga.split(".") : [];
+    return parts.length >= 4 ? parts.slice(-2).join(".") : ga;
+  }
+
+  function getFbc() {
+    var fbc = getCookie("_fbc");
+    var fbclid = getParam("fbclid");
+    if (fbc) return fbc;
+    if (!fbclid) return "";
+    return "fb.1." + Math.floor(Date.now() / 1000) + "." + fbclid;
+  }
+
+  function normalizePath(pathname) {
+    var path = pathname || "/";
+    return path.length > 1 ? path.replace(/\/+$/, "") : path;
+  }
+
+  function parseUrl(href) {
+    try {
+      return new URL(href, window.location.href);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function detectPageType() {
+    var path = normalizePath(window.location.pathname).toLowerCase();
+    if (path === "/") return "home";
+    if (path.indexOf("blog") > -1) return "blog";
+    if (path.indexOf("produto") > -1 || path.indexOf("material") > -1) return "produto";
+    if (path.indexOf("contato") > -1) return "contato";
+    return "conteudo";
+  }
+
+  function textOf(element) {
+    return ((element && (element.innerText || element.textContent)) || "").replace(/\s+/g, " ").trim().slice(0, 120);
+  }
+
+  function cleanSlug(pathname) {
+    return normalizePath(pathname).replace(/^\//, "");
+  }
+
+  function detectButtonLocation(element) {
+    if (!element) return "conteudo";
+    if (element.closest("header,[class*='header'],[id*='header']")) return "header";
+    if (element.closest("nav,[class*='menu'],[id*='menu']")) return "menu";
+    if (element.closest("footer,[class*='footer'],[id*='footer']")) return "footer";
+
+    var chain = "";
+    var node = element;
+    for (var i = 0; node && i < 5; i += 1, node = node.parentElement) {
+      chain += " " + ((node.id || "") + " " + (node.className || "")).toLowerCase();
+    }
+
+    if (/produto|linha|categoria|material/.test(chain)) return "linha_produtos";
+    if (/unidade|loja|endereco|map/.test(chain)) return "unidades";
+    if (/contato|fale|telefone|whatsapp/.test(chain)) return "contato";
+    return "conteudo";
+  }
+
+  function detectMenuItem(url, label) {
+    var value = ((url && url.pathname) || "" + " " + (label || "")).toLowerCase();
+    if (/produto|materia|categoria/.test(value)) return "produtos";
+    if (/unidade|loja|endereco/.test(value)) return "unidades";
+    if (/contato|fale/.test(value)) return "contato";
+    if (/blog|artigo/.test(value)) return "blog";
+    return "";
+  }
+
+  function socialNetwork(url) {
+    var host = url.hostname.replace(/^www\./, "").toLowerCase();
+    if (host.indexOf("instagram.com") > -1) return "instagram";
+    if (host.indexOf("facebook.com") > -1 || host.indexOf("fb.com") > -1) return "facebook";
+    return "";
+  }
+
+  function destinationNumber(url) {
+    var href = url.href;
+    var waMatch = href.match(/(?:wa\.me\/|phone=|send\?phone=)(\+?\d{10,15})/i);
+    if (waMatch) return waMatch[1].replace(/\D/g, "");
+    if (url.protocol === "tel:") return href.replace(/\D/g, "");
+    return "";
+  }
+
+  function classifyWhatsapp(url) {
+    var host = url.hostname.replace(/^www\./, "").toLowerCase();
+    var path = normalizePath(url.pathname).toLowerCase();
+    var isWhatsappDomain = /(^|\.)whatsapp\.com$|(^|\.)wa\.me$/.test(host);
+    var isUrlgo = host === "urlgo.pro" || host.endsWith(".urlgo.pro");
+
+    if (!isWhatsappDomain && !isUrlgo) return null;
+
+    if (path === "/vim-do-site-deon") {
+      return {
+        product_category: "geral",
+        whatsapp_type: "vendedor",
+        redirect_slug: cleanSlug(path)
+      };
+    }
+
+    if (productRoutes[path]) {
+      return {
+        product_category: productRoutes[path],
+        whatsapp_type: "produto",
+        redirect_slug: cleanSlug(path)
+      };
+    }
+
+    if (isUrlgo) {
+      return {
+        product_category: "geral",
+        whatsapp_type: "urlgo_outro",
+        redirect_slug: cleanSlug(path)
+      };
+    }
+
+    return {
+      product_category: "geral",
+      whatsapp_type: "whatsapp_direto",
+      redirect_slug: cleanSlug(path)
+    };
+  }
+
+  function persistAttribution() {
+    ATTR_PARAMS.forEach(function (param) {
+      var value = getParam(param);
+      saveIfPresent(CLIENT_PREFIX + "_first_" + param, value, false);
+      saveIfPresent(CLIENT_PREFIX + "_last_" + param, value, true);
+    });
+
+    CLICK_PARAMS.forEach(function (param) {
+      saveIfPresent(CLIENT_PREFIX + "_last_" + param, getParam(param), true);
+    });
+
+    saveIfPresent(CLIENT_PREFIX + "_first_landing_page", window.location.href, false);
+    saveIfPresent(CLIENT_PREFIX + "_first_referrer", document.referrer || "direct", false);
+  }
+
+  function commonPayload(extra) {
+    var payload = {
+      tracking_id: getOrCreateLocal(TRACKING_KEY, "DEON"),
+      session_id: getOrCreateSession(SESSION_KEY, "SES"),
+      event_id: token("EVT"),
+      event_timestamp: nowIso(),
+      page_type: detectPageType(),
+      page_path: window.location.pathname,
+      page_title: document.title,
+      first_landing_page: readLocal(CLIENT_PREFIX + "_first_landing_page"),
+      first_referrer: readLocal(CLIENT_PREFIX + "_first_referrer"),
+      first_utm_source: readLocal(CLIENT_PREFIX + "_first_utm_source"),
+      first_utm_medium: readLocal(CLIENT_PREFIX + "_first_utm_medium"),
+      first_utm_campaign: readLocal(CLIENT_PREFIX + "_first_utm_campaign"),
+      first_utm_content: readLocal(CLIENT_PREFIX + "_first_utm_content"),
+      first_utm_term: readLocal(CLIENT_PREFIX + "_first_utm_term"),
+      last_utm_source: readLocal(CLIENT_PREFIX + "_last_utm_source"),
+      last_utm_medium: readLocal(CLIENT_PREFIX + "_last_utm_medium"),
+      last_utm_campaign: readLocal(CLIENT_PREFIX + "_last_utm_campaign"),
+      last_utm_content: readLocal(CLIENT_PREFIX + "_last_utm_content"),
+      last_utm_term: readLocal(CLIENT_PREFIX + "_last_utm_term"),
+      gclid: readLocal(CLIENT_PREFIX + "_last_gclid"),
+      gbraid: readLocal(CLIENT_PREFIX + "_last_gbraid"),
+      wbraid: readLocal(CLIENT_PREFIX + "_last_wbraid"),
+      fbclid: readLocal(CLIENT_PREFIX + "_last_fbclid"),
+      ga_client_id: getGaClientId(),
+      fbp: getCookie("_fbp"),
+      fbc: getFbc()
+    };
+
+    Object.keys(extra || {}).forEach(function (key) {
+      payload[key] = extra[key];
+    });
+
+    return payload;
+  }
+
+  function pushEvent(eventName, extra) {
+    window.dataLayer.push(commonPayload(Object.assign({ event: eventName }, extra || {})));
+  }
+
+  function handleClick(event) {
+    var target = event.target && event.target.closest ? event.target.closest("a,button,[role='button']") : null;
+    if (!target) return;
+
+    var href = target.getAttribute("href") || target.getAttribute("data-href") || "";
+    var url = href ? parseUrl(href) : null;
+    var label = textOf(target);
+    var location = detectButtonLocation(target);
+
+    if (url) {
+      var whatsapp = classifyWhatsapp(url);
+      if (whatsapp) {
+        pushEvent("whatsapp_click", Object.assign({}, whatsapp, {
+          destination_number: destinationNumber(url),
+          button_text: label,
+          button_location: location,
+          click_url: url.href,
+          click_host: url.hostname,
+          click_path: url.pathname,
+          click_hash: url.hash
+        }));
+        return;
+      }
+
+      if (url.protocol === "tel:") {
+        pushEvent("phone_click", {
+          destination_number: destinationNumber(url),
+          button_text: label,
+          button_location: location,
+          click_url: url.href,
+          click_host: url.hostname,
+          click_path: url.pathname
+        });
+        return;
+      }
+
+      if (url.protocol === "mailto:") {
+        pushEvent("email_click", {
+          button_text: label,
+          button_location: location,
+          click_url: url.href,
+          click_host: url.hostname,
+          click_path: url.pathname
+        });
+        return;
+      }
+
+      var network = socialNetwork(url);
+      if (network) {
+        pushEvent("social_click", {
+          social_network: network,
+          button_text: label,
+          button_location: location,
+          click_url: url.href,
+          click_host: url.hostname,
+          click_path: url.pathname
+        });
+        return;
+      }
+
+      var menuItem = detectMenuItem(url, label);
+      if (menuItem && (target.closest("nav,header,[class*='menu']") || location === "menu" || location === "header")) {
+        pushEvent("menu_click", {
+          menu_item: menuItem,
+          button_text: label,
+          button_location: location,
+          click_url: url.href,
+          click_host: url.hostname,
+          click_path: url.pathname
+        });
+
+        if (menuItem === "unidades") {
+          pushEvent("store_interest", {
+            store_action: "menu_unidades",
+            button_text: label,
+            button_location: location,
+            click_url: url.href,
+            click_host: url.hostname,
+            click_path: url.pathname
+          });
+        }
+      }
+
+      if (/blog|artigo/.test(url.pathname.toLowerCase()) && url.hostname === window.location.hostname) {
+        pushEvent("blog_post_click", {
+          article_title: label,
+          article_url: url.href,
+          article_path: url.pathname,
+          button_location: location
+        });
+        return;
+      }
+
+      if (url.hostname && url.hostname !== window.location.hostname) {
+        pushEvent("outbound_click", {
+          outbound_domain: url.hostname,
+          button_text: label,
+          button_location: location,
+          click_url: url.href,
+          click_host: url.hostname,
+          click_path: url.pathname
+        });
+      }
+    }
+  }
+
+  function setupScroll() {
+    function checkScroll() {
+      var doc = document.documentElement;
+      var height = Math.max(doc.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+      var percent = height > 0 ? Math.round((window.scrollY / height) * 100) : 100;
+
+      [50, 90].forEach(function (mark) {
+        if (percent >= mark && !firedScroll[mark]) {
+          firedScroll[mark] = true;
+          pushEvent("scroll_depth", { scroll_percent: mark });
+        }
+      });
+    }
+
+    window.addEventListener("scroll", checkScroll, { passive: true });
+    checkScroll();
+  }
+
+  function setupEngagedTime() {
+    [30, 60].forEach(function (seconds) {
+      window.setTimeout(function () {
+        pushEvent("engaged_time", { engagement_seconds: seconds });
+      }, seconds * 1000);
+    });
+  }
+
+  function sectionName(element) {
+    var raw = (element.getAttribute("data-section") || element.id || element.getAttribute("aria-label") || element.className || element.tagName || "").toString().toLowerCase();
+    if (/produto|material|categoria/.test(raw)) return "produtos";
+    if (/unidade|loja|endereco|map/.test(raw)) return "unidades";
+    if (/contato|fale|whatsapp|telefone/.test(raw)) return "contato";
+    if (/blog|artigo/.test(raw)) return "blog";
+    if (/footer|rodape/.test(raw)) return "footer";
+    if (/header|hero|home|banner/.test(raw)) return "hero";
+    return "";
+  }
+
+  function setupSectionViews() {
+    if (!("IntersectionObserver" in window)) return;
+
+    var sections = Array.prototype.slice.call(document.querySelectorAll("header,footer,section,[data-section],[id],[class*='produto'],[class*='unidade'],[class*='contato']"));
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.5) return;
+        var name = sectionName(entry.target);
+        if (!name || observedSections[name]) return;
+        observedSections[name] = true;
+        pushEvent("section_view", { section_name: name });
+      });
+    }, { threshold: [0.5] });
+
+    sections.forEach(function (section) {
+      observer.observe(section);
+    });
+  }
+
+  persistAttribution();
+  pushEvent("section_view", { section_name: "page_loaded" });
+  document.addEventListener("click", handleClick, true);
+  setupScroll();
+  setupEngagedTime();
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupSectionViews);
+  } else {
+    setupSectionViews();
+  }
+})();
+</script>

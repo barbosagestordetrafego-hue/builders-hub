@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MerchanMe - Budget Allocation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .sheet-container {
+            background: white;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+        }
+
+        .sheet-title {
+            font-size: 14px;
+            color: #202124;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            color: #202124;
+        }
+
+        th {
+            background-color: #f3f3f3;
+            border: 1px solid #d3d3d3;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: 500;
+            color: #202124;
+            height: 32px;
+        }
+
+        td {
+            border: 1px solid #d3d3d3;
+            padding: 10px 8px;
+            height: 24px;
+            vertical-align: middle;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        /* Header rows - LinkedIn */
+        .linkedin-header {
+            background-color: #e8f0fe;
+            font-weight: 600;
+            color: #1967d2;
+        }
+
+        .linkedin-header td {
+            background-color: #e8f0fe;
+            border: 1px solid #d3d3d3;
+        }
+
+        /* Subheader rows */
+        .section-subheader {
+            background-color: #f0f0f0;
+            font-weight: 500;
+        }
+
+        .section-subheader td {
+            background-color: #f0f0f0;
+        }
+
+        /* Google header */
+        .google-header {
+            background-color: #fff3e0;
+            font-weight: 600;
+            color: #e65100;
+        }
+
+        .google-header td {
+            background-color: #fff3e0;
+            border: 1px solid #d3d3d3;
+        }
+
+        /* Meta header */
+        .meta-header {
+            background-color: #e8f0fe;
+            font-weight: 600;
+            color: #1967d2;
+        }
+
+        .meta-header td {
+            background-color: #e8f0fe;
+            border: 1px solid #d3d3d3;
+        }
+
+        /* Total row */
+        .total-row {
+            background-color: #f0f0f0;
+            font-weight: 600;
+            border-top: 2px solid #d3d3d3;
+        }
+
+        .total-row td {
+            background-color: #f0f0f0;
+            border: 1px solid #d3d3d3;
+        }
+
+        /* Alignment */
+        .text-right {
+            text-align: right;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Empty rows for spacing */
+        .spacer {
+            height: 8px;
+        }
+
+        .spacer td {
+            background: white;
+            border: none;
+            padding: 0;
+            height: 8px;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .sheet-container {
+                box-shadow: none;
+                padding: 0;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            table {
+                font-size: 12px;
+            }
+            td, th {
+                padding: 8px 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sheet-container">
+        <div class="sheet-title">Merchan Me - Alocação de Budget (Julho 2026)</div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Canais</th>
+                    <th>Campanhas</th>
+                    <th class="text-right">% Budget</th>
+                    <th class="text-right">R$ Budget</th>
+                    <th class="text-right">Budget/dia</th>
+                    <th>Objetivo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- LINKEDIN SECTION -->
+                <tr class="linkedin-header">
+                    <td colspan="6">LinkedIn Ads</td>
+                </tr>
+
+                <tr class="section-subheader">
+                    <td></td>
+                    <td>Subtotal (Atração/Qualificação)</td>
+                    <td class="text-right">70%</td>
+                    <td class="text-right">R$ 1.400,00</td>
+                    <td class="text-right">R$ 46,67</td>
+                    <td>Alcançar decisores (CFO/Trade/Diretor)</td>
+                </tr>
+
+                <tr>
+                    <td></td>
+                    <td>Thought Leader Ad (CFO)</td>
+                    <td class="text-right">25%</td>
+                    <td class="text-right">R$ 500,00</td>
+                    <td class="text-right">R$ 16,67</td>
+                    <td>Anderson como rosto — "A gôndola está executando"</td>
+                </tr>
+
+                <tr>
+                    <td></td>
+                    <td>Document Ads (Head de Trade)</td>
+                    <td class="text-right">20%</td>
+                    <td class="text-right">R$ 400,00</td>
+                    <td class="text-right">R$ 13,33</td>
+                    <td>Carrossel educativo — "Ruptura custa 10% receita"</td>
+                </tr>
+
+                <tr>
+                    <td></td>
+                    <td>Case MSD Video (Diretor)</td>
+                    <td class="text-right">25%</td>
+                    <td class="text-right">R$ 500,00</td>
+                    <td class="text-right">R$ 16,67</td>
+                    <td>Case prova social — "Vejo como"</td>
+                </tr>
+
+                <!-- SPACER -->
+                <tr class="spacer">
+                    <td colspan="6"></td>
+                </tr>
+
+                <!-- GOOGLE SECTION -->
+                <tr class="google-header">
+                    <td colspan="6">Google Ads</td>
+                </tr>
+
+                <tr class="section-subheader">
+                    <td></td>
+                    <td>Subtotal (Intenção/Busca)</td>
+                    <td class="text-right">20%</td>
+                    <td class="text-right">R$ 400,00</td>
+                    <td class="text-right">R$ 13,33</td>
+                    <td>Capturar demanda ativa por auditoria</td>
+                </tr>
+
+                <tr>
+                    <td></td>
+                    <td>Tier 1 Keywords (Alta intenção)</td>
+                    <td class="text-right">60%</td>
+                    <td class="text-right">R$ 240,00</td>
+                    <td class="text-right">R$ 8,00</td>
+                    <td>"auditoria gôndola", "shelf audit", "monitoramento PDV"</td>
+                </tr>
+
+                <tr>
+                    <td></td>
+                    <td>Tier 2 Keywords (Média intenção)</td>
+                    <td class="text-right">30%</td>
+                    <td class="text-right">R$ 120,00</td>
+                    <td class="text-right">R$ 4,00</td>
+                    <td>"execução PDV pet", "dados venda varejo"</td>
+                </tr>
+
+                <tr>
+                    <td></td>
+                    <td>PMAX (Discovery)</td>
+                    <td class="text-right">10%</td>
+                    <td class="text-right">R$ 40,00</td>
+                    <td class="text-right">R$ 1,33</td>
+                    <td>Testar termos relacionados</td>
+                </tr>
+
+                <!-- SPACER -->
+                <tr class="spacer">
+                    <td colspan="6"></td>
+                </tr>
+
+                <!-- META SECTION -->
+                <tr class="meta-header">
+                    <td colspan="6">Meta Ads</td>
+                </tr>
+
+                <tr class="section-subheader">
+                    <td></td>
+                    <td>Subtotal (Awareness/Remarketing)</td>
+                    <td class="text-right">10%</td>
+                    <td class="text-right">R$ 200,00</td>
+                    <td class="text-right">R$ 6,67</td>
+                    <td>Nutrir + retargetar visitantes LP</td>
+                </tr>
+
+                <tr>
+                    <td></td>
+                    <td>Awareness & Autoridade (Vídeos)</td>
+                    <td class="text-right">50%</td>
+                    <td class="text-right">R$ 100,00</td>
+                    <td class="text-right">R$ 3,33</td>
+                    <td>"Ruptura = oportunidade" — educational</td>
+                </tr>
+
+                <tr>
+                    <td></td>
+                    <td>Remarketing (Fundo Funil/LPs)</td>
+                    <td class="text-right">50%</td>
+                    <td class="text-right">R$ 100,00</td>
+                    <td class="text-right">R$ 3,33</td>
+                    <td>LP visitors + leads sem POC assinado</td>
+                </tr>
+
+                <!-- SPACER -->
+                <tr class="spacer">
+                    <td colspan="6"></td>
+                </tr>
+
+                <!-- TOTAL -->
+                <tr class="total-row">
+                    <td></td>
+                    <td>Total</td>
+                    <td class="text-right">100%</td>
+                    <td class="text-right">R$ 2.000,00</td>
+                    <td class="text-right">R$ 66,67</td>
+                    <td>30 dias construção de dados</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

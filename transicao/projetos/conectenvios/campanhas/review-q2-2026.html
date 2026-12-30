@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review Q2 2026 — Conectenvios × V4</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --red:       #e50914;
+      --red-dark:  #b20710;
+      --red-deep:  #80050b;
+      --green:     #52cc5a;
+      --gold:      #ffc02a;
+      --bg:        #0d0d0d;
+      --card:      #1a1a1a;
+      --card2:     #222222;
+      --border:    #2e2e2e;
+      --border2:   #3a3a3a;
+      --text:      #ffffff;
+      --text-sec:  #cccccc;
+      --text-muted:#888888;
+      --text-dim:  #555555;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ─── HEADER ─── */
+    .header {
+      background: #000;
+      border-bottom: 3px solid var(--red);
+      padding: 56px 40px 48px;
+      position: relative; overflow: hidden;
+    }
+    .header-grid { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: flex-end; max-width: 1140px; margin: 0 auto; }
+    .header-eyebrow {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+    }
+    .header-eyebrow-line { width: 32px; height: 3px; background: var(--red); border-radius: 2px; }
+    .header-eyebrow span { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--red); }
+    .header h1 {
+      font-size: 52px; font-weight: 900; line-height: 1.05;
+      letter-spacing: -1px; color: var(--text);
+    }
+    .header h1 .accent { color: var(--red); }
+    .header-sub { margin-top: 10px; font-size: 15px; color: var(--text-muted); font-weight: 500; }
+    .header-stats {
+      display: flex; flex-direction: column; gap: 6px; text-align: right;
+    }
+    .header-stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-dim); font-weight: 600; }
+    .header-stat-val { font-size: 13px; font-weight: 700; color: var(--text-sec); }
+    .header-team {
+      display: flex; gap: 24px; margin-top: 32px; flex-wrap: wrap;
+    }
+    .header-team-item { font-size: 12px; color: var(--text-muted); }
+    .header-team-item strong { color: var(--text-sec); font-weight: 600; display: block; margin-bottom: 1px; }
+
+    /* ─── LAYOUT ─── */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    section { padding: 56px 0 0; }
+
+    .section-eyebrow {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
+    }
+    .section-eyebrow-num {
+      font-size: 11px; font-weight: 800; color: var(--red);
+      letter-spacing: 2px; text-transform: uppercase;
+    }
+    .section-eyebrow-line { flex: 1; height: 1px; background: var(--border); }
+    .section-title { font-size: 28px; font-weight: 800; color: var(--text); margin-bottom: 6px; letter-spacing: -0.5px; }
+    .section-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 28px; }
+
+    /* ─── HERO METRICS ─── */
+    .hero-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .hero-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px 20px; position: relative; overflow: hidden;
+    }
+    .hero-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px;
+    }
+    .hero-card.c-red::after   { background: var(--red); }
+    .hero-card.c-green::after { background: var(--green); }
+    .hero-card.c-gold::after  { background: var(--gold); }
+    .hero-card.c-white::after { background: var(--text-muted); }
+    .hero-card-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
+    .hero-card-value { font-size: 38px; font-weight: 900; line-height: 1; letter-spacing: -1px; }
+    .hero-card-value.red   { color: var(--red); }
+    .hero-card-value.green { color: var(--green); }
+    .hero-card-value.gold  { color: var(--gold); }
+    .hero-card-sub { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+    .hero-badge {
+      display: inline-block; margin-top: 10px;
+      padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
+    }
+    .badge-red   { background: rgba(229,9,20,0.15);  color: #ff4d57; }
+    .badge-green { background: rgba(82,204,90,0.15); color: var(--green); }
+    .badge-gold  { background: rgba(255,192,42,0.15);color: var(--gold); }
+    .badge-gray  { background: rgba(255,255,255,0.08); color: var(--text-sec); }
+
+    /* ─── PRODUTO TABS ─── */
+    .produto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    .produto-block {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    }
+    .produto-header {
+      display: flex; align-items: center; gap: 12px;
+      padding: 18px 22px; border-bottom: 1px solid var(--border);
+    }
+    .produto-header.pontos { background: rgba(229,9,20,0.08); }
+    .produto-header.sistema { background: rgba(255,192,42,0.08); }
+    .produto-icon {
+      width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .produto-icon.pontos  { background: rgba(229,9,20,0.2); }
+    .produto-icon.sistema { background: rgba(255,192,42,0.2); }
+    .produto-header h3 { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
+    .produto-header .produto-tag {
+      margin-left: auto; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+      padding: 3px 10px; border-radius: 20px;
+    }
+    .produto-tag.pontos  { background: rgba(229,9,20,0.2);  color: #ff4d57; }
+    .produto-tag.sistema { background: rgba(255,192,42,0.2); color: var(--gold); }
+
+    /* ─── TABLE ─── */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      padding: 11px 18px; text-align: left;
+      font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+      color: var(--text-dim); border-bottom: 1px solid var(--border);
+      background: var(--card2);
+    }
+    td { padding: 14px 18px; font-size: 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    .td-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 600; margin-bottom: 3px; }
+    .td-main  { font-weight: 700; color: var(--text); font-size: 15px; }
+    .td-sub   { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .td-zero  { color: var(--text-dim); font-style: italic; font-size: 12px; }
+    .total-row td { background: rgba(255,255,255,0.03); font-weight: 800; border-top: 1px solid var(--border2); }
+    .total-row td .td-main { font-size: 16px; }
+    .channel-divider td {
+      padding: 8px 18px 4px;
+      font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--text-dim); background: var(--card2); border-bottom: none;
+    }
+
+    /* pills */
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+    .pill-green  { background: rgba(82,204,90,0.15);  color: var(--green); }
+    .pill-red    { background: rgba(229,9,20,0.15);   color: #ff4d57; }
+    .pill-gold   { background: rgba(255,192,42,0.15); color: var(--gold); }
+    .pill-gray   { background: rgba(255,255,255,0.08); color: var(--text-sec); }
+
+    /* ─── MONTH CARDS ─── */
+    .months-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .month-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .month-card-header {
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .month-card-header h3 { font-size: 15px; font-weight: 800; }
+    .month-total { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .month-body { padding: 4px 0; }
+    .month-section-label {
+      padding: 10px 18px 4px;
+      font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim);
+    }
+    .month-row {
+      padding: 8px 18px; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .month-row:last-child { border-bottom: none; }
+    .month-row-label { font-size: 12px; color: var(--text-muted); }
+    .month-row-val { font-size: 13px; font-weight: 700; color: var(--text); }
+    .month-row-val.accent-red   { color: var(--red); }
+    .month-row-val.accent-green { color: var(--green); }
+    .month-row-val.accent-gold  { color: var(--gold); }
+    .month-row-val.dim { color: var(--text-dim); font-style: italic; font-weight: 400; font-size: 11px; }
+
+    /* ─── CHECKLIST ─── */
+    .checklist-note {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 10px; padding: 13px 18px; margin-bottom: 20px;
+      font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 10px;
+    }
+    .checklist-note strong { color: var(--text-sec); }
+    .checklist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .checklist-item {
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 10px; padding: 15px 16px;
+      display: flex; gap: 12px; align-items: flex-start;
+      cursor: pointer; transition: border-color .2s, background .2s;
+      user-select: none;
+    }
+    .checklist-item:hover { border-color: var(--border2); }
+    .checklist-item.done { border-color: var(--green); background: rgba(82,204,90,0.06); }
+    .checkbox {
+      width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px;
+      border: 2px solid var(--border2); border-radius: 5px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .2s;
+    }
+    .checklist-item.done .checkbox { background: var(--green); border-color: var(--green); }
+    .checkbox svg { display: none; }
+    .checklist-item.done .checkbox svg { display: block; }
+    .checklist-text { flex: 1; }
+    .checklist-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .checklist-item.done .checklist-title { color: var(--green); }
+    .checklist-meta { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+    .checklist-tag {
+      display: inline-block; margin-top: 6px;
+      padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+    }
+    .tag-trafego   { background: rgba(229,9,20,0.15);  color: #ff4d57; }
+    .tag-social    { background: rgba(255,192,42,0.12); color: var(--gold); }
+    .tag-email     { background: rgba(255,255,255,0.08); color: var(--text-sec); }
+    .tag-estrategia{ background: rgba(82,204,90,0.12);  color: var(--green); }
+    .tag-automacao { background: rgba(82,204,90,0.2);   color: var(--green); }
+
+    .checklist-counter {
+      margin-top: 14px; padding: 12px 18px;
+      background: rgba(82,204,90,0.08); border: 1px solid rgba(82,204,90,0.2);
+      border-radius: 10px; font-size: 13px; color: var(--green); font-weight: 700;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    /* ─── INSIGHTS ─── */
+    .insights-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .insight-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 28px 24px; position: relative; overflow: hidden;
+    }
+    .insight-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    }
+    .insight-card.red::before    { background: var(--red); }
+    .insight-card.green::before  { background: var(--green); }
+    .insight-card.gold::before   { background: var(--gold); }
+    .insight-number {
+      font-size: 44px; font-weight: 900; line-height: 1; margin-bottom: 10px; letter-spacing: -1px;
+    }
+    .insight-card.red   .insight-number { color: var(--red); }
+    .insight-card.green .insight-number { color: var(--green); }
+    .insight-card.gold  .insight-number { color: var(--gold); }
+    .insight-title { font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+    .insight-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+    /* ─── ALERT BOX ─── */
+    .alert {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 14px 18px; border-radius: 10px; margin: 16px 0;
+      font-size: 13px; line-height: 1.6;
+    }
+    .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .alert.gold  { background: rgba(255,192,42,0.08);  border: 1px solid rgba(255,192,42,0.2); color: #e8c97a; }
+    .alert.green { background: rgba(82,204,90,0.08);   border: 1px solid rgba(82,204,90,0.2);  color: #7dcf82; }
+    .alert.red   { background: rgba(229,9,20,0.08);    border: 1px solid rgba(229,9,20,0.2);   color: #f48c91; }
+    .alert strong { color: inherit; font-weight: 700; }
+
+    /* ─── DIVIDER ─── */
+    .divider { height: 1px; background: var(--border); margin-top: 48px; }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: #000; border-top: 2px solid var(--red);
+      text-align: center; padding: 32px 24px; margin-top: 64px;
+      font-size: 12px; color: var(--text-dim);
+    }
+    .footer strong { color: var(--text-muted); }
+    .footer .v4-mark { color: var(--red); font-weight: 800; }
+
+    /* ─── TABS ─── */
+    .tab-bar {
+      background: #000; border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .tab-bar-inner {
+      max-width: 1140px; margin: 0 auto; padding: 0 24px;
+      display: flex; gap: 0;
+    }
+    .tab-btn {
+      padding: 16px 28px; background: none; border: none; cursor: pointer;
+      font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
+      color: var(--text-muted); letter-spacing: 0.5px;
+      border-bottom: 3px solid transparent; margin-bottom: -1px;
+      transition: color .2s, border-color .2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .tab-btn:hover { color: var(--text-sec); }
+    .tab-btn.active { color: var(--text); border-bottom-color: var(--red); }
+    .tab-btn .tab-icon { font-size: 15px; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* ─── SOCIAL BARS ─── */
+    .bar-group { margin-bottom: 18px; }
+    .bar-label-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+    .bar-label { font-size: 13px; color: var(--text-sec); font-weight: 600; }
+    .bar-value { font-size: 13px; font-weight: 800; color: var(--text); }
+    .bar-track { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+    .bar-fill  { height: 100%; border-radius: 4px; transition: width .6s ease; }
+    .bar-fill.pink   { background: linear-gradient(90deg, #e91e8c, #c2185b); }
+    .bar-fill.purple { background: linear-gradient(90deg, #9c27b0, #7b1fa2); }
+    .bar-fill.red    { background: var(--red); }
+    .bar-fill.green  { background: var(--green); }
+    .bar-fill.gold   { background: var(--gold); }
+
+    /* ─── DONUT ─── */
+    .donut-wrap { display: flex; align-items: center; gap: 24px; }
+    .donut-legend { flex: 1; }
+    .donut-legend-item { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; }
+    .donut-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ─── RESPONSIVE ─── */
+    /* ─── BIRTHDAY SLIDE ─── */
+    @keyframes floatBalloon {
+      0%   { transform: translateX(0) translateY(0); opacity: 0; }
+      8%   { opacity: 1; }
+      92%  { opacity: 0.9; }
+      100% { transform: translateX(var(--sway, 30px)) translateY(-115vh); opacity: 0; }
+    }
+    @keyframes swayBalloon {
+      0%,100% { margin-left: 0; }
+      50%      { margin-left: var(--sway2, 18px); }
+    }
+    @keyframes bounceCake {
+      0%,100% { transform: translateY(0) scale(1); }
+      45%     { transform: translateY(-18px) scale(1.07); }
+    }
+    @keyframes shimmerText {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    @keyframes popIn {
+      0%   { transform: scale(0) rotate(-6deg); opacity: 0; }
+      70%  { transform: scale(1.08) rotate(2deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes ribbonFall {
+      0%   { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+      20%  { opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0.4; }
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -160px;
+      border-radius: 50% 50% 45% 45%;
+      animation: floatBalloon linear infinite;
+      filter: brightness(1.1) saturate(1.3);
+    }
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1.5px;
+      height: 34px;
+      background: rgba(255,255,255,0.35);
+      border-radius: 1px;
+    }
+    .ribbon {
+      position: absolute;
+      top: -60px;
+      width: 6px;
+      border-radius: 3px;
+      animation: ribbonFall linear infinite;
+      opacity: 0;
+    }
+    .bday-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 40px; padding: 11px 24px;
+      font-size: 14px; font-weight: 700; letter-spacing: 0.3px;
+      backdrop-filter: blur(6px);
+      animation: popIn .5s cubic-bezier(.34,1.56,.64,1) both;
+    }
+
+    @media (max-width: 800px) {
+      .hero-grid         { grid-template-columns: 1fr 1fr; }
+      .produto-grid      { grid-template-columns: 1fr; }
+      .months-grid       { grid-template-columns: 1fr; }
+      .checklist-grid    { grid-template-columns: 1fr; }
+      .insights-grid     { grid-template-columns: 1fr; }
+      .header h1         { font-size: 32px; }
+      .header-grid       { grid-template-columns: 1fr; }
+    }
+  /* ─── BIRTHDAY OVERLAY ─── */
+  #bdayOverlay {
+    position: fixed; inset: 0; z-index: 9999;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(225,6,0,.35), transparent 30%),
+      radial-gradient(circle at 80% 15%, rgba(255,59,48,.25), transparent 30%),
+      linear-gradient(135deg,#020202,#101010,#050505);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    cursor: pointer;
+    transition: opacity .7s ease;
+  }
+  #bdayOverlay.hide { opacity: 0; pointer-events: none; }
+  #bdayOverlay.gone { display: none; }
+
+  .bday-ribbon {
+    position: absolute; top: -10%; width: 22px; height: 130%;
+    background: linear-gradient(#e10600,#ff867f,#e10600);
+    pointer-events: none;
+  }
+  .bday-ribbon.r1 { left:10%;  animation: bdaySway 5s ease-in-out infinite; }
+  .bday-ribbon.r2 { left:24%;  animation: bdaySway 5s ease-in-out infinite 1.5s; transform: rotate(-8deg); }
+  .bday-ribbon.r3 { right:18%; animation: bdaySway 5s ease-in-out infinite .8s; transform: rotate(10deg); }
+  .bday-ribbon.r4 { right:8%;  animation: bdaySway 5s ease-in-out infinite 2s; transform: rotate(-12deg); }
+  @keyframes bdaySway { 50% { transform: translateX(18px); } }
+
+  .bday-balloon {
+    position: absolute; bottom: -160px;
+    width: 80px; height: 100px; border-radius: 50%;
+    animation: bdayFloat linear infinite;
+    pointer-events: none;
+  }
+  .bday-balloon::after {
+    content: ''; position: absolute; left: 50%; bottom: -80px;
+    width: 1px; height: 80px; background: rgba(255,255,255,.5);
+  }
+  .bday-balloon.bb1 { left: 7%;  background: #e10600; animation-duration: 14s; }
+  .bday-balloon.bb2 { left: 19%; background: #ffffff; animation-duration: 11s; animation-delay: 3s; }
+  .bday-balloon.bb3 { left: 73%; background: #e10600; animation-duration: 13s; animation-delay: 6s; }
+  .bday-balloon.bb4 { left: 87%; background: #ffffff; animation-duration: 12s; animation-delay: 2s; }
+  .bday-balloon.bb5 { left: 45%; background: #ff867f; animation-duration: 15s; animation-delay: 4s; }
+  @keyframes bdayFloat { to { transform: translateY(-140vh); } }
+
+  .bday-confetti-piece {
+    position: absolute; width: 10px; height: 18px;
+    animation: bdayFall linear infinite;
+    pointer-events: none;
+  }
+  @keyframes bdayFall { to { transform: translateY(110vh) rotate(720deg); } }
+
+  .bday-card {
+    position: relative; z-index: 10;
+    width: min(860px, 88vw); padding: 72px 40px;
+    text-align: center; border-radius: 32px;
+    background: rgba(255,255,255,.05);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 25px 80px rgba(0,0,0,.6);
+  }
+  .bday-card::before {
+    content: ''; position: absolute; inset: 0; border-radius: 32px;
+    background: linear-gradient(135deg,rgba(225,6,0,.15),transparent);
+    pointer-events: none;
+  }
+  .bday-h1 {
+    font-size: clamp(52px,8vw,110px); font-weight: 900;
+    text-transform: uppercase; color: #fff; line-height: .9;
+  }
+  .bday-h1 span { color: #e10600; text-shadow: 0 0 30px rgba(225,6,0,.6); }
+  .bday-name {
+    margin-top: 10px;
+    font-size: clamp(60px,9vw,130px); font-weight: 900;
+    color: transparent; -webkit-text-stroke: 2px #fff;
+  }
+  .bday-hint {
+    margin-top: 36px; font-size: 13px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255,255,255,.3);
+    animation: bdayPulse 2s ease-in-out infinite;
+  }
+  @keyframes bdayPulse { 50% { opacity: .15; } }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ BIRTHDAY OVERLAY ══════════════════════════════ -->
+<div id="bdayOverlay" onclick="closeBday()">
+  <div class="bday-ribbon r1"></div>
+  <div class="bday-ribbon r2"></div>
+  <div class="bday-ribbon r3"></div>
+  <div class="bday-ribbon r4"></div>
+  <div class="bday-balloon bb1"></div>
+  <div class="bday-balloon bb2"></div>
+  <div class="bday-balloon bb3"></div>
+  <div class="bday-balloon bb4"></div>
+  <div class="bday-balloon bb5"></div>
+  <div class="bday-card">
+    <h1 class="bday-h1">Feliz <span>Aniversário</span></h1>
+    <div class="bday-name">JC</div>
+    <div class="bday-hint">clique em qualquer lugar para continuar</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ HEADER ══════════════════════════════ -->
+<div class="header">
+  <div class="header-grid">
+    <div>
+      <div class="header-eyebrow">
+        <div class="header-eyebrow-line"></div>
+        <span>Review Trimestral · Q2 2026</span>
+      </div>
+      <h1><span class="accent">Conectenvios</span><br>× V4 Company</h1>
+      <p class="header-sub">Abril · Maio · Junho de 2026 &nbsp;—&nbsp; Meta Ads + Google Ads</p>
+      <div class="header-team">
+        <div class="header-team-item"><strong>Vitor · Bianca</strong>Time V4</div>
+        <div class="header-team-item"><strong>Gabi · Daiane · JC</strong>Time Conectenvios</div>
+        <div class="header-team-item"><strong>Abr–24 Jun 2026</strong>Período</div>
+      </div>
+    </div>
+    <div class="header-stats">
+      <div>
+        <div class="header-stat-label">Total investido Q2</div>
+        <div class="header-stat-val" style="font-size:22px;color:#fff">R$ 3.606</div>
+      </div>
+      <div style="margin-top:14px">
+        <div class="header-stat-label">Leads gerados</div>
+        <div class="header-stat-val" style="font-size:22px;color:var(--green)">988</div>
+      </div>
+      <div style="margin-top:14px">
+        <div class="header-stat-label">Canais ativos</div>
+        <div class="header-stat-val">Meta Ads + Google Search</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ TAB BAR ══════════════════════════════ -->
+<div class="tab-bar">
+  <div class="tab-bar-inner">
+    <button class="tab-btn active" onclick="switchTab('trafego', this)">
+      <span class="tab-icon">📊</span> Tráfego Pago
+    </button>
+    <button class="tab-btn" onclick="switchTab('social', this)">
+      <span class="tab-icon">📱</span> Social Media
+    </button>
+    <button class="tab-btn" onclick="switchTab('graficos', this)">
+      <span class="tab-icon">📈</span> Gráficos
+    </button>
+    <button class="tab-btn" onclick="switchTab('aniversario', this)" style="margin-left:auto;color:#ffc02a;">
+      <span class="tab-icon">🎂</span> Parabéns JC!
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ ABA: TRÁFEGO ══════════════════════════════ -->
+<div id="tab-trafego" class="tab-pane active">
+<div class="container">
+
+  <!-- ══════════════════════════════ 01 RESUMO ══════════════════════════════ -->
+  <section>
+    <div class="section-eyebrow">
+      <span class="section-eyebrow-num">01</span>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title">Resumo Executivo</h2>
+    <p class="section-desc">Consolidado de investimento e resultado em todos os canais — Q2 completo.</p>
+
+    <div class="hero-grid">
+      <div class="hero-card c-red">
+        <div class="hero-card-label">Total Investido Q2</div>
+        <div class="hero-card-value red">R$ 3.606</div>
+        <div class="hero-card-sub">Meta Ads + Google Ads</div>
+        <span class="hero-badge badge-red">Abr · Mai · Jun</span>
+      </div>
+      <div class="hero-card c-green">
+        <div class="hero-card-label">Leads Pontos (MQL)</div>
+        <div class="hero-card-value green">964</div>
+        <div class="hero-card-sub">Meta Ads · Q2 completo</div>
+        <span class="hero-badge badge-green">400% acima da meta</span>
+      </div>
+      <div class="hero-card c-gold">
+        <div class="hero-card-label">Leads Sistema</div>
+        <div class="hero-card-value gold">20</div>
+        <div class="hero-card-sub">14 Meta + 6 Google Search</div>
+        <span class="hero-badge badge-gold">Canal em validação</span>
+      </div>
+      <div class="hero-card c-white">
+        <div class="hero-card-label">CPA Médio Pontos</div>
+        <div class="hero-card-value" style="color:var(--text)">R$ 2,19</div>
+        <div class="hero-card-sub">Custo por lead no Q2</div>
+        <span class="hero-badge badge-gray">Meta: 10 leads/dia</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ 02 PONTOS ══════════════════════════════ -->
+  <section>
+    <div class="divider"></div>
+    <div class="section-eyebrow" style="margin-top:48px">
+      <span class="section-eyebrow-num">02</span>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title">📍 Pontos de Coleta</h2>
+    <p class="section-desc">Meta Ads e Google Search · Abril a Junho 2026</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+
+      <!-- META PONTOS -->
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+        <div style="padding:16px 20px;background:rgba(229,9,20,0.1);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:20px;">📱</span>
+            <div>
+              <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.5);">Canal</div>
+              <div style="font-size:15px;font-weight:800;color:var(--text);">Meta Ads</div>
+            </div>
+          </div>
+          <span class="pill pill-red">964 leads · R$ 2.116</span>
+        </div>
+        <!-- Mês a mês -->
+        <div>
+          <div style="display:grid;grid-template-columns:56px 1fr 1fr 1fr;gap:0;border-bottom:1px solid var(--border);">
+            <div style="padding:8px 12px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);"></div>
+            <div style="padding:8px 10px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);text-align:center;">Leads</div>
+            <div style="padding:8px 10px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);text-align:center;">Invest.</div>
+            <div style="padding:8px 10px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);text-align:center;">CPA</div>
+          </div>
+          <!-- Abril -->
+          <div style="display:grid;grid-template-columns:56px 1fr 1fr 1fr;gap:0;border-bottom:1px solid var(--border);align-items:center;">
+            <div style="padding:14px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);">ABR</div>
+            <div style="padding:14px 10px;font-size:18px;font-weight:900;color:var(--text);text-align:center;">313</div>
+            <div style="padding:14px 10px;font-size:12px;font-weight:600;color:var(--text-muted);text-align:center;">R$ 596</div>
+            <div style="padding:14px 10px;font-size:12px;font-weight:600;color:var(--text-muted);text-align:center;">R$ 1,90</div>
+          </div>
+          <!-- Maio -->
+          <div style="display:grid;grid-template-columns:56px 1fr 1fr 1fr;gap:0;border-bottom:1px solid var(--border);align-items:center;background:rgba(82,204,90,0.05);">
+            <div style="padding:14px 12px;">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--green);">MAI</div>
+              <div style="font-size:9px;color:var(--green);font-weight:700;">🏆 pico</div>
+            </div>
+            <div style="padding:14px 10px;font-size:22px;font-weight:900;color:var(--green);text-align:center;">497</div>
+            <div style="padding:14px 10px;font-size:12px;font-weight:600;color:var(--text-muted);text-align:center;">R$ 901</div>
+            <div style="padding:14px 10px;font-size:12px;font-weight:700;color:var(--green);text-align:center;">R$ 1,81</div>
+          </div>
+          <!-- Junho -->
+          <div style="display:grid;grid-template-columns:56px 1fr 1fr 1fr;gap:0;align-items:center;">
+            <div style="padding:14px 12px;">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);">JUN</div>
+              <div style="font-size:9px;color:var(--gold);font-weight:700;">qualidade</div>
+            </div>
+            <div style="padding:14px 10px;font-size:18px;font-weight:900;color:var(--text);text-align:center;">154</div>
+            <div style="padding:14px 10px;font-size:12px;font-weight:600;color:var(--text-muted);text-align:center;">R$ 619</div>
+            <div style="padding:14px 10px;font-size:12px;font-weight:600;color:var(--gold);text-align:center;">R$ 4,02</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GOOGLE PONTOS -->
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+        <div style="padding:16px 20px;background:rgba(82,204,90,0.08);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:20px;">🔍</span>
+            <div>
+              <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.5);">Canal</div>
+              <div style="font-size:15px;font-weight:800;color:var(--text);">Google Search</div>
+            </div>
+          </div>
+          <span class="pill pill-green">4 leads · R$ 24</span>
+        </div>
+        <div>
+          <div style="display:grid;grid-template-columns:56px 1fr 1fr 1fr;gap:0;border-bottom:1px solid var(--border);">
+            <div style="padding:8px 12px;"></div>
+            <div style="padding:8px 10px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);text-align:center;">Leads</div>
+            <div style="padding:8px 10px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);text-align:center;">Invest.</div>
+            <div style="padding:8px 10px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);text-align:center;">CTR</div>
+          </div>
+          <!-- Abril -->
+          <div style="display:grid;grid-template-columns:56px 1fr 1fr 1fr;gap:0;border-bottom:1px solid var(--border);align-items:center;">
+            <div style="padding:14px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);">ABR</div>
+            <div style="padding:14px 10px;font-size:13px;font-style:italic;color:var(--text-dim);text-align:center;">inativo</div>
+            <div style="padding:14px 10px;font-size:13px;font-style:italic;color:var(--text-dim);text-align:center;">—</div>
+            <div style="padding:14px 10px;font-size:13px;font-style:italic;color:var(--text-dim);text-align:center;">—</div>
+          </div>
+          <!-- Maio -->
+          <div style="display:grid;grid-template-columns:56px 1fr 1fr 1fr;gap:0;border-bottom:1px solid var(--border);align-items:center;">
+            <div style="padding:14px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);">MAI</div>
+            <div style="padding:14px 10px;font-size:13px;font-style:italic;color:var(--text-dim);text-align:center;">inativo</div>
+            <div style="padding:14px 10px;font-size:13px;font-style:italic;color:var(--text-dim);text-align:center;">—</div>
+            <div style="padding:14px 10px;font-size:13px;font-style:italic;color:var(--text-dim);text-align:center;">—</div>
+          </div>
+          <!-- Junho -->
+          <div style="display:grid;grid-template-columns:56px 1fr 1fr 1fr;gap:0;align-items:center;background:rgba(82,204,90,0.05);">
+            <div style="padding:14px 12px;">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--green);">JUN</div>
+              <div style="font-size:9px;color:var(--green);font-weight:700;">⚡ estreia</div>
+            </div>
+            <div style="padding:14px 10px;font-size:22px;font-weight:900;color:var(--green);text-align:center;">4</div>
+            <div style="padding:14px 10px;font-size:12px;font-weight:600;color:var(--text-muted);text-align:center;">R$ 24</div>
+            <div style="padding:14px 10px;font-size:14px;font-weight:800;color:var(--green);text-align:center;">12,77%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert gold" style="margin-top:14px">
+      <span class="alert-icon">📌</span>
+      <span><strong>CPA R$ 4,02 em junho foi intencional:</strong> com 400% acima da meta, o foco mudou para qualidade. A nova segmentação filtra o perfil "ativo" — quem já opera como ponto de Shopee, ML ou JT e tem CNPJ ativo.</span>
+    </div>
+
+    <!-- PERFIL DOS LEADS -->
+    <div style="margin-top:14px;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:18px 22px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px;">📋 Perfil dos cadastrados (base completa)</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;">
+        <div>
+          <div style="font-size:30px;font-weight:900;color:var(--green);">87%</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">têm ponto físico</div>
+        </div>
+        <div style="border-left:1px solid var(--border);border-right:1px solid var(--border);">
+          <div style="font-size:30px;font-weight:900;color:var(--gold);">47,6%</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">já atuam com logística</div>
+        </div>
+        <div>
+          <div style="font-size:30px;font-weight:900;color:var(--text-sec);">52,4%</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">perfil passivo (a qualificar)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ 03 SISTEMA ══════════════════════════════ -->
+  <section>
+    <div class="divider"></div>
+    <div class="section-eyebrow" style="margin-top:48px">
+      <span class="section-eyebrow-num">03</span>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title">🚚 Sistema (Varejo)</h2>
+    <p class="section-desc">Meta Ads e Google Search · Abril a Junho 2026</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+
+      <!-- META SISTEMA -->
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+        <div style="padding:16px 20px;background:rgba(255,192,42,0.1);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:20px;">📱</span>
+            <div>
+              <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.5);">Canal</div>
+              <div style="font-size:15px;font-weight:800;color:var(--text);">Meta Ads</div>
+            </div>
+          </div>
+          <span class="pill pill-gold">14 leads · R$ 539</span>
+        </div>
+        <div>
+          <div style="display:grid;grid-template-columns:56px 1fr 1fr 1fr;gap:0;border-bottom:1px solid var(--border);">
+            <div style="padding:8px 12px;"></div>
+            <div style="padding:8px 10px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);text-align:center;">Leads</div>
+            <div style="padding:8px 10px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);text-align:center;">Invest.</div>
+            <div style="padding:8px 10px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);text-align:center;">CPA</div>
+          </div>
+          <!-- Abril -->
+          <div style="display:grid;grid-template-columns:56px 1fr 1fr 1fr;gap:0;border-bottom:1px solid var(--border);align-items:center;background:rgba(255,192,42,0.04);">
+            <div style="padding:14px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gold);">ABR</div>
+            <div style="padding:14px 10px;font-size:22px;font-weight:900;color:var(--gold);text-align:center;">14</div>
+            <div style="padding:14px 10px;font-size:12px;font-weight:600;color:var(--text-muted);text-align:center;">R$ 276</div>
+            <div style="padding:14px 10px;font-size:12px;font-weight:600;color:var(--text-muted);text-align:center;">R$ 19,73</div>
+          </div>
+          <!-- Maio -->
+          <div style="display:grid;grid-template-columns:56px 1fr 1fr 1fr;gap:0;border-bottom:1px solid var(--border);align-items:center;">
+            <div style="padding:14px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);">MAI</div>
+            <div style="padding:14px 10px;font-size:13px;font-style:italic;color:var(--text-dim);text-align:center;">pausada</div>
+            <div style="padding:14px 10px;font-size:12px;font-weight:600;color:var(--text-muted);text-align:center;">R$ 206</div>
+            <div style="padding:14px 10px;font-size:13px;font-style:italic;color:var(--text-dim);text-align:center;">—</div>
+          </div>
+          <!-- Junho -->
+          <div style="display:grid;grid-template-columns:56px 1fr 1fr 1fr;gap:0;align-items:center;">
+            <div style="padding:14px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);">JUN</div>
+            <div style="padding:14px 10px;font-size:13px;font-style:italic;color:var(--text-dim);text-align:center;">pausada</div>
+            <div style="padding:14px 10px;font-size:12px;font-weight:600;color:var(--text-muted);text-align:center;">R$ 57</div>
+            <div style="padding:14px 10px;font-size:13px;font-style:italic;color:var(--text-dim);text-align:center;">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GOOGLE SISTEMA -->
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+        <div style="padding:16px 20px;background:rgba(255,192,42,0.08);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:20px;">🔍</span>
+            <div>
+              <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.5);">Canal</div>
+              <div style="font-size:15px;font-weight:800;color:var(--text);">Google Search</div>
+            </div>
+          </div>
+          <span class="pill pill-gold">6 leads · R$ 423</span>
+        </div>
+        <div>
+          <div style="display:grid;grid-template-columns:56px 1fr 1fr 1fr;gap:0;border-bottom:1px solid var(--border);">
+            <div style="padding:8px 12px;"></div>
+            <div style="padding:8px 10px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);text-align:center;">Leads</div>
+            <div style="padding:8px 10px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);text-align:center;">Invest.</div>
+            <div style="padding:8px 10px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);text-align:center;">CTR / CPA</div>
+          </div>
+          <!-- Abril -->
+          <div style="display:grid;grid-template-columns:56px 1fr 1fr 1fr;gap:0;border-bottom:1px solid var(--border);align-items:center;">
+            <div style="padding:14px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);">ABR</div>
+            <div style="padding:14px 10px;font-size:13px;font-style:italic;color:var(--text-dim);text-align:center;">inativo</div>
+            <div style="padding:14px 10px;font-size:13px;font-style:italic;color:var(--text-dim);text-align:center;">—</div>
+            <div style="padding:14px 10px;font-size:13px;font-style:italic;color:var(--text-dim);text-align:center;">—</div>
+          </div>
+          <!-- Maio -->
+          <div style="display:grid;grid-template-columns:56px 1fr 1fr 1fr;gap:0;border-bottom:1px solid var(--border);align-items:center;background:rgba(255,192,42,0.04);">
+            <div style="padding:14px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gold);">MAI</div>
+            <div style="padding:14px 10px;font-size:22px;font-weight:900;color:var(--gold);text-align:center;">3</div>
+            <div style="padding:14px 10px;font-size:12px;font-weight:600;color:var(--text-muted);text-align:center;">R$ 190</div>
+            <div style="padding:14px 10px;text-align:center;">
+              <div style="font-size:12px;font-weight:700;color:var(--gold);">7,00%</div>
+              <div style="font-size:10px;color:var(--text-dim);">CPA R$ 63</div>
+            </div>
+          </div>
+          <!-- Junho -->
+          <div style="display:grid;grid-template-columns:56px 1fr 1fr 1fr;gap:0;align-items:center;background:rgba(255,192,42,0.04);">
+            <div style="padding:14px 12px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gold);">JUN</div>
+            <div style="padding:14px 10px;font-size:22px;font-weight:900;color:var(--gold);text-align:center;">3</div>
+            <div style="padding:14px 10px;font-size:12px;font-weight:600;color:var(--text-muted);text-align:center;">R$ 233</div>
+            <div style="padding:14px 10px;text-align:center;">
+              <div style="font-size:12px;font-weight:700;color:var(--gold);">4,98%</div>
+              <div style="font-size:10px;color:var(--text-dim);">CPA R$ 78</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert red" style="margin-top:14px">
+      <span class="alert-icon">🔍</span>
+      <span><strong>Root cause identificado:</strong> leads entram no sistema mas não enviam porque faltam integrações com as plataformas que já usam. NuvemShop é a #1. Diagnóstico feito na reunião de jornada do cliente em 11/06.</span>
+    </div>
+    <div class="alert green">
+      <span class="alert-icon">✅</span>
+      <span><strong>CTR 7,00% no Google Sistema confirma demanda ativa.</strong> O gargalo é budget — R$ 10/dia limita o volume. Google Search é o canal certo para varejo e tem espaço imediato de escala.</span>
+    </div>
+
+    <!-- FATURAMENTO SEMANAL JUNHO -->
+    <div style="margin-top:20px;background:var(--card);border:1px solid rgba(255,192,42,0.3);border-radius:12px;overflow:hidden;">
+      <div style="padding:14px 20px;background:rgba(255,192,42,0.08);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;">
+        <div style="font-size:13px;font-weight:800;color:var(--text);">💰 Faturamento Sistema — Junho 2026 (semana a semana)</div>
+        <span class="pill pill-gold">Total: R$ 9.860</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);">
+        <div style="padding:20px 16px;border-right:1px solid var(--border);text-align:center;">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:8px;">Sem 1 · 01–07/jun</div>
+          <div style="font-size:22px;font-weight:900;color:var(--gold);">R$ 8.261</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Teresa SP + Sarah SP = 93%</div>
+        </div>
+        <div style="padding:20px 16px;border-right:1px solid var(--border);text-align:center;">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:8px;">Sem 2 · 08–14/jun</div>
+          <div style="font-size:22px;font-weight:900;color:#ff4d57;">R$ 97</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Quase zero — fora do padrão</div>
+        </div>
+        <div style="padding:20px 16px;border-right:1px solid var(--border);text-align:center;">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:8px;">Sem 3 · 15–21/jun</div>
+          <div style="font-size:22px;font-weight:900;color:var(--text);">R$ 1.502</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Retomada parcial</div>
+        </div>
+        <div style="padding:20px 16px;text-align:center;">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:8px;">Sem 4 · 22/jun+</div>
+          <div style="font-size:22px;font-weight:900;color:var(--text-dim);">—</div>
+          <div style="font-size:11px;color:var(--text-dim);margin-top:4px;font-style:italic;">Dados em aberto</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ 04 EVOLUÇÃO ══════════════════════════════ -->
+  <section>
+    <div class="divider"></div>
+    <div class="section-eyebrow" style="margin-top:48px">
+      <span class="section-eyebrow-num">04</span>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title">Evolução do Quarter</h2>
+    <p class="section-desc">Como os resultados cresceram ao longo dos 3 meses.</p>
+
+    <!-- TIMELINE SIMPLES -->
+    <div style="display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;gap:0;align-items:center;margin-bottom:24px;">
+
+      <!-- ABRIL -->
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px 24px;text-align:center;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;">Abril 2026</div>
+        <div style="font-size:64px;font-weight:900;line-height:1;color:var(--red);letter-spacing:-2px;">327</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;margin-bottom:16px;">leads captados</div>
+        <div style="height:1px;background:var(--border);margin-bottom:16px;"></div>
+        <div style="font-size:15px;font-weight:700;color:var(--text);">R$ 1.049</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:12px;">investidos</div>
+        <span style="display:inline-block;padding:4px 12px;background:rgba(229,9,20,0.1);border-radius:20px;font-size:11px;font-weight:700;color:#ff4d57;">Estreia Meta Ads</span>
+      </div>
+
+      <!-- SETA -->
+      <div style="text-align:center;font-size:24px;color:var(--border2);">›</div>
+
+      <!-- MAIO -->
+      <div style="background:var(--card);border:2px solid var(--green);border-radius:14px;padding:28px 24px;text-align:center;position:relative;">
+        <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--green);color:#000;font-size:10px;font-weight:800;letter-spacing:1px;padding:3px 12px;border-radius:20px;text-transform:uppercase;">🏆 Pico do Quarter</div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;">Maio 2026</div>
+        <div style="font-size:64px;font-weight:900;line-height:1;color:var(--green);letter-spacing:-2px;">500</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;margin-bottom:16px;">leads captados</div>
+        <div style="height:1px;background:var(--border);margin-bottom:16px;"></div>
+        <div style="font-size:15px;font-weight:700;color:var(--text);">R$ 1.484</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:12px;">investidos</div>
+        <span style="display:inline-block;padding:4px 12px;background:rgba(82,204,90,0.15);border-radius:20px;font-size:11px;font-weight:700;color:var(--green);">CPA R$ 1,81 · CTR 8,1%</span>
+      </div>
+
+      <!-- SETA -->
+      <div style="text-align:center;font-size:24px;color:var(--border2);">›</div>
+
+      <!-- JUNHO -->
+      <div style="background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:28px 24px;text-align:center;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;">Junho 2026</div>
+        <div style="font-size:64px;font-weight:900;line-height:1;color:var(--gold);letter-spacing:-2px;">161</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:4px;margin-bottom:16px;">leads captados</div>
+        <div style="height:1px;background:var(--border);margin-bottom:16px;"></div>
+        <div style="font-size:15px;font-weight:700;color:var(--text);">R$ 1.073</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:12px;">investidos</div>
+        <span style="display:inline-block;padding:4px 12px;background:rgba(255,192,42,0.12);border-radius:20px;font-size:11px;font-weight:700;color:var(--gold);">Pivot: volume → qualidade</span>
+      </div>
+    </div>
+
+    <!-- NOVIDADES DE JUNHO (linha simples) -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px;">
+      <div style="background:rgba(82,204,90,0.07);border:1px solid rgba(82,204,90,0.2);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px;">
+        <span style="font-size:20px;">⚡</span>
+        <div>
+          <div style="font-size:12px;font-weight:800;color:var(--green);">Google Pontos — estreia</div>
+          <div style="font-size:11px;color:var(--text-muted);">4 leads · CTR 12,77% · CPA R$ 6,06</div>
+        </div>
+      </div>
+      <div style="background:rgba(255,192,42,0.07);border:1px solid rgba(255,192,42,0.2);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px;">
+        <span style="font-size:20px;">🔁</span>
+        <div>
+          <div style="font-size:12px;font-weight:800;color:var(--gold);">CAPI Meta ativado</div>
+          <div style="font-size:11px;color:var(--text-muted);">Algoritmo aprende quem realmente paga</div>
+        </div>
+      </div>
+      <div style="background:rgba(229,9,20,0.07);border:1px solid rgba(229,9,20,0.2);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:12px;">
+        <span style="font-size:20px;">🎯</span>
+        <div>
+          <div style="font-size:12px;font-weight:800;color:#ff4d57;">Nova segmentação ativa</div>
+          <div style="font-size:11px;color:var(--text-muted);">Foco em "hub logístico" — quem já opera</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ 05 PLANOS DE AÇÃO ══════════════════════════════ -->
+  <section>
+    <div class="divider"></div>
+    <div class="section-eyebrow" style="margin-top:48px">
+      <span class="section-eyebrow-num">05</span>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title">Planos de Ação Executados</h2>
+    <p class="section-desc">O que foi prometido nos check-ins e entregue ao longo do Q2. Clique para marcar como concluído.</p>
+
+    <div class="checklist-grid" id="checklist">
+
+      <div class="checklist-item done" onclick="toggle(this)">
+        <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L3.8 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="checklist-text">
+          <div class="checklist-title">Estruturação das campanhas Google Ads</div>
+          <div class="checklist-meta">Campanhas organizadas por produto — Sistema e Pontos — com grupos de anúncio, palavras-chave e extensões</div>
+          <span class="checklist-tag tag-trafego">Tráfego</span>
+        </div>
+      </div>
+
+      <div class="checklist-item done" onclick="toggle(this)">
+        <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L3.8 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="checklist-text">
+          <div class="checklist-title">Campanha Meta Pontos ativa e escalada</div>
+          <div class="checklist-meta">Campanha [LEADS][PONTOS] lançada em abril — 313 → 497 leads/mês. CTR evoluiu de 7,25% para 8,10%</div>
+          <span class="checklist-tag tag-trafego">Tráfego</span>
+        </div>
+      </div>
+
+      <div class="checklist-item done" onclick="toggle(this)">
+        <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L3.8 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="checklist-text">
+          <div class="checklist-title">Automação CRM — leads → WhatsApp automático</div>
+          <div class="checklist-meta">Lead capturado na planilha → mensagem WhatsApp automática via CRM. Implementado com Gabriela em maio/26</div>
+          <span class="checklist-tag tag-automacao">Automação</span>
+        </div>
+      </div>
+
+      <div class="checklist-item done" onclick="toggle(this)">
+        <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L3.8 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="checklist-text">
+          <div class="checklist-title">E-mail boas-vindas + passo a passo da plataforma</div>
+          <div class="checklist-meta">Sequência de boas-vindas ativa: explica a plataforma, redireciona para WhatsApp, envia FAQ em 3 dias</div>
+          <span class="checklist-tag tag-email">E-mail</span>
+        </div>
+      </div>
+
+      <div class="checklist-item done" onclick="toggle(this)">
+        <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L3.8 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="checklist-text">
+          <div class="checklist-title">E-mail de monitoramento para pontos inativos</div>
+          <div class="checklist-meta">Régua de monitoramento para pontos cadastrados que ainda não postaram — fluxo de reativação iniciado</div>
+          <span class="checklist-tag tag-email">E-mail</span>
+        </div>
+      </div>
+
+      <div class="checklist-item done" onclick="toggle(this)">
+        <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L3.8 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="checklist-text">
+          <div class="checklist-title">Calendário editorial com sazonalidade mapeada</div>
+          <div class="checklist-meta">Planejamento de conteúdo social com datas sazonais — publicações com 15 dias de antecedência</div>
+          <span class="checklist-tag tag-social">Social</span>
+        </div>
+      </div>
+
+      <div class="checklist-item done" onclick="toggle(this)">
+        <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L3.8 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="checklist-text">
+          <div class="checklist-title">Vídeos da Daiane produzidos e publicados</div>
+          <div class="checklist-meta">Vídeos editados, publicados no Instagram e usados como criativos de tráfego — melhor CTR da conta</div>
+          <span class="checklist-tag tag-social">Social</span>
+        </div>
+      </div>
+
+      <div class="checklist-item done" onclick="toggle(this)">
+        <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L3.8 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="checklist-text">
+          <div class="checklist-title">Análise CRO — Conect vs Melhor Envio</div>
+          <div class="checklist-meta">Benchmarking completo entregue na call de 27/05. Diferencial central identificado: atendimento humanizado + até 80% mais barato</div>
+          <span class="checklist-tag tag-estrategia">Estratégia</span>
+        </div>
+      </div>
+
+      <div class="checklist-item done" onclick="toggle(this)">
+        <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L3.8 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="checklist-text">
+          <div class="checklist-title">Otimização de palavras-chave e exclusões — Google</div>
+          <div class="checklist-meta">Exclusões aplicadas, grupos reorganizados por intenção de busca, variações de keywords adicionadas</div>
+          <span class="checklist-tag tag-trafego">Tráfego</span>
+        </div>
+      </div>
+
+      <div class="checklist-item done" onclick="toggle(this)">
+        <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L3.8 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="checklist-text">
+          <div class="checklist-title">Formulário de pontos com CNPJ + tipo de negócio</div>
+          <div class="checklist-meta">Campo de qualificação adicionado no cadastro para filtrar leads sem estrutura comercial desde o início</div>
+          <span class="checklist-tag tag-estrategia">Estratégia</span>
+        </div>
+      </div>
+
+      <div class="checklist-item done" onclick="toggle(this)">
+        <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L3.8 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="checklist-text">
+          <div class="checklist-title">TJ integrado — comunicação, e-mail e TikTok</div>
+          <div class="checklist-meta">Reforço do time V4 com especialista em comunicação. TJ assumiu réguas de e-mail e estratégia TikTok</div>
+          <span class="checklist-tag tag-social">Social</span>
+        </div>
+      </div>
+
+      <div class="checklist-item done" onclick="toggle(this)">
+        <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L3.8 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="checklist-text">
+          <div class="checklist-title">Reunião de mapeamento da jornada do cliente</div>
+          <div class="checklist-meta">Realizada em 11/06. Root cause dos inativos identificado: integrações faltantes (NuvemShop #1). Não é preço, não é UX</div>
+          <span class="checklist-tag tag-estrategia">Estratégia</span>
+        </div>
+      </div>
+
+      <div class="checklist-item done" onclick="toggle(this)">
+        <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L3.8 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="checklist-text">
+          <div class="checklist-title">Persona "hub logístico" identificada e validada</div>
+          <div class="checklist-meta">Perfil ativo (quem já é ponto de Shopee/ML/JT) mapeado com Gabi e Daiane. Nova copy em produção para este público</div>
+          <span class="checklist-tag tag-estrategia">Estratégia</span>
+        </div>
+      </div>
+
+      <div class="checklist-item done" onclick="toggle(this)">
+        <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L3.8 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="checklist-text">
+          <div class="checklist-title">Campanha Google Search Pontos criada</div>
+          <div class="checklist-meta">Novo canal aberto em junho. CTR 12,77% na estreia — demanda ativa que não tinha nenhuma cobertura antes</div>
+          <span class="checklist-tag tag-trafego">Tráfego</span>
+        </div>
+      </div>
+
+      <div class="checklist-item done" onclick="toggle(this)">
+        <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L3.8 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="checklist-text">
+          <div class="checklist-title">Automação CAPI Meta via n8n — sinais de compra reais</div>
+          <div class="checklist-meta">Workflow n8n: faturamento real dos clientes → Pixel Meta. Algoritmo passa a otimizar por quem paga de verdade. Ativo desde 22/06</div>
+          <span class="checklist-tag tag-automacao">Automação</span>
+        </div>
+      </div>
+
+      <div class="checklist-item done" onclick="toggle(this)">
+        <div class="checkbox"><svg width="11" height="9" viewBox="0 0 11 9" fill="none"><path d="M1 4.5L3.8 7.5L10 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="checklist-text">
+          <div class="checklist-title">Pivot estratégico: volume → qualidade em Pontos</div>
+          <div class="checklist-meta">CPA de R$ 1,81 → R$ 4,02 de forma intencional para filtrar perfis sem negócio físico. Novo criativo "você já é ponto de ML/Shopee?" em produção</div>
+          <span class="checklist-tag tag-estrategia">Estratégia</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="checklist-counter">
+      ✅ <span id="counter">16 de 16 planos de ação concluídos no Q2</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════ 06 DESTAQUES ══════════════════════════════ -->
+  <section>
+    <div class="divider"></div>
+    <div class="section-eyebrow" style="margin-top:48px">
+      <span class="section-eyebrow-num">06</span>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title">3 Conquistas do Quarter</h2>
+    <p class="section-desc">Resultados que foram além do esperado e constroem a base para o próximo ciclo.</p>
+
+    <div class="insights-grid">
+      <div class="insight-card red">
+        <div class="insight-number">+550%</div>
+        <div class="insight-title">Pontos acima da meta</div>
+        <div class="insight-desc">Meta era 2 leads/dia. Chegamos a 13,3 leads/dia no pico. Foram 964 MQLs gerados no Q2 com CPA médio de R$ 2,19 — custo referência no segmento de logística.</div>
+      </div>
+      <div class="insight-card green">
+        <div class="insight-number">CAPI</div>
+        <div class="insight-title">Algoritmo aprende quem paga</div>
+        <div class="insight-desc">Automação n8n envia faturamento real dos clientes ao Pixel Meta. A partir de junho, o algoritmo otimiza por quem efetivamente usa e paga a plataforma — não só quem clica.</div>
+      </div>
+      <div class="insight-card gold">
+        <div class="insight-number">12,77%</div>
+        <div class="insight-title">CTR Google Pontos na estreia</div>
+        <div class="insight-desc">Novo canal aberto em junho. CTR três vezes acima da média de mercado (3–5%) já na primeira semana — confirmando demanda ativa que não estava sendo capturada em nenhum canal.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA GRÁFICOS -->
+  <div style="margin-top:48px;padding:28px 32px;background:linear-gradient(135deg,rgba(229,9,20,0.12),rgba(255,192,42,0.08));border:1px solid rgba(229,9,20,0.25);border-radius:16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;" onclick="switchTab('graficos', document.querySelector('.tab-btn:nth-child(3)'))">
+    <div>
+      <div style="font-size:18px;font-weight:900;color:var(--text);margin-bottom:6px;">📈 Ver performance em gráfico</div>
+      <div style="font-size:13px;color:var(--text-muted);">Volume de leads × qualidade de cadastro · Faturamento Sistema semana a semana</div>
+    </div>
+    <div style="background:var(--red);color:#fff;font-size:13px;font-weight:800;padding:12px 24px;border-radius:8px;white-space:nowrap;flex-shrink:0;">
+      Abrir gráficos →
+    </div>
+  </div>
+
+  <div style="height:64px"></div>
+</div><!-- /container -->
+</div><!-- /tab-trafego -->
+
+<!-- ══════════════════════════════ ABA: SOCIAL MEDIA ══════════════════════════════ -->
+<div id="tab-social" class="tab-pane">
+<div class="container">
+
+  <!-- HERO SOCIAL -->
+  <section>
+    <div class="section-eyebrow" style="margin-top:48px">
+      <span class="section-eyebrow-num">01</span>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title">Instagram — Visão Geral Q2</h2>
+    <p class="section-desc">Orgânico · 90 dias (26 mar → 22 jun 2026) · @conectenviosoficial</p>
+
+    <!-- CRIATIVOS ENTREGUES -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:14px;">
+        <span style="font-size:28px;">🎨</span>
+        <div>
+          <div style="font-size:32px;font-weight:900;color:var(--red);line-height:1;">36</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">criativos estáticos entregues</div>
+          <div style="font-size:10px;color:var(--text-dim);margin-top:2px;">produzidos pela V4 no Q2</div>
+        </div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:14px;">
+        <span style="font-size:28px;">🎬</span>
+        <div>
+          <div style="font-size:32px;font-weight:900;color:var(--gold);line-height:1;">Vídeos</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">editados e publicados</div>
+          <div style="font-size:10px;color:var(--text-dim);margin-top:2px;">Reels Daiane · melhor CTR da conta</div>
+        </div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;display:flex;align-items:center;gap:14px;">
+        <span style="font-size:28px;">📅</span>
+        <div>
+          <div style="font-size:32px;font-weight:900;color:var(--green);line-height:1;">Cal.</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">editorial com sazonalidade</div>
+          <div style="font-size:10px;color:var(--text-dim);margin-top:2px;">planejado com 15 dias de antecedência</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-card c-red">
+        <div class="hero-card-label">Visualizações Totais</div>
+        <div class="hero-card-value red">171,4K</div>
+        <div class="hero-card-sub">todos os formatos combinados</div>
+        <span class="hero-badge badge-red">90 dias</span>
+      </div>
+      <div class="hero-card c-green">
+        <div class="hero-card-label">Contas Alcançadas</div>
+        <div class="hero-card-value green">65,2K</div>
+        <div class="hero-card-sub">pessoas únicas impactadas</div>
+        <span class="hero-badge badge-green">91,2% não seguidores</span>
+      </div>
+      <div class="hero-card c-gold">
+        <div class="hero-card-label">Interações Totais</div>
+        <div class="hero-card-value gold">1.297</div>
+        <div class="hero-card-sub">curtidas + comentários + reposts</div>
+        <span class="hero-badge badge-gold">Reels lideram</span>
+      </div>
+      <div class="hero-card c-white">
+        <div class="hero-card-label">Seguidores Líquidos</div>
+        <div class="hero-card-value" style="color:var(--text)">+184</div>
+        <div class="hero-card-sub">crescimento no período</div>
+        <span class="hero-badge badge-gray">Orgânico</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISTRIBUIÇÃO POR FORMATO -->
+  <section>
+    <div class="divider"></div>
+    <div class="section-eyebrow" style="margin-top:48px">
+      <span class="section-eyebrow-num">02</span>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title">Performance por Formato</h2>
+    <p class="section-desc">Visualizações e interações distribuídas entre Stories, Posts e Reels.</p>
+
+    <div class="produto-grid">
+      <!-- Visualizações -->
+      <div class="produto-block">
+        <div class="produto-header pontos">
+          <div class="produto-icon pontos">👁</div>
+          <div>
+            <h3>Visualizações</h3>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px">por tipo de conteúdo</div>
+          </div>
+          <span class="produto-tag pontos" style="font-size:10px">Total: ~22,5K</span>
+        </div>
+        <div style="padding:24px 22px">
+          <div class="bar-group">
+            <div class="bar-label-row">
+              <span class="bar-label">Stories</span>
+              <span class="bar-value">8.400</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill pink" style="width:100%"></div>
+            </div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-label-row">
+              <span class="bar-label">Posts</span>
+              <span class="bar-value">8.000</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill pink" style="width:95%"></div>
+            </div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-label-row">
+              <span class="bar-label">Reels</span>
+              <span class="bar-value">6.100</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill purple" style="width:73%"></div>
+            </div>
+          </div>
+          <div class="bar-group" style="margin-bottom:0">
+            <div class="bar-label-row">
+              <span class="bar-label">Vídeos ao vivo</span>
+              <span class="bar-value" style="color:var(--text-dim)">0</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill pink" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interações -->
+      <div class="produto-block">
+        <div class="produto-header sistema">
+          <div class="produto-icon sistema">💬</div>
+          <div>
+            <h3>Interações</h3>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px">curtidas · comentários · reposts</div>
+          </div>
+          <span class="produto-tag sistema" style="font-size:10px">Total: 849</span>
+        </div>
+        <div style="padding:24px 22px">
+          <div class="bar-group">
+            <div class="bar-label-row">
+              <span class="bar-label">Reels</span>
+              <span class="bar-value" style="color:var(--gold)">356 <span style="font-size:10px;color:var(--text-muted);font-weight:500">42%</span></span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill gold" style="width:100%"></div>
+            </div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-label-row">
+              <span class="bar-label">Posts</span>
+              <span class="bar-value">311 <span style="font-size:10px;color:var(--text-muted);font-weight:500">37%</span></span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill gold" style="width:87%"></div>
+            </div>
+          </div>
+          <div class="bar-group">
+            <div class="bar-label-row">
+              <span class="bar-label">Stories</span>
+              <span class="bar-value">182 <span style="font-size:10px;color:var(--text-muted);font-weight:500">21%</span></span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill gold" style="width:51%"></div>
+            </div>
+          </div>
+          <div class="bar-group" style="margin-bottom:0">
+            <div class="bar-label-row">
+              <span class="bar-label">Vídeos ao vivo</span>
+              <span class="bar-value" style="color:var(--text-dim)">0</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill gold" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATIVIDADE DO PERFIL + ALCANCE -->
+  <section>
+    <div class="divider"></div>
+    <div class="section-eyebrow" style="margin-top:48px">
+      <span class="section-eyebrow-num">03</span>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title">Atividade do Perfil</h2>
+    <p class="section-desc">Intenção de compra e conversão para fora do Instagram.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+      <div class="hero-card c-green">
+        <div class="hero-card-label">Visitas ao Perfil</div>
+        <div class="hero-card-value green">2.146</div>
+        <div class="hero-card-sub">pessoas que foram ver a bio</div>
+      </div>
+      <div class="hero-card c-red">
+        <div class="hero-card-label">Toques no Link da Bio</div>
+        <div class="hero-card-value red">160</div>
+        <div class="hero-card-sub">cliques com intenção</div>
+        <span class="hero-badge badge-red">7,4% das visitas → link</span>
+      </div>
+      <div class="hero-card c-white">
+        <div class="hero-card-label">Alcance Externo</div>
+        <div class="hero-card-value" style="color:var(--text)">91,2%</div>
+        <div class="hero-card-sub">do alcance é de não seguidores</div>
+        <span class="hero-badge badge-gray">Descoberta ativa</span>
+      </div>
+    </div>
+
+    <div class="alert green" style="margin-top:16px">
+      <span class="alert-icon">📈</span>
+      <span><strong>91,2% do alcance é de não seguidores:</strong> o Instagram está funcionando como canal de descoberta, não só de relacionamento. Isso confirma que o conteúdo tem potencial de topo de funil — e que conectar o orgânico com o tráfego pago (remarketing dos alcançados) é a próxima alavanca lógica.</span>
+    </div>
+    <div class="alert gold" style="margin-top:8px">
+      <span class="alert-icon">🔗</span>
+      <span><strong>160 toques no link da bio:</strong> conversão de 7,4% (visita → clique no link) é saudável. Cada toque no link é potencial de cadastro em Pontos ou Sistema. Página de destino atual deve ser auditada para garantir que esse tráfego está sendo capturado e taggeado corretamente.</span>
+    </div>
+  </section>
+
+  <!-- INSIGHTS SOCIAL -->
+  <section>
+    <div class="divider"></div>
+    <div class="section-eyebrow" style="margin-top:48px">
+      <span class="section-eyebrow-num">04</span>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title">3 Conclusões do Social Q2</h2>
+    <p class="section-desc">O que os dados do orgânico indicam para os próximos passos.</p>
+
+    <div class="insights-grid">
+      <div class="insight-card red">
+        <div class="insight-number">Reels</div>
+        <div class="insight-title">Melhor formato para engajamento</div>
+        <div class="insight-desc">Reels lideram em interações (356 — 42% do total) mesmo com menos visualizações que Stories e Posts. São o formato que mais gera ação do usuário. Prioridade nos próximos 90 dias.</div>
+      </div>
+      <div class="insight-card green">
+        <div class="insight-number">65K</div>
+        <div class="insight-title">Alcance saudável para a base</div>
+        <div class="insight-desc">65 mil contas únicas alcançadas com 91,2% sendo não seguidores. O perfil está expandindo o alcance além da base fiel — sinal de que o algoritmo está distribuindo o conteúdo orgânico para novos públicos.</div>
+      </div>
+      <div class="insight-card gold">
+        <div class="insight-number">7,4%</div>
+        <div class="insight-title">Taxa visita → link da bio</div>
+        <div class="insight-desc">De 2.146 visitas ao perfil, 160 tocaram no link da bio. Cada toque é intenção real. A próxima alavanca é garantir que essa landing page esteja otimizada para converter em cadastro de Pontos ou Sistema.</div>
+      </div>
+    </div>
+  </section>
+
+  <div style="height:64px"></div>
+</div><!-- /container social -->
+</div><!-- /tab-social -->
+
+<!-- ══════════════════════════════ ABA: GRÁFICOS ══════════════════════════════ -->
+<div id="tab-graficos" class="tab-pane">
+<div class="container">
+
+  <!-- ═══════════════════ GRÁFICO PONTOS ═══════════════════ -->
+  <div style="margin-top:56px;">
+
+    <div style="display:flex;align-items:center;gap:20px;margin-bottom:28px;">
+      <div style="width:5px;height:64px;background:linear-gradient(180deg,#e50914,#8b0000);border-radius:3px;flex-shrink:0;"></div>
+      <div>
+        <div style="font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:5px;">Gráfico Pontos</div>
+        <div style="font-size:24px;font-weight:900;color:var(--text);letter-spacing:-0.5px;">📍 Pontos de Coleta — Volume vs Qualidade</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:3px;">Leads captados por mês · quanto deles são qualificados (MQL e alta qualidade)</div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;">
+      <div style="display:flex;align-items:center;gap:10px;padding:7px 16px;background:rgba(229,9,20,0.08);border:1px solid rgba(229,9,20,0.25);border-radius:30px;">
+        <svg width="26" height="3" style="flex-shrink:0"><rect width="26" height="3" rx="1.5" fill="#e50914"/></svg>
+        <span style="font-size:12px;font-weight:700;color:#ff6b6b;">Total de leads</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:7px 16px;background:rgba(82,204,90,0.08);border:1px solid rgba(82,204,90,0.25);border-radius:30px;">
+        <svg width="26" height="3" style="flex-shrink:0"><rect width="26" height="3" rx="1.5" fill="#52cc5a"/></svg>
+        <span style="font-size:12px;font-weight:700;color:var(--green);">MQL — tem ponto físico</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;padding:7px 16px;background:rgba(255,192,42,0.08);border:1px solid rgba(255,192,42,0.25);border-radius:30px;">
+        <svg width="26" height="4" viewBox="0 0 26 4" style="flex-shrink:0"><line x1="0" y1="2" x2="26" y2="2" stroke="#ffc02a" stroke-width="2.5" stroke-dasharray="6,3"/></svg>
+        <span style="font-size:12px;font-weight:700;color:var(--gold);">Alta qualidade — logística ativa</span>
+      </div>
+    </div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:18px;padding:36px 32px 32px;">
+      <div style="position:relative;height:320px;">
+        <canvas id="chartPontos"></canvas>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px;">
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;">
+        <div style="font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;">Abril 2026</div>
+        <div style="font-size:40px;font-weight:900;color:var(--text);line-height:1;margin-bottom:4px;">313</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:12px;">leads totais</div>
+        <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:7px;">
+          <div style="display:flex;justify-content:space-between;">
+            <span style="font-size:11px;color:var(--green);">Ponto físico (MQL)</span>
+            <span style="font-size:12px;font-weight:800;color:var(--green);">272 · 87%</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="font-size:11px;color:var(--gold);">Logística ativa</span>
+            <span style="font-size:12px;font-weight:800;color:var(--gold);">149 · 47%</span>
+          </div>
+        </div>
+      </div>
+      <div style="background:rgba(82,204,90,0.06);border:1.5px solid rgba(82,204,90,0.3);border-radius:12px;padding:18px 20px;">
+        <div style="font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:10px;">Maio 2026 · 🏆 Pico</div>
+        <div style="font-size:40px;font-weight:900;color:var(--green);line-height:1;margin-bottom:4px;">497</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:12px;">leads totais</div>
+        <div style="border-top:1px solid rgba(82,204,90,0.2);padding-top:12px;display:flex;flex-direction:column;gap:7px;">
+          <div style="display:flex;justify-content:space-between;">
+            <span style="font-size:11px;color:var(--green);">Ponto físico (MQL)</span>
+            <span style="font-size:12px;font-weight:800;color:var(--green);">432 · 87%</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="font-size:11px;color:var(--gold);">Logística ativa</span>
+            <span style="font-size:12px;font-weight:800;color:var(--gold);">239 · 48%</span>
+          </div>
+        </div>
+      </div>
+      <div style="background:rgba(255,192,42,0.06);border:1.5px solid rgba(255,192,42,0.3);border-radius:12px;padding:18px 20px;">
+        <div style="font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">Junho 2026 · Pivot Qualidade</div>
+        <div style="font-size:40px;font-weight:900;color:var(--gold);line-height:1;margin-bottom:4px;">154</div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:12px;">leads (foco em qualidade)</div>
+        <div style="border-top:1px solid rgba(255,192,42,0.2);padding-top:12px;display:flex;flex-direction:column;gap:7px;">
+          <div style="display:flex;justify-content:space-between;">
+            <span style="font-size:11px;color:var(--green);">Ponto físico (MQL)</span>
+            <span style="font-size:12px;font-weight:800;color:var(--green);">142 · 92% ↑</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="font-size:11px;color:var(--gold);">Logística ativa</span>
+            <span style="font-size:12px;font-weight:800;color:var(--gold);">92 · 60% ↑</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert gold" style="margin-top:14px;">
+      <span class="alert-icon">🎯</span>
+      <span><strong>Volume caiu, qualidade subiu.</strong> Com o pivot de junho a taxa de MQL passou de 87% para 92% e a taxa de logística ativa de 47% para 60%. Objetivo Q3: manter essa qualidade e escalar volume.</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ GRÁFICO SISTEMA ═══════════════════ -->
+  <div style="margin-top:72px;">
+
+    <div style="height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);margin-bottom:52px;"></div>
+
+    <div style="display:flex;align-items:center;gap:20px;margin-bottom:36px;">
+      <div style="width:5px;height:64px;background:linear-gradient(180deg,#ffc02a,#c9940a);border-radius:3px;flex-shrink:0;"></div>
+      <div>
+        <div style="font-size:10px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:5px;">Gráfico Sistema</div>
+        <div style="font-size:24px;font-weight:900;color:var(--text);letter-spacing:-0.5px;">🚚 Sistema (Varejo) — Leads e Faturamento</div>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:3px;">Leads por canal Q2 · Faturamento semanal de junho</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px 26px;">
+        <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:3px;">Leads por Canal · Q2</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:16px;">Meta Ads vs Google Search — abril a junho</div>
+        <div style="display:flex;gap:14px;margin-bottom:16px;">
+          <div style="display:flex;align-items:center;gap:7px;">
+            <div style="width:10px;height:10px;border-radius:2px;background:rgba(255,192,42,0.7);"></div>
+            <span style="font-size:11px;color:var(--text-muted);font-weight:600;">Meta Ads</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;">
+            <div style="width:10px;height:10px;border-radius:2px;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.35);"></div>
+            <span style="font-size:11px;color:var(--text-muted);font-weight:600;">Google Search</span>
+          </div>
+        </div>
+        <div style="position:relative;height:230px;">
+          <canvas id="chartSistemaLeads"></canvas>
+        </div>
+      </div>
+
+      <div style="background:var(--card);border:1px solid rgba(255,192,42,0.18);border-radius:18px;padding:28px 26px;">
+        <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:3px;">Faturamento Sistema · Junho</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-bottom:16px;">Receita gerada por semana</div>
+        <div style="display:flex;gap:20px;margin-bottom:16px;">
+          <div>
+            <div style="font-size:18px;font-weight:900;color:var(--gold);">R$ 9.860</div>
+            <div style="font-size:10px;color:var(--text-muted);">total junho</div>
+          </div>
+          <div style="width:1px;background:var(--border);"></div>
+          <div>
+            <div style="font-size:18px;font-weight:900;color:#ff4d57;">R$ 97</div>
+            <div style="font-size:10px;color:var(--text-muted);">semana 2 (anomalia)</div>
+          </div>
+        </div>
+        <div style="position:relative;height:230px;">
+          <canvas id="chartFaturamento"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;">
+      <div style="background:rgba(255,192,42,0.08);border:1px solid rgba(255,192,42,0.3);border-radius:12px;padding:16px 14px;text-align:center;">
+        <div style="font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Sem 1 · 01–07/jun</div>
+        <div style="font-size:22px;font-weight:900;color:var(--gold);">R$ 8.261</div>
+        <div style="font-size:10px;color:var(--text-muted);margin-top:5px;line-height:1.4;">Teresa + Sarah = 93%</div>
+      </div>
+      <div style="background:rgba(229,9,20,0.06);border:1px solid rgba(229,9,20,0.2);border-radius:12px;padding:16px 14px;text-align:center;">
+        <div style="font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#ff4d57;margin-bottom:8px;">Sem 2 · 08–14/jun</div>
+        <div style="font-size:22px;font-weight:900;color:#ff4d57;">R$ 97</div>
+        <div style="font-size:10px;color:var(--text-muted);margin-top:5px;line-height:1.4;">Queda extrema</div>
+      </div>
+      <div style="background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:16px 14px;text-align:center;">
+        <div style="font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;">Sem 3 · 15–21/jun</div>
+        <div style="font-size:22px;font-weight:900;color:var(--text);">R$ 1.502</div>
+        <div style="font-size:10px;color:var(--text-muted);margin-top:5px;line-height:1.4;">Retomada parcial</div>
+      </div>
+      <div style="background:var(--card2);border:1px dashed var(--border2);border-radius:12px;padding:16px 14px;text-align:center;opacity:0.45;">
+        <div style="font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px;">Sem 4 · 22/jun+</div>
+        <div style="font-size:22px;font-weight:900;color:var(--text-dim);">—</div>
+        <div style="font-size:10px;color:var(--text-dim);margin-top:5px;font-style:italic;">Em aberto</div>
+      </div>
+    </div>
+
+    <div class="alert red" style="margin-top:14px;">
+      <span class="alert-icon">⚠️</span>
+      <span><strong>84% do faturamento de junho veio da Semana 1.</strong> Teresa SP (R$ 4.727) + Sarah SP (R$ 2.926) = 78% do total do mês. Diversificar a base ativa é a principal prioridade para Q3.</span>
+    </div>
+  </div>
+
+  <div style="height:80px"></div>
+</div><!-- /container graficos -->
+</div><!-- /tab-graficos -->
+
+<!-- ══════════════════════════════ ABA: ANIVERSÁRIO ══════════════════════════════ -->
+<div id="tab-aniversario" class="tab-pane">
+  <div style="min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 30% 20%,#2a001a,transparent 60%),radial-gradient(ellipse at 70% 80%,#001a2a,transparent 60%),#0d0d0d;">
+
+    <!-- Confetti canvas -->
+    <canvas id="confettiCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;"></canvas>
+
+    <!-- Balloons -->
+    <div id="balloonContainer" style="position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden;"></div>
+
+    <!-- Ribbons -->
+    <div id="ribbonContainer" style="position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden;"></div>
+
+    <!-- Main content -->
+    <div style="position:relative;z-index:10;text-align:center;padding:60px 24px;max-width:700px;margin:0 auto;">
+
+      <!-- Cake emoji bouncing -->
+      <div style="font-size:88px;line-height:1;margin-bottom:28px;display:inline-block;animation:bounceCake 2s ease-in-out infinite;">🎂</div>
+
+      <!-- Eyebrow -->
+      <div style="font-size:11px;font-weight:800;letter-spacing:5px;text-transform:uppercase;color:var(--red);margin-bottom:20px;opacity:.9;">
+        Time V4 Company
+      </div>
+
+      <!-- Headline -->
+      <h1 style="font-size:clamp(48px,9vw,100px);font-weight:900;line-height:1;letter-spacing:-2px;margin-bottom:12px;color:#fff;">
+        Feliz
+        <span style="display:block;background:linear-gradient(90deg,#ffc02a,#ff8c00,#ffc02a,#ff5722);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmerText 2.5s linear infinite;">
+          Aniversário
+        </span>
+      </h1>
+
+      <!-- Name -->
+      <div style="font-size:clamp(32px,6vw,64px);font-weight:900;color:#fff;margin-bottom:16px;letter-spacing:-1px;">
+        José Carlos! 🥂
+      </div>
+
+      <!-- Divider sparkle -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin:28px 0 32px;">
+        <div style="height:1px;width:60px;background:linear-gradient(90deg,transparent,rgba(255,192,42,0.5));"></div>
+        <span style="font-size:22px;">✨</span>
+        <span style="font-size:22px;">🎊</span>
+        <span style="font-size:22px;">✨</span>
+        <div style="height:1px;width:60px;background:linear-gradient(90deg,rgba(255,192,42,0.5),transparent);"></div>
+      </div>
+
+      <!-- Message -->
+      <p style="font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,0.72);line-height:1.85;margin-bottom:44px;font-weight:500;">
+        Um Q2 de muito trabalho, decisões ousadas e aprendizados reais.<br>
+        Obrigado por confiar na gente e por embarcar nessa jornada junto.<br>
+        <strong style="color:rgba(255,255,255,0.93);">Que o próximo trimestre seja ainda maior! 🚀</strong>
+      </p>
+
+      <!-- Team tags -->
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <div class="bday-tag" style="animation-delay:.1s;">💙 Vitor</div>
+        <div class="bday-tag" style="animation-delay:.2s;">💙 Bianca</div>
+        <div class="bday-tag" style="animation-delay:.3s;">💙 TJ</div>
+        <div class="bday-tag" style="animation-delay:.4s;background:rgba(229,9,20,0.12);border-color:rgba(229,9,20,0.25);color:#ff6b72;">❤️ Time V4</div>
+      </div>
+
+      <!-- Footer label -->
+      <div style="margin-top:52px;font-size:12px;color:rgba(255,255,255,0.2);letter-spacing:1.5px;font-weight:700;text-transform:uppercase;">
+        Q2 2026 · Conectenvios × V4 Company
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
+<div class="footer">
+  <strong>Conectenvios</strong> &nbsp;<span style="color:var(--border2)">×</span>&nbsp; <span class="v4-mark">V4 Company</span>
+  &nbsp;·&nbsp; Review Q2 2026 &nbsp;·&nbsp; Abril – Junho 2026<br>
+  <span style="margin-top:6px;display:inline-block">Vitor Barbosa · Bianca Iachak</span>
+</div>
+
+<script>
+  /* ── Checklist ── */
+  function toggle(el) {
+    el.classList.toggle('done');
+    updateCounter();
+  }
+  function updateCounter() {
+    const total = document.querySelectorAll('.checklist-item').length;
+    const done  = document.querySelectorAll('.checklist-item.done').length;
+    document.getElementById('counter').textContent =
+      done + ' de ' + total + ' planos de ação concluídos no Q2';
+  }
+
+  /* ── Tabs ── */
+  let chartsInitialized = false;
+  let confettiFrame = null;
+  let balloonsSpawned = false;
+
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    if (btn) btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (name === 'graficos' && !chartsInitialized) {
+      chartsInitialized = true;
+      initCharts();
+    }
+    if (name === 'aniversario') {
+      startConfetti();
+      if (!balloonsSpawned) { spawnBalloons(); spawnRibbons(); balloonsSpawned = true; }
+    } else {
+      if (confettiFrame) { cancelAnimationFrame(confettiFrame); confettiFrame = null; }
+      const c = document.getElementById('confettiCanvas');
+      if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
+    }
+  }
+
+  /* ── Charts ── */
+  function initCharts() {
+    Chart.defaults.font.family = "'Montserrat', sans-serif";
+    Chart.defaults.font.size = 12;
+
+    const months = ['Abril', 'Maio', 'Junho'];
+
+    const tipStyle = {
+      backgroundColor: 'rgba(10,10,10,0.96)',
+      borderColor: '#2e2e2e',
+      borderWidth: 1,
+      titleColor: '#ffffff',
+      bodyColor: '#aaaaaa',
+      padding: 16,
+      cornerRadius: 10,
+      titleFont: { size: 13, weight: '800' },
+      bodyFont: { size: 12 },
+      usePointStyle: true,
+      boxPadding: 6,
+    };
+
+    function grad(id, h, c1, c2) {
+      const g = document.getElementById(id).getContext('2d').createLinearGradient(0, 0, 0, h);
+      g.addColorStop(0, c1); g.addColorStop(1, c2); return g;
+    }
+
+    const xAxis = {
+      grid: { color: 'rgba(255,255,255,0.04)', drawBorder: false },
+      border: { display: false },
+      ticks: { color: '#777', font: { weight: '700', size: 13 }, padding: 10 }
+    };
+    const yAxis = {
+      grid: { color: 'rgba(255,255,255,0.05)', drawBorder: false },
+      border: { display: false },
+      ticks: { color: '#555', font: { size: 11 } }
+    };
+
+    /* ═══ CHART PONTOS — área gradient + linhas ═══ */
+    new Chart(document.getElementById('chartPontos'), {
+      type: 'line',
+      data: {
+        labels: months,
+        datasets: [
+          {
+            label: 'Total de leads',
+            data: [313, 497, 154],
+            borderColor: '#e50914',
+            backgroundColor: grad('chartPontos', 320, 'rgba(229,9,20,0.5)', 'rgba(229,9,20,0.0)'),
+            fill: true,
+            borderWidth: 3,
+            tension: 0.42,
+            pointRadius: 9,
+            pointHoverRadius: 13,
+            pointBackgroundColor: '#e50914',
+            pointBorderColor: '#0d0d0d',
+            pointBorderWidth: 2.5,
+            order: 3,
+          },
+          {
+            label: 'MQL — ponto físico',
+            data: [272, 432, 142],
+            borderColor: '#52cc5a',
+            backgroundColor: grad('chartPontos', 320, 'rgba(82,204,90,0.18)', 'rgba(82,204,90,0.0)'),
+            fill: true,
+            borderWidth: 2.5,
+            tension: 0.42,
+            pointRadius: 8,
+            pointHoverRadius: 12,
+            pointBackgroundColor: '#52cc5a',
+            pointBorderColor: '#0d0d0d',
+            pointBorderWidth: 2,
+            order: 2,
+          },
+          {
+            label: 'Alta qualidade — logística ativa',
+            data: [149, 239, 92],
+            borderColor: '#ffc02a',
+            backgroundColor: 'transparent',
+            fill: false,
+            borderWidth: 2.5,
+            borderDash: [9, 5],
+            tension: 0.42,
+            pointRadius: 8,
+            pointHoverRadius: 12,
+            pointBackgroundColor: '#ffc02a',
+            pointBorderColor: '#0d0d0d',
+            pointBorderWidth: 2,
+            order: 1,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 900, easing: 'easeOutQuart' },
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            ...tipStyle,
+            callbacks: {
+              afterBody(items) {
+                const v = items[0]?.parsed.y, m = items[1]?.parsed.y, l = items[2]?.parsed.y;
+                if (!v) return [];
+                return ['', `📊 Taxa MQL: ${Math.round(m/v*100)}% têm ponto físico`, `⭐ Alta qualidade: ${Math.round(l/v*100)}% com logística ativa`];
+              }
+            }
+          }
+        },
+        scales: {
+          x: xAxis,
+          y: { ...yAxis, suggestedMax: 570, ticks: { ...yAxis.ticks, callback: v => v + ' leads' } }
+        }
+      }
+    });
+
+    /* ═══ CHART SISTEMA LEADS ═══ */
+    new Chart(document.getElementById('chartSistemaLeads'), {
+      type: 'bar',
+      data: {
+        labels: months,
+        datasets: [
+          {
+            label: 'Meta Ads',
+            data: [14, 0, 0],
+            backgroundColor: 'rgba(255,192,42,0.65)',
+            borderColor: '#ffc02a',
+            borderWidth: 0,
+            borderRadius: 10,
+            borderSkipped: false,
+            barThickness: 36,
+          },
+          {
+            label: 'Google Search',
+            data: [0, 3, 3],
+            backgroundColor: 'rgba(255,255,255,0.14)',
+            borderColor: 'rgba(255,255,255,0.35)',
+            borderWidth: 1.5,
+            borderRadius: 10,
+            borderSkipped: false,
+            barThickness: 36,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 800, easing: 'easeOutQuart' },
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: { ...tipStyle }
+        },
+        scales: {
+          x: xAxis,
+          y: { ...yAxis, suggestedMax: 18, ticks: { ...yAxis.ticks, stepSize: 3 } }
+        }
+      }
+    });
+
+    /* ═══ CHART FATURAMENTO ═══ */
+    new Chart(document.getElementById('chartFaturamento'), {
+      type: 'line',
+      data: {
+        labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'],
+        datasets: [{
+          label: 'Faturamento',
+          data: [8261.52, 97.13, 1502.17, null],
+          borderColor: '#ffc02a',
+          backgroundColor: grad('chartFaturamento', 230, 'rgba(255,192,42,0.5)', 'rgba(255,192,42,0.0)'),
+          fill: true,
+          borderWidth: 3,
+          tension: 0.3,
+          spanGaps: false,
+          pointRadius: [9, 11, 9, 0],
+          pointHoverRadius: [13, 15, 13, 0],
+          pointBackgroundColor: ['#ffc02a', '#e50914', '#ffc02a', 'transparent'],
+          pointBorderColor: '#0d0d0d',
+          pointBorderWidth: 2.5,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 1000, easing: 'easeOutQuart' },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            ...tipStyle,
+            callbacks: {
+              label: ctx => ctx.parsed.y !== null
+                ? 'R$ ' + ctx.parsed.y.toLocaleString('pt-BR', { minimumFractionDigits: 2 })
+                : 'Aguardando dados',
+              afterLabel: ctx => ctx.dataIndex === 1 ? '⚠️ Anomalia — verificar' : ''
+            }
+          }
+        },
+        scales: {
+          x: xAxis,
+          y: { ...yAxis, ticks: { ...yAxis.ticks, callback: v => v >= 1000 ? 'R$ ' + (v/1000).toFixed(0) + 'k' : 'R$ ' + v } }
+        }
+      }
+    });
+  }
+
+  /* ── Birthday overlay confetti + dismiss ── */
+  (function() {
+    const overlay = document.getElementById('bdayOverlay');
+    const colors = ['#e10600','#ff3b30','#ffffff','#ff867f','#ffc02a'];
+    for (let i = 0; i < 140; i++) {
+      const c = document.createElement('div');
+      c.className = 'bday-confetti-piece';
+      c.style.left     = Math.random() * 100 + 'vw';
+      c.style.top      = '-20px';
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.animationDuration = (4 + Math.random() * 5) + 's';
+      c.style.animationDelay   = (Math.random() * 5) + 's';
+      overlay.appendChild(c);
+    }
+  })();
+
+  function closeBday() {
+    const ov = document.getElementById('bdayOverlay');
+    ov.classList.add('hide');
+    setTimeout(() => ov.classList.add('gone'), 750);
+  }
+
+  updateCounter();
+
+  /* ══ CONFETTI ══ */
+  function startConfetti() {
+    const canvas = document.getElementById('confettiCanvas');
+    if (!canvas) return;
+    canvas.width  = canvas.parentElement.offsetWidth  || window.innerWidth;
+    canvas.height = canvas.parentElement.offsetHeight || window.innerHeight;
+    const ctx = canvas.getContext('2d');
+    const colors = ['#e50914','#ffc02a','#52cc5a','#ffffff','#ff69b4','#00cfff','#ff8c00','#c084fc'];
+    const pieces = Array.from({length: 180}, () => ({
+      x:  Math.random() * canvas.width,
+      y:  Math.random() * canvas.height - canvas.height,
+      w:  5 + Math.random() * 9,
+      h:  3 + Math.random() * 5,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      vx: (Math.random() - 0.5) * 2.5,
+      vy: 1.8 + Math.random() * 2.8,
+      rot: Math.random() * 360,
+      rs: (Math.random() - 0.5) * 7,
+      shape: Math.random() > 0.5 ? 'rect' : 'circle',
+    }));
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        ctx.save();
+        ctx.translate(p.x + p.w / 2, p.y + p.h / 2);
+        ctx.rotate(p.rot * Math.PI / 180);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = 0.88;
+        if (p.shape === 'circle') {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        }
+        ctx.restore();
+        p.x += p.vx; p.y += p.vy; p.rot += p.rs;
+        if (p.y > canvas.height + 20) { p.y = -20; p.x = Math.random() * canvas.width; }
+      });
+      confettiFrame = requestAnimationFrame(draw);
+    }
+    draw();
+  }
+
+  /* ══ BALLOONS ══ */
+  function spawnBalloons() {
+    const container = document.getElementById('balloonContainer');
+    if (!container) return;
+    const balloonColors = [
+      '#e50914','#ffc02a','#52cc5a','#00cfff','#ff69b4','#c084fc','#ff8c00','#ffffff',
+      '#ff4757','#2ed573','#1e90ff','#ffa502',
+    ];
+    const emojis = ['🎈','🎈','🎈','🎉','🎊','✨'];
+    for (let i = 0; i < 22; i++) {
+      const el = document.createElement('div');
+      const size = 44 + Math.random() * 36;
+      const left = 2 + Math.random() * 96;
+      const delay = Math.random() * 10;
+      const dur   = 9 + Math.random() * 10;
+      const sway  = (Math.random() > 0.5 ? 1 : -1) * (20 + Math.random() * 50);
+      const color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+      el.className = 'balloon';
+      el.style.cssText = `
+        width:${size}px; height:${size * 1.2}px;
+        left:${left}%;
+        background:${color};
+        box-shadow: inset -6px -6px 12px rgba(0,0,0,0.2), inset 4px 4px 8px rgba(255,255,255,0.3);
+        --sway:${sway}px;
+        animation-duration:${dur}s;
+        animation-delay:${delay}s;
+      `;
+      container.appendChild(el);
+    }
+  }
+
+  /* ══ RIBBONS ══ */
+  function spawnRibbons() {
+    const container = document.getElementById('ribbonContainer');
+    if (!container) return;
+    const ribbonColors = ['#e50914','#ffc02a','#52cc5a','#ff69b4','#00cfff','#c084fc','#ffffff'];
+    for (let i = 0; i < 30; i++) {
+      const el = document.createElement('div');
+      const left = Math.random() * 100;
+      const delay = Math.random() * 12;
+      const dur   = 6 + Math.random() * 8;
+      const h     = 60 + Math.random() * 100;
+      const color = ribbonColors[Math.floor(Math.random() * ribbonColors.length)];
+      el.className = 'ribbon';
+      el.style.cssText = `
+        left:${left}%;
+        height:${h}px;
+        background:${color};
+        animation-duration:${dur}s;
+        animation-delay:${delay}s;
+        opacity:0;
+      `;
+      container.appendChild(el);
+    }
+  }
+</script>
+</body>
+</html>

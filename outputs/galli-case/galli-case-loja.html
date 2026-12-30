@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Case lojas de roupa Galli: como mídia, atendimento e mensuração ajudaram uma loja multimarcas a vender mais com menos investimento.">
+  <title>Case lojas de roupa Galli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600;6..96,700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Brandbook Galli / Classe Marketing Digital */
+      --cream: #F3E9D7;
+      --caramel: #B08968;
+      --mocha: #7A553A;
+      --cappuccino: #D6BFA6;
+      --espresso: #3B2A22;
+      --ink: var(--espresso);
+      --ink-soft: var(--mocha);
+      --paper: var(--cream);
+      --paper-2: var(--cappuccino);
+      --lime: var(--cappuccino);
+      --lime-dark: var(--mocha);
+      --red: var(--caramel);
+      --muted: var(--mocha);
+      --on-dark: var(--cream);
+      --on-dark-muted: var(--cappuccino);
+      --line: rgba(59, 42, 34, .18);
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(59, 42, 34, .14);
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "DM Sans", system-ui, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--lime); font-size: .75rem; font-weight: 700;
+      letter-spacing: .13em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: currentColor; }
+    h1, h2, h3 { font-family: "Bodoni Moda", Georgia, serif; font-weight: 500; letter-spacing: -.045em; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: clamp(3.2rem, 7vw, 6.8rem); line-height: .9; max-width: 1040px; margin-bottom: 28px; }
+    h2 { font-size: clamp(2.2rem, 4.8vw, 4.7rem); line-height: .96; max-width: 800px; margin-bottom: 24px; }
+    h3 { font-size: 1.35rem; line-height: 1.05; margin-bottom: 11px; }
+    .lead { max-width: 620px; color: var(--on-dark-muted); font-size: clamp(1.05rem, 1.6vw, 1.3rem); }
+    .dark { color: var(--on-dark); background: var(--ink); }
+    .dark .muted { color: var(--on-dark-muted); }
+    .muted { color: var(--muted); }
+    .accent { color: var(--lime-dark); }
+    .section { padding: 112px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 44px; }
+    .section-head p { max-width: 420px; margin-bottom: 5px; color: var(--muted); }
+
+    .topbar {
+      position: absolute; inset: 0 0 auto; z-index: 2;
+      display: flex; justify-content: space-between; align-items: center;
+      width: min(var(--max), calc(100% - 48px)); margin: 24px auto 0;
+      color: var(--on-dark); font-size: .82rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark { width: 13px; height: 13px; background: var(--lime); border-radius: 50%; }
+    .topbar .tag { color: var(--on-dark-muted); }
+    .hero { min-height: 780px; display: grid; place-items: center; position: relative; overflow: hidden; padding: 160px 0 120px; }
+    .hero::before {
+      content: ""; position: absolute; width: 760px; height: 760px; right: -170px; top: 60px;
+      border: 1px solid rgba(214,191,166,.25); border-radius: 50%;
+      box-shadow: 0 0 0 70px rgba(214,191,166,.05), 0 0 0 140px rgba(214,191,166,.03);
+    }
+    .hero::after { content: ""; position: absolute; inset: auto -10% -30%; height: 45%; background: radial-gradient(ellipse, rgba(176,137,104,.22), transparent 65%); }
+    .hero-grid { position: relative; z-index: 1; width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .hero h1 span { color: var(--lime); }
+    .hero-note { margin-top: 50px; display: flex; align-items: center; gap: 14px; color: var(--on-dark-muted); font-size: .9rem; }
+    .hero-note strong { color: var(--on-dark); }
+    .hero-note .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+    .hero-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 24px; color: var(--on-dark); font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
+    .hero-link span { color: var(--lime); font-size: 1.2rem; transition: transform .2s ease; }
+    .hero-link:hover span { transform: translateY(3px); }
+
+    .proof { background: var(--lime); padding: 24px 0; }
+    .proof-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .proof-item { border-left: 1px solid rgba(19,23,20,.25); padding-left: 22px; }
+    .proof-item:first-child { border-left: 0; padding-left: 0; }
+    .proof-value { font: 600 clamp(1.8rem, 3.4vw, 3rem)/1 "Bodoni Moda", Georgia, serif; letter-spacing: -.06em; }
+    .proof-label { margin-top: 6px; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+
+    .problem { background: var(--paper-2); }
+    .problem-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 72px; align-items: center; }
+    .problem-copy p { max-width: 570px; color: var(--muted); font-size: 1.1rem; }
+    .flow { position: relative; display: grid; gap: 0; }
+    .flow-step { position: relative; display: grid; grid-template-columns: 50px 1fr; align-items: center; min-height: 88px; padding: 18px 22px; background: rgba(255,255,255,.54); border: 1px solid var(--line); }
+    .flow-step:first-child { border-radius: var(--radius) var(--radius) 0 0; }
+    .flow-step:last-child { border-radius: 0 0 var(--radius) var(--radius); }
+    .flow-step::after { content: "↓"; position: absolute; bottom: -18px; left: 20px; z-index: 1; width: 20px; height: 20px; color: var(--ink); background: var(--lime); border-radius: 50%; text-align: center; font-weight: 700; line-height: 19px; }
+    .flow-step:last-child::after { display: none; }
+    .flow-step strong { display: block; font-size: 1rem; }
+    .flow-step small { color: var(--muted); }
+    .flow-num { font: 600 1.3rem/1 "Bodoni Moda", Georgia, serif; color: var(--lime-dark); }
+    .flow-step.break { background: rgba(176,137,104,.12); border-color: rgba(176,137,104,.48); }
+    .flow-step.break .flow-num, .flow-step.break strong { color: var(--mocha); }
+
+    .solution { background: var(--paper); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { min-height: 270px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+    .card:nth-child(2) { background: var(--ink); color: var(--on-dark); }
+    .card:nth-child(2) .muted { color: var(--on-dark-muted); }
+    .card-index { display: flex; justify-content: space-between; margin-bottom: 76px; color: var(--lime-dark); font: 600 .8rem/1 "Bodoni Moda", Georgia, serif; }
+    .card p { margin-bottom: 0; color: var(--muted); }
+    .card:nth-child(2) p { color: var(--on-dark-muted); }
+    .pill { display: inline-block; padding: 7px 10px; border-radius: 999px; background: rgba(214,191,166,.28); color: var(--lime-dark); font-size: .72rem; font-weight: 700; }
+
+    .results { background: var(--ink); color: var(--on-dark); }
+    .results .section-head p { color: var(--on-dark-muted); }
+    .results-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 20px; }
+    .chart-card, .callout { padding: 32px; border: 1px solid rgba(243,233,215,.18); border-radius: var(--radius); background: rgba(243,233,215,.045); }
+    .chart-card { min-height: 390px; }
+    .chart-title { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 36px; font-weight: 700; }
+    .legend { color: var(--on-dark-muted); font-size: .8rem; font-weight: 500; }
+    .legend i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: var(--lime); }
+    .bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: end; height: 230px; border-bottom: 1px solid rgba(243,233,215,.18); }
+    .bar-group { display: grid; grid-template-rows: 1fr auto; gap: 12px; height: 100%; align-items: end; text-align: center; }
+    .bar { width: min(100%, 92px); min-height: 18px; margin-inline: auto; border-radius: 8px 8px 0 0; background: var(--lime); }
+    .bar-group:nth-child(2) .bar { background: var(--paper-2); }
+    .bar-group:nth-child(3) .bar { background: var(--red); }
+    .bar-label { color: var(--on-dark-muted); font-size: .8rem; }
+    .bar-value { align-self: end; margin-bottom: 8px; font: 600 1.05rem/1 "Bodoni Moda", Georgia, serif; }
+    .callout { display: flex; flex-direction: column; justify-content: space-between; background: var(--lime); color: var(--ink); border-color: transparent; }
+    .callout .eyebrow { color: var(--ink); }
+    .callout .eyebrow::before { background: var(--ink); }
+    .callout strong { display: block; max-width: 330px; font: 600 clamp(2.2rem, 4.2vw, 4.2rem)/.95 "Bodoni Moda", Georgia, serif; letter-spacing: -.07em; }
+    .callout p { margin: 0; max-width: 320px; color: rgba(59,42,34,.78); }
+
+    .funnel { background: var(--paper); }
+    .funnel-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: center; }
+    .funnel-copy p { max-width: 480px; color: var(--muted); font-size: 1.1rem; }
+    .funnel-list { display: grid; gap: 14px; }
+    .funnel-row { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+    .funnel-row strong { display: block; font-size: 1rem; }
+    .funnel-row small { color: var(--muted); }
+    .funnel-row .value { font: 600 1.5rem/1 "Bodoni Moda", Georgia, serif; }
+    .funnel-row.highlight-row { margin-top: 6px; border: 1px solid var(--lime-dark); border-radius: 13px; background: rgba(214,191,166,.28); }
+
+    .lesson { background: var(--paper-2); }
+    .lesson-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .lesson-card { padding: 28px 0 0; border-top: 2px solid var(--ink); }
+    .lesson-card b { display: block; margin-bottom: 22px; color: var(--red); font: 600 2.2rem/1 "Bodoni Moda", Georgia, serif; }
+    .lesson-card p { margin-bottom: 0; color: var(--muted); }
+    .lesson-card strong { color: var(--ink); }
+
+    .closing { min-height: 570px; display: grid; align-items: center; background: var(--ink); color: var(--on-dark); position: relative; overflow: hidden; }
+    .closing::before { content: "GALLI"; position: absolute; right: -20px; bottom: -35px; color: rgba(214,191,166,.12); font: 600 22vw/.8 "Bodoni Moda", Georgia, serif; letter-spacing: -.11em; }
+    .closing-content { position: relative; z-index: 1; }
+    .closing h2 { max-width: 900px; }
+    .closing h2 span { color: var(--lime); }
+    .closing-meta { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 54px; color: var(--on-dark-muted); font-size: .86rem; }
+    .closing-meta strong { color: var(--on-dark); }
+    footer { padding: 25px 0; background: var(--espresso); color: var(--caramel); font-size: .75rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 20px; }
+    .source { margin-top: 16px; color: var(--mocha); font-size: .72rem; }
+
+    [data-pretext] { transition: height .15s ease; }
+    @media (max-width: 900px) {
+      .section { padding: 84px 0; }
+      .problem-grid, .funnel-grid, .results-grid { grid-template-columns: 1fr; gap: 42px; }
+      .proof-grid { grid-template-columns: repeat(2, 1fr); }
+      .proof-item:nth-child(3) { border-left: 0; padding-left: 0; }
+      .cards, .lesson-grid { grid-template-columns: 1fr; }
+      .card { min-height: 230px; }
+      .card-index { margin-bottom: 50px; }
+    }
+    @media (max-width: 600px) {
+      .wrap, .topbar, .hero-grid { width: min(var(--max), calc(100% - 32px)); }
+      .hero { min-height: 680px; padding-top: 130px; }
+      h1 { font-size: clamp(3rem, 16vw, 5.1rem); }
+      .section-head { display: block; }
+      .section-head p { margin-top: 20px; }
+      .proof-grid { gap: 22px 14px; }
+      .proof-item { padding-left: 14px; }
+      .proof-value { font-size: 1.8rem; }
+      .topbar .tag { display: none; }
+      .chart-card, .callout { padding: 22px; }
+      .bars { gap: 10px; }
+      .flow-step { grid-template-columns: 36px 1fr; padding-inline: 16px; }
+      .closing { min-height: 520px; }
+      footer .wrap { display: block; }
+      footer .wrap span { display: block; margin-top: 8px; }
+    }
+    @media print {
+      .hero, .results, .closing { break-before: page; }
+      .section { padding: 70px 0; }
+      .hero { min-height: 92vh; }
+      a { text-decoration: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero dark" aria-label="Abertura do case">
+    <div class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span> V4 Company / Case</div>
+      <div class="tag">Moda & varejo local</div>
+    </div>
+    <div class="hero-grid">
+      <span class="eyebrow">Galli · Dracena/SP</span>
+      <h1 data-pretext>Case lojas de roupa <span>Galli.</span></h1>
+      <p class="lead" data-pretext>Como mídia, atendimento e mensuração ajudaram uma loja multimarcas a vender mais com menos investimento.</p>
+      <div class="hero-note"><span class="dot" aria-hidden="true"></span><span><strong>Dados reportados</strong> · maio vs. 1–11 de junho de 2026</span></div>
+      <a class="hero-link" href="#results">Ver o impacto no recorte <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <section class="proof" aria-label="Resumo dos resultados">
+    <div class="wrap proof-grid">
+      <div class="proof-item"><div class="proof-value">-56%</div><div class="proof-label">investimento em mídia</div></div>
+      <div class="proof-item"><div class="proof-value">16 → 23</div><div class="proof-label">conversas/leads reportados</div></div>
+      <div class="proof-item"><div class="proof-value">R$ 618 → R$ 116</div><div class="proof-label">custo por venda calculado</div></div>
+      <div class="proof-item"><div class="proof-value">3 → 7</div><div class="proof-label">vendas no recorte</div></div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section problem" aria-labelledby="problem-title">
+      <div class="wrap problem-grid">
+        <div class="problem-copy">
+          <span class="eyebrow" style="color:var(--lime-dark)">O ponto de partida</span>
+          <h2 id="problem-title" data-pretext>O problema não era só gerar demanda. Era enxergar a venda.</h2>
+          <p data-pretext>A Galli já tinha marca, loja, atendimento e público. O desafio era transformar interesse em uma venda visível: parte das pessoas perguntava no WhatsApp, parte ia direto para a loja e a origem nem sempre ficava registrada.</p>
+          <p class="source">Diagnóstico recorrente nas reuniões de abril e maio: medir vendas vindas da mídia era a principal trava.</p>
+        </div>
+        <div class="flow" aria-label="Caminho da mídia até a compra">
+          <div class="flow-step"><span class="flow-num">01</span><div><strong>Anúncio local</strong><small>Oferta, marca ou produto visto no Meta Ads</small></div></div>
+          <div class="flow-step"><span class="flow-num">02</span><div><strong>Mensagem ou visita</strong><small>Cliente tira dúvida, pede preço ou vai à loja</small></div></div>
+          <div class="flow-step break"><span class="flow-num">03</span><div><strong>Onde a venda nasceu?</strong><small>Sem origem registrada, o investimento vira opinião</small></div></div>
+          <div class="flow-step"><span class="flow-num">04</span><div><strong>Caixa</strong><small>Venda registrada e analisada</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section solution" aria-labelledby="solution-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow" style="color:var(--lime-dark)">A resposta</span><h2 id="solution-title" data-pretext>Três frentes para transformar mídia em movimento de loja.</h2></div>
+          <p data-pretext>O trabalho saiu de “impulsionar anúncio” e passou a conectar aquisição, mensuração e atendimento — porque conversa sem fechamento não paga a conta.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="card-index"><span>01</span><span class="pill">Aquisição</span></div><h3>Oferta de varejo</h3><p>Campanhas com produto, preço e uma chamada clara para a pessoa mandar mensagem ou visitar a loja.</p></article>
+          <article class="card"><div class="card-index"><span>02</span><span class="pill">Mensuração</span></div><h3>O clique ganhou origem</h3><p>LP de um clique, UTMs, fbclid, CRM e eventos passaram a formar uma trilha entre anúncio, lead e venda.</p></article>
+          <article class="card"><div class="card-index"><span>03</span><span class="pill">Comercial</span></div><h3>Marketing e vendedor na mesma meta</h3><p>O plano passou a incluir follow-up, rotina por vendedora, metas semanais e aumento de ticket, não só mais tráfego.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section results" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">O resultado</span><h2 id="results-title" data-pretext>Mais vendas, com menos investimento.</h2></div>
+          <p data-pretext>O comparativo é exclusivamente entre maio e os primeiros 11 dias de junho. Mesmo com uma janela menor, o recorte reportado mostra mais conversas e vendas com menos investimento.</p>
+        </div>
+        <div class="results-grid">
+          <div class="chart-card">
+            <div class="chart-title"><span>Maio vs. 1–11 de junho</span><span class="legend"><i></i>junho parcial</span></div>
+            <div class="bars" role="img" aria-label="Investimento caiu 56 por cento, de 1854 reais e 6 centavos para 816 reais e 27 centavos; conversas e leads reportados subiram de 16 para 23; vendas subiram de 3 para 7">
+              <div class="bar-group"><div><div class="bar" style="height: 56%"></div><div class="bar-value">-56%</div></div><div class="bar-label">Investimento</div></div>
+              <div class="bar-group"><div><div class="bar" style="height: 44%"></div><div class="bar-value">16 → 23</div></div><div class="bar-label">Leads</div></div>
+              <div class="bar-group"><div><div class="bar" style="height: 86%"></div><div class="bar-value">3 → 7</div></div><div class="bar-label">Vendas</div></div>
+            </div>
+            <p class="source">Fonte: relatório de junho e check-in. Maio (mês completo) foi comparado com os primeiros 11 dias de junho; “conversas/leads” é o recorte reportado.</p>
+          </div>
+          <aside class="callout"><span class="eyebrow">Leitura rápida</span><strong>R$ 618,02 → R$ 116,61</strong><p>Custo por venda calculado. No mesmo recorte, o faturamento reportado foi de R$ 2.058 para R$ 2.867 e o ROAS informado, de 1,11x para 3,51x. Junho contempla apenas os primeiros 11 dias.</p></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section funnel" aria-labelledby="funnel-title">
+      <div class="wrap funnel-grid">
+        <div class="funnel-copy"><span class="eyebrow" style="color:var(--lime-dark)">A restrição certa</span><h2 id="funnel-title" data-pretext>Mais tráfego não resolvia sozinho.</h2><p data-pretext>A restrição dominante era transformar intenção em venda, com registro confiável da jornada.</p></div>
+        <div class="funnel-list">
+          <div class="funnel-row"><div><strong>Investimento em mídia</strong><small>Maio completo → 1–11 de junho (parcial)</small></div><div class="value">R$ 1.854,06 → R$ 816,27</div></div>
+          <div class="funnel-row"><div><strong>Conversas/leads reportados</strong><small>Maio completo → 1–11 de junho (parcial)</small></div><div class="value">16 → 23</div></div>
+          <div class="funnel-row"><div><strong>Custo por venda calculado</strong><small>Investimento dividido pelas vendas</small></div><div class="value">R$ 618,02 → R$ 116,61</div></div>
+          <div class="funnel-row highlight-row"><div><strong>Vendas</strong><small>Maio completo → 1–11 de junho (parcial)</small></div><div class="value accent">3 → 7</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section lesson" aria-labelledby="lesson-title">
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow" style="color:var(--lime-dark)">O que uma loja pode levar</span><h2 id="lesson-title" data-pretext>O que mudou entre maio e os primeiros 11 dias de junho.</h2></div><p data-pretext>O case mostra como responder três perguntas antes de escalar.</p></div>
+        <div class="lesson-grid">
+          <article class="lesson-card"><b>01</b><h3>Qual oferta faz alguém agir?</h3><p><strong>Produto + preço + motivo real para agir.</strong> Varejo precisa de um próximo passo concreto, não de uma mensagem genérica.</p></article>
+          <article class="lesson-card"><b>02</b><h3>Como provar de onde veio a venda?</h3><p><strong>Origem no clique, no CRM e no caixa.</strong> Sem isso, faturamento e marketing contam histórias diferentes.</p></article>
+          <article class="lesson-card"><b>03</b><h3>O que acontece depois da mensagem?</h3><p><strong>Follow-up e venda consultiva.</strong> A mídia abre a conversa; o comercial transforma intenção em ticket.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" aria-label="Encerramento do case">
+      <div class="wrap closing-content">
+        <span class="eyebrow">A pergunta para a sua loja</span>
+        <h2 data-pretext>Para uma loja, o ponto não é apenas anunciar. É <span>tornar a venda visível, eficiente e repetível.</span></h2>
+        <div class="closing-meta"><span><strong>Case:</strong> Galli · Moda e lifestyle</span><span><strong>Período:</strong> maio vs. 1–11 jun/2026 (junho parcial)</span><span><strong>Fonte:</strong> Growth Pack, relatório de junho e reuniões</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>V4 Company · Case Galli</span><span>Material de apresentação · Valores reportados; custo por venda calculado a partir do investimento e das vendas</span></div></footer>
+
+  <!-- FALLBACK: vendor/pretext.js missing, using CDN. CSS remains the source of truth if offline. -->
+  <script type="module">
+    const nodes = [...document.querySelectorAll('[data-pretext]')];
+    async function wirePretext() {
+      try {
+        const { prepare, layout } = await import('https://esm.sh/@chenglou/pretext');
+        await document.fonts.ready;
+        const handles = new Map();
+        const refresh = () => {
+          nodes.forEach((node) => {
+            const style = getComputedStyle(node);
+            const handle = handles.get(node) || prepare(node.textContent, `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`);
+            handles.set(node, handle);
+            const result = layout(handle, node.clientWidth, parseFloat(style.lineHeight));
+            if (result.height) node.style.minHeight = `${result.height}px`;
+          });
+        };
+        const observer = new ResizeObserver(refresh);
+        observer.observe(document.body);
+        refresh();
+      } catch (error) {
+        console.info('Pretext indisponível; layout CSS mantido.', error?.message || error);
+      }
+    }
+    wirePretext();
+  </script>
+</body>
+</html>

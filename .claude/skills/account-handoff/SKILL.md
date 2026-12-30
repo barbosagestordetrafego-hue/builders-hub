@@ -1,453 +1,286 @@
 ---
 name: account-handoff
-description: 'Primeira skill que o account roda quando recebe um cliente novo de vendas. Le form de kickoff + transcript da reuniao de vendas (+ proposta comercial opcional) e gera a primeira versao da KB do cliente: resumo de vendas, form estruturado, perguntas pro kickoff, promessas e riscos, CLAUDE.md/AGENTS.md preliminares, Mission Control preliminar e um deck HTML interativo com modo Account/Cliente pra conduzir a reuniao de kickoff. Use quando o usuario rodar /account-handoff, disser que recebeu um cliente novo de vendas, ou que precisa transformar form+reuniao de vendas em KB pra preparar a primeira reuniao da operacao.'
+description: 'Fluxo de offboarding e transição de clientes que estão saindo. Lê toda a KB, consolida performance, aprendizados, escopo, acessos, pendências e riscos, e gera pacote interno + materiais cliente-facing para encerramento. Use sempre que o account disser que um cliente está saindo, pediu cancelamento, encerrou o projeto, precisa fazer offboarding, handoff de saída ou documentação final.'
 area: account
 author: guilhermelippert
-version: 1.0.0
+version: 2.0.0
 ---
 
-# /account-handoff
+# /account-handoff — offboarding
 
-Transforme **form de kickoff + transcript da reuniao de vendas** na **primeira versao da Knowledge Base** e do **Mission Control** de um cliente que acabou de sair de vendas. O entregavel estrela e um **deck HTML interativo** com **dois modos**:
-- **Modo Account** (default) — account abre antes da reuniao, ve toda a analise interna (chips de factibilidade + alertas internos com red flags).
-- **Modo Cliente** — account aperta antes de compartilhar tela. Esconde analise interna. Cliente so ve linguagem diplomatica e neutra.
+Transforme a KB de um cliente que está saindo em um pacote de **offboarding, encerramento e transição documentada**. O nome da skill é mantido por compatibilidade com o comando existente, mas o fluxo desta versão é de saída, não de entrada de vendas.
 
-**Diferente de `/contexto`** (continua, atualiza KB ao longo da operacao), `/account-handoff` e a **primeira** skill que roda na transicao vendas → operacao. **Diferente de `/account-pesquisa-profunda-cliente`** (pesquisa externa via Deep Research), `/account-handoff` consome **material interno** (form, reuniao, proposta).
+O objetivo é preservar contexto, números, aprendizados, ativos, decisões e responsabilidades sem inventar dados, sem apagar histórico e sem remover acessos automaticamente.
 
-## Posicionamento no fluxo
+## Quando usar
 
-1. `/novo-cliente` — cria a pasta (pre-requisito).
-2. **`/account-handoff`** — esta skill (consome inputs de vendas).
-3. `/account-pesquisa-profunda-cliente` — sugerida no fim (pesquisa externa).
-4. **Reuniao de kickoff** com o cliente (account abre o deck HTML em modo Cliente, marca confirmado/ajustar/lacuna ao vivo).
-5. `/contexto` — consolida tudo (incluindo o JSON exportado do deck) num CLAUDE.md/AGENTS.md final e atualiza `mission-control/`.
+Use quando o account disser ou der contexto de que:
 
-## Principios
+- o cliente está saindo, cancelou ou pediu encerramento;
+- o projeto acabou ou foi pausado;
+- é preciso preparar offboarding, handoff final ou documentação de saída;
+- é necessário entregar resumo de performance, acessos, campanhas, criativos e pendências;
+- a conta precisa ser arquivada para uma futura retomada.
 
-- Nao inventar fatos. Separar **EVIDENCIA** (do form/transcript/proposta) vs **INFERENCIA** vs **LACUNA**.
-- Material interno tem prioridade absoluta sobre suposicao.
-- **Roda com o que tem.** Lacuna nao bloqueia — vira pergunta no `03-perguntas-kickoff.md` e item `❓` no deck.
-- Nao criar pasta de cliente aqui. Cliente inexistente → manda pra `/novo-cliente` e para.
-- Nao transcrever audio. Se vier so link de gravacao, oriente o usuario a rodar Read.ai/Fireflies primeiro.
-- **Linguagem cliente-facing por padrao.** O deck vai ser compartilhado com o cliente — analise critica fica em `alertaInterno` (so visivel em Modo Account) e nos markdowns internos.
-- Portugues brasileiro em tudo.
+Não use este fluxo para kickoff de cliente novo. Se a intenção for vendas → operação, encaminhe para a skill de handoff de entrada correspondente quando existir.
 
-## Passo 1 — Identificar e validar a pasta do cliente
+## Princípios
 
-1. Pergunte qual o cliente (ou detecte da pasta corrente, se ja estiver dentro de `squads/{squad}/clientes/{cliente}/`).
-2. Se a pasta nao existir, **pare** e mande:
-   > "Cliente ainda nao existe. Roda `/novo-cliente` primeiro pra criar a pasta dentro do squad. Depois volta aqui."
-3. Trabalhe em `squads/{squad}/clientes/{cliente}/docs/handoff/`. Crie `docs/handoff/inputs/` se nao existir.
+- Não invente motivo, data efetiva, último dia, aceite, números ou entregas.
+- Separe sempre EVIDÊNCIA, INFERÊNCIA e LACUNA.
+- A solicitação do usuário pode confirmar que a conta está em saída; detalhes formais continuam como A CONFIRMAR quando não estiverem na KB.
+- Preserve aprendizados antigos mesmo quando o projeto termina.
+- Nunca registre senhas, tokens, chaves, cookies ou credenciais. Marque como [REDACTED] se aparecerem.
+- Não pause campanhas, remova usuários, transfira ativos ou altere contratos sem autorização explícita e confirmação do alvo.
+- Linguagem cliente-facing deve ser consultiva, objetiva e sem culpa.
+- O relatório interno pode conter riscos e divergências; o material do cliente não pode expor falhas internas, acusações ou credenciais.
+- Se houver recomendação estratégica, diferencie o que foi entregue do que é apenas recomendação futura.
 
-## Passo 2 — Coletar inputs
+## Passo 1 — Identificar e validar a KB
 
-Verifique o que ja tem em `docs/handoff/inputs/`:
+1. Detecte o cliente pela pasta corrente ou peça o caminho.
+2. Trabalhe obrigatoriamente em squads/{squad}/clientes/{cliente}/.
+3. Se a pasta não existir, pare e diga:
+   "Cliente ainda não existe. Roda /novo-cliente primeiro para criar a pasta dentro do squad."
+4. Confirme que a pasta tem estrutura de cliente: calls, docs, campanhas ou checkins.
+5. Crie docs/offboarding/ se não existir.
+6. Não abra .env. Pode ler .env.example apenas para entender nomes de integrações, nunca valores.
 
-```bash
-ls "squads/{squad}/clientes/{cliente}/docs/handoff/inputs/" 2>/dev/null
-```
+Se a saída não estiver explícita no pedido, confirme antes de gerar documentos. Se o usuário disser claramente que o cliente está saindo, prossiga e marque os detalhes formais ausentes como A CONFIRMAR.
 
-**Se a pasta tem arquivos**, liste o que encontrou e pergunte se pode prosseguir.
+## Passo 2 — Ler a KB inteira
 
-**Se a pasta esta vazia**, peca (uma vez, em bloco):
+Leia todos os arquivos não sensíveis da pasta do cliente:
 
-> Joga em `docs/handoff/inputs/`:
-> 1. **Form de kickoff** em markdown (exportado do Google Forms ou similar). Esperado.
-> 2. **Transcript da reuniao de vendas** em markdown (Anotacoes do Gemini, Read.ai, Otter, Fireflies, etc). Esperado.
-> 3. **Proposta comercial** (PDF, markdown, qualquer formato). Opcional — se nao tiver, sigo sem.
->
-> Se voce so tem link de gravacao (Drive/Meet) sem transcript, roda no Read.ai ou Fireflies antes — eu nao transcrevo audio.
->
-> Aperta enter quando os arquivos estiverem la.
+- CLAUDE.md e AGENTS.md;
+- links.md;
+- tudo em calls/;
+- tudo em checkins/;
+- tudo em docs/;
+- tudo em campanhas/;
+- tudo em mission-control/;
+- qualquer pasta de landing page, relatórios ou ativos;
+- arquivos existentes em docs/offboarding/.
 
-**Filosofia:** se vier so um dos dois (form OU transcript), prossiga mesmo assim. Cada lacuna vira pergunta a mais no kickoff. Nao trave.
+Não leia o conteúdo de .env. Não trate links externos como evidência consultada se o conteúdo não estiver localmente disponível.
 
-## Passo 3 — Ler todos os inputs por completo
+Para cada fonte, registre:
 
-Leia **todos** os arquivos em `docs/handoff/inputs/` integralmente. Nao pule. Para cada arquivo, identifique:
+- período e tipo de material;
+- escopo e entregas realizadas;
+- metas, investimento e métricas;
+- campanhas, criativos, copies e aprendizados;
+- contatos e responsáveis;
+- decisões, promessas e pendências;
+- integrações e acessos;
+- divergências entre documentos;
+- itens que precisam de confirmação para encerrar.
 
-- O que e (form? transcript? proposta?)
-- Quem disse o que (no transcript: vendedor V4 vs cliente)
-- Datas, valores, prazos, KPIs mencionados
-- Links uteis (Drive de vendas, gravacao, deck da proposta, site, redes do cliente)
-- **Inconsistencias** entre fontes (form diz X, reuniao diz Y) — viram alertas internos
+Se um arquivo for muito grande, leia por partes até o fim e registre qualquer corte técnico na resposta final.
 
-## Passo 4 — Gerar os 4 markdowns em `docs/handoff/`
+## Passo 3 — Classificar o estado de saída
 
-> Em todos os markdowns: marque cada afirmacao como **EVIDENCIA** (cita fonte: form/transcript/proposta + trecho), **INFERENCIA** (deduzido do conjunto), ou **LACUNA** (nao tem).
+Use uma das categorias abaixo, sempre com fonte:
 
-### `00-resumo-vendas.md` — Resumo executivo
+- PROJETO ENCERRADO — há confirmação explícita de encerramento;
+- SAÍDA CONFIRMADA, FORMALIZAÇÃO PENDENTE — o account confirmou a saída, mas faltam data, motivo ou aceite;
+- EM NEGOCIAÇÃO — existe intenção de saída, mas a decisão ainda não está concluída;
+- PAUSADO — a operação está parada, sem evidência suficiente de encerramento;
+- INDEFINIDO — os materiais não permitem classificar.
 
-Estrutura: o que foi vendido (servico, escopo, prazo, valor, inicio), contatos do cliente, expectativas em ordem de prioridade, time V4 envolvido, dados da reuniao de vendas.
+Não transforme uma queda de performance em encerramento. Não trate ausência de dados como prova de que uma entrega não aconteceu; escreva não localizado ou A CONFIRMAR.
 
-### `02-form-kickoff.md` — Form estruturado
+## Passo 4 — Diagnosticar o fechamento
 
-Reorganize o form bruto em secoes claras: identidade, oferta, mercado, digital, objetivo de marketing, KPIs, restricoes, preferencias. Mantenha respostas literais entre aspas quando o cliente respondeu algo importante. Marque campos vazios como `LACUNA`.
+Antes de escrever recomendações, responda:
 
-(Pulo dos numeros 01 e 05: reservados pra possivel expansao.)
+### O que precisa ser preservado?
 
-### `03-perguntas-kickoff.md` — Perguntas pro kickoff
+- Números e períodos;
+- aprendizados validados e hipóteses não testadas;
+- campanhas, criativos, copies e briefings;
+- acessos, responsáveis e integrações;
+- pendências e entregas finais;
+- contexto da relação com o cliente.
 
-A lista que o account vai usar pra **conduzir** a primeira reuniao com o cliente. Tres categorias:
+### O que precisa ser fechado?
 
-```markdown
-# Perguntas pro kickoff
+- data de solicitação, data efetiva e último dia de operação;
+- motivo formal, responsável pelo aceite e canal de entrega;
+- escopo final e entregas ainda esperadas;
+- atribuição de receita, vendas e conversões;
+- situação de campanhas, ativos e acessos;
+- necessidade de rotação ou remoção de acessos após aceite.
 
-## 1. Confirmar (validar com o cliente o que vendas anotou)
-- [ ] Confirmar que escopo combinado foi [X].
-- [ ] Confirmar contato principal e [Nome].
+### Restrição de encerramento
 
-## 2. Aprofundar (informacao parcial nos inputs)
-- [ ] Qual o ticket medio real do produto X? (form diz "varia").
+Se houver um gargalo para concluir o offboarding, nomeie-o: por exemplo, falta de aceite, dados sem atribuição, ativos espalhados ou acessos não inventariados. Marque a análise como INFERÊNCIA quando não for uma afirmação direta da fonte.
 
-## 3. Cobrir lacunas (dados que nao apareceram em lugar nenhum)
-- [ ] Qual o budget mensal de midia disponivel? (LACUNA total).
-- [ ] Tem conta de Meta/Google Ads ja criada? Acesso?
-- [ ] Quem aprova criativo final?
-```
+## Passo 5 — Gerar o relatório interno
 
-### `04-promessas-e-riscos.md` — Promessas de vendas e analise de risco
+Crie docs/offboarding/offboarding.md com no máximo 150 linhas, salvo quando a quantidade de dados exigir mais detalhe. Use esta estrutura:
 
-**Esta e a parte mais importante.** Liste cada promessa que vendas fez (escopo, prazo, KPI, entrega) e classifique:
+# Offboarding — [Cliente]
 
-```markdown
-# Promessas de vendas e riscos
+- Tipo e status;
+- squad;
+- responsável pelo registro;
+- última atualização.
 
-## Promessas explicitas (o que cliente espera)
-| # | Promessa | Fonte | Factibilidade | Justificativa |
-|---|----------|-------|---------------|---------------|
-| 1 | "Vamos entregar 50 leads/mes em 30 dias" | Reuniao 12:34 | 🟡 Otimista | Setor X tipicamente faz CPL R$80; com R$3k/mes da 37 leads, nao 50 |
-| 2 | LP no ar em 2 semanas | Form | 🟢 Factivel | Escopo simples, sem integracao |
-| 3 | ROAS 4 garantido | Reuniao 28:10 | 🔴 Perigoso | Setor faz ROAS 2-3 medio; cliente nunca rodou antes |
+## 1. Status de encerramento
 
-## KPIs prometidos
-- [Lista do que vendas falou que ia entregar]
+Tabela com status contratual, intenção de saída, data de solicitação, data efetiva, último dia, motivo, aceite e responsável pela confirmação. Toda ausência vira A CONFIRMAR.
 
-## Red flags
-- [Coisas que vao virar problema]
+## 2. Resumo executivo
 
-## Compromissos da V4 (alem do escopo)
-- [Coisas que vendas falou que faria fora do contrato]
-```
+Quem é o cliente, o que foi operado, números principais, principal aprendizado e estado da relação.
 
-> **Padroes de factibilidade:** 🟢 Factivel · 🟡 Otimista (precisa validar) · 🔴 Perigoso (alta chance de bola fora).
+## 3. Escopo operado
 
-## Passo 5 — Popular `CLAUDE.md` e `AGENTS.md` preliminares
+Liste somente frentes evidenciadas nos arquivos.
 
-Na **raiz** da pasta do cliente, escreva `CLAUDE.md` e `AGENTS.md` com o mesmo conteudo preliminar. Marque claramente que e preliminar:
+## 4. Performance disponível
 
-```markdown
-# [Nome do Cliente] (KB preliminar pos-handoff)
+Mostre tabelas com período, investimento, receita, leads, vendas, CAC, ROAS ou outras métricas encontradas. Não calcule atribuição com dados ambíguos.
 
-> ⚠️ **Esta KB e preliminar.** Foi gerada por `/account-handoff` antes do kickoff com o cliente. Apos a primeira reuniao, rode `/contexto` pra consolidar (vai puxar o `kickoff-resultado.json` exportado do deck).
+## 5. O que funcionou e aprendizados
 
-## Recursos
-Veja `links.md` na raiz pra todos os links uteis.
+Separe aprendizados validados, sinais parciais e hipóteses não testadas.
 
-## Negocio (do form + reuniao de vendas)
-- **Segmento:** [...]
-- **Produto/Servico:** [...]
-- **Publico-alvo:** [...]
-- **Diferenciais:** [...]
+## 6. Riscos e pendências
 
-## Operacao prevista
-- **Servico vendido:** [...]
-- **Investimento:** [...]
-- **KPIs combinados:** [veja `04-promessas-e-riscos.md` pra detalhe e factibilidade]
+Separe operação, mensuração, ativos, acessos, contrato e aceite.
 
-## Relacionamento
-- **Contatos do cliente:** [...]
-- **Time V4:** [...]
-- **Combinados:** [veja `00-resumo-vendas.md`]
+## 7. Checklist de handoff/encerramento
 
-## Pendencias pro kickoff
-Veja `03-perguntas-kickoff.md` — sao [N] perguntas pra fazer ao cliente na primeira reuniao.
+Inclua confirmar com cliente, entregar e registrar, fechar operação e segurança.
 
-## Riscos identificados no handoff
-[Lista breve dos red flags do `04-promessas-e-riscos.md`]
+## 8. Recomendações pós-encerramento
 
-## Quando trabalhar com este cliente
-- Le `links.md` antes de qualquer coisa.
-- Antes do kickoff, rode tambem `/account-pesquisa-profunda-cliente` pra ter pesquisa externa.
-- Apos o kickoff com o cliente, rode `/contexto` pra atualizar esta KB.
-```
+Diga o que preservar se houver retomada. Não abra novas frentes automaticamente.
 
-## Passo 6 — Criar `mission-control/` preliminar
+## 9. Fontes e lacunas
 
-Crie `mission-control/` na raiz do cliente com os arquivos abaixo. E a primeira versao do estado vivo da conta, antes do kickoff.
+Liste arquivos consultados e o que impede declarar encerramento definitivo.
 
-```text
-mission-control/
-|-- okr-quarter.md
-|-- apostas-vivas.md
-|-- combinados.md
-|-- personas-call.md
-|-- historico-checkins.md
-`-- historico-preparacoes.md
-```
+## Passo 6 — Gerar o material cliente-facing
 
-### `okr-quarter.md`
+Crie docs/offboarding/offboarding-cliente.html como documento A4 pronto para PDF.
 
-Extraia dos inputs qualquer objetivo/KPI vendido ou esperado. Se ainda nao houver OKR real, marque como preliminar:
+Requisitos:
 
-```markdown
-# OKRs do Quarter
+- HTML único, sem dependências locais obrigatórias;
+- visual profissional, limpo e positivo;
+- CSS inline;
+- @media print com tamanho A4 e sem controles;
+- hint de impressão por cinco segundos em tela;
+- sem alerta interno, acusação, credencial ou jargão de operação;
+- primeira pessoa do plural: entregamos, consolidamos, recomendamos;
+- mostrar apenas números com período e fonte;
+- usar A CONFIRMAR quando um detalhe formal ainda não puder ser divulgado como concluído.
 
-> Status: preliminar pos-handoff. Confirmar no kickoff e consolidar via `/contexto`.
+Estrutura:
 
-## Objetivo
-[EVIDENCIA/INFERENCIA/LACUNA]
+1. Capa e status do encerramento;
+2. Resumo executivo;
+3. Performance consolidada disponível;
+4. Escopo e entregas;
+5. Aprendizados e próximos cuidados;
+6. Checklist de transição e contatos pendentes.
 
-## Key Results
-- [ ] KR 1 - [fonte ou LACUNA]
+## Passo 7 — Gerar hand-off completo
 
-## A confirmar no kickoff
-- [...]
-```
+Quando o pedido for equivalente ao pacote produzido para Aura e Pele, crie também:
 
-### `apostas-vivas.md`
+- docs/handoff/hand-off-completo-YYYY-MM-DD.md — registro interno completo para quem assumir a conta ou arquivar o projeto;
+- docs/handoff/resumo-stakeholder-{slug}.md — resumo objetivo para liderança/stakeholder;
+- docs/handoff/resumo-stakeholder-{slug}.html — versão visual para leitura e encaminhamento.
 
-Crie 1 a 3 apostas iniciais, sempre marcadas como preliminares. Se nao houver informacao suficiente, deixe a tabela vazia com lacunas claras.
+O hand-off completo pode ter mais detalhe que o relatório interno, mas deve continuar baseado apenas na KB. O resumo de stakeholder deve caber em uma leitura rápida e separar receita total de receita atribuída à mídia.
 
-```markdown
-| Aposta (o que cremos) | Por que apostamos | Como mata (sinal + prazo) | Plano B se morrer |
-|---|---|---|---|
-| [INFERIDO - confirmar no kickoff] ... | ... | [A CONFIRMAR] | [A CONFIRMAR] |
-```
+## Passo 8 — Atualizar contexto e Mission Control
 
-### `combinados.md`
+Atualize CLAUDE.md e AGENTS.md com o status real da conta, sem apagar contexto histórico. Inclua:
 
-Registre promessas de vendas e pendencias do kickoff como combinados preliminares:
+- status de saída;
+- último período de operação conhecido;
+- link para o pacote de offboarding;
+- pendências formais;
+- orientação para não remover acessos sem aceite.
 
-```markdown
-# Combinados
+Atualize ou crie mission-control/ preservando histórico:
 
-## Pendentes para kickoff
-- [ ] Account confirmar {ponto} no kickoff [fonte]
+- okr-quarter.md: marque o objetivo como encerrado, pausado ou A CONFIRMAR; preserve KRs e fontes;
+- apostas-vivas.md: marque apostas como confirmadas, mortas ou não testadas apenas quando houver evidência;
+- combinados.md: separe pendentes, em andamento e feitos;
+- personas-call.md: preserve como referência de relacionamento;
+- historico-checkins.md: mantenha as calls em ordem cronológica;
+- historico-preparacoes.md: registre a preparação do offboarding.
 
-## Feitos
-- [x] Handoff de vendas processado em {data}
-```
+Não delete campanhas, relatórios, calls, checkins ou acessos documentados durante este fluxo.
 
-### `personas-call.md`
+## Passo 9 — Acessos e segurança
 
-Crie perfis iniciais dos stakeholders citados na venda. Use arquétipos com baixa confianca se ainda nao houver check-in:
+Crie uma seção de inventário com:
 
-```markdown
-# Personas das Calls
+- plataforma;
+- tipo de acesso;
+- responsável atual;
+- responsável de destino;
+- status: confirmado, pendente ou não localizado;
+- ação necessária.
 
-> Preliminar pos-handoff. Refinar com `account-checkin-review` apos calls reais.
+Nunca inclua o valor da senha ou token. Se encontrar credencial em fonte local, não reproduza. Recomende rotação e validação de 2FA, mas não execute a rotação sem autorização.
 
-## {Nome} - {papel}
-- **Arquétipo inicial:** [decisor agressivo / operacional cetico / estrategista / passivo] [INFERIDO]
-- **Voz:** [A CONFIRMAR]
-- **Gatilhos:** [...]
-```
+Não remova acessos automaticamente. A remoção só entra no checklist após:
 
-### `historico-checkins.md`
+1. aceite formal do pacote;
+2. confirmação do responsável de destino;
+3. registro da data e do alvo da remoção.
 
-Crie vazio, deixando claro que so recebe calls reais:
+## Passo 10 — Validação
 
-```markdown
-# Histórico de Check-ins e Calls
+Antes de concluir:
 
-> Apenas calls reais/transcripts. Preparacoes ficam em `historico-preparacoes.md`.
-```
+- confirme que os dois arquivos de contexto são idênticos;
+- confirme que todos os arquivos gerados existem;
+- rode diff --check;
+- valide HTML, JSON-LD e JavaScript inline quando existirem;
+- verifique que o material cliente-facing não contém alerta interno, senha, token ou acusação;
+- confira links relativos e fontes;
+- confirme que o histórico antigo foi preservado;
+- não declare encerramento definitivo se aceite/data/motivo ainda forem A CONFIRMAR.
 
-### `historico-preparacoes.md`
+## Resumo final para o usuário
 
-Registre a preparacao inicial:
+Informe:
 
-```markdown
-# Histórico de Preparações de Check-in
+Handoff de saída concluído para [cliente].
 
-## {YYYY-MM-DD} - handoff inicial
-**Resumo:** Mission Control preliminar criado a partir de vendas/form/proposta.
-**Pontos fracos a treinar:** [lacunas principais]
-```
-
-## Passo 7 — Atualizar `links.md`
-
-Abra `links.md` na raiz do cliente. Adicione na secao "Outros" qualquer link que apareceu nos inputs e ainda nao esta listado:
-
-- Gravacao da reuniao de vendas (Meet/Drive)
-- Pasta de vendas no Drive
-- Deck da proposta comercial
-- Site/redes do cliente
-- LinkedIn do contato principal
-- Qualquer ferramenta que cliente mencionou usar
-
-## Passo 8 — Gerar `docs/handoff/kickoff-deck.html`
-
-**Este e o entregavel estrela.** Single-page HTML interativo, sem CDN, com auto-save em localStorage e toggle Modo Account/Cliente.
-
-### Como gerar
-
-1. Leia o template `assets/template-kickoff.html` (espelhado nesta skill).
-2. Substitua o conteudo do `<script id="dados-handoff" type="application/json">...</script>` pelo JSON real do cliente.
-3. Salve o resultado em `docs/handoff/kickoff-deck.html`.
-
-### Schema do JSON
-
-```json
-{
-  "capa": {
-    "cliente": "Nome do Cliente",
-    "squad": "squad-x",
-    "account": "Nome do Account",
-    "dataGeracao": "2026-05-01",
-    "vendedor": "Nome do Vendedor"
-  },
-  "resumoVendas":   [ { "titulo": "...", "conteudo": "...", "alertaInterno": "..." } ],
-  "empresa":        [ { "titulo": "...", "conteudo": "...", "alertaInterno": "..." } ],
-  "promessas":      [ { "titulo": "...", "conteudo": "...", "factibilidade": "factivel|otimista|perigoso", "alertaInterno": "..." } ],
-  "acessos":        [ { "titulo": "...", "conteudo": "...", "alertaInterno": "..." } ],
-  "combinados":     [ { "titulo": "...", "conteudo": "...", "alertaInterno": "..." } ],
-  "perguntas":      [ { "titulo": "...", "conteudo": "...", "alertaInterno": "..." } ],
-  "proximosPassos": [ { "titulo": "...", "conteudo": "...", "alertaInterno": "..." } ]
-}
-```
-
-Cada bloco tem ate 4 campos:
-
-- **`titulo`** (obrigatorio) — frase curta, **cliente-facing** (vai aparecer na tela compartilhada).
-- **`conteudo`** (obrigatorio) — explicacao do bloco, **cliente-facing**. Suporta **negrito** com `**texto**`.
-- **`factibilidade`** (so na secao `promessas`, opcional) — `"factivel"`, `"otimista"` ou `"perigoso"`. Vira chip colorido **so visivel em Modo Account**.
-- **`alertaInterno`** (opcional, **so visivel em Modo Account**) — analise critica, red flags, dados sensiveis. Aqui mora "RECONCILIAR numeros", "INCONSISTENCIA grave", "verba insuficiente — preparar cliente". O account ve antes da reuniao pra saber o que cobrar com diplomacia.
-
-### Regras de linguagem
-
-**Em `titulo` e `conteudo` (visiveis ao cliente):**
-
-- Primeira pessoa do plural: "vamos alinhar", "vamos confirmar", "nossa estrategia".
-- Tom diplomatico: "vamos confirmar volume mensal" ❌ "RECONCILIAR numeros".
-- Sem jargao interno V4: nada de "lacuna", "perigoso", "promessa de vendas".
-- Sem expor erros do cliente: nao escreva "form contradiz reuniao" — vira pergunta neutra.
-- Sem expor falhas internas: nao escreva "vendedor prometeu X mas escopo nao tem".
-
-**Em `alertaInterno` (so account ve):**
-
-- Pode ser direto e tecnico: "🔴 INCONSISTENCIA grave", "Verba insuficiente pro setor", "Forcar definicao agora".
-- Inclui **a razao** da preocupacao + **o que o account deve fazer** ao chegar nesse bloco na reuniao.
-
-### Exemplo de bom contraste
-
-```json
-{
-  "titulo": "Volume e faturamento",
-  "conteudo": "Pra dimensionar bem nossa estrategia, queria entender melhor: dos numeros que conversamos, qual e a fotografia mais real da operacao hoje?",
-  "alertaInterno": "🔴 Form diz R$ 150k/ano de faturamento mas 50 acoes × R$ 10k = R$ 500k/mes potencial. Pergunta diplomatica pra reconciliar sem expor o erro de preenchimento."
-}
-```
-
-## Passo 9 — Gerar `docs/handoff/relatorio-cliente.html`
-
-Gere um documento HTML profissional, pronto para impressao em PDF, para entregar ao cliente. E diferente do `kickoff-deck.html` (que e interativo e tem Modo Account/Cliente): este e um **relatorio estatico, limpo, sem analise interna**, pensado para ser salvo como PDF e enviado por e-mail ou WhatsApp.
-
-### Como gerar
-
-Crie `docs/handoff/relatorio-cliente.html` como single-page HTML com:
-
-- **Sem CDN** — tudo inline (estilos, fontes via @import do Google Fonts e fallbacks)
-- **Print-first** — `@media print` com `@page { margin: 0; size: A4 }`, texto 9pt, sem elementos de UI
-- **Hint de impressao** — script que mostra "⌘P → Salvar como PDF" por 5 segundos no canto da tela (so em `@media screen`)
-
-### Estrutura do documento (6 secoes)
-
-1. **Capa** — nome do cliente, squad, account, periodo contratado, data de encerramento/geracao
-2. **Resumo executivo** — KPI cards principais (faturamento, investimento, ROAS, total de transacoes, taxa de conversao) + citacao relevante do cliente/supervisor se houver
-3. **Evolucao mes a mes** — tabela completa de metricas (investimento, faturamento, ROAS, leads, vendas, CAC) com linha de total e nota de fonte
-4. **Performance por canal** — comparativo Meta Ads × Google Ads + criativos top historicos
-5. **O que funcionou** — aprendizados validados (criativos, canais, operacao) + tabela de apostas confirmadas/nao testadas
-6. **Recomendacoes** — lista numerada de acoes para continuidade
-
-### Linguagem e tom
-
-- **100% cliente-facing** — sem jargao interno V4, sem "lacuna", sem "promessa perigosa"
-- Primeira pessoa do plural: "entregamos", "alcancamos", "recomendamos"
-- Tom de retrospectiva positiva + orientacao estrategica para o futuro
-- Mesmo quando ha pontos de atencao, linguagem e consultiva, nunca acusatoria
-
-### Design
-
-Use um sistema de design consistente com:
-- Tipografia: Inter (Google Fonts) com fallback system-ui
-- Paleta: fundo branco, texto `#0A0A0A`, acento `#CC2200` (vermelho V4), ok `#15803D`
-- Cards KPI com borda e fundo suave, tabelas com header escuro, blocos coloridos por categoria
-- `page-break-before: always` nas secoes principais para impressao limpa
-
-## Passo 10 — Resumo final pro usuario
-
-Mostre:
-
-```
-Handoff pronto. O que foi gerado em squads/{squad}/clientes/{cliente}/:
+docs/offboarding/
+- offboarding.md
+- offboarding-cliente.html
 
 docs/handoff/
-├── inputs/                       (seus arquivos originais)
-├── 00-resumo-vendas.md           (X paragrafos)
-├── 02-form-kickoff.md            (N campos, X lacunas)
-├── 03-perguntas-kickoff.md       (N perguntas: A confirmar, B aprofundar, C cobrir lacunas)
-├── 04-promessas-e-riscos.md      (N promessas: X factivel, Y otimista, Z perigoso)
-├── kickoff-deck.html             ← deck interativo pra reuniao (Modo Account / Modo Cliente)
-└── relatorio-cliente.html        ← documento para entregar ao cliente (imprime em PDF via ⌘P)
+- hand-off-completo-YYYY-MM-DD.md
+- resumo-stakeholder-{slug}.md
+- resumo-stakeholder-{slug}.html
 
-CLAUDE.md / AGENTS.md (raiz) — preliminares, serao atualizados pos-kickoff via /contexto
-mission-control/               — OKRs, apostas, combinados, personas e historicos preliminares
-links.md (raiz)                — atualizado com [N] novos links
+Também foram atualizados CLAUDE.md, AGENTS.md e Mission Control.
 
-⚠️ Lacunas criticas que precisam virar pergunta no kickoff:
-- [...]
-- [...]
+Destaque:
 
-📊 Promessas perigosas pra atencao redobrada:
-- [...]
+- status identificado;
+- período e métricas disponíveis;
+- aprendizados preservados;
+- pendências críticas;
+- acessos que ainda exigem confirmação;
+- o que não foi executado por depender de autorização.
 
-→ Pra abrir o deck antes da reuniao:
-  open "squads/{squad}/clientes/{cliente}/docs/handoff/kickoff-deck.html"
+Finalize perguntando:
 
-  ⚠️ Antes de compartilhar tela com o cliente, troque pra "Modo Cliente" no botao do topo.
-  Em Modo Account voce ve a analise interna; em Modo Cliente ela some — fica so a linguagem
-  diplomatica que o cliente pode ler.
+"Tem algo que eu errei ou que falta no encerramento? Quer adicionar alguma informação que não estava nos arquivos?"
 
-→ Pra gerar o PDF pra entregar ao cliente:
-  open "squads/{squad}/clientes/{cliente}/docs/handoff/relatorio-cliente.html"
-  Depois ⌘P → Salvar como PDF (A4, sem margens, escala ~90%).
+E confirme:
 
-→ Antes do kickoff, considera rodar /account-pesquisa-profunda-cliente
-  pra chegar ainda mais preparado (pesquisa externa de mercado/concorrencia/consumidor).
-  Os dados internos que essa skill pede ja estao consolidados em docs/handoff/.
-
-→ Apos o kickoff, rode /contexto pra consolidar a KB final.
-```
-
-## Como o deck funciona na reuniao (so pra contextualizar o usuario)
-
-- Account abre o HTML em **Modo Account** (default), revisa todos os blocos vendo a analise interna.
-- Antes de compartilhar tela com o cliente, **clica no botao "Modo: Account" no topo** — ele vira "Modo: Cliente". Chips de factibilidade somem. Caixas amarelas de alerta interno somem.
-- Compartilha tela. Conduz a conversa rolando pra baixo.
-- Cada bloco tem 3 botoes: ✅ confirmado · ✏️ ajustar · ❓ lacuna.
-- Cliques sao salvos automaticamente no localStorage do navegador (chave `handoff-{slug-cliente}`).
-- Botao "Ajustar" abre textarea pra anotacao livre.
-- No fim da reuniao, account aperta **Exportar JSON** e baixa `kickoff-resultado.json`.
-- Esse JSON deve ser salvo em `docs/handoff/`. O `/contexto` (ou skill futura) le ele pra consolidar a KB.
-
-### Atalhos de teclado (no deck)
-
-- `1` · `2` · `3` — marca o bloco em foco como confirmado / ajustar / lacuna.
-- `e` — exporta JSON.
-- `↓` (na capa) — rola pra primeira secao.
-
-### Estados visuais do bloco
-
-- **Sem acao:** borda transparente, fundo branco.
-- **Confirmado:** borda esquerda verde + tint verde no fundo + botao ✅ preenchido.
-- **Ajustar:** borda ambar + tint ambar + botao ✏️ preenchido + textarea revelada.
-- **Lacuna:** borda vermelha + tint vermelho + botao ❓ preenchido.
-
-## Lacunas e seguranca
-
-- Se um input for muito grande (>50k tokens), corte por secoes relevantes mas avise o usuario.
-- Nunca exponha credenciais (CNPJ, senhas, tokens). Se aparecer no input, marque como `[REDIGIDO]` no markdown.
-- Se a reuniao mencionar concorrentes V4 ou clientes de outros squads, ignore — nao e pra entrar na KB.
-- **Toda analise critica vai em `alertaInterno`, nunca em `conteudo`.** Se voce hesitar entre os dois, vai pro alerta — e mais seguro nao expor pro cliente.
+"Pronto. O pacote de offboarding está salvo na KB. Depois que novos dados ou o aceite chegarem, rode /contexto novamente para atualizar."

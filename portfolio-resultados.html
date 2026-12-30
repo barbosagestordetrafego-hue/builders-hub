@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resultados v4 Dittert e CO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red:       #e50914;
+      --red-dark:  #b20710;
+      --green:     #52cc5a;
+      --gold:      #ffc02a;
+      --bg:        #0d0d0d;
+      --card:      #1a1a1a;
+      --card2:     #222222;
+      --border:    #2e2e2e;
+      --border2:   #3a3a3a;
+      --text:      #ffffff;
+      --text-sec:  #cccccc;
+      --text-muted:#888888;
+      --text-dim:  #555555;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ─── HEADER ─── */
+    .header {
+      background: #000;
+      border-bottom: 3px solid var(--red);
+      padding: 56px 40px 48px;
+      position: relative; overflow: hidden;
+    }
+    .header-grid { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: flex-end; max-width: 1140px; margin: 0 auto; }
+    .header-eyebrow {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+    }
+    .header-eyebrow-line { width: 32px; height: 3px; background: var(--red); border-radius: 2px; }
+    .header-eyebrow span { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--red); }
+    .header h1 {
+      font-size: 52px; font-weight: 900; line-height: 1.05;
+      letter-spacing: -1px; color: var(--text);
+    }
+    .header h1 .accent { color: var(--red); }
+    .header-sub { margin-top: 10px; font-size: 15px; color: var(--text-muted); font-weight: 500; }
+    .header-stats {
+      display: flex; flex-direction: row; gap: 32px; text-align: center; justify-content: center; align-items: center;
+    }
+    .header-stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-dim); font-weight: 600; margin-bottom: 4px; }
+    .header-stat-val { font-size: 18px; font-weight: 700; color: var(--text-sec); }
+
+    /* ─── LAYOUT ─── */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 56px 0 0; }
+
+    .section-eyebrow {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
+    }
+    .section-eyebrow-num {
+      font-size: 11px; font-weight: 800; color: var(--red);
+      letter-spacing: 2px; text-transform: uppercase;
+    }
+    .section-eyebrow-line { flex: 1; height: 1px; background: var(--border); }
+    .section-title { font-size: 28px; font-weight: 800; color: var(--text); margin-bottom: 6px; letter-spacing: -0.5px; }
+    .section-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 28px; }
+
+    /* ─── HERO METRICS ─── */
+    .hero-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .hero-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px 20px; position: relative; overflow: hidden;
+    }
+    .hero-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px;
+    }
+    .hero-card.c-red::after   { background: var(--red); }
+    .hero-card.c-green::after { background: var(--green); }
+    .hero-card.c-gold::after  { background: var(--gold); }
+    .hero-card.c-white::after { background: var(--text-muted); }
+    .hero-card-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
+    .hero-card-value { font-size: 38px; font-weight: 900; line-height: 1; letter-spacing: -1px; }
+    .hero-card-value.red   { color: var(--red); }
+    .hero-card-value.green { color: var(--green); }
+    .hero-card-value.gold  { color: var(--gold); }
+    .hero-card-sub { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+    .hero-badge {
+      display: inline-block; margin-top: 10px;
+      padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
+    }
+    .badge-red   { background: rgba(229,9,20,0.15);  color: #ff4d57; }
+    .badge-green { background: rgba(82,204,90,0.15); color: var(--green); }
+    .badge-gold  { background: rgba(255,192,42,0.15);color: var(--gold); }
+
+    /* ─── INFO BOX ─── */
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; }
+    .info-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px; position: relative;
+    }
+    .info-box h3 { font-size: 16px; font-weight: 800; margin-bottom: 14px; color: var(--text); }
+    .info-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .info-item:last-child { margin-bottom: 0; }
+    .info-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+    .info-text { flex: 1; }
+    .info-text-label { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+    .info-text-value { font-size: 14px; color: var(--text); font-weight: 700; }
+
+    /* ─── DIVIDER ─── */
+    .divider { height: 1px; background: var(--border); margin-top: 48px; }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: #000; border-top: 2px solid var(--red);
+      text-align: center; padding: 32px 24px; margin-top: 64px;
+      font-size: 12px; color: var(--text-dim);
+    }
+    .footer strong { color: var(--text-muted); }
+    .footer .v4-mark { color: var(--red); font-weight: 800; }
+
+    /* ─── TABS ─── */
+    .tab-bar {
+      background: #000; border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .tab-bar-inner {
+      max-width: 1140px; margin: 0 auto; padding: 0 24px;
+      display: flex; gap: 0;
+    }
+    .tab-btn {
+      padding: 16px 28px; background: none; border: none; cursor: pointer;
+      font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
+      color: var(--text-muted); letter-spacing: 0.5px;
+      border-bottom: 3px solid transparent; margin-bottom: -1px;
+      transition: color .2s, border-color .2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .tab-btn:hover { color: var(--text-sec); }
+    .tab-btn.active { color: var(--text); border-bottom-color: var(--red); }
+    .tab-btn .tab-icon { font-size: 15px; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* ─── TIMELINE ─── */
+    .timeline {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px;
+    }
+    .timeline-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px; text-align: center;
+    }
+    .timeline-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
+    .timeline-value { font-size: 32px; font-weight: 900; color: var(--green); margin-bottom: 6px; }
+    .timeline-sub { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 800px) {
+      .hero-grid         { grid-template-columns: 1fr 1fr; }
+      .info-grid         { grid-template-columns: 1fr; }
+      .timeline          { grid-template-columns: 1fr; }
+      .header h1         { font-size: 32px; }
+      .header-grid       { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ HEADER ══════════════════════════════ -->
+<div class="header">
+  <div class="header-grid">
+    <div>
+      <div class="header-eyebrow">
+        <div class="header-eyebrow-line"></div>
+        <span>Portfolio de Resultados · 2026</span>
+      </div>
+      <h1><span class="accent">Resultados v4</span><br>Dittert e CO</h1>
+      <p class="header-sub">Consolidado de resultados e métricas de todos os projetos executados</p>
+    </div>
+    <div class="header-stats">
+      <div style="text-align:center">
+        <div class="header-stat-label">Projetos Ativos</div>
+        <div class="header-stat-val" style="font-size:20px;color:#fff">4</div>
+      </div>
+      <div style="text-align:center;border-left:1px solid var(--border);padding-left:32px">
+        <div class="header-stat-val" style="font-size:24px;color:var(--red);font-weight:900;white-space:nowrap">R$ 47.527</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ TAB BAR ══════════════════════════════ -->
+<div class="tab-bar">
+  <div class="tab-bar-inner">
+    <button class="tab-btn active" onclick="switchTab('amcar', this)">
+      <span class="tab-icon">🚗</span> AM Car
+    </button>
+    <button class="tab-btn" onclick="switchTab('vimase', this)">
+      <span class="tab-icon">📦</span> Vimase
+    </button>
+    <button class="tab-btn" onclick="switchTab('rhosse', this)">
+      <span class="tab-icon">🏪</span> Rhosse
+    </button>
+    <button class="tab-btn" onclick="switchTab('centrosul', this)">
+      <span class="tab-icon">🛍️</span> Centro Sul
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ ABA: AM CAR ══════════════════════════════ -->
+<div id="tab-amcar" class="tab-pane active">
+<div class="container">
+
+  <section>
+    <div class="section-eyebrow">
+      <span class="section-eyebrow-num">01</span>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title">AM Car — Resultado Executivo</h2>
+    <p class="section-desc">Gestão de tráfego pago para plataforma de aluguel de carros B2B</p>
+
+    <div class="hero-grid">
+      <div class="hero-card c-red">
+        <div class="hero-card-label">Total Investido</div>
+        <div class="hero-card-value red">R$ 47.527</div>
+        <div class="hero-card-sub">jan/2025 - mar/2026</div>
+      </div>
+      <div class="hero-card c-green">
+        <div class="hero-card-label">Faturamento Gerado</div>
+        <div class="hero-card-value green">R$ 8,02M</div>
+        <div class="hero-card-sub">15 meses | Ticket médio R$ 196k</div>
+      </div>
+      <div class="hero-card c-gold">
+        <div class="hero-card-label">ROAS Médio</div>
+        <div class="hero-card-value gold">169x</div>
+        <div class="hero-card-sub">Meta Ads primário</div>
+      </div>
+      <div class="hero-card c-white">
+        <div class="hero-card-label">Melhor Mês</div>
+        <div class="hero-card-value" style="color:var(--green)">300x</div>
+        <div class="hero-card-sub">Janeiro 2026 · R$ 1,1M</div>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>📊 Canais Utilizados</h3>
+        <div class="info-item">
+          <span class="info-icon">📱</span>
+          <div class="info-text">
+            <div class="info-text-label">Meta Ads</div>
+            <div class="info-text-value">4.388 conversas · R$ 47.527</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">📊</span>
+          <div class="info-text">
+            <div class="info-text-label">Total Impressões</div>
+            <div class="info-text-value">2.123.716 impressões | CTR médio 0,71%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h3>🎯 Performance Consolidada</h3>
+        <div class="info-item">
+          <span class="info-icon">📅</span>
+          <div class="info-text">
+            <div class="info-text-label">Período Total (15 meses)</div>
+            <div class="info-text-value">Jan 2025 - Mar 2026 · R$ 8.025.750</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">🏆</span>
+          <div class="info-text">
+            <div class="info-text-label">Pico de Performance</div>
+            <div class="info-text-value">Jan 2026: R$ 1.104.000 | ROAS 300x</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">💰</span>
+          <div class="info-text">
+            <div class="info-text-label">Ticket Médio</div>
+            <div class="info-text-value">R$ 196.225 por venda</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;background:rgba(82,204,90,0.08);border:1px solid rgba(82,204,90,0.2);border-radius:12px;padding:20px;">
+      <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:8px;">✅ Destaques do Projeto</div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.8;">
+        • ROAS 169x em 15 meses | Pico de 300x em janeiro/2026 com R$ 1.104.000 em faturamento <br>
+        • CTR consistente de 0,68-0,73% em toda a campanha — indicativo de copy e audiência otimizados <br>
+        • Taxa de conversão média de 14% — demonstra qualidade dos leads capturados em Meta <br>
+        • 2.1M impressões com controle de custo: R$ 47.527 para gerar 3.839 conversas e 41 vendas <br>
+        • Ticket médio de R$ 196k reflete segmentação efetiva em público B2B (aluguel empresarial de carros)
+      </div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════ ABA: VIMASE ══════════════════════════════ -->
+<div id="tab-vimase" class="tab-pane">
+<div class="container">
+
+  <section>
+    <div class="section-eyebrow">
+      <span class="section-eyebrow-num">01</span>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title">Vimase — Resultado Executivo</h2>
+    <p class="section-desc">Gestão de tráfego pago para concessionária Honda no interior do Paraná</p>
+
+    <div class="hero-grid">
+      <div class="hero-card c-red">
+        <div class="hero-card-label">Total Investido</div>
+        <div class="hero-card-value red">R$ 30.821</div>
+        <div class="hero-card-sub">abr/2025 - abr/2026</div>
+      </div>
+      <div class="hero-card c-green">
+        <div class="hero-card-label">Faturamento Gerado</div>
+        <div class="hero-card-value green">R$ 1,99M</div>
+        <div class="hero-card-sub">97 transações</div>
+      </div>
+      <div class="hero-card c-gold">
+        <div class="hero-card-label">ROAS Médio</div>
+        <div class="hero-card-value gold">64,8x</div>
+        <div class="hero-card-sub">Google + Meta Ads</div>
+      </div>
+      <div class="hero-card c-white">
+        <div class="hero-card-label">Ticket Médio</div>
+        <div class="hero-card-value" style="color:var(--green)">R$ 20,6k</div>
+        <div class="hero-card-sub">Motos financiadas/consórcio</div>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>📊 Canais Utilizados</h3>
+        <div class="info-item">
+          <span class="info-icon">📱</span>
+          <div class="info-text">
+            <div class="info-text-label">Meta Ads</div>
+            <div class="info-text-value">73 vendas · R$ 18.200</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">🔍</span>
+          <div class="info-text">
+            <div class="info-text-label">Google Ads</div>
+            <div class="info-text-value">24 vendas · R$ 12.621</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h3>🎯 Performance Anual</h3>
+        <div class="info-item">
+          <span class="info-icon">📅</span>
+          <div class="info-text">
+            <div class="info-text-label">Melhor Mês (Nov/2025)</div>
+            <div class="info-text-value">14 vendas · ROAS 76,5x · R$ 246k</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">📅</span>
+          <div class="info-text">
+            <div class="info-text-label">Período Total</div>
+            <div class="info-text-value">97 vendas · Ticket médio R$ 20,6k</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;background:rgba(82,204,90,0.08);border:1px solid rgba(82,204,90,0.2);border-radius:12px;padding:20px;">
+      <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:8px;">✅ Destaques do Projeto</div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.8;">
+        • ROAS 64,8x com otimização de criativos de vídeo com vendedores <br>
+        • Google Ads gerou R$ 186/venda enquanto Meta entregava volume <br>
+        • 97 vendas em 12 meses | Ticket médio R$ 20,6k · Consórcio + Financiamento
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO: CRIATIVOS E PERFORMANCE -->
+  <section style="margin-top:56px;">
+    <div class="section-eyebrow">
+      <span class="section-eyebrow-num">02</span>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title">Criativos Vencedores & Performance</h2>
+    <p class="section-desc">Análise detalhada dos formatos criativos que geraram 97 vendas e ROAS 64,8x</p>
+
+    <!-- GRID DE CRIATIVOS -->
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px;">
+
+      <!-- CRIATIVO 1: VÍDEO CONSÓRCIO -->
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--green),var(--gold));"></div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+          <div style="font-size:32px;">🎬</div>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--green);">CRIATIVO #1</div>
+            <div style="font-size:14px;font-weight:700;color:var(--text);">Vídeo Consórcio Honda</div>
+          </div>
+        </div>
+        <div style="background:rgba(255,192,42,0.08);border:1px solid rgba(255,192,42,0.2);border-radius:8px;padding:16px;margin-bottom:16px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Status: Campeão Histórico</div>
+          <div style="font-size:12px;color:var(--text-muted);line-height:1.6;">
+            Criativo em formato de vídeo destacando ofertas de consórcio Honda. Histórico de melhor desempenho em toda a conta.
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;margin-bottom:4px;">Conversas Geradas</div>
+            <div style="font-size:20px;font-weight:900;color:var(--green);">41</div>
+          </div>
+          <div>
+            <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;margin-bottom:4px;">CPM</div>
+            <div style="font-size:20px;font-weight:900;color:var(--gold);">R$ 3,60</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CRIATIVO 2: VÍDEO MOTO ATUALIZADO -->
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--red),var(--green));"></div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+          <div style="font-size:32px;">🏍️</div>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--red);">CRIATIVO #2</div>
+            <div style="font-size:14px;font-weight:700;color:var(--text);">Vídeo Moto Atualizado</div>
+          </div>
+        </div>
+        <div style="background:rgba(229,9,20,0.08);border:1px solid rgba(229,9,20,0.2);border-radius:8px;padding:16px;margin-bottom:16px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--red);margin-bottom:8px;">Status: Performance Forte</div>
+          <div style="font-size:12px;color:var(--text-muted);line-height:1.6;">
+            Novo criativo de moto atualizado lançado em outubro. Bom desempenho imediato em conversas diretas.
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;margin-bottom:4px;">Conversas Geradas</div>
+            <div style="font-size:20px;font-weight:900;color:var(--red);">22</div>
+          </div>
+          <div>
+            <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;margin-bottom:4px;">CPM</div>
+            <div style="font-size:20px;font-weight:900;color:var(--gold);">R$ 10,00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CRIATIVO 3: VÍDEO GOOGLE -->
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--green),var(--text-muted));"></div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+          <div style="font-size:32px;">📹</div>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--green);">CRIATIVO #3</div>
+            <div style="font-size:14px;font-weight:700;color:var(--text);">Vídeo Google Search #1</div>
+          </div>
+        </div>
+        <div style="background:rgba(82,204,90,0.08);border:1px solid rgba(82,204,90,0.2);border-radius:8px;padding:16px;margin-bottom:16px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--green);margin-bottom:8px;">Status: Melhor Desempenho</div>
+          <div style="font-size:12px;color:var(--text-muted);line-height:1.6;">
+            Vídeo em formato horizontal. Melhor desempenho em Google Ads com CTR de 10,58% na semana final.
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;margin-bottom:4px;">CTR Gerado</div>
+            <div style="font-size:20px;font-weight:900;color:var(--green);">10,58%</div>
+          </div>
+          <div>
+            <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;margin-bottom:4px;">Leads</div>
+            <div style="font-size:20px;font-weight:900;color:var(--text-sec);">95</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CRIATIVO 4: VÍDEO GOOGLE #2 -->
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--red));"></div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+          <div style="font-size:32px;">🎞️</div>
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--gold);">CRIATIVO #4</div>
+            <div style="font-size:14px;font-weight:700;color:var(--text);">Vídeo Google Search #2</div>
+          </div>
+        </div>
+        <div style="background:rgba(255,192,42,0.08);border:1px solid rgba(255,192,42,0.2);border-radius:8px;padding:16px;margin-bottom:16px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Status: Teste Validado</div>
+          <div style="font-size:12px;color:var(--text-muted);line-height:1.6;">
+            Criativo em teste durante abril. Performance robusta com 35 conversas geradas no período final.
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div>
+            <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;margin-bottom:4px;">Conversas</div>
+            <div style="font-size:20px;font-weight:900;color:var(--gold);">35</div>
+          </div>
+          <div>
+            <div style="font-size:10px;color:var(--text-muted);font-weight:600;text-transform:uppercase;margin-bottom:4px;">CTR</div>
+            <div style="font-size:20px;font-weight:900;color:var(--green);">4,2%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESUMO DE CANAIS -->
+    <div style="margin-top:32px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;">
+        <div style="font-size:13px;font-weight:700;color:var(--red);text-transform:uppercase;margin-bottom:16px;">📱 Meta Ads — Criativos Testados</div>
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.8;">
+          <strong style="color:var(--text);">Total investido:</strong> R$ 18.200<br>
+          <strong style="color:var(--text);">Vendas geradas:</strong> 73 (de 97 totais)<br>
+          <strong style="color:var(--text);">CPL médio:</strong> R$ 4,43<br><br>
+          <span style="color:var(--green);">✓ Vídeo Consórcio: Campeão</span><br>
+          <span style="color:var(--green);">✓ Vídeo Moto: Performance Forte</span><br>
+          <span style="color:var(--text-muted);">→ Black Friday: Teste com precificação</span>
+        </div>
+      </div>
+
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;">
+        <div style="font-size:13px;font-weight:700;color:var(--green);text-transform:uppercase;margin-bottom:16px;">🔍 Google Ads — Desempenho Superior</div>
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.8;">
+          <strong style="color:var(--text);">Total investido:</strong> R$ 12.621<br>
+          <strong style="color:var(--text);">Vendas geradas:</strong> 24 (de 97 totais)<br>
+          <strong style="color:var(--text);">CPL médio:</strong> R$ 3,67<br><br>
+          <span style="color:var(--green);">✓ CTR Final: 1,37% (saiu de 0,82%)</span><br>
+          <span style="color:var(--green);">✓ Custo/Venda: R$ 186</span><br>
+          <span style="color:var(--text-muted);">→ Focus: Escalabilidade de Google</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSIGHTS FINAIS -->
+    <div style="margin-top:32px;background:linear-gradient(135deg,rgba(82,204,90,0.1),rgba(255,192,42,0.1));border:1px solid rgba(82,204,90,0.2);border-radius:12px;padding:24px;">
+      <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:12px;">💡 Insights Consolidados de Criativos</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;font-size:12px;color:var(--text-muted);line-height:1.6;">
+        <div>
+          <strong style="color:var(--text);">Tipo Vencedor</strong><br>
+          Vídeos com vendedores da loja geraram ~60% dos leads do ano inteiro. Criativos UGC com pessoas reais superaram estáticos.
+        </div>
+        <div>
+          <strong style="color:var(--text);">Estratégia de Teste</strong><br>
+          Formato "Sol + Teste": criativos validados em campanha estável + novos isolados. Permitiu análise limpa e rápida tomada de decisão.
+        </div>
+        <div>
+          <strong style="color:var(--text);">Escalabilidade</strong><br>
+          Google Ads mostrou melhor ROI (R$ 186/venda vs Meta sem conversão direta). Meta entregava volume de mensagens iniciais.
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════ ABA: RHOSSE ══════════════════════════════ -->
+<div id="tab-rhosse" class="tab-pane">
+<div class="container">
+
+  <section>
+    <div class="section-eyebrow">
+      <span class="section-eyebrow-num">01</span>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title">Rhosse — Resultado Executivo</h2>
+    <p class="section-desc">Campanha de tráfego para loja de moda feminina premium</p>
+
+    <div class="hero-grid">
+      <div class="hero-card c-red">
+        <div class="hero-card-label">Total Investido</div>
+        <div class="hero-card-value red">R$ 2,17M</div>
+        <div class="hero-card-sub">jan/2025 - jun/2026 (18 meses)</div>
+      </div>
+      <div class="hero-card c-green">
+        <div class="hero-card-label">Faturamento Gerado</div>
+        <div class="hero-card-value green">R$ 6,75M</div>
+        <div class="hero-card-sub">10.032 vendas | Ticket R$ 672</div>
+      </div>
+      <div class="hero-card c-gold">
+        <div class="hero-card-label">ROAS Médio</div>
+        <div class="hero-card-value gold">14x</div>
+        <div class="hero-card-sub">Meta Ads + Google Ads</div>
+      </div>
+      <div class="hero-card c-white">
+        <div class="hero-card-label">Melhor Mês</div>
+        <div class="hero-card-value" style="color:var(--green)">22,68x</div>
+        <div class="hero-card-sub">Janeiro 2026 · R$ 1,12M</div>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>📊 Canais Utilizados</h3>
+        <div class="info-item">
+          <span class="info-icon">📱</span>
+          <div class="info-text">
+            <div class="info-text-label">Meta Ads</div>
+            <div class="info-text-value">7 leads · R$ 50.480</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">🔍</span>
+          <div class="info-text">
+            <div class="info-text-label">Google Ads</div>
+            <div class="info-text-value">7.866 vendas · R$ 2.118.889</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h3>🎯 Performance Consolidada</h3>
+        <div class="info-item">
+          <span class="info-icon">📅</span>
+          <div class="info-text">
+            <div class="info-text-label">Período Total (18 meses)</div>
+            <div class="info-text-value">Jan 2025 - Jun 2026 · 10.032 vendas</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">🏆</span>
+          <div class="info-text">
+            <div class="info-text-label">Pico de Performance</div>
+            <div class="info-text-value">Jan 2026: ROAS 22,68x | R$ 1.122.917</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;background:rgba(82,204,90,0.08);border:1px solid rgba(82,204,90,0.2);border-radius:12px;padding:20px;">
+      <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:8px;">✅ Destaques do Projeto</div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.8;">
+        • ROAS 14x em 18 meses com pico de 22,68x em janeiro/2026 · Faturamento de R$ 6,75M <br>
+        • 10.032 vendas consolidadas com CPA médio de R$ 216 — eficiência em escalabilidade <br>
+        • Google Ads responsável por 98,6% do resultado (7.866 vendas de 10.032 totais) <br>
+        • Ticket médio de R$ 672 com crescimento de conversão em 2026 (até 2,58% em junho) <br>
+        • 48,3M impressões com CTR médio de 1,5% — audiência bem segmentada para e-commerce B2B
+      </div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════ ABA: CENTRO SUL ══════════════════════════════ -->
+<div id="tab-centrosul" class="tab-pane">
+<div class="container">
+
+  <section>
+    <div class="section-eyebrow">
+      <span class="section-eyebrow-num">01</span>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2 class="section-title">Centro Sul — Resultado Executivo</h2>
+    <p class="section-desc">Campanha de tráfego para rede de lojas físicas com e-commerce</p>
+
+    <div class="hero-grid">
+      <div class="hero-card c-red">
+        <div class="hero-card-label">Total Investido</div>
+        <div class="hero-card-value red">R$ 717.112</div>
+        <div class="hero-card-sub">jan/2025 - jul/2026 (19 meses)</div>
+      </div>
+      <div class="hero-card c-green">
+        <div class="hero-card-label">Faturamento Gerado</div>
+        <div class="hero-card-value green">R$ 11,4M</div>
+        <div class="hero-card-sub">571 vendas | Ticket R$ 19.9k</div>
+      </div>
+      <div class="hero-card c-gold">
+        <div class="hero-card-label">ROAS Médio</div>
+        <div class="hero-card-value gold">16x</div>
+        <div class="hero-card-sub">Meta + Google (omnichannel)</div>
+      </div>
+      <div class="hero-card c-white">
+        <div class="hero-card-label">Melhor Mês</div>
+        <div class="hero-card-value" style="color:var(--green)">24,89x</div>
+        <div class="hero-card-sub">Março 2026 · R$ 1,04M</div>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <h3>📊 Canais Utilizados</h3>
+        <div class="info-item">
+          <span class="info-icon">📱</span>
+          <div class="info-text">
+            <div class="info-text-label">Meta Ads</div>
+            <div class="info-text-value">365 leads · R$ 8.014</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">🔍</span>
+          <div class="info-text">
+            <div class="info-text-label">Google Ads</div>
+            <div class="info-text-value">13.918 leads · R$ 709.098</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h3>🎯 Performance Consolidada</h3>
+        <div class="info-item">
+          <span class="info-icon">📅</span>
+          <div class="info-text">
+            <div class="info-text-label">Período Total (19 meses)</div>
+            <div class="info-text-value">Jan 2025 - Jul 2026 · 571 vendas</div>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">🏆</span>
+          <div class="info-text">
+            <div class="info-text-label">Pico de Performance</div>
+            <div class="info-text-value">Mar 2026: ROAS 24,89x | R$ 1.041.834</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;background:rgba(82,204,90,0.08);border:1px solid rgba(82,204,90,0.2);border-radius:12px;padding:20px;">
+      <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:8px;">✅ Destaques do Projeto</div>
+      <div style="font-size:12px;color:var(--text-muted);line-height:1.8;">
+        • ROAS 16x em 19 meses com pico de 24,89x em março/2026 · Faturamento de R$ 11,4M <br>
+        • 14.283 leads gerados com CPA médio de R$ 1.256 — forte otimização de Google Ads <br>
+        • 571 vendas consolidadas · Ticket médio de R$ 19.9k com gestão omnichannel integrada <br>
+        • Google Ads responsável por 97,5% dos leads (13.918 de 14.283) com desempenho consistente <br>
+        • CTR médio de 2,39% em 48,3M impressões — indicador de audiência bem segmentada
+      </div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
+<div class="footer">
+  <strong>v4 Dittert e CO</strong> — Gestão de Tráfego Pago · Google Ads · Meta Ads · Otimização de Conversão <br>
+  <span class="v4-mark">Resultados 2026</span>
+</div>
+
+<script>
+function switchTab(tabName, btn) {
+  // Hide all tabs
+  document.querySelectorAll('.tab-pane').forEach(pane => {
+    pane.classList.remove('active');
+  });
+
+  // Remove active class from all buttons
+  document.querySelectorAll('.tab-btn').forEach(button => {
+    button.classList.remove('active');
+  });
+
+  // Show selected tab
+  document.getElementById('tab-' + tabName).classList.add('active');
+
+  // Add active class to clicked button
+  btn.classList.add('active');
+}
+</script>
+
+</body>
+</html>

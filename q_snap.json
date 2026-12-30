@@ -1,0 +1,6 @@
+{
+ "kws_alvo": "SELECT campaign.id, campaign.name, ad_group.id, ad_group.name, ad_group_criterion.resource_name, ad_group_criterion.criterion_id, ad_group_criterion.status, ad_group_criterion.keyword.text, ad_group_criterion.keyword.match_type FROM keyword_view WHERE ad_group_criterion.keyword.text IN ('funil de vendas','crm para b2b','crm imobiliário gratuito') AND ad_group_criterion.status != 'REMOVED'",
+ "camp_indicacoes": "SELECT campaign.resource_name, campaign.id, campaign.name, campaign.status FROM campaign WHERE campaign.name LIKE '%Indica%' AND campaign.status != 'REMOVED'",
+ "camps_ativas": "SELECT campaign.resource_name, campaign.id, campaign.name, campaign.status, campaign.advertising_channel_type FROM campaign WHERE campaign.status = 'ENABLED'",
+ "shared_sets": "SELECT shared_set.id, shared_set.name, shared_set.type, shared_set.status FROM shared_set WHERE shared_set.status != 'REMOVED'"
+}
